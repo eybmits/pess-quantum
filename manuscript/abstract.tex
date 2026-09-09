@@ -1,0 +1,17 @@
+\begin{abstract}
+We give a bounded-error quantum algorithm for Pigeonhole Equal Subset Sum
+running in $O^*(2^{2n/7})$ time in the QRAQM model, improving the
+$O^*(2^{n/3})$ classical bound of Jin, Williams and Zhang.
+The central result is a uniform collision-excess theorem for implicit
+subset sums. For $N=2^m$ subsets and a supplied excess lower bound $\Delta$,
+the algorithm uses
+$O^*(\max\{(N^2/\Delta)^{1/4},(N/\Delta)^{2/3}\})$ time and space.
+It accelerates Jin and Wu's multiplicity-based filtering framework,
+retaining the pairs contributed by frequent sums while charging modular
+preprocessing and coherent memory operations. Every call has a fixed
+budget and returns only exactly verified witnesses.
+A separate composition with a specified worst-case 7-SUM theorem gives
+exponent $2\log_2(3)/(7+3\log_2(3))<0.269669$.
+A Lean companion verifies selected mathematical and implementation
+components; the complete algorithmic guarantees are proved conventionally.
+\end{abstract}

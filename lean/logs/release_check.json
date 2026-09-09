@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "modules": 18,
+  "named_theorems": 236,
+  "all_recorded_source_hashes_match": true,
+  "complete_manuscript_map": true,
+  "end_to_end_algorithm_certified": false,
+  "scope": "Release consistency check of the recorded Lean evidence; not a new proof checker."
+}

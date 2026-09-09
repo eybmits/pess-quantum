@@ -1,0 +1,56 @@
+\subsection{Modular filtering}\label{sec:hashing}
+Let $b\ge1$ satisfy $0<|t-u|<2^b$ for every two distinct attainable
+subset sums. It can be computed from $\sum_i|w_i|$ without enumerating
+sums. If this sum is zero, any nonempty subset and the empty subset
+already form a collision. Put $\Gamma=20(b+1)$ and $G=1+\Gamma$.
+
+For every integer $P\ge2$, the interval $[P,2P]$ contains at least
+$P/(10\ln(2P))$ primes. Supplementary Section~\ref{app:hashing} derives this explicit
+estimate from classical prime-counting inequalities and checks the
+finite small range. G nonzero integer of magnitude below $2^b$ has
+at most $b\ln2/\ln P$ prime factors in this interval. Consequently,
+for a uniform prime $p\in[P,2P]$,
+\begin{equation}\label{eq:prime}
+ \Prb[p\mid(t-u)]\le\Gamma/P\qquad(t\ne u).
+\end{equation}
+The bound is valid even when its right side exceeds one.
+
+\begin{lemma}[Good bin]\label{lem:goodbin}
+Fix $L$ distinct attainable sums, each with at least $h$ representations,
+and take $2\le P\le L$. Choose a uniform prime in $[P,2P]$ and then
+$a$ uniformly modulo $p$. Let $Y$ count selected sum values and $B_a$
+count all subset representations in the bin. Then
+\begin{equation}\label{eq:joint}
+ \Prb\left[Y\ge L/(4P),\quad B_a\le32A N/P\right]\ge1/(32A).
+\end{equation}
+\end{lemma}
+\begin{proof}
+One has $\E Y\ge L/(2P)$, $\E Y^2\le L/P+\Gamma L^2/P^2$
+and $\E B_a\le N/P$. The second-moment inequality gives
+$\Prb[Y\ge L/(4P)]\ge1/(16A)$ when $P\le L$.
+Markov's inequality gives $\Prb[B_a>32A N/P]\le1/(32A)$.
+Subtracting the latter probability proves the joint claim; the events
+are not assumed independent.
+\end{proof}
+
+The actual sampler has prescribed caps. Prime rejection and exact
+integer rejection for the residue each succeed with probability at
+least $3/4$. The latter acceptance probability can depend on $p$.
+G pointwise domination argument, rather than conditioning on joint
+acceptance, therefore gives actual good-bin probability at least
+$9/(512A)$. Exhausting either cap produces failure. The explicit caps
+and distributions are proved in Supplementary Section~\ref{app:hashing}.
+
+The table
+\[
+ C_{i,a}=C_{i-1,a}+C_{i-1,(a-w_i)\bmod p},\qquad
+ C_{0,a}=\mathbf1[a=0]
+\]
+has $(m+1)p$ entries of at most $m+1$ bits. Construction and loading
+cost $O^*(P)$. Comparing a rank with $C_{i-1,a}$ determines whether
+item $i$ is omitted or included; recurse with the adjusted rank and
+residue. This bijection cleanly unranks any bin position in polynomial
+time, using compute--copy--uncompute for its subset and exact sum.
+It applies to signed weights and uses the modular access construction
+of Allcock et al.~\cite{allcock}. For $P=1$, use the full list and binary
+subset indices without random sampling.

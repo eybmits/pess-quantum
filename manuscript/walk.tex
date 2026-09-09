@@ -1,0 +1,61 @@
+\subsection{Quantum collision search with multiplicity}\label{sec:walk}
+Consider a clean implicit list of length $B$ containing $K\ge1$
+disjoint groups of $h\ge2$ positions each, with $Kh\le B$.
+Within each group the values agree. Different groups may have the same
+value, which can only add collisions. The algorithm is supplied $B,K,h$,
+not the groups or their values.
+
+\begin{lemma}\label{lem:walk}
+Set $R=(B^2/(Kh^2))^{1/3}$. After the clean list oracle has been
+prepared, a quantum algorithm finds a collision with constant probability
+in additional time and space $O^*(R)$. Oracle preprocessing is charged
+separately.
+It has the same prescribed budget without the group promise.
+\end{lemma}
+\begin{proof}
+Take $r=\max\{2,\lceil R\rceil\}$. Then $1\le R\le r\le2R$.
+If $r\ge B/2$, enumeration and sorting cost $O^*(B)=O^*(R)$.
+Otherwise sample a uniform $r$-subset and let $Z$ count pairs within
+the promised groups. Define
+\[
+ Q=K\binom h2,\quad D=Kh(h-1)(h-2),\quad
+ p_j=(r)_j/(B)_j,\quad \mu=Qp_2.
+\]
+For $j>r$ take $p_j=0$. The second moment separates identical pairs,
+pairs sharing one endpoint and disjoint pairs:
+\begin{equation}\label{eq:moment}
+ \E Z^2=Qp_2+Dp_3+(Q(Q-1)-D)p_4.
+\end{equation}
+The inequalities $p_3\le(r/B)p_2$, $p_4\le p_2^2$ and
+$D/Q=2(h-2)$ give
+\[
+ \E Z^2\le\mu(1+2hr/B)+\mu^2.
+\]
+Since $Kh^2/4\le Q\le Kh^2/2$,
+$r^2/(2B^2)\le p_2\le r^2/B^2$, and $r\le2R$, we have
+$1/(8R)\le\mu\le2/R\le2$.
+Moreover $hR/B=(h/(KB))^{1/3}\le1$, so $hr/B\le2$.
+Thus $\E Z^2\le7\mu$, and Cauchy--Schwarz yields
+\begin{equation}\label{eq:epsilon}
+ \Prb[Z>0]\ge\frac{(\E Z)^2}{\E Z^2}\ge\frac1{56R}\ge\frac1{56r}.
+\end{equation}
+This calculation counts overlapping pairs explicitly.
+
+The lazy Johnson chain has gap $\delta\ge1/(2r)$.
+Lemma~\ref{lem:implementation} supplies clean setup and operations with
+$\mathsf S=O^*(r)$ and $\mathsf U,\mathsf C=O^*(1)$ after charged
+preprocessing. Its final guarantee implements the complete capped
+search with polynomial overhead in QRAQM. Substituting
+$\varepsilon_0=1/(56r)$ and $\delta_0=1/(2r)$ into~\eqref{eq:mnrs}
+gives $O^*(r)=O^*(R)$. The circuit schedule uses these numerical bounds
+and is capped independently of whether the promise holds.
+After a marked subset is obtained, a reversible scan extracts and
+verifies a pair in another $O^*(r)$ steps.
+\end{proof}
+
+The support of the random variable $Z$ refers only to promised groups,
+whereas the algorithm marks every actual collision. Additional equalities
+therefore do not invalidate the success lower bound. The enumeration
+branch also covers small universes and degenerate walk parameters.
+Precision factors depend polynomially on the input bit length and are
+included in $O^*$, as established next.

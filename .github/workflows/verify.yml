@@ -1,0 +1,69 @@
+name: Verify research artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_paper:
+        description: Rebuild all PDFs and check document references
+        type: boolean
+        default: false
+      check_lean:
+        description: Install the pinned Lean dependencies and run fresh kernel checks
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  recorded-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check recorded source and proof evidence
+        run: python3 lean/verification/check_release.py
+      - name: Reproduce finite examples
+        run: python3 checks/check_examples.py
+
+  paper:
+    if: ${{ inputs.build_paper }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install document dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended lmodern texlive-science
+          python3 -m pip install pypdf==6.10.0
+      - name: Rebuild article and supplement
+        run: python3 build_paper.py
+      - name: Check rendered-document content
+        run: python3 checks/validate_documents.py
+
+  lean:
+    if: ${{ inputs.check_lean }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/pess-elan-init.sh
+          sh /tmp/pess-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Obtain pinned dependencies
+        working-directory: lean
+        run: |
+          lake update
+          lake exe cache get
+      - name: Check component proofs and controls
+        working-directory: lean
+        run: bash verify.sh

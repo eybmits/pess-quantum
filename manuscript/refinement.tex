@@ -1,0 +1,63 @@
+\subsection{A transfer theorem and the 7-SUM refinement}\label{sec:refinement}
+\begin{proposition}[Transfer from signed ESS]\label{prop:transfer}
+Suppose signed ESS on $m$ integers has a fixed-budget bounded-error
+QRAQM algorithm with time and space $O^*(2^{am})$, for
+$2/5\le a\le1/2$. Then PESS has time and space
+$O^*(2^{c(a)n})$, where $c(a)=2a/(2+3a)$.
+\end{proposition}
+\begin{proof}
+For every guess $k$, form the same reduced lists as in
+Section~\ref{sec:pess}. Choose the smaller computed budget of the generic
+ESS routine and Theorem~\ref{thm:ess}. Their exponential terms are
+$2^{ak}$ and $\max\{2^{n/4},2^{2(n-k)/3}\}$.
+The increasing and decreasing exponents meet at
+$k/n=2/(2+3a)$ with value $c(a)$. Since $a\ge2/5$ implies
+$c(a)\ge1/4$, the constant floor does not increase the bound.
+The structural interface holds for all correct $k$, including those
+where the excess lower bound in~\eqref{eq:jwz} is smaller than one.
+Its strict positivity and integrality still guarantee a witness.
+All candidates have fixed budgets; lifting is unchanged.
+\end{proof}
+
+\subsubsection{The imported theorem and model compatibility}
+We use only arXiv:2608.07309\textbf{v1} of Chukhin et al.~\cite{chukhin}.
+Definition~2.2 requests an indexed tuple from seven input lists whose
+sum equals a target. Theorem~1.2 at $k=7$ gives worst-case
+$\widetilde O(L^2)$ search time. Section~2.3 uses coherent read/write
+QRAQM, the same random-access primitive charged here.
+The construction uses at most $\widetilde O(L^2)$ stored entries.
+Repeated values are allowed and no random-input promise is used.
+
+The ternary block construction and the restriction of a coefficient to
+exclude the zero assignment also appear in the proof of
+Chukhin et al.~\cite[Theorem~4.2]{chukhin} for modular equal subset sum.
+Here we use that construction for signed integer relations and make the
+wide-integer reduction, indexed padding, and fixed running-time budget
+explicit before applying the transfer proposition.
+
+For signed ESS, fix one nonzero coefficient as a pivot with value $+1$;
+negating a witness makes one of the $m$ choices valid.
+Split the other coordinates into seven balanced blocks and enumerate
+their ternary signed sums, retaining coefficient labels.
+There are at most $L=3^{\lceil(m-1)/7\rceil}$ entries per list.
+Pad shorter lists by repeating valid labeled entries, and search for
+target $-w_j$. Construction and loading cost $O^*(L)$.
+The pivot excludes the zero vector, and returned indices reconstruct
+an exactly verifiable ESS witness.
+
+The source's bounded-word convention is handled explicitly in
+Supplementary Section~\ref{app:seven}. A capped random-prime reduction avoids all
+false modular tuple equalities with constant probability, followed by
+seven carry targets for ordinary integer 7-SUM. Polynomial padding
+puts the residue bit lengths within the stated word bound. This adds
+only polynomial factors in the original integer bit length, including
+for unusually wide signed inputs.
+It follows that generic signed ESS costs $O^*(3^{2m/7})$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:strong}]
+Use the preceding reduction and substitute $a=2\log_2(3)/7$
+into Proposition~\ref{prop:transfer}. Its value lies in $[2/5,1/2]$.
+The generic routine is applied to the reduced lists of at most $k+1$
+weights, not to the original $n$ weights. The resulting threshold is
+$k/n=7/(7+3\log_2 3)$ and the exponent is the stated $c$.
+\end{proof}

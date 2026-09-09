@@ -1,0 +1,8 @@
+{
+  "package": "/workspace/scratch/ebe8ad4a2899/output/PESS_Manuscript_Sources.zip",
+  "lean_package": "/workspace/scratch/ebe8ad4a2899/output/PESS_Lean_Verification.zip",
+  "named_statements": 236,
+  "manuscript_map_destinations_valid": true,
+  "full_algorithm_formalized": false,
+  "source_files": 125
+}

@@ -1,0 +1,63 @@
+\subsection{Efficient implementation of the collision walk}\label{sec:implementation}
+The following lemma separates the implementation from the marked-mass
+calculation. Its first five guarantees concern the ideal circuit;
+the last gives the cost of the complete QRAQM computation.
+
+\begin{lemma}[Efficient implementation in QRAQM]\label{lem:implementation}
+Let $2\le r<B/2$. Suppose $f:[B]\to\{0,1\}^v$ has a clean reversible
+value circuit of polynomial cost, using a specified auxiliary table of
+$O^*(P)$ bits constructible in $O^*(P)$ time, where $P\ge1$.
+Address and word lengths are polynomial in the input length $\ell$.
+There is an injective canonical representation $D(S)$ with the following
+guarantees on valid records.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item The record and intermediate dictionary operations use $O^*(r)$
+nonzero virtual bits for $|S|\le r+1$, excluding the charged table.
+\item The clean state
+$\binom Br^{-1/2}\sum_{|S|=r}|D(S)\rangle$
+and its inverse preparation cost $O^*(r)$.
+\item Reversible edge reversal, both local diffusion reflections, and
+their controls and inverses cost $O^*(1)$ per operation.
+\item The exact collision phase test costs $O^*(1)$.
+\item A verified colliding pair, or failure, can be extracted cleanly
+in $O^*(r)$ time and ancillary space.
+\item For the capped MNRS schedule with
+$\varepsilon_0=1/(56r)$ and $\delta_0=1/(2r)$, including table setup,
+retained ancillas and extraction, the ideal time and support sparsity
+are $O^*(P+r)$. For any $0<\eta\le1/4$, it has a QRAQM implementation
+with additional failure probability at most $\eta$ and time and
+space $(P+r)\operatorname{poly}(\ell,\log(1/\eta))$.
+\end{enumerate}
+The execution budget holds without a collision promise. Search success
+additionally requires marked mass at least $\varepsilon_0$.
+\end{lemma}
+
+\begin{proof}
+We give the construction in the order of the six guarantees;
+Supplementary Section~\ref{app:memory} supplies the complete reversible circuits
+and theorem interfaces.
+\emph{(i)} Store index-prefix counts, directly addressed value frequencies,
+and $e(S)=|S|-|f(S)|$. There are $O(r\log B)$ occupied counter words,
+each of polynomial bit length. Contents depend only on $S$.
+\emph{(ii)} Insert a uniformly selected complement member. Every new
+$(k+1)$-set has exactly $k+1$ predecessors; inverse uniform-member
+preparation erases the inserted-index register. Iterate $r$ times.
+\emph{(iii)} Prefix rank/select and clean value evaluation update one
+index path and two frequencies. Deletion, insertion and label swap
+implement $|D(S),i,j\rangle\mapsto|D(S-\{i\}+\{j\}),j,i\rangle$.
+Outgoing preparation and this involution give both reflections.
+\emph{(iv)} Apply a phase conditioned on $e(S)>0$ and uncompute its control.
+\emph{(v)} Two rank/select scans find a repeated value and its second
+index. Copy the answer and reverse the computation transcript.
+\emph{(vi)} The specified MNRS schedule retains only $O^*(r)$ ancillary
+bits. Including the table gives support-wise Hamming sparsity
+$s=O^*(P+r)$ at every ideal elementary step and time $T=O^*(P+r)$.
+After power-of-two rounding and padding unused virtual addresses, 
+BLPS~\cite[Theorem~9]{compression} gives time
+$O(T\log(T/\zeta)\log M)$ and space $O(s\log M)$ for additional
+failure probability $\zeta=\eta/2$, with $\log M=\operatorname{poly}(\ell)$.
+Apply it to the exactly sparse ideal circuit \emph{before} gate synthesis.
+For $G$ compressed gates, operator error at most $\eta/(4G)$ per gate
+adds at most $\eta/2$ to output-probability error. The total is at most
+$\eta$, and synthesis contributes only the stated polynomial factors.
+\end{proof}

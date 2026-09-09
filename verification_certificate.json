@@ -1,0 +1,55 @@
+{
+  "status": "COMPONENTS_VERIFIED_END_TO_END_NOT_PROVED",
+  "named_theorems_checked": 236,
+  "modules_checked": 18,
+  "baseline_theorems": 97,
+  "new_theorems": 139,
+  "whole_quantum_algorithm_formalized": false,
+  "paper_algorithm_theorems_formalized": false,
+  "closed_main_algorithm_theorem": null,
+  "end_to_end_submission_claim_supported": false,
+  "lean_version": "4.19.0",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "checker": "Unmodified official Lean 4.19.0 frontend and kernel; explicit-path embedding driver; trust level 0",
+  "standard_lake_build_executed_in_container": false,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "combined_kernel_checks_passed": true,
+  "conditional_sampler_interfaces": [
+    "PESS.UniformSetup.controlled_inverse_cleanup",
+    "PESS.UniformSetup.controlled_member_cleanup"
+  ],
+  "scope_notes": [
+    "Conditional cleanup takes a supplied linear equivalence and its preparation equation; it does not construct an efficient unitary sampler.",
+    "The rank/select reference tree is dense. Its 2d charged cache-field accesses are a stated instrumentation, not compiled machine execution costs.",
+    "The memoized modular table has proved finite entries and dimensions. Reversible compilation and bit/gate costs remain unproved.",
+    "Addressed-swap support preservation counts data bits, not all address/workspace bits of a complete computation.",
+    "Named theorem counts and axiom checks do not independently establish semantic adequacy or a main algorithm theorem."
+  ],
+  "not_formalized": [
+    "uniform costed executable construction of the entire PESS quantum algorithm",
+    "Johnson spectral gap and MNRS capped quantum search",
+    "BLPS sparse-memory compression construction and complexity",
+    "all-prefix sparsity of the full circuit including workspace and address bits",
+    "uniform finite-gate synthesis and accumulated implementation error",
+    "prime density, capped sampling and actual modular-bin probability composition",
+    "integrated reversible QRAQM DP/dictionary/rank-select circuits and costs",
+    "Jin-Williams-Zhang structural reduction and small-excess algorithm",
+    "end-to-end success probability and worst-case time/space bounds",
+    "7-SUM refinement, novelty and publication acceptance"
+  ],
+  "evidence": {
+    "coverage": "lean/coverage.json",
+    "combined_check": "lean/logs/recheck.json",
+    "axiom_audit": "lean/logs/Audit.log",
+    "baseline_check": "lean/logs/baseline-recheck.json",
+    "semantic_review": "audits/end_to_end_scope.md"
+  },
+  "artifact_name": "PESS Lean proof companion",
+  "standard_lake_build_completed_in_container": false,
+  "manuscript_crosswalk": "lean/manuscript_map.json",
+  "release_scope": "236 named component statements in18modules; no complete quantum algorithm or headline resource theorem."
+}

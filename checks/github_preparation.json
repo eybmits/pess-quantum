@@ -1,0 +1,13 @@
+{
+  "authenticated_account": "eybmits",
+  "intended_repository": "eybmits/pess-quantum",
+  "visibility_intent": "private",
+  "remote_created": false,
+  "remote_push_completed": false,
+  "github_actions_executed": false,
+  "lean_source_unchanged": true,
+  "manuscript_source_unchanged": true,
+  "recorded_lean_evidence_check": "PASS",
+  "example_checks": "PASS",
+  "scope": "Repository preparation and documentation; no new algorithm correctness claim."
+}

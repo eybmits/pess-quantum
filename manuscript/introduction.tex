@@ -1,0 +1,56 @@
+\section{Introduction}
+Quantum computation can accelerate search even when a solution is guaranteed
+to exist. Pigeonhole Equal Subset Sum (PESS) offers a precise test of this
+possibility: given positive integers $w_1,\ldots,w_n$ with
+$\sum_iw_i<2^n-1$, find two distinct subsets with the same sum.
+The $2^n$ subsets attain at most $1+\sum_iw_i$ integer sums, so the
+pigeonhole principle guarantees a witness. The computational task is to
+construct that witness; the promised existence question is trivial.
+
+We obtain a quantum running-time exponent of $2/7$ in a model with coherent
+writable random-access memory. This improves the exponent $1/3$ in the
+classical algorithm of Jin, Williams and Zhang~\cite{jwz}. The difference
+is a fixed exponential factor, with decrease $1/21$ in the exponent.
+Our theorem is a worst-case algorithmic upper bound for every promised
+input. It does not establish a lower bound on unrestricted classical
+algorithms.
+
+The main difficulty is to use collisions without first materializing the
+exponentially large list of subset sums. A sum with $h$ representations
+contributes $h-1$ to the collision excess but $\binom h2$ equal-value pairs.
+Consequently, two instances with the same excess can have very different
+pair structure. Our algorithm separates multiplicity scales and searches
+an implicitly represented modular bin with a quantum walk. Its analysis
+retains the pairs that share endpoints and pays for the data needed to
+access the bin coherently.
+
+This approach builds directly on existing work. Jin and Wu~\cite{jinwu}
+introduced the excess parameter, dyadic frequency decomposition,
+prime-modular filtering and multiplicity-sensitive birthday analysis in
+their classical $O^*(2^{2n/5})$ algorithm. Allcock et al.~\cite{allcock}
+developed modular counting and coherent unranking and obtained a quantum
+$O^*(2^{2n/5})$ PESS algorithm. Jin, Williams and Zhang~\cite{jwz} supplied
+the structural reduction and small-excess algorithm used here.
+Our quantum search uses the MNRS framework~\cite{mnrs}; writable-memory
+costs are justified using the sparse simulation theorem of Buhrman,
+Loff, Patro and Speelman~\cite{compression}.
+
+The technical contribution is a uniform, costed acceleration of the
+multiplicity framework for implicit subset sums. A supplied lower bound
+$\Delta$ on collision excess gives time and space
+$O^*(\max\{(N^2/\Delta)^{1/4},(N/\Delta)^{2/3}\})$ for $N$ subsets.
+The guarantee includes small excess, and the same operation cap holds
+when the supplied lower bound is false. These two properties make the
+subroutine compatible with the structural PESS reduction. The additive
+access structure is essential: this is not a guarantee for an arbitrary
+black-box collision oracle.
+
+The basic PESS result and the stronger refinement have separate
+dependencies. The $2/7$ theorem uses the excess subroutine and the
+published structural reduction. A second theorem combines the same
+subroutine with the worst-case 7-SUM algorithm in
+Chukhin et al., arXiv:2608.07309v1~\cite{chukhin}, and yields exponent
+$0.269668680\ldots$. We state the exact input and memory interface for
+that additional ingredient. The core proofs remain in the article;
+the Supplementary Information gives the complete reversible construction,
+finite hashing estimates, reduction schedules and formal-artifact scope.

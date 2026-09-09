@@ -1,0 +1,191 @@
+{
+  "issue": "The inventory parser initially truncated the question mark in unrank_eq_getElem?. Its source proof already compiled. The parser and Audit.lean were repaired, then Audit and the controls were rerun.",
+  "prior_report": {
+    "checked_at_utc": "2026-09-09T14:32:32.907257+00:00",
+    "invocation": "Official Lean 4.19.0 lean_run_frontend through explicit-path driver; trust level 0.",
+    "standard_lake_commands_executed_here": false,
+    "checks": [
+      {
+        "module": "PESS.CanonicalMemory",
+        "source": "PESS/CanonicalMemory.lean",
+        "source_sha256": "b3f464ef1228f8763bf94dbd95aa5b920b3be4e494dcfa4c61d5dd433920672e",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 2.039,
+        "log": "logs/CanonicalMemory.log"
+      },
+      {
+        "module": "PESS.Collision",
+        "source": "PESS/Collision.lean",
+        "source_sha256": "bed34da91636e0acbee4cb18ad50cfe2b075d26ea9a828d5431b12cd3ae12004",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 2.648,
+        "log": "logs/Collision.log"
+      },
+      {
+        "module": "PESS.Existence",
+        "source": "PESS/Existence.lean",
+        "source_sha256": "d6e98cddc26b8474d340286da133da95a4175e4711787a6c8a727d94f87be89b",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 0.932,
+        "log": "logs/Existence.log"
+      },
+      {
+        "module": "PESS.Exponents",
+        "source": "PESS/Exponents.lean",
+        "source_sha256": "66c0ca9cfc9b06b5f22a7e93607d51f3f2511850121b87662c5b41c47086dae7",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 2.191,
+        "log": "logs/Exponents.log"
+      },
+      {
+        "module": "PESS.Hashing",
+        "source": "PESS/Hashing.lean",
+        "source_sha256": "3af5a90896f5021e18d2506bca246d63bb6d60b84c49e30326ab22737d6f1752",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 4.036,
+        "log": "logs/Hashing.log"
+      },
+      {
+        "module": "PESS.MemoryGate",
+        "source": "PESS/MemoryGate.lean",
+        "source_sha256": "591641aa267f5d9f101826914267ff7f24f57c8c4f21c74c271f8bff27014edc",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 1.065,
+        "log": "logs/MemoryGate.log"
+      },
+      {
+        "module": "PESS.ModularDP",
+        "source": "PESS/ModularDP.lean",
+        "source_sha256": "c343df92b62da3fc9c72b674881e704e670a10555be2d984af7b30d8efec3582",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 1.445,
+        "log": "logs/ModularDP.log"
+      },
+      {
+        "module": "PESS.MomentBounds",
+        "source": "PESS/MomentBounds.lean",
+        "source_sha256": "cb2a0dd6ea057bedecc6da4df13a51db9d116f8a8ea8e017b259adc3c1745e4a",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 3.874,
+        "log": "logs/MomentBounds.log"
+      },
+      {
+        "module": "PESS.RankSelect",
+        "source": "PESS/RankSelect.lean",
+        "source_sha256": "fd13d884c957f8e21f251798330d2366c75e755664249c8c4da4b70f256ebab7",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 1.575,
+        "log": "logs/RankSelect.log"
+      },
+      {
+        "module": "PESS.UniformSetup",
+        "source": "PESS/UniformSetup.lean",
+        "source_sha256": "7cde14d3dae6e81a5d8a86de4d2f3b0ed112d03cca7367d67be4b67f4f1948d3",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 2.53,
+        "log": "logs/UniformSetup.log"
+      },
+      {
+        "module": "PESS.WitnessVerification",
+        "source": "PESS/WitnessVerification.lean",
+        "source_sha256": "0f8f2b8ff290d415b124be856d4b07bee5249deb0e0dbed95a9008faf6f7349c",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 1.079,
+        "log": "logs/WitnessVerification.log"
+      },
+      {
+        "module": "PESS.ExponentTransfer",
+        "source": "PESS/ExponentTransfer.lean",
+        "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 2.987,
+        "log": "logs/ExponentTransfer.log"
+      },
+      {
+        "module": "PESS.Overlap",
+        "source": "PESS/Overlap.lean",
+        "source_sha256": "8d781dc2856d6364557a4dc61a66ca098861eed9b2e870ac5a10e06610249b4c",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 1.962,
+        "log": "logs/Overlap.log"
+      },
+      {
+        "module": "PESS.Parameters",
+        "source": "PESS/Parameters.lean",
+        "source_sha256": "71fc05fdf979a5f81267c2d5596fd38766035a69177c71e8f647cf4c07d91a66",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 3.796,
+        "log": "logs/Parameters.log"
+      },
+      {
+        "module": "PESS.TabulatedDP",
+        "source": "PESS/TabulatedDP.lean",
+        "source_sha256": "872cc279ffe8aaacfcb3b076da460e7df3eb7903f553bb5afc6ee635ae711d9b",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 0.887,
+        "log": "logs/TabulatedDP.log"
+      },
+      {
+        "module": "PESS.UniformReflection",
+        "source": "PESS/UniformReflection.lean",
+        "source_sha256": "bd626d85dcea51e4e9dc9a948d9749bbc3dcda7b389e3bb487e7a23c25b328fd",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 1.976,
+        "log": "logs/UniformReflection.log"
+      },
+      {
+        "module": "PESS.CollisionBound",
+        "source": "PESS/CollisionBound.lean",
+        "source_sha256": "dc7d82b02d601e7be2a4a603e334a2bdaa77499cf3d692557db1c682ca400a62",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 2.629,
+        "log": "logs/CollisionBound.log"
+      },
+      {
+        "module": "PESS.CollisionSuccess",
+        "source": "PESS/CollisionSuccess.lean",
+        "source_sha256": "ea7483dcc2f2ef82351ed9fb89429c6985a6367aac7a4bf88ece4b718ef0140e",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 2.131,
+        "log": "logs/CollisionSuccess.log"
+      },
+      {
+        "module": "PESS",
+        "source": "PESS.lean",
+        "source_sha256": "167eecde5999ec2bf4a57d091f4895b91c2ca96c6f8582a9738bbe7b02c6aa3b",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 1.193,
+        "log": "logs/PESS.log"
+      },
+      {
+        "module": "Audit",
+        "source": "Audit.lean",
+        "source_sha256": "860140c2acc348aae627cc1aa9c925c8c9a41c7b666086d8973a7725925dc589",
+        "exit_code": 1,
+        "expected_exit_code": 0,
+        "seconds": 18.211,
+        "log": "logs/Audit.log"
+      }
+    ],
+    "all_passed": false
+  }
+}

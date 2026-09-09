@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript when referring to its algorithmic claims, and identify the artifact commit when referring to the Lean companion."
+type: software
+title: "Quantum Pigeonhole Equal Subset Sum: manuscript and Lean proof companion"
+authors:
+  - family-names: Baumann
+    given-names: Markus
+abstract: >-
+  Manuscript sources, conventional proofs, and a scoped Lean companion for
+  quantum Pigeonhole Equal Subset Sum algorithms. The artifact contains 236
+  checked component statements in 18 modules and does not certify the complete
+  quantum algorithm or its end-to-end success and resource guarantees.
+keywords:
+  - quantum algorithms
+  - Pigeonhole Equal Subset Sum
+  - collision excess
+  - Lean
+  - formal verification

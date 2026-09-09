@@ -1,0 +1,213 @@
+{
+  "lean_version": "4.19.0",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "module_count": 10,
+  "theorem_count": 97,
+  "source_files_unchanged": false,
+  "full_quantum_algorithm_formalized": false,
+  "central_theorem": "PESS.equal_value_collision_probability",
+  "central_theorem_assumptions": [
+    "K disjoint groups of size h embedded injectively in a B-element finite universe",
+    "function constant on each group",
+    "K >= 1; h >= 2; Kh <= B; B >= 4; 2 <= r <= B",
+    "R >= 1; R <= r <= 2R; Kh^2 R^3 = B^2"
+  ],
+  "central_theorem_conclusion": "A uniformly random r-element subset contains two different positions with equal function values with probability at least 1/(56R).",
+  "modules": [
+    {
+      "module": "PESS.Collision",
+      "source": "PESS/Collision.lean",
+      "sha256": "bed34da91636e0acbee4cb18ad50cfe2b075d26ea9a828d5431b12cd3ae12004",
+      "theorem_count": 23,
+      "theorems": [
+        "PESS.eventMultiplicity_eq_zero_of_not_mem",
+        "PESS.sum_eventMultiplicity",
+        "PESS.sum_eventMultiplicity_sq",
+        "PESS.collision_second_moment",
+        "PESS.normalized_collision_second_moment",
+        "PESS.collision_probability_lower_bound",
+        "PESS.card_samples_containing",
+        "PESS.sample_event_intersection",
+        "PESS.collision_pair_union_cases",
+        "PESS.collision_pair_union_eq_two_iff",
+        "PESS.containment_count_mul_descFactorial",
+        "PESS.containment_probability_eq_descFactorial",
+        "PESS.cast_descFactorial_two",
+        "PESS.cast_descFactorial_three",
+        "PESS.cast_descFactorial_four",
+        "PESS.fixedSizeCollision_first_moment",
+        "PESS.fixedSizeCollision_second_moment",
+        "PESS.fixedSizeCollision_pair_first_moment",
+        "PESS.card_fiberPair",
+        "PESS.card_fiberPairPositions",
+        "PESS.mem_fiberPairPositions",
+        "PESS.fiberPairPositions_injective",
+        "PESS.fiberPair_diagonal_count"
+      ]
+    },
+    {
+      "module": "PESS.CollisionBound",
+      "source": "PESS/CollisionBound.lean",
+      "sha256": "dc7d82b02d601e7be2a4a603e334a2bdaa77499cf3d692557db1c682ca400a62",
+      "theorem_count": 4,
+      "theorems": [
+        "PESS.containmentRatio_two",
+        "PESS.containmentRatio_three",
+        "PESS.containmentRatio_four",
+        "PESS.embedded_fiberPair_second_moment_bound"
+      ]
+    },
+    {
+      "module": "PESS.CollisionSuccess",
+      "source": "PESS/CollisionSuccess.lean",
+      "sha256": "ea7483dcc2f2ef82351ed9fb89429c6985a6367aac7a4bf88ece4b718ef0140e",
+      "theorem_count": 4,
+      "theorems": [
+        "PESS.cast_choose_two_from_descFactorial",
+        "PESS.embedded_fiberPair_collision_probability",
+        "PESS.selected_fiber_collision_is_value_collision",
+        "PESS.equal_value_collision_probability"
+      ]
+    },
+    {
+      "module": "PESS.Existence",
+      "source": "PESS/Existence.lean",
+      "sha256": "d6e98cddc26b8474d340286da133da95a4175e4711787a6c8a727d94f87be89b",
+      "theorem_count": 2,
+      "theorems": [
+        "PESS.pigeonhole_equal_subset_sum",
+        "PESS.promised_pigeonhole_equal_subset_sum"
+      ]
+    },
+    {
+      "module": "PESS.ExponentTransfer",
+      "source": "PESS/ExponentTransfer.lean",
+      "sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
+      "theorem_count": 18,
+      "theorems": [
+        "PESS.excessExponent_low",
+        "PESS.excessExponent_high",
+        "PESS.excessExponent_breakpoint",
+        "PESS.excessExponent_scaled",
+        "PESS.excessExponent_below_baseline_iff",
+        "PESS.transferRate_denominator_positive",
+        "PESS.transferSwitch_low_identity",
+        "PESS.transferSwitch_high_identity",
+        "PESS.transferRate_ge_quarter",
+        "PESS.transferRate_le_two_sevenths",
+        "PESS.transferEnvelope_bound",
+        "PESS.transferEnvelope_attained",
+        "PESS.transferSwitch_feasible",
+        "PESS.transferRate_half",
+        "PESS.transferRate_strict_improvement",
+        "PESS.sevenSum_transfer_identity",
+        "PESS.sevenSum_transfer_bound",
+        "PESS.sevenSum_transfer_strict"
+      ]
+    },
+    {
+      "module": "PESS.Exponents",
+      "source": "PESS/Exponents.lean",
+      "sha256": "66c0ca9cfc9b06b5f22a7e93607d51f3f2511850121b87662c5b41c47086dae7",
+      "theorem_count": 6,
+      "theorems": [
+        "PESS.modularExponent_bound",
+        "PESS.reduced_exponent_identity",
+        "PESS.combinedExponent_bound",
+        "PESS.combinedExponent_attained",
+        "PESS.exponent_improvement",
+        "PESS.exponent_strict_improvement"
+      ]
+    },
+    {
+      "module": "PESS.Hashing",
+      "source": "PESS/Hashing.lean",
+      "sha256": "3af5a90896f5021e18d2506bca246d63bb6d60b84c49e30326ab22737d6f1752",
+      "theorem_count": 8,
+      "theorems": [
+        "PESS.count_first_moment",
+        "PESS.weighted_square_sum",
+        "PESS.binary_count_second_moment",
+        "PESS.good_bin_pointwise",
+        "PESS.good_small_bin_probability",
+        "PESS.good_small_bin_probability_scaled",
+        "PESS.good_small_bin_count",
+        "PESS.exists_good_small_bin"
+      ]
+    },
+    {
+      "module": "PESS.MomentBounds",
+      "source": "PESS/MomentBounds.lean",
+      "sha256": "cb2a0dd6ea057bedecc6da4df13a51db9d116f8a8ea8e017b259adc3c1745e4a",
+      "theorem_count": 18,
+      "theorems": [
+        "PESS.MomentBounds.inclusion2_as_falling_ratio",
+        "PESS.MomentBounds.inclusion3_as_falling_ratio",
+        "PESS.MomentBounds.inclusion4_as_falling_ratio",
+        "PESS.MomentBounds.inclusion2_nonneg",
+        "PESS.MomentBounds.inclusion3_le_scaled_inclusion2",
+        "PESS.MomentBounds.inclusion4_le_inclusion2_sq",
+        "PESS.MomentBounds.inclusion3_at_two",
+        "PESS.MomentBounds.inclusion4_at_two",
+        "PESS.MomentBounds.inclusion4_at_three",
+        "PESS.MomentBounds.inclusion4_at_two_le_inclusion2_sq",
+        "PESS.MomentBounds.conditional_second_moment_bound",
+        "PESS.MomentBounds.conditional_second_moment_scaled",
+        "PESS.MomentBounds.conditional_repeated_groups_moment",
+        "PESS.MomentBounds.conditional_second_moment_le_seven_mu",
+        "PESS.MomentBounds.conditional_success_probability",
+        "PESS.MomentBounds.finite_support_second_moment",
+        "PESS.MomentBounds.finite_support_second_moment_normalized",
+        "PESS.MomentBounds.finite_support_success_bound"
+      ]
+    },
+    {
+      "module": "PESS.Overlap",
+      "source": "PESS/Overlap.lean",
+      "sha256": "8d781dc2856d6364557a4dc61a66ca098861eed9b2e870ac5a10e06610249b4c",
+      "theorem_count": 11,
+      "theorems": [
+        "PESS.card_powersetCard_inter",
+        "PESS.card_two_subsets_union_three",
+        "PESS.fiberPair_union_three_iff",
+        "PESS.local_pair_overlap_count",
+        "PESS.fiberPair_overlap_per_edge",
+        "PESS.fiberPair_overlap_count",
+        "PESS.fiberPair_moment_coefficient_partition",
+        "PESS.fiberPair_disjoint_count",
+        "PESS.fiberPair_union_weighted_sum",
+        "PESS.embedded_fiberPair_first_moment",
+        "PESS.embedded_fiberPair_second_moment"
+      ]
+    },
+    {
+      "module": "PESS.Parameters",
+      "source": "PESS/Parameters.lean",
+      "sha256": "71fc05fdf979a5f81267c2d5596fd38766035a69177c71e8f647cf4c07d91a66",
+      "theorem_count": 3,
+      "theorems": [
+        "PESS.Parameters.inclusion2_bounds",
+        "PESS.Parameters.optimized_radius_density",
+        "PESS.Parameters.collision_mean_bounds"
+      ]
+    }
+  ],
+  "exclusions": [
+    "quantum walk and Johnson spectral gap",
+    "coherent data structures and memory compression",
+    "prime distribution, prime sampling, and divisor estimates",
+    "modular subset-sum DP and reversible unranking",
+    "Jin-Wu and Jin-Williams-Zhang reductions",
+    "asymptotic O* notation, complete parameter rounding, edge cases, and algorithm composition",
+    "full time, memory, and error budgets",
+    "novelty",
+    "7-SUM algorithm correctness, ESS-to-7-SUM reduction, and the numerical logarithm estimate; abstract 7-SUM exponent substitution is now formalized"
+  ],
+  "source_revision_note": "Nine original modules unchanged; ExponentTransfer added on 9 September 2026.",
+  "additional_formal_coverage": [
+    "Collision-excess exponent profile g(beta) and exact breakpoint beta=2/5",
+    "Strict improvement criterion g(beta)<a iff beta>1-3a/2 for a>=2/5",
+    "Transfer envelope bound, exact optimizer, and feasibility for a>=2/5",
+    "Rational 7-SUM substitution transferRate(2b/7)=2b/(7+3b); no logarithm estimate is assumed proved"
+  ]
+}
