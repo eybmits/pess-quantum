@@ -28,6 +28,5 @@ lean/reject-output.txt
 *.pem
 *.key
 
-# Local release archives and regenerable raster preview.
+# Local release archives.
 dist/
-manuscript/figures/excess_spectrum.png

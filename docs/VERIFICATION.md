@@ -115,7 +115,7 @@ The paper build needs Python 3, `latexmk` and the TeX packages in [`manuscript/p
 
 The example checker uses Python's standard library. Expected values appear in [`checks/example_results.json`](../checks/example_results.json). It checks finite subset-sum multiplicities, radix-product examples and exponent arithmetic. These are illustrations, not quantum simulations or empirical proof of an asymptotic speedup.
 
-Regenerate the figure with `python3 checks/plot_excess.py` after installing `matplotlib` and `numpy`. The included vector figure is sufficient for the paper build.
+The manuscript uses text, equations and tables only; no graphics or plotting dependencies are needed.
 
 ## Interpreting successful checks
 

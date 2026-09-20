@@ -4,7 +4,7 @@ Prepared 21 September 2026 for **Faster Quantum Algorithms for Pigeonhole Equal 
 
 The [STOC call](https://acm-stoc.org/stoc2027/stoc2027-cfp.html) supplies the binding video instructions; the exact upload channel and deadline remain pending. The outline targets 25 minutes, leaving room within the announced range. It follows claims already in the paper. If a rehearsal exposes a missing argument, repair the paper before its freeze; do not use the video as a correction or substitute proof.
 
-Use twelve slides or board frames. Keep the exponent figure readable, give equations time to appear, and pause at each derivation. The time budget includes writing, pointing and short silent reading intervals; this is not a 25-minute verbatim transcript. At rehearsal, cut explanatory repetitions rather than accelerating the equations. If the final paper changes, update the mathematical content here before recording.
+Use twelve slides or board frames. Keep the exponent formulas readable, give equations time to appear, and pause at each derivation. The time budget includes writing, pointing and short silent reading intervals; this is not a 25-minute verbatim transcript. At rehearsal, cut explanatory repetitions rather than accelerating the equations. If the final paper changes, update the mathematical content here before recording.
 
 | Time | Frame | Purpose |
 |---|---|---|
@@ -203,7 +203,7 @@ R=\max\left\{
 
 ## 8. One search across all excess scales — 15:00–17:00
 
-**Show:** The paper's vector exponent figure, including the faint single-bin comparison, the envelope crossing at `beta=2/5`, and the marked reduced-instance lower-bound parameter `beta=1/6`. Beside it, put the same procedure at every scale: “compute L and P; whole list if P=1; otherwise sample prime, build table once, amplify residue trial.”
+**Write:** For `Delta=N^beta`, put `g(beta)=max{(2−beta)/4,(4−3beta)/7}` beside the same procedure at every scale: “compute L and P; whole list if P=1; otherwise sample prime, build table once, amplify residue trial.” Then substitute `beta=2/5` to show the crossing of the two terms, and `beta=1/6` to connect the bound to the PESS reduction.
 
 \[
 Lh\ge d\quad\Longrightarrow\quad
@@ -217,15 +217,15 @@ R\le\max\left\{
 
 “At every non-skipped scale, L h is at least d. Substitute into the roots and drop the helpful factor h. Replacing d by Delta changes only a polynomial factor. Sequentially trying all scales gives the uniform time and space bound.
 
-“The algorithm never makes a dense-versus-sparse decision. Both terms belong to one formula for one schedule. Which term dominates changes with the excess, and the figure shows that mathematical envelope.
+“The algorithm never makes a dense-versus-sparse decision. Both terms belong to one formula for one schedule. Which term dominates changes with the excess.
 
-“Write Delta as N to the beta and N as two to the m. The vertical axis is the exponent per reduced coordinate m. The two displayed expressions cross at beta two fifths. This change of dominant term does not introduce another implementation.
+“Write Delta as N to the beta and N as two to the m. The function g gives the exponent per reduced coordinate m. The two displayed expressions cross at beta two fifths. This change of dominant term does not introduce another implementation.
 
-“The faint curve is the earlier single-bin bound, whose proof is retained only in the comparison appendix. It agrees with the uniform bound at larger excess and is weaker at smaller excess. Reusing the counting table during residue amplification improves the corresponding internal PESS result from two sevenths to three elevenths.
+“The earlier single-bin bound is proved only in the comparison appendix. It agrees with the uniform bound at larger excess and is weaker at smaller excess. Reusing the counting table during residue amplification improves the corresponding internal PESS result from two sevenths to three elevenths.
 
 “Basic PESS supplies a guaranteed reduced excess parameter beta one sixth; actual excess may be larger. The cited classical fast-excess theorem requires a square-root lower bound. Thus the improvement reaches the parameter range that determines our PESS bound. The optional generic signed-ESS routine gives another available bound, as a separate outer ingredient.”
 
-**Check:** The endpoint beta one denotes a limiting rate, not the impossible literal promise `F ≥ N`. Do not compare an ordinate measured per reduced m directly to `3/11` without converting to original n.
+**Check:** The endpoint beta one denotes a limiting rate, not the impossible literal promise `F ≥ N`. Do not compare an exponent measured per reduced m directly to `3/11` without converting to original n.
 
 ## 9. PESS composition — 17:00–20:00
 
@@ -253,7 +253,7 @@ O^*\!\left(\max\{2^{n/4},2^{(3n-2k)/7}\}\right).
 
 “For comparison, the appendix derives the older single-bin bound on the same reduction. Its intersection gives two sevenths. Keeping that calculation there identifies the contribution of residue amplification without putting a second excess proof into the main route. It is an achieved internal comparison, not a universal limit on single-bin algorithms.
 
-“At our crossing, the reduced dimension is about six n over eleven and its guaranteed excess lower bound has exponent n over eleven. Their ratio is one sixth. That explains the marked point in the figure and the relevance of controlling useful bins when excess is small.”
+“At our crossing, the reduced dimension is about six n over eleven and its guaranteed excess lower bound has exponent n over eleven. Their ratio is one sixth. That explains the relevance of controlling useful bins when excess is small.”
 
 **Board derivation:** Reserve one minute for the displayed crossing and `[(2k−n)/k]=1/6`. Point to the appendix reference for the `2/7` comparison; do not reconstruct its different search schedule here.
 

@@ -16,7 +16,7 @@ The current revision has a rebuilt complete PDF, mechanical preflight, primary-s
 - [ ] Exact witness verification, signed integer word sizes, dummy records, padding, repeated indices and no-instance clocks remain explicit in the source interfaces.
 - [ ] The abstract separates the imported 7-SUM refinement from the independent 3/11 route.
 - [ ] The internal 2/7 comparison is described as an achieved intermediate construction, with no optimality claim.
-- [ ] Figure axes distinguish reduced input size from original PESS size; the basic crossover is marked at beta = 1/6.
+- [ ] Exponent comparisons distinguish reduced input size from original PESS size; the basic crossover is explained at beta = 1/6.
 - [ ] Concurrent PESS literature is rechecked at the freeze, and every unavailable-text qualification is dated and bounded.
 - [ ] The exact theorem/version citations agree with [CITATION_AUDIT.md](CITATION_AUDIT.md) and `manuscript/references.bib`.
 - [ ] Lean claims match the declaration inventory; the replacement binning lemma and integer schedule are excluded, and no text calls the whole quantum algorithm kernel-verified.
@@ -26,7 +26,7 @@ The current revision has a rebuilt complete PDF, mechanical preflight, primary-s
 - [ ] Review the complete PDF, including the appendices, rather than only the split reading copies.
 - [ ] Inspect the title page and the first twelve body pages for the intended reading path and visible technical contribution.
 - [ ] Check the actual PDF paper size, margins, font size, text extraction, embedded fonts and unrestricted copying/printing.
-- [ ] Confirm there are no unresolved citations, cross-references, draft placeholders, clipped figures or unreadable equations.
+- [ ] Confirm there are no unresolved citations, cross-references, draft placeholders, graphics or unreadable equations.
 - [ ] Check every rendered bibliography author list, accent, year, DOI and pinned arXiv link.
 - [ ] Rebuild from a clean extraction; preserve exact tool versions, logs, source hashes and preflight output.
 - [ ] Reproduce the numerical examples and the scoped Lean artifacts following [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
@@ -57,7 +57,7 @@ These actions have not been performed by the preparation task. Follow the final 
 
 ## Video and later proceedings
 
-- [ ] Rehearse [VIDEO_OUTLINE.md](VIDEO_OUTLINE.md) against the final submitted paper, replacing section/figure references if they moved.
+- [ ] Rehearse [VIDEO_OUTLINE.md](VIDEO_OUTLINE.md) against the final submitted paper, updating section references if they moved.
 - [ ] Record the chosen listed author, check sound and mathematical legibility, and measure the actual duration.
 - [ ] Confirm the recording introduces no unsupported result, correction or missing proof; fix the written submission first when still permitted.
 - [ ] Upload through the announced channel by the actual video deadline; retain the receipt and version hash.

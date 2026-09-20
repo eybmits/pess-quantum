@@ -18,15 +18,18 @@ python3 build_paper.py
 
 This builds the main article, standalone Supplement and combined reading PDF
 under `build/`. The two rounds resolve external main/Supplement references.
-The included vector figure is sufficient for this build.
+The manuscript uses text, equations and tables; no graphic assets are required.
 
-For figure regeneration and document checks:
+For document checks:
 
 ```sh
 python3 -m pip install -r requirements.txt
-python3 checks/plot_excess.py
 python3 checks/validate_documents.py
 ```
+
+For rendered-page review, install Poppler and run `python3 checks/render_review.py`
+(the contact-sheet renderer uses Pillow from `requirements.txt`). These previews
+are inspection artifacts; they are not graphics embedded in the paper.
 
 The current page counts are recorded by the document check after rebuilding.
 The combined version shares its bibliography and has no separate Supplement

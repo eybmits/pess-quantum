@@ -2,7 +2,7 @@
 
 **[Read the complete paper](build/PESS_Complete_Paper.pdf)** · [Main article](build/PESS_Quantum_Paper.pdf) · [Supplement](build/PESS_Supplementary_Information.pdf)
 
-Private research repository of Markus Baumann, LMU Munich: manuscript, reproducible checks and Lean proof companion. The complete paper has **26 pages**, with a **twelve-page main argument**.
+Private research repository of Markus Baumann, LMU Munich: manuscript, reproducible checks and Lean proof companion. The paper presents its argument through text, equations and tables, without graphics. The complete PDF has 26 pages, including a twelve-page main argument, in the [officially required STOC 2027 submission format](docs/STOC_2027.md).
 
 ## Central result
 
@@ -18,7 +18,7 @@ The excess theorem includes coherent-access construction and respects its budget
 
 ## Installation and reproduction
 
-Python 3.10+ suffices for the lightweight checks. Building PDFs additionally needs `latexmk`, a TeX distribution and Poppler. Figure/document tooling uses:
+Python 3.10+ suffices for the lightweight checks. Building PDFs additionally needs `latexmk`, a TeX distribution and Poppler. Document checks use:
 
 ```sh
 python3 -m pip install -r requirements.txt

@@ -1,10 +1,10 @@
 {
-  "recorded_at_utc": "2026-09-20T23:12:56.577395+00:00",
+  "recorded_at_utc": "2026-09-20T23:22:54.630012+00:00",
   "revision_date_local": "2026-09-21",
-  "revision_kind": "COMPACT_26_PAGE_REVISION",
+  "revision_kind": "NO_GRAPHICS_STOC_SUBMISSION_FORMAT",
   "status": "LOCAL_REVISION_VALIDATED_SCIENTIFIC_GATES_OPEN",
   "title": "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
-  "baseline_commit": "957b66341d1854bc92d93f45db0e5f9f05525eff",
+  "baseline_commit": "c286fd9ab0faa45900803a34ddf9e96d31d4d6db",
   "document_build": {
     "PESS_Quantum_Paper": {
       "pdf": "build/PESS_Quantum_Paper.pdf",
@@ -31,15 +31,15 @@
   "abstract_words_formula_as_one": 229,
   "bibtex_records": 14,
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "528eaf14928989cc22a92695a3f9a09a5e600a76a3439413bcf5622661e265d7",
-    "PESS_Quantum_Paper.pdf": "3c119b67e65c912a8fd34433ef306a5c052d43c93a56555b205326ecceb827a4",
-    "PESS_Supplementary_Information.pdf": "8391f3a8010174817a6d1b7c14df96088d4d83b86ef4f6f6ed203257a0bcd3b8"
+    "PESS_Complete_Paper.pdf": "e694a9201b315088c60b6ea79229776c9fea31e0abb8e6c429e0901335176b00",
+    "PESS_Quantum_Paper.pdf": "37efaf008e5a5ec7c44babbdaf9cc2cd46636ffd17138c30400f3114b52d6e38",
+    "PESS_Supplementary_Information.pdf": "408e770c33de4710be91431caa7df1120bfe516e8fc394c284bb173ce7747b8d"
   },
   "rendered_visual_review": {
     "status": "PASS",
     "record": "audits/submission_visual_review.md",
-    "first_13_physical_main_pages_text_identical_to_complete": true,
-    "scope": "Rendered layout, not mathematical validation."
+    "scope": "Rendered layout, not mathematical validation.",
+    "first_12_physical_main_pages_text_identical_to_complete": true
   },
   "mechanical_preflight": {
     "status": "PASS",
@@ -76,9 +76,9 @@
   "arxiv_source_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_arXiv_sources.zip",
-    "archive_sha256": "6ff491cf53fc35e153a856106122a7d99f5c7d6f362937dd3858198f67abf891",
-    "review_pdf_sha256": "528eaf14928989cc22a92695a3f9a09a5e600a76a3439413bcf5622661e265d7",
-    "rebuilt_pdf_sha256": "a884f5459d94c5ab3111d1b85f8a2a9c760bf4e92abfd2e2fb892e2eee8c61da",
+    "archive_sha256": "93105ca103396e1a3901dbcd5aced84a6838571785c91760a6df59706c82431f",
+    "review_pdf_sha256": "e694a9201b315088c60b6ea79229776c9fea31e0abb8e6c429e0901335176b00",
+    "rebuilt_pdf_sha256": "6b985a8ecfbc25a762749e5128d4036613c4ebc8a95d0151e8b5f609506ab7e9",
     "clean_extraction_build": "PASS",
     "pages": 26,
     "latex_warnings": [],
@@ -100,7 +100,7 @@
     "author_metadata_complete": false
   },
   "repository_state_scope": "Local validation record before commit; actual private push and hosted CI are tracked by GitHub for the resulting commit, not inferred from these local checks.",
-  "scope": "Editorial shortening, separate AI-assisted preservation review, local builds, finite sanity checks and packaging. Successful checks do not certify mathematical completeness, novelty or acceptance.",
+  "scope": "Graphic removal, official submission-format check, AI-assisted preservation review, local builds, finite sanity checks and packaging. Successful checks do not certify mathematical completeness, novelty or acceptance.",
   "retained_mathematical_revision": {
     "record": "audits/unified_binning_revision.md",
     "ai_assisted_derivation_and_separate_reviews": true,
@@ -123,6 +123,17 @@
     "preamble_typography_unchanged": true,
     "separate_ai_assisted_preservation_review": true,
     "independent_human_review": false,
+    "new_result_added": false
+  },
+  "no_graphics_revision": {
+    "record": "audits/no_graphics_revision.md",
+    "no_graphics_preflight": "PASS",
+    "all_27_statement_and_proof_environments_unchanged": true,
+    "official_submission_template_linked": false,
+    "format_basis": "https://acm-stoc.org/stoc2027/stoc2027-cfp.html",
+    "format": "11pt, single column, US Letter, one-inch margins, named title/abstract page",
+    "local_class": "article",
+    "official_acm_proceedings_template_used": false,
     "new_result_added": false
   }
 }

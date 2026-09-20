@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check paper lean arxiv figure manifest
+.PHONY: check paper lean arxiv manifest
 
 check:
 	$(PYTHON) checks/check_repository.py
@@ -19,9 +19,6 @@ lean:
 
 arxiv:
 	$(PYTHON) checks/package_arxiv.py
-
-figure:
-	$(PYTHON) checks/plot_excess.py
 
 manifest:
 	$(PYTHON) checks/check_repository.py --write-manifest

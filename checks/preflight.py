@@ -54,8 +54,14 @@ required = ['Technical overview', 'Internal comparison', 'FOCS 2026',
             'Algorithm 1', 'Proof of Theorem 1', 'Proof of Theorem 3']
 check('first_twelve_content_pages', all(s in early for s in required),
       {s: s in early for s in required})
-check('early_explanatory_figure', 'Figure 1' in ' '.join(normalized[1:7]),
-      'The exponent comparison appears in the opening six content pages.')
+graphic_sources = []
+for source in sorted((ROOT/'manuscript').glob('*.tex')):
+    content = re.sub(r'(?m)(?<!\\)%.*$', '', source.read_text())
+    if re.search(r'\\includegraphics|\\begin\{(?:figure\*?|tikzpicture|picture)\}', content):
+        graphic_sources.append(source.name)
+check('no_graphics', not graphic_sources,
+      {'sources_with_graphics': graphic_sources,
+       'scope': 'No graphics commands or figure/drawing environments in manuscript TeX; equations and tables are retained.'})
 check('artifact_scope', '104' in all_text and '236' in all_text and
       '340' in all_text and 'complete quantum algorithm' in ' '.join(normalized),
       'Current and historical counts and an explicit algorithm-coverage boundary appear.')

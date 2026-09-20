@@ -2,17 +2,16 @@
   "status": "PACKAGED_LOCAL_CANDIDATE",
   "entrypoint": "main.tex",
   "archive": "dist/PESS_arXiv_sources.zip",
-  "archive_sha256": "6ff491cf53fc35e153a856106122a7d99f5c7d6f362937dd3858198f67abf891",
+  "archive_sha256": "93105ca103396e1a3901dbcd5aced84a6838571785c91760a6df59706c82431f",
   "files": {
     "abstract.tex": "e225d84c5bf9936b36a4a28dba27795b5792bf32fda07812cf4f4bfd8c7e6926",
     "algorithm_overview.tex": "2de27145c0a2ef01f3b48fbe9abe35ec92c395eff7029a4860b110a9f4ca0524",
     "comparison_single_bin.tex": "8640a55ceefa8ae5fa9e4d47f44ac51732c9ccff4aba5f1aac4107a78e82794c",
     "consequences.tex": "325be41cf820116736f8767b927853d78f34138404b9e9ca78cc97d28bd5de3d",
-    "disclosures.tex": "a0e126e62cc92158858d9fa9b03151af95d66f9231cebfb3176f01d0a52f18ff",
+    "disclosures.tex": "1e375b07b506cc18b242372f99016dba37887a6651f61f57460fbb3f34465c3d",
     "discussion.tex": "c6fcfc73c51c9cb0b9966e8199f66e695cb0f222a66c4512cb11dd95271fd2ce",
     "example.tex": "c6a66e9dc3a3e362b5f6a04b82edf36f3e5eb4f40279a6d20cb7b91b0d24cc8c",
     "excess.tex": "16974e073ce56fc9fe626f098b044f62eca9c4220680f76420918482707933e6",
-    "figures/excess_spectrum.pdf": "20573f54647ca4d42c878893c093738b0f523a0e0e7631f8d934ef05cab2ea01",
     "hashing.tex": "fe9d361173ec379714f094d8ff0302332c2fd96ace1a91386bb4989e73991744",
     "implementation.tex": "7e13d77358a43d5ed1b2e298efc89e8df9135173052f480f62d686229a96d21d",
     "introduction.tex": "7e88984b82cac54538e529c4e5655321627e96207a5b7a82d8f2c1afc6858100",
@@ -21,9 +20,9 @@
     "main_body.tex": "44ea7e9e0f4b531a11d5bf22ad27cc42f722b396e6263b29857db5b09502c7b7",
     "main_results.tex": "1d1ee30e94e998ea3ce8bc8dd7f43833622b466e9bafafb14f1c906c949d4739",
     "model.tex": "5d8061167684710a8c07116563423b2f446f82b23620fb6b983c45f90776ccca",
-    "overview.tex": "c01c0e7b2ce8cec8b5b538d778f4ef72ffcf57e6e65d24d310cef7936239e845",
+    "overview.tex": "da4b393ad7ef0b7564c2b97f19fc6d19a4f6e2575d4fb161515a7d689752c520",
     "pess.tex": "e7f89541cbf401c8041388b44f043c53e30da7da6661a790ac44d53470da341e",
-    "preamble.tex": "d694805e950441da50e08e0b9d3f9aa11a0821aaacf781ecfb259c98feeab684",
+    "preamble.tex": "7b22f40aafa77b3385bef39979a7e8cddcfd3bf2fde21dcbd49a12615b5daea9",
     "references.bib": "c654819b4074ca7c91a20acb38325472d5efb520c9f3364a9827f89a512ae683",
     "references.tex": "31eb83e810ea56cf25653d1d9f9df94a26dc74dcec9e7e8af7a599c0a6e15b7d",
     "refinement.tex": "b67501925ee094b9bfe63c211222974ecec17db64c8b6372eaf47e0d01ebdb7f",
@@ -34,5 +33,5 @@
   },
   "arxiv_submitted": false,
   "arxiv_server_pdf_identity_verified": false,
-  "scope": "Minimal TeX sources, cited BibTeX database, built main.bbl and required vector figures. No internal checklists, logs, proof binaries or unrelated documents."
+  "scope": "Minimal TeX sources, cited BibTeX database and built main.bbl. No graphics. No internal checklists, logs, proof binaries or unrelated documents."
 }

@@ -1,3 +1,7 @@
+## 21 September 2026 — paper without graphics
+
+Removed the exponent figure and plotting script, replaced the arrow diagram with prose, and removed unused dependencies. Equations, tables and all statement/proof environments are unchanged. Current checks enforce the no-graphics requirement. Rechecked the official STOC 2027 call: the manuscript uses its required submission layout; the ACM `sigconf` template applies to accepted proceedings. The complete PDF remains 26 pages. See [the revision audit](audits/no_graphics_revision.md).
+
 ## 21 September 2026 — compact 26-page version
 
 Reduced the complete paper from 30 to 26 pages, including a twelve-page main argument. Removed repeated exposition and duplicated PESS/transfer proofs, condensed artifact and bibliography notes, and kept all theorem statements, full technical proof obligations and limitations. Typography and margins are unchanged. The user confirmed shortening the existing proved version; no unsupported average-case theorem was added. See [the length-revision audit](audits/length_revision.md).

@@ -1,11 +1,8 @@
 \section{Technical overview}\label{sec:overview}
-At every excess scale, the proof follows
-\[
- \text{multiplicity scale}
- \longrightarrow\underbrace{\text{many useful bins}}_{\text{Lemma~\ref{lem:useful-bins}}}
- \longrightarrow\text{fixed-table search}
- \longrightarrow\underbrace{\text{balanced cost}}_{\text{Theorem~\ref{thm:ess}}}.
-\]
+At every excess scale, the proof identifies a multiplicity scale,
+certifies many useful bins with Lemma~\ref{lem:useful-bins}, and searches
+them using one fixed table. Balancing setup and search then gives
+Theorem~\ref{thm:ess}.
 Our sampling lemma supplies the bin primitive using published claw
 search. The PESS application imports the structural reduction and
 small-excess routine of~\cite{jwz}; 7-SUM is a separate refinement.
@@ -59,18 +56,3 @@ At the basic crossover, $N'\approx2^{6n/11}$ and
 $\Delta\approx(N')^{1/6}$, up to polynomial factors.
 Thus sparse excess determines the PESS bound: residue amplification
 gains $1/77$ in the exponent without generic-ESS refinement.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{excess_spectrum.pdf}
-\caption{Excess-dependent exponent for $N=2^m$ implicit subset sums.
-The solid curve is Theorem~\ref{thm:ess}; the faint curve is the
-single-bin bound $\max\{(2-\beta)/4,2(1-\beta)/3\}$.
-The marked $\beta=1/6$ is the basic PESS crossover; exponents are per
-reduced-input coordinate. The dashed line is signed ESS via 7-SUM.
-Their minimum gives Corollary~\ref{cor:regimes}.
-The endpoint $\beta=1$ is a limiting rate: linear excess
-$\Delta=\Omega(N)$ suffices, without the impossible promise $F\ge N$.}
-\label{fig:spectrum}
-\end{figure}
-\FloatBarrier
