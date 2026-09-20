@@ -2,7 +2,7 @@
 
 **[Read the complete paper](build/PESS_Complete_Paper.pdf)** · [Main article](build/PESS_Quantum_Paper.pdf) · [Supplement](build/PESS_Supplementary_Information.pdf)
 
-Private research repository of Markus Baumann, LMU Munich: manuscript, reproducible checks and Lean proof companion.
+Private research repository of Markus Baumann, LMU Munich: manuscript, reproducible checks and Lean proof companion. The complete paper has **26 pages**, with a **twelve-page main argument**.
 
 ## Central result
 

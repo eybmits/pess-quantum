@@ -1,64 +1,32 @@
 \section{Optional proof artifact: scope and reproduction}\label{app:artifact}
-The Lean companion provides checked components of the conventional
-proof; it does not establish the complete quantum algorithm or its
-success, time and space guarantees. The current inventory contains
-104 new statements in five modules and 236 unchanged historical
-statements in 18 modules. These counts measure inventory size, not
-how much of the algorithm is verified.
+The Lean companion checks 104 newer statements in five modules and
+236 historical statements in 18 modules, totaling 340. It does not
+verify the complete quantum algorithm or its success, time and space
+bounds; inventory counts are not coverage percentages.
 
-\subsection{Current checked scope}
-The five newer modules prove fourth/seventh-root exponent algebra
-and the $3/11$ envelope; coloring probabilities from an explicit
-pairwise law; finite bin consequences for the earlier isolation-based
-argument; a recursive candidate selector and its inspected-slot bounds;
-and capped rejection-sampling laws with an unconditional draw bound.
-The replacement load/concentration lemma and its discard-and-count
-proof, the common $\lfloor R\rfloor$ choice, and the unified search
-schedule are not formalized by these modules. In particular,
-\texttt{SparseBinControl} retains the superseded isolation argument;
-its checked statement is not Lemma~\ref{lem:useful-bins}.
-The unchanged exponent identities do not certify the new rounding or
-algorithmic cost derivation. Explicit probability-law hypotheses still
-need instantiation by actual random constructions; draws and slots
-are not gate costs. The symbolic 7-SUM transfer does not certify the
-imported algorithm or its numerical logarithmic instantiation.
+The newer modules cover exponent algebra, coloring under an explicit
+pairwise law, the superseded isolation argument, candidate selection
+and capped sampling. In particular, \texttt{SparseBinControl} does not
+prove Lemma~\ref{lem:useful-bins}. The replacement bin lemma,
+$\lfloor R\rfloor$ schedule and cost derivation remain unformalized.
+Probability laws require instantiation; draws and inspected slots are
+not gate costs. Historical counting, table, witness and walk components
+retain their original scope. Conditional sampler identities are not
+costed implementations. Claw search, fixed-table amplification, prime
+implementation, JWZ interfaces, imported 7-SUM and the final
+compositions remain outside Lean.
 
-The historical modules include modular-counting semantics, memoized
-table entries, witness cancellation and finite probability identities.
-Earlier walk/state and exponent components retain their original scope.
-In particular, conditional inverse-sampler identities and table-cell
-counts are not complete reversible implementations or total memory
-bounds. The costed claw routine, fixed-table amplitude amplification,
-prime-generation implementation, JWZ reduction and small-excess solver,
-and the final algorithmic compositions remain outside Lean.
-
-The source package records these distinctions in
-\texttt{lean/CURRENT\_STATUS.md}, the two declaration inventories, and
-\texttt{lean/verification\_current.json}. Every inventoried theorem has
-an axiom audit permitting only \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}; no project axiom or
-admitted proof supplies a missing algorithm. A clean axiom report alone
-would not discharge a theorem's explicit hypotheses.
-
-\subsection{Reproduction and checks}
-The package pins Lean 4.19.0 and mathlib commit
+The package pins Lean 4.19.0 and mathlib
 \texttt{c44e0c8ee63ca166450922a373c7409c5d26b00b}.
-Standard native Lean/Lake builds now pass for both inventories,
-including all 340 axiom reports, a positive control and rejection of
-an intentionally false statement. A clean project-source rebuild
-reproduced these checks without copying project binaries. Both routes
-reuse the official pinned dependency cache; the complete mathlib source
-was not rebuilt. Separate source re-elaboration and statement review
-use the same official checker, not an independently implemented verifier
-or independent human review.
-
-From the package's \texttt{lean} directory, run
-\texttt{lake exe cache get}, \texttt{bash verify.sh}, and
-\texttt{python3 verification/check\_current.py}.
-The source hashes, dependency lockfile, commands, outputs and controls
-are included. Historical explicit-path checks remain preserved, but
-the earlier unsuccessful ordinary-Lake attempt is superseded by these
-native results. The accompanying finite-example and exponent scripts
-reproduce illustrations; they do not simulate the quantum algorithm.
+Native and clean project-source builds checked both inventories, all
+axiom reports, a positive control and rejection of a false statement,
+using the official dependency cache. Only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} occur; no admitted
+proof supplies an algorithm. The checks do not discharge explicit
+hypotheses or provide independent human review. After installing the
+pinned dependencies, run \texttt{make lean}. Reproduction instructions,
+hashes, inventories and logs are in \path{docs/REPRODUCIBILITY.md} and
+\path{lean/CURRENT_STATUS.md}. Finite arithmetic checks are sanity
+checks, not quantum simulations or proofs of the full algorithm.
 
 \input{example}

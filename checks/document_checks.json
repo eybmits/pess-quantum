@@ -1,6 +1,6 @@
 {
   "PESS_Quantum_Paper": {
-    "pages": 16,
+    "pages": 15,
     "unresolved_references": false,
     "blank_pages": false,
     "paper_size": "US Letter",
@@ -9,7 +9,7 @@
     "scoped_lean_count": null
   },
   "PESS_Supplementary_Information": {
-    "pages": 15,
+    "pages": 12,
     "unresolved_references": false,
     "blank_pages": false,
     "paper_size": "US Letter",
@@ -18,7 +18,7 @@
     "scoped_lean_count": 340
   },
   "PESS_Complete_Paper": {
-    "pages": 30,
+    "pages": 26,
     "unresolved_references": false,
     "blank_pages": false,
     "paper_size": "US Letter",
@@ -27,7 +27,7 @@
     "scoped_lean_count": 340
   },
   "abstract_words_formula_as_one": 229,
-  "discussion_words_formula_as_one": 119,
+  "discussion_words_formula_as_one": 72,
   "manuscript_labels": [
     "app:artifact",
     "app:example",

@@ -1,13 +1,13 @@
-# Rendered-page review — unified binning revision, 21 September 2026
+# Rendered-page review — compact revision, 21 September 2026
 
-The complete paper and both split PDFs were rendered with Poppler. All five complete-paper contact sheets and all three standalone-supplement contact sheets were inspected. Full-size review covered complete-paper physical pages 10, 11, 19 and 26: the new lemma proof, the unified runtime balance, Algorithm 2 and the single-bin comparison. The standalone main closing sheet was also inspected; its first fourteen physical pages have identical extracted text to the complete paper.
+All complete-paper and split-copy pages were rendered with Poppler. The five complete-paper contact sheets, both standalone-supplement sheets and the main closing sheet were inspected. Full-size review covered complete physical pages 3, 17 and 24: the guarantee/prior-work ordering, the capped excess algorithm and the condensed comparison/artifact scope. The final table-placement edit affects only physical page 3 in extracted text, and that page was re-inspected after the final build.
 
-No clipped equations, table columns, figure labels or text were observed. The main text retains the complete binning argument and balance; the old single-bin derivation is in Appendix E, and artifact scope is in Appendix F. The central theorem proofs and comparison remain within the first twelve content pages. All three final builds have no LaTeX warnings or overfull boxes.
+No clipped text, equations, table columns, figure labels or overflowing command lines remain. The prior-work table follows its introduction. The main scientific argument fits twelve body pages; complete technical derivations and the single-bin comparison remain in the appendices. All three builds have clean LaTeX logs. Font size, margins and preamble spacing are unchanged.
 
-Page counts: complete 30; main reading copy 16; standalone supplement 15. The abstract contains 229 words when each formula counts as one. Rendered layout and mechanical preflight do not establish mathematical correctness, novelty or submission clearance.
+Page counts: complete 26 (one title, twelve main, thirteen remaining); main reading copy 15; supplement 12. The main copy's first thirteen physical pages match the complete paper in extracted text. The abstract is unchanged at 229 words with each formula counted as one. These are layout and consistency checks, not mathematical or scientific clearance.
 
 ## Reviewed PDF SHA-256 hashes
 
-- `PESS_Complete_Paper.pdf`: `75c433fbb0d4097a0718682e325fa0bd151af111fae8d3ea3fbe3d319ce7be48`
-- `PESS_Quantum_Paper.pdf`: `b3d8aaba3d5ea93a3593422f0c4db464e9aa6bdbd31db7049e0512086e613f78`
-- `PESS_Supplementary_Information.pdf`: `68ba2c64eda8205e1455ffadcb4c3ec1ef827c7a7ee7749bd1b797a31e8dccc9`
+- `PESS_Complete_Paper.pdf`: `528eaf14928989cc22a92695a3f9a09a5e600a76a3439413bcf5622661e265d7`
+- `PESS_Quantum_Paper.pdf`: `3c119b67e65c912a8fd34433ef306a5c052d43c93a56555b205326ecceb827a4`
+- `PESS_Supplementary_Information.pdf`: `8391f3a8010174817a6d1b7c14df96088d4d83b86ef4f6f6ed203257a0bcd3b8`

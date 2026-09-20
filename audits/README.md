@@ -6,6 +6,7 @@ These are scoped AI-assisted reviews and provenance records, not independent hum
 
 | Record | Question answered |
 | --- | --- |
+| [Compact paper revision](length_revision.md) | 26-page layout, proof-preserving cuts and twelve-page reading path |
 | [Unified binning revision](unified_binning_revision.md) | Replacement lemma, common search parameters, one balance and current proof boundary |
 | [Interface reconstruction](interface_reconstruction.md) | Earlier interface audit; claw, structural and 7-SUM parts retained, isolation section superseded |
 | [Concurrent work](concurrent_work_2026.md) | What primary sources establish and what full-text comparison remains open |

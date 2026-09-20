@@ -1,17 +1,11 @@
 \subsection{Resource scope and extensions}
-The resource bounds use coherent random access and allow exponential
-storage. A natural next question is how much of the gain survives with
-less writable memory or restricted access to the counting table.
-Such tradeoffs would have to charge both the new access cost and its
-repeated use during amplification. The present theorem supplies the
-bound when the full table and the published claw-search workspace are
-available in QRAQM.
-
+The bounds require coherent random access and allow exponential storage.
+Memory tradeoffs must charge both table access and its repeated use during
+amplification; the present bounds assume the full table and published
+claw-search workspace are available.
 
 \paragraph{Proof development and checks.}
-AI assistance was used in developing the finite sampling arguments,
-assembling resource bounds and inspecting source interfaces. The
-resulting claims are supported by the displayed conventional proofs;
-selected component identities were additionally checked in Lean.
-Appendix~\ref{app:artifact} records the precise scope, and the closing
-AI methodologies statement identifies the affected parts.
+AI assistance supported the sampling arguments, resource analysis and
+source-interface review. The claims rest on the conventional proofs;
+Lean checks only the components specified in Appendix~\ref{app:artifact}.
+The closing AI methodologies statement gives the scope of assistance.

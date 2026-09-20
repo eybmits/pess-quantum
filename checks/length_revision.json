@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "baseline_commit": "957b66341d1854bc92d93f45db0e5f9f05525eff",
+  "complete_pages_before": 30,
+  "complete_pages_after": 26,
+  "title_pages": 1,
+  "main_body_pages": 12,
+  "remaining_appendices_disclosures_references_pages": 13,
+  "main_reading_copy_pages": 15,
+  "standalone_supplement_pages": 12,
+  "all_statement_blocks_unchanged": true,
+  "statement_count": 13,
+  "statement_counts_by_file": {
+    "manuscript/comparison_single_bin.tex": 1,
+    "manuscript/consequences.tex": 2,
+    "manuscript/hashing.tex": 1,
+    "manuscript/implementation.tex": 1,
+    "manuscript/main_results.tex": 3,
+    "manuscript/refinement.tex": 1,
+    "manuscript/supplement_proofs.tex": 3,
+    "manuscript/walk.tex": 1
+  },
+  "main_sampling_binning_and_excess_proofs_unchanged": true,
+  "preamble_typography_unchanged": true,
+  "bibliography_identifiers_and_metadata_except_redundant_notes_unchanged": true,
+  "first_13_physical_main_pages_text_identical_to_complete": true,
+  "new_average_case_claim_added": false,
+  "user_confirmed_existing_version_only": true,
+  "new_lean_kernel_run": false,
+  "scope": "Editorial shortening and preservation checks, not an independent mathematical proof or novelty review."
+}

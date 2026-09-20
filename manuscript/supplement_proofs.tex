@@ -1,61 +1,45 @@
 \section{Coherent search and fixed-table amplification}\label{app:memory}
-This section proves the interfaces used by
-Lemma~\ref{lem:implementation}. The collision-search engine itself
-is the published single-claw algorithm
-of~\cite[Theorem~2.8]{allcock}; its internal walk and data structures
-are not additional constructions of this paper.
+We prove Lemma~\ref{lem:implementation}'s interfaces for the published
+single-claw algorithm~\cite[Theorem~2.8]{allcock}.
 
 \paragraph{Value oracles and output range.}
 A list oracle has the clean form
 \[
  |i,z,0\rangle\longmapsto|i,z\mathbin\oplus f(i),0\rangle.
 \]
-Any auxiliary table is constructed, stored and loaded at its stated
-cost before this oracle is used. Its values, indices and workspace
-have polynomial bit length. The two colored sampled lists in
-Lemma~\ref{lem:walk} use a common record for a valid value and
-distinct left and right dummy tags for invalid samples. If a bin
-is padded to a common length, its padding records are additionally
-tagged by their position and cannot agree with any genuine value.
-Their later left/right invalid-color tags are likewise distinct.
+Table construction, storage and loading are charged before use;
+values, indices and workspace have polynomial bit length.
+The colored lists of Lemma~\ref{lem:walk} share valid-value records
+but use distinct left/right invalid tags. Padding records are also
+position-tagged and disjoint from genuine values.
 
-One explicit shared pairwise-independent output hash is
-$H_{M,c}(x)=Mx+c$ over $\mathbb F_2$, where $x$ is the fixed-width
-record encoding, $M$ is a uniformly random binary matrix with
-$r=\lceil\log_2(100(2t)^2)\rceil$ rows, and $c$ is an independent
-uniform $r$-bit vector. For distinct records their hash outputs
-are independent and uniform. The seed length and evaluation cost
-are polynomial in the input length, and its range has size
-$2^r=\Theta(t^2)$, as required by the cited theorem. The union bound
-in Section~\ref{sec:implementation} is over at most $2t$ distinct
-records after the other seeds are fixed. It therefore remains valid
-when these other seeds are included coherently in an outer trial.
-A true equality is never removed. Hash collisions can reduce
-success, because the search might find an invalid match, but exact
-verification rejects that output; on the constant-probability event
-of injectivity every found claw is valid.
+An explicit shared pairwise-independent hash is
+$H_{M,c}(x)=Mx+c$ over $\mathbb F_2$ for fixed-width records $x$,
+a uniform binary matrix $M$ with
+$r=\lceil\log_2(100(2t)^2)\rceil$ rows, and an independent uniform
+$r$-bit vector $c$. Distinct records have independent uniform outputs;
+seeds and evaluation cost polynomial time. The range
+$2^r=\Theta(t^2)$ satisfies the cited theorem.
+Section~\ref{sec:implementation}'s union bound holds after fixing all
+other seeds, hence also when they occur coherently in an outer trial.
+True equalities persist; exact verification rejects false hashed matches.
+On the constant-probability injectivity event every found claw is valid.
 
-The published algorithm with list lengths $t,t$ and its disjoint-pair
-parameter set to one has a prescribed $\Os(t^{2/3})$ schedule.
-We use this schedule on all inputs, including those without a claw,
-and include exact witness verification and constant repetition.
-For promised groups, fix the resulting multiplicity routine's
-success probability to at least $1/2$. The field prime in its
-sampling proof is obtained by Lemma~\ref{h3:prime}, with constant
-failure tolerance. All color, cubic-polynomial and shared-hash
-seeds use polynomially many bits. Arithmetic, seed preparation,
-primality tests and sampler exhaustion flags are charged.
+With list lengths $t,t$ and disjoint-pair parameter one, the published
+schedule costs $\Os(t^{2/3})$, also on claw-free inputs. Exact
+verification and constant repetition give success at least $1/2$
+for promised groups. Lemma~\ref{h3:prime} supplies the sampling field
+prime with constant failure tolerance. Color, cubic-polynomial and
+shared-hash seeds have polynomial length; arithmetic, preparation,
+primality tests and exhaustion flags are charged.
 
 \begin{proof}[Detailed proof of Lemma~\ref{lem:implementation}]
-Retain every measurement outcome and random seed in a register.
-This turns the complete clocked trial into a unitary $A$, and
-reversing its elementary operations gives $A^{-1}$ at the same
-order of cost. Work and transcript registers may occupy as much
-as the charged trial time; this fits the stated space bound.
-Reflections about their all-zero initial state and the exact
-success flag have polynomial overhead per register bit.
-The fixed table is a computational-basis input to these circuits,
-is accessed read-only and is never reconstructed inside them.
+Retaining outcomes and seeds makes the clocked trial unitary;
+reversing its operations gives $A^{-1}$ at the same cost.
+Work and transcripts occupy at most the charged time. Reflections
+about their all-zero state and the exact success flag have polynomial
+overhead per bit. The fixed table is a read-only computational-basis
+input and is never reconstructed inside the trial.
 
 Write $\rho=\sin^2\theta$ for the trial success probability.
 A Grover iteration using $A$, $A^{-1}$ and these reflections gives
@@ -78,73 +62,44 @@ even when the success promise is false. Controlled iteration and
 padding give the same cap when this construction is used coherently.
 Constant repetition gives the claimed success guarantee.
 
-Uniform preparation over an arbitrary integer interval can be
-implemented with polynomially many arithmetic operations and
-computable rotations, using the counts of completions of each
-binary prefix. It therefore applies to the residue, field elements
-and iteration counts without materializing their domains. Exact
-rotations describe the ideal circuit. For a complete predetermined
-circuit of at most $H$ elementary operations, approximate each
-nonexact gate, its controls and its inverses to operator error at
-most $\eta/(4H)$. The hybrid inequality then bounds the change in
-any output probability by at most $\eta/2$. The required precision
-has $O(\log(H/\eta))$ bits; synthesis and arithmetic overheads
-are polynomial in the explicit input length and $\log(1/\eta)$.
-The same allocation covers all amplified calls, including reflection
-and preparation errors. Inverse access uses the actual adjoint
-circuit, so errors are charged across the full schedule.
+Uniform interval preparation uses polynomially many arithmetic
+operations and computable rotations based on binary-prefix completion
+counts; no residue, field or iteration domain is materialized.
+For an ideal circuit of at most $H$ operations, approximate every
+nonexact gate, control and inverse to operator error $\eta/(4H)$.
+The hybrid inequality bounds every output-probability change by
+$\eta/2$. Precision is $O(\log(H/\eta))$ bits, with synthesis and
+arithmetic overhead polynomial in the input length and $\log(1/\eta)$.
+This allocation includes every preparation, reflection and amplified
+call; inverse access uses the actual adjoint circuit.
 
-Thus the total time and space are
-$\Os(P+T/\sqrt{\rho_0})$, with only polynomial precision factors.
-The table is paid once, and every other varying preparation lies
-inside the amplification cost. Exact verification of the measured
-candidate against the original integers prevents false outputs.
+Thus time and space are $\Os(P+T/\sqrt{\rho_0})$:
+the table is paid once and varying preparations are amplified.
+Exact verification against the original integers prevents false outputs.
 \end{proof}
 
 \subsection{Resource accounting and verification}\label{app:resources}
-The algorithm uses prescribed budgets for preprocessing, value-oracle
-calls and amplification. A modular table is constructed for a fixed
-prime before residue amplification begins. Both forward and inverse
-trials use that unchanged table; internal sampling seeds and all
-trial-specific preparation are charged inside the trial.
-The principal time bounds are summarized below; total space is at most
-total time and includes the stored table. At every scale,
-$T_{\rm trial}=O^*((B_{\max}^2/(K_0h^2))^{1/3})$ is the common
-padded residue-trial budget.
-\begin{center}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}X@{}}
-\toprule
-Operation & Time & Guarantee\\
-\midrule
-Modular DP and loading & $O^*(P)$ & Exact counts, signed sums\\
-Clean unranking & $O^*(1)$ & No residual work register\\
-Multiplicity search & $O^*((B^2/(Kh^2))^{1/3})$ & Implicit sampled claw lists\\
-Residue trial & $T_{\rm trial}$ & Capped bins, verified success flag\\
-Fixed-prime amplification & $O^*(P+T_{\rm trial}/\sqrt{\rho_0})$ & Table setup paid once\\
-Guesses and repetitions & Polynomial factor & Prescribed caps; space reused\\
-\bottomrule
-\end{tabularx}
-\end{center}
-
-The shared hash, clean oracles and precision budget are specified in
-Section~\ref{sec:implementation}; exact range checks and witness
-verification are included in each successful call.
-
+Modular DP construction and loading cost $\Os(P)$; clean unranking
+costs $\Os(1)$ per query. Multiplicity search costs
+$\Os((B^2/(Kh^2))^{1/3})$, and the common padded residue budget is
+$T_{\rm trial}=\Os((B_{\max}^2/(K_0h^2))^{1/3})$.
+Fixed-prime amplification costs $\Os(P+T_{\rm trial}/\sqrt{\rho_0})$:
+forward and inverse trials share the unchanged table, while all
+trial-specific preparation is charged inside $T_{\rm trial}$.
+Prescribed guesses and repetitions add only polynomial factors and
+reuse storage; total space, including the table, is at most total time.
+All successful calls include exact range and witness checks.
 
 \section{Modular counting, prime sampling and full schedules}\label{app:hashing}
-% Replacement for the old hashing and fixed-budget excess subsections.
-% Requires the main manuscript's theorem environments and macros.
-% New bibliography keys: rosserschoenfeld and aks.
 \subsection{Random-prime bins with explicit constants}\label{subsec:hash}
-We give a uniform binning estimate, including small moduli. Throughout
-this subsection, $\ln$ is the natural logarithm. Put
+Write $\ln$ for the natural logarithm and put
 \[
  W=\sum_{i=1}^m|w_i|,\qquad
  b=\max\{1,\lceil\log_2(W+1)\rceil\},\qquad
  \Gamma=20(b+1),\qquad G=1+\Gamma.
 \]
-Every nonzero difference between two subset sums has absolute value
-less than $2^b$. The dependence on $b$ below is polynomial in the
-input length; it is included in the factors suppressed by $\Os$.
+Nonzero subset-sum differences have magnitude below $2^b$;
+polynomial dependence on $b$ is suppressed by $\Os$.
 
 \begin{lemma}[Primes and a capped sampler]\label{h3:prime}
 For every integer $P\ge2$, let $\mathcal P_P$ be the primes in $[P,2P]$.
@@ -208,8 +163,7 @@ All arithmetic and tests use $\poly(\log P,\log(1/\zeta))$ bit operations.
 \end{proof}
 
 \subsection{Exact modular counting and coherent access}\label{h3:access}
-Only the counting table is constructed; the list of subsets in the
-selected bin is never materialized. For $p\ge2$, define
+For $p\ge2$, construct only the counting table, not the bin's subset list:
 \begin{equation}\label{eq:dp}
  C_{i,a}=C_{i-1,a}+C_{i-1,(a-w_i)\bmod p},\qquad
  C_{0,a}=\mathbf1[a=0]
@@ -221,27 +175,20 @@ cost $p\,\poly(m,b)$ time and space. Reading $C_{m,a}$ gives the bin
 size $B$. Negative weights are reduced modulo $p$ using their ordinary
 nonnegative residues.
 
-The table induces a bijection between $\{0,\ldots,B-1\}$ and the
-subsets in the bin. For rank $z<C_{i,a}$, compare $z$ with
-$c=C_{i-1,a}$. If $z<c$, omit $i$; otherwise include $i$, replace
-$z$ by $z-c$, and replace $a$ by $(a-w_i)\bmod p$. Decrease $i$ and
-continue. The two cases partition the ranks into intervals of the
-exact sizes of the two terms in \eqref{eq:dp}; induction proves
-both correctness and bijectivity. There are $m$ table accesses,
-comparisons and subtractions, each on $O(m+b)$ bits.
+Unrank $z<C_{i,a}$ by comparing it with $c=C_{i-1,a}$:
+if $z<c$, omit $i$; otherwise include $i$ and replace
+$(z,a)$ by $(z-c,(a-w_i)\bmod p)$. Decrease $i$ and repeat.
+The two rank intervals have exactly the sizes in~\eqref{eq:dp},
+so induction proves a bijection from $\{0,\ldots,B-1\}$ to the bin.
+This uses $m$ accesses, comparisons and subtractions on $O(m+b)$ bits.
 
-To obtain a clean oracle, preserve the input rank, compute this
-polynomial-length backtracking computation reversibly, compute the
-exact signed sum, copy the desired outputs to fresh registers, and
-run the computation backwards. The work registers return to zero.
-The preserved rank makes the construction valid even though
-different subsets can have the same sum. Ordinary reversible
-simulation with a polynomial-size history suffices here; no
-exponential list is stored. Unused binary encodings of ranks are
-assigned a fixed dummy output, giving a total unitary oracle.
-This is the modular-DP and unranking approach of~\cite[Lemma~3.2 and Theorem~3.5]{allcock}.
-When $P=1$, we instead take the whole list, use the binary encoding
-of a subset as its rank, and evaluate its exact sum directly.
+Preserve the input rank, perform this computation reversibly, compute
+the exact signed sum, copy the outputs, and reverse the computation.
+Work registers return to zero; preserving the rank permits repeated
+sum values. Polynomial-size history suffices, and unused rank encodings
+receive a fixed dummy output. This gives a total clean oracle using
+modular DP and unranking~\cite[Lemma~3.2 and Theorem~3.5]{allcock}.
+For $P=1$, use binary subset masks as whole-list ranks and sum directly.
 
 \subsection{The uniform excess algorithm}\label{subsec:excess}
 For failure tolerance $0<\eta\le1/2$, choose an integer $q\ge1$
@@ -342,20 +289,12 @@ the caps bound every branch. Incorrect guesses may reduce success
 but cannot enlarge the budget. Scales and repetitions reuse storage.
 
 \section{Structural reduction and PESS schedules}\label{app:structural}
-% Replacement for the structural-interface/application subsection.
-% Uses existing macros \Os, \proc and theorem environments.
-% The generic-transfer proof at the end may replace the short proof of
-% Proposition~\ref{prop:transfer}; it should not be included twice.
 
 \subsection{The structural reduction and the basic PESS bound}
 \label{subsec:jwz}
-The structural reduction of Jin, Williams, and Zhang~\cite{jwz}
-supplies the smaller instances to which we apply our excess algorithm.
-We make its interface explicit because the algorithm does not know the
-excess, and its resource bound must hold for incorrect guesses as well.
-The reduction and the excess averaging argument below are from their
-Lemmas~8--10; the fixed enumeration and stopping rules specify how we
-use that reduction inside a bounded-time quantum algorithm.
+We make the reduction and excess averaging of
+Jin, Williams, and Zhang~\cite[Lemmas~8--10]{jwz} explicit, with
+fixed enumeration and stopping rules that also bound incorrect guesses.
 
 \paragraph{Normalization and parameters.}
 Sort the positive input weights, retaining their original indices.
@@ -457,10 +396,8 @@ The absence of an appended coordinate in the first case is essential:
 appending a zero there would create a reduced collision without a
 corresponding original witness.
 
-For completeness, the excess averaging identity can be checked
-directly. For an arbitrary, possibly overlapping pair of high-index
-sets, use the same definition, appending the difference exactly when
-$X\ne Y$. For each total $s$, put
+For excess averaging, extend this definition to overlapping high-index
+sets, still appending the difference exactly when $X\ne Y$. Put
 \[
  h_X(s)=|\{A\subseteq[k]:w(A)+w(X)=s\}|,
  \qquad
@@ -504,15 +441,13 @@ bits, and each lifting and exact verification takes polynomial time.
 \end{proof}
 
 \paragraph{The upper-bound and lower-bound parameters.}
-The two branches use parameters in opposite directions. The
-small-excess algorithm in~\cite[Lemma~5]{jwz} requires
+The small-excess algorithm~\cite[Lemma~5]{jwz} requires
 \[
  F\le D\le\frac{2^n}{3n^2}
 \]
-and has deterministic time $\Os(\sqrt D)$. Its parameter $D$ is an
-\emph{upper} bound on the original excess. In contrast, our
-\proc{ExcessESS} takes an integer \emph{lower} bound on the reduced
-excess. For the reduction above we supply
+and deterministic time $\Os(\sqrt D)$: $D$ is an \emph{upper} bound
+on original excess. Our \proc{ExcessESS} instead takes the reduced
+excess \emph{lower} bound
 \begin{equation}\label{eq:delta-k-exact}
  \Delta_k=\left\lceil\frac{2^{2k-n}}{200n^5}\right\rceil.
 \end{equation}
@@ -522,90 +457,24 @@ lists and lists with $\Delta_k>2^m-1$. A list satisfying
 at most $2^m-1$. These rules include $k=0$: the empty diagonal
 list is discarded, whereas a nonempty good list is retained.
 
-\begin{proof}[Detailed proof of Theorem~\ref{thm:main}]
-Solve $n<64$ by exhaustive search, which changes only a constant in
-the asymptotic bound. For $n\ge64$, try all $0\le k<n$ with the
-following fixed budgets.
+\paragraph{Clocks, error and transfer.}
+The proof of Theorem~\ref{thm:main} in Section~\ref{sec:pess} gives
+all branch bounds, including $n<64$ and false guesses. Implement its
+small-excess cutoff as a fixed polynomial upper bound for the cited
+machine times $\lceil\sqrt D\rceil$. Amplify a promised excess call
+to failure at most $1/12$ and allocate total implementation error
+$1/12$ across all quantum calls. There are fewer than $200n^6$
+reduction candidates; exact verification and reused memory preserve
+the stated time, space and success bounds.
 
-If $k\le6n/11$, run the small-excess algorithm with $D=2^{k+1}$.
-This satisfies its allowed parameter range, since
-\[
- 6n^2\le2^{5n/11}
- \quad\Longrightarrow\quad
- 2^{k+1}\le\frac{2^n}{3n^2}.
-\]
-The first inequality holds at $n=64$ and remains true thereafter:
-the ratio $2^{5n/11}/n^2$ increases for real $n\ge64$.
-Choose once and for all a polynomial upper bound on the runtime
-of the machine implementing the cited lemma, and stop it after
-that polynomial times $\lceil\sqrt D\rceil$ steps. If the guess is
-correct, the lemma guarantees success before this cutoff; otherwise
-the cutoff still enforces time and space $\Os(2^{k/2})$. Accept only
-an exactly checked witness. Each such call costs at most
-$\Os(2^{3n/11})$.
-
-If $k>6n/11$, use Lemma~\ref{lem:bounded-structural-interface} and
-run \proc{ExcessESS} with~\eqref{eq:delta-k-exact} on each retained
-list. Its fixed-budget guarantee is used whether or not that list
-satisfies the excess promise. Since $2^m\le2^{k+1}$ and
-$\Delta_k\ge2^{2k-n}/(200n^5)$,
-\begin{align*}
- \left(\frac{2^{2m}}{\Delta_k}\right)^{1/4}
- &\le(800n^5)^{1/4}2^{n/4},\\
- \left(\frac{2^{4m}}{\Delta_k^3}\right)^{1/7}
- &\le(16(200n^5)^3)^{1/7}2^{(3n-2k)/7}.
-\end{align*}
-Both terms are $\Os(2^{3n/11})$ throughout this branch. There are
-fewer than $200n^6$ reduction candidates over all guesses. Their
-polynomial overhead, including bit operations and witness checks,
-is absorbed in $\Os$; work memory is reused between calls.
-
-For the correct guess, either the deterministic small-excess call
-succeeds or the reduction contains a list meeting the excess
-promise. Amplify a promised excess call to failure at most $1/12$.
-Allocate total implementation error at most $1/12$ across all
-quantum calls, as in the preceding implementation analysis. False
-guesses cannot invalidate a previously found witness or return an
-unchecked one. Thus the full algorithm has success probability at
-least $2/3$, with time and space
-$\Os(2^{3n/11})\le\Os(2^{3n_0/11})$.
-\end{proof}
-
-\paragraph{Transfer to a faster generic ESS subroutine.}
-The same interface supports every excess guess, including those
-below the basic algorithm's threshold. This is needed when the
-small-excess routine is replaced by generic signed ESS on the
-\emph{reduced} lists.
-
-% Expanded replacement proof for the already stated transfer proposition.
-\begin{proof}[Detailed proof of Proposition~\ref{prop:transfer}]
-Assume the generic solver has fixed time and space
-$\operatorname{poly}(m,b)2^{am}$ on $m$ signed $b$-bit weights,
-and succeeds with constant probability whenever a collision exists.
-A clock can enforce the same bound on collision-free inputs without
-changing its guarantee on promised inputs. Apply
-Lemma~\ref{lem:bounded-structural-interface} for every $k$, discard
-invalid excess domains as above, and run whichever of the generic
-or excess budgets is smaller. A single polynomial in the original
-input size can upper-bound both polynomial prefactors; thus this
-choice is determined by known parameters and does not require
-estimating the actual excess.
-
-For a reduced list with $m\le k+1$, the resulting bound is
-\[
- \Os\left(2^{\min\{ak,\,\max\{n/4,\,(3n-2k)/7\}\}}\right).
-\]
-Set $k_*=3n/(2+7a)$ and $c(a)=3a/(2+7a)$. If $k\le k_*$,
-then $ak\le c(a)n$. If $k\ge k_*$, then
-$(3n-2k)/7\le c(a)n$, and $n/4\le c(a)n$ because $a\ge2/5$.
-Hence every call has time and space $\Os(2^{c(a)n})$, without
-rounding assumptions on $k_*$. The good list of the correct guess
-has a collision and satisfies the supplied excess lower bound, so
-either chosen routine succeeds with constant probability. The
-same amplification, error allocation, and exact lifting used above
-prove the transfer claim. The empty $k=0$ list is discarded; no
-other exceptional small-$k$ case is needed.
-\end{proof}
+For Proposition~\ref{prop:transfer}, use one polynomial in the original
+input length that upper-bounds both routines' prefactors, then select
+the smaller known budget. A prescribed clock enforces the generic
+solver's bound also on collision-free inputs. The main-text proof
+covers every $k$, with the real crossover $k_*=3n/(2+7a)$ requiring
+no rounding assumption. The same amplification, error allocation and
+lifting apply; only empty lists and impossible excess domains are
+skipped.
 
 \subsection{Complete outer algorithm}
 For the basic schedule set the low-branch cutoff to $6n/11$.
@@ -643,46 +512,33 @@ If all guesses and candidates finish without a witness, return failure.
 \subsection{The external 7-SUM interface}
 \label{app:seven-interface}
 
-The refined exponent uses
-Chukhin, Kulikov, Levitskii, and Mihajlin,
-\emph{Improved Quantum Algorithms for Subset Sum and $k$-SUM},
-arXiv:2608.07309v1 (7 August 2026), Theorem~1.2~\cite{chukhin}. Its Definition~2.2
-specifies witness search in indexed integer lists.
-For $k=7$, its exponent is $2$. Section~2.3 uses coherent read--write
-QRAQM and charges elementary gates and polylogarithmic-time memory
-access. These are the operations permitted by our computational model.
-Repeated values are allowed. The integer convention following
-Definition~2.2 bounds magnitudes by
-$\widetilde O(M^7)$ for list length $M$. We enforce that convention
-explicitly below.
-
-For clarity, the interface imported from that version is
+We use Chukhin, Kulikov, Levitskii, and Mihajlin,
+arXiv:2608.07309v1 (7 August 2026)~\cite{chukhin}.
+Definition~2.2 specifies indexed-list witness search, allowing repeated
+values; its integer convention requires magnitudes
+$\widetilde O(M^7)$ for list length $M$.
+Section~2.3 charges gates and polylogarithmic-time coherent read--write
+QRAQM access, as our model permits. Theorem~1.2 at $k=7$ gives the time bound in
 \[
  \proc{SevenSum}(A_1,\ldots,A_7,t):\qquad
  T=\widetilde O(M^2),\quad S=\widetilde O(M^2).
 \]
-The time bound is Theorem~1.2 specialized to seven lists. The stated
-space bound follows from its construction, rather than from a separate
-space theorem: Section~3.4 and Table~1 select
-$(k_1,k_2,k_3,k_4)=(1,2,2,2)$ and $r=2$. The two outer dictionaries
-contain $O(M^2)$ tuples, with $O(\log M)$-bit keys and values.
-The input lists contain $O(M)$ entries, and the inner search uses no
-more than $\widetilde O(M^2)$ workspace. The dictionaries are built
-during the charged setup. No list of $M^7$ tuples is stored or loaded.
+The space bound follows from the construction: Section~3.4 and Table~1
+choose $(k_1,k_2,k_3,k_4)=(1,2,2,2)$ and $r=2$.
+The two outer dictionaries hold $O(M^2)$ tuples with $O(\log M)$-bit
+keys and values; input lists hold $O(M)$ entries and inner workspace
+is $\widetilde O(M^2)$. Dictionary construction is charged setup;
+no $M^7$-tuple list is stored or loaded.
 
-We use a fixed-budget implementation of this interface. All walk and
-search iteration counts depend on $M$, not on the existence of a
-solution. The prime-generation loop appearing in its Section~2.2 is
-truncated using Lemma~\ref{h3:prime}; a sampling timeout is an ordinary
-failed attempt. The truncation adds only a prescribed constant to the
-failure probability and preserves the polylogarithmic sampling cost.
-Repetition restores constant success. Internal coherent subroutines
-are implemented to error inverse-polynomial in $M$ with sufficiently
-large fixed degree. Since their total number is polynomial in $M$,
-the hybrid bound keeps their aggregate error below a fixed constant,
-with polylogarithmic overhead. Returned indices are checked by exact
-integer addition. Consequently the interface has the same time bound
-on yes-instances, no-instances, and unsuccessful random choices.
+All walk and search counts depend only on $M$.
+Cap Section~2.2's prime-generation loop by Lemma~\ref{h3:prime},
+counting timeout as failure; polylogarithmic sampling cost and
+constant repetition preserve the bound and constant success.
+Implement the polynomially many coherent calls to inverse-polynomial
+error in $M$ of sufficiently large fixed degree. The hybrid bound then
+limits aggregate error to a constant with polylogarithmic overhead.
+Exact integer addition verifies returned indices. Thus the same budget
+holds on yes- and no-instances and unsuccessful random choices.
 
 \subsection{A fully specified signed-ESS reduction}
 \label{app:seven-reduction}

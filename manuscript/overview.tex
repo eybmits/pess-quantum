@@ -1,57 +1,48 @@
 \section{Technical overview}\label{sec:overview}
-The proof follows one route at every excess scale:
+At every excess scale, the proof follows
 \[
  \text{multiplicity scale}
  \longrightarrow\underbrace{\text{many useful bins}}_{\text{Lemma~\ref{lem:useful-bins}}}
  \longrightarrow\text{fixed-table search}
  \longrightarrow\underbrace{\text{balanced cost}}_{\text{Theorem~\ref{thm:ess}}}.
 \]
-Published claw search supplies the bin primitive through our sampling
-lemma. The PESS application uses the structural reduction and
-small-excess routine of~\cite{jwz}; the 7-SUM refinement is separate.
+Our sampling lemma supplies the bin primitive using published claw
+search. The PESS application imports the structural reduction and
+small-excess routine of~\cite{jwz}; 7-SUM is a separate refinement.
 
 \subsection{One search across all excess scales}
-We first group repeated sums by multiplicity. At a useful scale, $L$
-selected values each have between $h$ and $2h-1$ representations.
-They are analytical witnesses, not data the algorithm must discover.
-A single binning estimate controls both the sizes of useful bins and
-how many are available. Its proof bounds the load encountered by
-selected values and their concentration in common bins. Discarding
-oversized and underpopulated bins leaves enough selected mass to
-certify many searchable bins by Cauchy--Schwarz. This holds with
-constant probability over the prime throughout $2\le P\le N/h$.
+At a useful multiplicity scale, $L$ selected values each have between
+$h$ and $2h-1$ representations. These are analytical witnesses, not
+data the algorithm discovers. Load and concentration estimates let
+us discard oversized and underpopulated bins while retaining enough
+selected mass. Cauchy--Schwarz then certifies many searchable bins,
+with constant probability over primes throughout $2\le P\le N/h$.
 
-For each prime, build one counting table and reuse it while searching
-over residues. The selected group count and useful-residue fraction
-are, up to constants and polynomial factors,
-$\max\{1,L/P\}$ and $\min\{1,L/P\}$, respectively.
-Multiplicity search followed by fixed-table amplification therefore
-costs
+Build one counting table per prime and reuse it during residue search.
+Up to constants and polynomial factors, the group count and useful
+residue fraction are $\max\{1,L/P\}$ and $\min\{1,L/P\}$.
+Multiplicity search and fixed-table amplification cost
 \begin{equation}\label{eq:overview-cost}
  \Os\!\left(P+\max\left\{
  (N^2/(PLh^2))^{1/3},(N^4/(PL^3h^4))^{1/6}\right\}\right).
 \end{equation}
-The first term constructs access; the other terms account for group
-multiplicity and amplification. One balance gives
-$R=\max\{(N^2/(Lh^2))^{1/4},(N^4/(L^3h^4))^{1/7}\}$ and
-$P=\lfloor R\rfloor$, with whole-list search when $P=1$.
-Section~\ref{sec:excess} derives the cost and handles rounding.
-The same schedule applies at every scale and retains its resource
-budget when a supplied excess guess is wrong.
+Balancing setup against the larger search term gives
+$R=\max\{(N^2/(Lh^2))^{1/4},(N^4/(L^3h^4))^{1/7}\}$.
+Choose $P=\lfloor R\rfloor$, using whole-list search if $P=1$.
+Section~\ref{sec:excess} proves the bound, rounding and resource cap
+for false excess guesses.
 
 \subsection{Why sparse excess changes the PESS exponent}
-Appendix~\ref{app:single-bin} proves the intermediate single-bin
-bound and its PESS exponent $2/7$. Reusing the table during residue
-amplification improves this to $3/11$, with the multiplicity-search
-primitive and structural reduction unchanged. Section~\ref{sec:pess}
-explains the crossover before giving its formal parameter and lifting
-checks. Table~\ref{tab:mechanism} separates this gain from the additional
-7-SUM refinement.
+Table~\ref{tab:mechanism} separates the gain from reusing the table
+from the additional 7-SUM refinement. The first two rows keep the same
+multiplicity-search primitive and structural reduction.
+Appendix~\ref{app:single-bin} proves the intermediate bound;
+Section~\ref{sec:pess} proves the improved crossover and lifting checks.
 
 \begin{table}[H]
 \caption{Internal comparison of algorithmic ingredients. The first row
-is a consequence of our intermediate bound, not a separately published
-PESS result or a lower bound on single-bin methods.}
+is our intermediate bound, not a published PESS result or a lower
+bound on single-bin methods.}
 \label{tab:mechanism}
 \begin{tabularx}{\linewidth}{@{}Xl@{}}
 \toprule
@@ -64,23 +55,22 @@ Fixed-table residue amplification and imported 7-SUM & $0.262777368\ldots$\\
 \end{tabularx}
 \end{table}
 
-At the basic crossover, $N'\approx2^{6n/11}$ and the supplied
-excess lower bound is $\Delta\approx(N')^{1/6}$, up to polynomial factors.
-Sparse excess is therefore the regime that determines the PESS
-bound. The improvement from $2/7$ to $3/11$ is $1/77$ in the exponent
-and uses no generic-ESS refinement.
+At the basic crossover, $N'\approx2^{6n/11}$ and
+$\Delta\approx(N')^{1/6}$, up to polynomial factors.
+Thus sparse excess determines the PESS bound: residue amplification
+gains $1/77$ in the exponent without generic-ESS refinement.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{excess_spectrum.pdf}
 \caption{Excess-dependent exponent for $N=2^m$ implicit subset sums.
-The solid curve is Theorem~\ref{thm:ess}; the faint comparison curve
-is the single-bin bound $\max\{(2-\beta)/4,2(1-\beta)/3\}$.
-The marked $\beta=1/6$ is the basic PESS crossover; exponents
-here are per reduced-input coordinate. The dashed line is signed ESS
-via the separate 7-SUM ingredient. Choosing the smaller bound gives
-Corollary~\ref{cor:regimes}. The endpoint $\beta=1$ is a limiting rate: linear
-excess $\Delta=\Omega(N)$ suffices without the impossible promise $F\ge N$.}
+The solid curve is Theorem~\ref{thm:ess}; the faint curve is the
+single-bin bound $\max\{(2-\beta)/4,2(1-\beta)/3\}$.
+The marked $\beta=1/6$ is the basic PESS crossover; exponents are per
+reduced-input coordinate. The dashed line is signed ESS via 7-SUM.
+Their minimum gives Corollary~\ref{cor:regimes}.
+The endpoint $\beta=1$ is a limiting rate: linear excess
+$\Delta=\Omega(N)$ suffices, without the impossible promise $F\ge N$.}
 \label{fig:spectrum}
 \end{figure}
 \FloatBarrier

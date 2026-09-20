@@ -1,10 +1,10 @@
 {
-  "recorded_at_utc": "2026-09-20T22:57:47.804925+00:00",
+  "recorded_at_utc": "2026-09-20T23:12:56.577395+00:00",
   "revision_date_local": "2026-09-21",
-  "revision_kind": "UNIFIED_BINNING_PROOF_AND_ALGORITHM",
+  "revision_kind": "COMPACT_26_PAGE_REVISION",
   "status": "LOCAL_REVISION_VALIDATED_SCIENTIFIC_GATES_OPEN",
   "title": "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
-  "baseline_commit": "7997255be778ce948e03154a0574b14a2ee79cc5",
+  "baseline_commit": "957b66341d1854bc92d93f45db0e5f9f05525eff",
   "document_build": {
     "PESS_Quantum_Paper": {
       "pdf": "build/PESS_Quantum_Paper.pdf",
@@ -24,21 +24,21 @@
   },
   "document_checks": "checks/document_checks.json",
   "pages": {
-    "complete": 30,
-    "main_reading_copy": 16,
-    "standalone_supplement": 15
+    "complete": 26,
+    "main_reading_copy": 15,
+    "standalone_supplement": 12
   },
   "abstract_words_formula_as_one": 229,
   "bibtex_records": 14,
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "75c433fbb0d4097a0718682e325fa0bd151af111fae8d3ea3fbe3d319ce7be48",
-    "PESS_Quantum_Paper.pdf": "b3d8aaba3d5ea93a3593422f0c4db464e9aa6bdbd31db7049e0512086e613f78",
-    "PESS_Supplementary_Information.pdf": "68ba2c64eda8205e1455ffadcb4c3ec1ef827c7a7ee7749bd1b797a31e8dccc9"
+    "PESS_Complete_Paper.pdf": "528eaf14928989cc22a92695a3f9a09a5e600a76a3439413bcf5622661e265d7",
+    "PESS_Quantum_Paper.pdf": "3c119b67e65c912a8fd34433ef306a5c052d43c93a56555b205326ecceb827a4",
+    "PESS_Supplementary_Information.pdf": "8391f3a8010174817a6d1b7c14df96088d4d83b86ef4f6f6ed203257a0bcd3b8"
   },
   "rendered_visual_review": {
     "status": "PASS",
     "record": "audits/submission_visual_review.md",
-    "first_14_physical_main_pages_text_identical_to_complete": true,
+    "first_13_physical_main_pages_text_identical_to_complete": true,
     "scope": "Rendered layout, not mathematical validation."
   },
   "mechanical_preflight": {
@@ -55,17 +55,6 @@
     "script": "checks/check_unified_binning.py",
     "record": "checks/unified_binning_results.json",
     "scope": "Finite exact arithmetic and bucket examples; not a proof, Lean verification, or quantum simulation."
-  },
-  "proof_revision_review": {
-    "record": "audits/unified_binning_revision.md",
-    "ai_assisted_derivation_and_separate_reviews": true,
-    "independent_human_review": false,
-    "headline_theorem_statements_unchanged": true,
-    "main_dense_sparse_split_removed": true,
-    "single_bin_comparison_retained_in_appendix": true,
-    "new_headline_bound_claimed": false,
-    "replacement_lemma_lean_formalized": false,
-    "unified_integer_schedule_lean_formalized": false
   },
   "historical_lean_evidence_consistency": {
     "status": "PASS",
@@ -87,11 +76,11 @@
   "arxiv_source_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_arXiv_sources.zip",
-    "archive_sha256": "bd9b381de0b01a9b67cc2f7659aa4dd9297964ff2886265284c147b54035ccdd",
-    "review_pdf_sha256": "75c433fbb0d4097a0718682e325fa0bd151af111fae8d3ea3fbe3d319ce7be48",
-    "rebuilt_pdf_sha256": "16ada76db46497afb467fccac5ef8aff82dc4a64c580617a8aad784f14ae4260",
+    "archive_sha256": "6ff491cf53fc35e153a856106122a7d99f5c7d6f362937dd3858198f67abf891",
+    "review_pdf_sha256": "528eaf14928989cc22a92695a3f9a09a5e600a76a3439413bcf5622661e265d7",
+    "rebuilt_pdf_sha256": "a884f5459d94c5ab3111d1b85f8a2a9c760bf4e92abfd2e2fb892e2eee8c61da",
     "clean_extraction_build": "PASS",
-    "pages": 30,
+    "pages": 26,
     "latex_warnings": [],
     "page_by_page_extracted_text_identical": true,
     "arxiv_server_processing_performed": false,
@@ -111,5 +100,29 @@
     "author_metadata_complete": false
   },
   "repository_state_scope": "Local validation record before commit; actual private push and hosted CI are tracked by GitHub for the resulting commit, not inferred from these local checks.",
-  "scope": "Local proof revision, separate AI-assisted mathematical and implementation audits, finite sanity checks, documentation and packaging. Successful checks do not certify novelty or acceptance."
+  "scope": "Editorial shortening, separate AI-assisted preservation review, local builds, finite sanity checks and packaging. Successful checks do not certify mathematical completeness, novelty or acceptance.",
+  "retained_mathematical_revision": {
+    "record": "audits/unified_binning_revision.md",
+    "ai_assisted_derivation_and_separate_reviews": true,
+    "independent_human_review": false,
+    "headline_theorem_statements_unchanged": true,
+    "main_dense_sparse_split_removed": true,
+    "single_bin_comparison_retained_in_appendix": true,
+    "new_headline_bound_claimed": false,
+    "replacement_lemma_lean_formalized": false,
+    "unified_integer_schedule_lean_formalized": false
+  },
+  "length_revision": {
+    "status": "PASS",
+    "record": "checks/length_revision.json",
+    "review": "audits/length_revision.md",
+    "complete_pages_before": 30,
+    "complete_pages_after": 26,
+    "main_body_pages": 12,
+    "all_13_statement_blocks_unchanged": true,
+    "preamble_typography_unchanged": true,
+    "separate_ai_assisted_preservation_review": true,
+    "independent_human_review": false,
+    "new_result_added": false
+  }
 }

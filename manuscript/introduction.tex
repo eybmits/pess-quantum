@@ -1,48 +1,38 @@
 \section{Introduction}
 Pigeonhole Equal Subset Sum (PESS) asks for two distinct equal-sum
 subsets of positive integers $w_1,\ldots,w_n$ satisfying
-$\sum_iw_i<2^n-1$. The $2^n$ subsets attain at most
-$1+\sum_iw_i$ integer sums, so a witness always exists. The task is
-to construct it. We give an $O^*(2^{3n/11})$-time and -space quantum
-algorithm using quantum random-access quantum memory (QRAQM),
-improving the classical $O^*(2^{n/3})$ bound of Jin, Williams and
-Zhang~\cite{jwz}. A separate composition with published worst-case
-7-SUM gives our strongest exponent, $0.262777368\ldots$.
-Section~\ref{sec:related} distinguishes the named benchmark from
-concurrent PESS announcements whose full comparison remains open.
+$\sum_iw_i<2^n-1$. A witness exists because the $2^n$ subsets attain
+at most $1+\sum_iw_i$ sums; the task is to construct it.
+We give a quantum algorithm with worst-case exponent
+$0.262777368\ldots$ in the quantum random-access quantum memory
+(QRAQM) model. An independent $\Os(2^{3n/11})$-time and -space
+algorithm improves the classical $\Os(2^{n/3})$ bound of
+Jin, Williams and Zhang~\cite{jwz} without the imported 7-SUM theorem
+used for our strongest bound. Section~\ref{sec:related} qualifies the
+comparison with concurrent PESS announcements.
 
 \paragraph{Significance and technical novelty.}
-The central contribution is a uniform collision-excess theorem that
-makes sparse collisions algorithmically useful while charging for the
-construction of coherent access. For $N=2^m$ implicit subset sums,
-excess is $N$ minus the number of distinct sums. Given an excess lower
-bound, our algorithm exploits collisions without knowing the repeated
-values or their multiplicities. Its prescribed resource budget holds
-even on false promises, so reductions may invoke it on candidate lists
-without first certifying their excess.
+Our central contribution is a uniform collision-excess theorem with
+charged coherent-access construction. For $N=2^m$ implicit subset
+sums, excess is $N$ minus the number of distinct sums. Given an excess
+lower bound, the algorithm exploits repetitions without knowing their
+values or multiplicities. Its resource budget holds on false promises,
+allowing reductions to invoke it on uncertified candidate lists.
 
-The obstruction is that a useful collision need not lie in a cheaply
-searchable bin. Separate collision-survival and average-size estimates
-can leave every useful bin oversized when useful bins are rare.
-Lemma~\ref{lem:useful-bins} supplies a joint guarantee throughout
-the range of useful table sizes. It controls the bin load encountered
-by selected values and their concentration, ensuring enough bins with
-both bounded size and repeated values. One modular counting table
-then supports the whole amplified residue search, with setup paid
-once. A single balance yields the fourth- and seventh-root terms in
-Theorem~\ref{thm:ess}; the algorithm has no dense/sparse case split.
-Modular access, claw search and amplification are established
-ingredients~\cite{allcock}. The new sampling and binning analysis
-makes them effective with one uniform excess-dependent budget.
+The obstacle is to find useful collisions in cheaply searchable bins:
+separate collision-survival and average-size estimates need not provide
+both properties together. Lemma~\ref{lem:useful-bins} controls the load
+encountered by selected values and their concentration, ensuring many
+bounded-size bins containing repeated values. One modular counting
+table supports the entire amplified residue search. A single balance
+yields both root terms of Theorem~\ref{thm:ess}, with no dense/sparse
+case split. Modular access, claw search and amplification are
+established ingredients~\cite{allcock}; our sampling and binning
+analysis gives them a uniform excess-dependent budget.
 
-This regime determines the improved worst-case PESS bound. At the
-basic crossover, the structural reduction supplies an excess lower bound
-$\Delta\approx(N')^{1/6}$ among $N'$ reduced subset representations, up to
+At the basic PESS crossover, the structural reduction supplies
+$\Delta\approx(N')^{1/6}$ excess among $N'$ representations, up to
 polynomial factors. This lies below the $\sqrt{N'}$ hypothesis of the
 earlier classical excess theorem~\cite[Section~3.2]{jinwu}.
-Keeping our multiplicity-search ingredient and the structural
-reduction, an intermediate single-bin route gives exponent $2/7$;
-fixed-table residue amplification gives $3/11$.
-Section~\ref{sec:overview} isolates this causal gain. The resulting
-worst-case improvement follows from making sparse excess usable at
-the crossover, independently of the additional 7-SUM refinement.
+Section~\ref{sec:overview} isolates how exploiting this sparse excess
+improves the PESS exponent independently of the 7-SUM refinement.

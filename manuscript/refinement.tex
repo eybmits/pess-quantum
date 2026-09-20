@@ -33,12 +33,9 @@ QRAQM, the same random-access primitive charged here.
 The construction uses at most $\widetilde O(L^2)$ stored entries.
 Repeated values are allowed and no random-input promise is used.
 
-The ternary block construction and the restriction of a coefficient to
-exclude the zero assignment also appear in the proof of
-\cite[Theorem~4.2]{chukhin} for modular equal subset sum.
-Here we use that construction for signed integer relations and make the
-wide-integer reduction, indexed padding, and fixed running-time budget
-explicit before applying the transfer proposition.
+The ternary construction below also appears in the modular-ESS proof
+of~\cite[Theorem~4.2]{chukhin}. Appendix~\ref{app:seven} gives our
+signed-integer interface, including indexed padding, word sizes and clocks.
 
 For signed ESS, fix one nonzero coefficient as a pivot with value $+1$;
 negating a witness makes one of the $m$ choices valid.

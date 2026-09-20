@@ -1,3 +1,7 @@
+## 21 September 2026 — compact 26-page version
+
+Reduced the complete paper from 30 to 26 pages, including a twelve-page main argument. Removed repeated exposition and duplicated PESS/transfer proofs, condensed artifact and bibliography notes, and kept all theorem statements, full technical proof obligations and limitations. Typography and margins are unchanged. The user confirmed shortening the existing proved version; no unsupported average-case theorem was added. See [the length-revision audit](audits/length_revision.md).
+
 ## 21 September 2026 — one binning lemma and one search schedule
 
 Replaced the dense/sparse split in the main argument and implementation with the “Many useful bins” lemma, one padded multiplicity trial, and one balance with `P = floor(R)`. Recomputed the load cap, group count, success probability, repetition count and precision allocation. The original theorem statements and search primitives are unchanged. The retained single-bin construction now appears only in a comparison appendix; the 2/7 comparison and separate 7-SUM refinement remain supported. Updated the PESS explanation, abstract, introduction, overview and video together. Existing Lean inventories are unchanged and explicitly do not cover the new lemma or integer schedule. See [the revision audit](audits/unified_binning_revision.md).

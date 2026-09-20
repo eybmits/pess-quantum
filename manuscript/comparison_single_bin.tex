@@ -1,10 +1,8 @@
 \section{Comparison with single-bin search}\label{app:single-bin}
-This appendix isolates the gain from searching residues with one fixed
-table. Using the same multiplicity primitive and structural reduction,
-a construction that samples one bin per table gives the intermediate
-bound below and a PESS exponent of $2/7$. This is an achieved bound for
-this construction, not a barrier for single-bin methods or a claim
-about the previous published record.
+Using the same multiplicity primitive and structural reduction,
+sampling one bin per table gives the bound below and PESS exponent
+$2/7$. This comparison isolates the gain from fixed-table residue
+search; it asserts neither a single-bin barrier nor a prior published record.
 
 \begin{lemma}[A dense good bin]\label{lem:goodbin}\label{h3:good-bin}
 Consider $N$ indexed integers whose nonzero differences have absolute
@@ -43,8 +41,8 @@ both samplers accept and~\eqref{h3:joint} holds is therefore at least
 \begin{equation}\label{h3:capped-joint}
  \frac34\cdot\frac34\cdot\frac1{32G}=\frac9{512G}.
 \end{equation}
-The second factor is a pointwise bound for each prime; the prime
-need not remain uniform after conditioning on both samplers accepting.
+The second factor holds pointwise in the prime; conditioning on both
+samplers accepting need not preserve prime uniformity.
 
 \paragraph{The single-bin excess bound.}
 Let $d=\max\{1,\Delta/(2m)\}$. The dyadic argument in
@@ -72,7 +70,7 @@ Using $K_0\ge d/(8hP)$, Lemma~\ref{lem:walk} gives a capped trial of cost
 \begin{equation}\label{eq:single-bin-trial}
  \Os\!\left(P+\left(\frac{N^2}{Pdh}\right)^{1/3}\right).
 \end{equation}
-This includes the separately charged table construction and loading.
+This includes table construction and loading.
 If $P_*=(N^2/(dh))^{1/4}$, setup and search cost
 $\Os((N^2/(dh))^{1/4})$. Otherwise $P_*=d/h$, the search costs
 $\Os((N/d)^{2/3})$, and setup is at most

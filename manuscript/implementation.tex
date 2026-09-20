@@ -1,7 +1,6 @@
 \subsection{Capped coherent search interfaces}\label{sec:implementation}
-The published claw algorithm supplies the quantum search machinery.
-We specify the interfaces needed to apply it to wide signed values and
-to reuse a modular table during amplification.
+We adapt the published claw algorithm to wide signed values and
+fixed-table amplification as follows.
 
 \paragraph{A shared output hash.}
 Constant list sizes can be checked directly. For two length-$t$
@@ -56,11 +55,3 @@ All operations leave the table unchanged; only work registers are
 prepared and reversed inside the schedule. The specified count
 bounds the runtime regardless of actual success probability.
 \end{proof}
-
-In the uniform excess application, a trial coherently prepares a uniform
-residue, reads its bin size, rejects oversized or infeasible bins,
-runs a capped collision search on the remaining bins, and verifies
-the returned subset masks. All branches are padded to the same
-cost. The residue and every seed varying between branches lie inside
-$A$; the prime and its counting table remain fixed throughout.
-This distinction is what permits setup to be charged only once.
