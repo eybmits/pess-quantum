@@ -11,87 +11,67 @@ the value identities. A scale with $Lh>N$ is skipped. At a correct
 scale, choose $L$ values from the class for analysis only.
 
 \begin{proof}[Proof of Theorem~\ref{thm:ess}]
-\emph{Dense regime.} We first obtain, for every $d$, the intermediate
-bound
-\begin{equation}\label{eq:dense-bound}
- \Os\!\left(\max\{(N^2/d)^{1/4},(N/d)^{2/3}\}\right).
-\end{equation}
-For $h\le d$, put
-\[
- P_* =\min\{(N^2/(dh))^{1/4},d/h\},\quad
- P=\lfloor P_*\rfloor\ge1,\quad
- K_0=\max\{1,\lfloor d/(4hP)\rfloor\}.
-\]
-For $P\ge2$, sample a prime and residue with prescribed caps,
-build the table, and reject bins with $B>32GN/P$ or $K_0h>B$.
-Lemma~\ref{lem:goodbin} and the capped-sampler bounds in
-Appendix~\ref{app:hashing} give a good bin with
-probability at least $9/(512G)$. Such a bin contains at least
-$K_0$ disjoint $h$-groups. For $P=1$, use the whole list.
-Lemma~\ref{lem:walk} searches every nonrejected bin within
-\begin{equation}\label{eq:trial}
- \Os\!\left(P+\left(\frac{N^2}{Pdh}\right)^{1/3}\right),
-\end{equation}
-since $K_0\ge d/(8hP)$. The cap bounds the cost even on an
-incorrect scale. If the first expression defines $P_*$, setup and
-search cost $\Os((N^2/(dh))^{1/4})$. Otherwise the search costs
-$\Os((N/d)^{2/3})$ and setup is bounded by the first term
-of~\eqref{eq:dense-bound}. When $h>d$, a whole-list search with
-$K_0=1$ costs $\Os((N/h)^{2/3})\le\Os((N/d)^{2/3})$.
-Polynomially many repetitions give constant success and prove
-\eqref{eq:dense-bound}. If $d\ge N^{2/5}$ its fourth-root term
-dominates, giving the claimed dense-regime bound.
+We use the same search procedure at every scale. For each sampled
+prime, construct its counting table once and reuse it while searching
+over residue bins. Lemma~\ref{lem:useful-bins} determines the group
+count and fraction of residues on which the search succeeds.
 
-\emph{Sparse regime.} Suppose $d<N^{2/5}$. First assume
-$4\Gamma L\le P\le N/h$. By Lemma~\ref{lem:sparse-bins}, a
-constant fraction of primes have at least $L/4$ distinct bins,
-each containing an $h$-group and having size at most
-$4(\Gamma+2)N/P$. For one fixed prime, build its counting table
-once. A coherent residue trial rejects bins outside this cap or
-smaller than $h$, and uses Lemma~\ref{lem:walk} with $K=1$ in
-all remaining bins. Pad the bins with distinct dummy records and
-pad the circuits to a common bound. The trial cost is
+Fix $2\le P\le N/h$ and supply
 \[
- T_h=\Os\bigl((N/(Ph))^{2/3}\bigr).
+ K_0=\max\{1,\lfloor L/(8P)\rfloor\},\qquad
+ B_{\max}=\min\{N,\lfloor16(\Gamma+2)N/P\rfloor\},\qquad
+ \rho_0=\frac{\min\{1,L/P\}}{64(\Gamma+1)}.
 \]
-Its success flag requires distinct valid subset masks of exactly
-equal sums. For a good prime its success probability is
-$\Omega(L/P)$, including all internal random seeds. Apply
-Lemma~\ref{lem:implementation} with a fixed sufficiently small
-constant times $L/P$ as the supplied lower bound. The cost is
-\begin{equation}\label{eq:sparse-trial}
- \Os\!\left(P+\sqrt{P/L}\left(\frac{N}{Ph}\right)^{2/3}\right)
- =\Os\!\left(P+\frac{N^{2/3}}{L^{1/2}h^{2/3}P^{1/6}}\right).
-\end{equation}
-The table is unchanged by both the forward and inverse trials.
-Repeating with a constant number of capped prime samples gives
-constant success. The amplification budget remains valid on a bad
-prime or an incorrect scale.
+A residue trial rejects bins of size $B<K_0h$ or $B>B_{\max}$.
+Otherwise it pads to a common domain of length $B_{\max}$ and uses
+Lemma~\ref{lem:walk} with $(B_{\max},K_0,h)$, including exact witness
+verification. Its common capped cost is
+$T_{\rm trial}=\Os((N^2/(P^2K_0h^2))^{1/3})$.
+On a good prime, each useful bin succeeds with probability at least
+$1/2$. There are at least $\min\{L,P\}/(16(\Gamma+1))$ such bins
+among at most $2P$ residues, so the trial succeeds with probability
+at least $\rho_0$.
 
-For every non-skipped scale define
+The prime and counting table remain fixed during amplification;
+residue preparation and all trial-specific randomness are inside the
+amplified trial. Lemma~\ref{lem:implementation} charges construction
+as $\Os(P)$ and search as $\Os(T_{\rm trial}/\sqrt{\rho_0})$.
+Since $K_0=\Theta(\max\{1,L/P\})$, their sum is
+\begin{equation}\label{eq:unified-trial}
+ T_h(P)=\Os\!\left(P+\max\left\{
+ \left(\frac{N^2}{PLh^2}\right)^{1/3},
+ \left(\frac{N^4}{PL^3h^4}\right)^{1/6}\right\}\right).
+\end{equation}
+Capped prime sampling, followed by this search, has constant success
+on a correct scale. The supplied caps bound every other call as well;
+Appendix~\ref{subsec:excess} gives the explicit probabilities and clocks.
+
+Increasing $P$ makes preprocessing dearer and residue search cheaper.
+Balance preprocessing against both search terms by setting
+\begin{equation}\label{eq:unified-modulus}
+ R=\max\left\{\left(\frac{N^2}{Lh^2}\right)^{1/4},
+              \left(\frac{N^4}{L^3h^4}\right)^{1/7}\right\},
+ \qquad \boxed{P=\lfloor R\rfloor}.
+\end{equation}
+Writing $H=N/h\ge L\ge1$ shows $1\le R\le H$.
+Thus $R/2\le P\le R\le N/h$, without requiring $h$ to divide $N$.
+If $P\ge2$, the two search terms in~\eqref{eq:unified-trial} are
+at most $(R^4/P)^{1/3}$ and $(R^7/P)^{1/6}$, both $O(R)$.
+If $P=1$, use whole-list multiplicity search with $(N,L,h)$.
+Its cost is $\Os((N^2/(Lh^2))^{1/3})\le\Os(R^{4/3})=\Os(R)$,
+since $1\le R<2$.
+
+Finally, $Lh\ge d$ gives, on every non-skipped scale,
 \[
- Q=\left(\frac{N^4}{L^3h^4}\right)^{1/7},\qquad
- P=\left\lceil4\Gamma\max\{L,\lceil Q\rceil\}\right\rceil.
+ R\le\max\{(N^2/(dh))^{1/4},(N^4/(d^3h))^{1/7}\}
+   \le\max\{(N^2/d)^{1/4},(N^4/d^3)^{1/7}\}.
 \]
-The condition $Lh\le N$ gives $Q\ge1$. Moreover $L\le2Q$:
-if $h>d$ then $L=1$; otherwise $L\le2d/h$ and
-\[
- (Q/L)^7=\frac{N^4}{L^{10}h^4}
- \ge\frac{N^4h^6}{2^{10}d^{10}}>\frac1{16},
-\]
-using $h\ge2$ and $d^{10}<N^4$. Hence $P=\Os(Q)$.
-If $P>N/h$, use whole-list single-group search, whose cost is
-$(N/h)^{2/3}<P^{2/3}=\Os(Q)$. Otherwise
-Lemma~\ref{lem:sparse-bins} applies, and~\eqref{eq:sparse-trial}
-is $\Os(Q)$ by the definition of $Q$. In either case,
-\[
- Q\le\left(\frac{N^4}{d^3h}\right)^{1/7}
- \le\left(\frac{N^4}{d^3}\right)^{1/7}.
-\]
-For $d<N^{2/5}$ this seventh-root term dominates the fourth-root
-term. All $m$ frequency guesses are processed sequentially and
-have these caps independently of any success promise. Since
-$\Delta/(2m)\le d\le\Delta$, replacing $d$ by $\Delta$ changes
-only polynomial factors. Capped repetition raises success to
-$2/3$, proving~\eqref{eq:ess}.
+All $m$ scales and capped repetitions run sequentially and reuse space.
+Since $\Delta/(2m)\le d\le\Delta$, replacing $d$ by $\Delta$
+changes only polynomial factors. Repetition gives success at least
+$2/3$ on the promised input and proves~\eqref{eq:ess}.
 \end{proof}
+
+For comparison, Appendix~\ref{app:single-bin} derives the single-bin
+bound~\eqref{eq:dense-bound}. Reusing the table during residue
+amplification improves its PESS exponent from $2/7$ to $3/11$.

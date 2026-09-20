@@ -1,6 +1,6 @@
 # Lean verification attempt — 20 September 2026
 
-**The PESS algorithm is not verified end to end.** This attempt adds 104 checked component theorems in five modules and reproduces the unchanged 236 earlier component theorems with standard native Lean/Lake. There is still no closed theorem about a specified quantum program achieving the paper's success probability and worst-case time/space bounds. Counts are inventories, not a completion percentage.
+**The PESS algorithm is not verified end to end.** The 20 September attempt added 104 checked component theorems in five modules and reproduced the unchanged 236 earlier component theorems with standard native Lean/Lake: 340 statements in total. The subsequent unified-proof revision changes no Lean source or inventory. Its “Many useful bins” lemma and rounded search schedule are not covered by those checks. There is still no closed theorem about a specified quantum program achieving the paper's success probability and worst-case time/space bounds. Counts are inventories, not a completion percentage.
 
 ## What this attempt establishes
 
@@ -8,13 +8,19 @@
 |---|---:|---|---|
 | `PESS/CurrentExponents.lean` | 45 | Fourth/seventh-root leading-exponent envelope, sparse balance and minimization, the `3/11` PESS envelope, and symbolic generic/7-SUM exponent transfer. | Algebra of real expressions. No costed algorithm, integer rounding, polynomial overhead, or logarithmic/numerical instantiation of the 7-SUM decimal. |
 | `PESS/CurrentColoring.lean` | 8 | Actual cross-color edge count, expectation, and probability at least `1/3` of retaining at least `Kh²/16` edges. | Requires a stated pairwise sampling law. Does not construct the efficient hash family, four-wise restriction, or claw search. |
-| `PESS/SparseBinControl.lean` | 15 | Finite isolation and size-control bounds, double counting, and probability at least `1/3` of keeping at least one quarter of selected values good. Includes nonempty sample-space conditions and an injective residue-image bound. | Requires explicit pair-collision and mean-bin-size estimates. Their instantiation by actual primes and subset-sum bins is open. |
+| `PESS/SparseBinControl.lean` | 15 | Finite isolation and size-control bounds for the superseded sparse-bin argument, double counting, and probability at least `1/3` of keeping at least one quarter of selected values good. Includes nonempty sample-space conditions and an injective residue-image bound. | Requires explicit pair-collision and mean-bin-size estimates. It does not prove the replacement `C_p`/`M_p` mass-and-concentration lemma, its probability `1/2`, or its new constants. |
 | `PESS/VerifiedComposition.lean` | 23 | Recursive first-valid-candidate selector, soundness/completeness, exact prefix traversal, unconditional inspected-slot bound, and finite weighted success propagation. Includes exact PESS witness soundness. | Counts inspected list slots, not candidate-generation or verification cost. Quantum production of candidates and sequential memory reuse are open. |
 | `PESS/CappedSampling.lean` | 13 | Recursive PMF rejection sampler: failure `q^r`, accepted-output masses, conditional source distribution, and a draw counter projecting to the same sampler and bounded by `r` without a success premise. | Probabilistic semantics and draw accounting. Concrete random-bit generation, prime density, primality testing, an adequate cap, and bit/gate costs remain open. |
 
 All 104 statements were compiled and their transitive axiom reports checked. Only `propext`, `Classical.choice`, and `Quot.sound` are permitted; one theorem needs none. No project axiom, `sorry`, or `native_decide` is used in these sources. This is not sufficient for algorithm closure: an ordinary hypothesis can still contain an essential unproved input law, as the table makes explicit.
 
-The older 18 mathematical modules are byte-for-byte unchanged. Their 236 statements remain useful finite semantics, probability, state-identity, and historical-exponent components. In particular, an earlier linear-equivalence cleanup identity is not a costed unitary implementation, a table-cell count is not total memory, and a rank/select field-access count is not gate complexity.
+The older 18 mathematical modules are byte-for-byte unchanged. Their 236 statements remain useful finite semantics, probability, state-identity, and historical-exponent components. The earlier finite `Hashing` estimates relate to the retained single-bin comparison, not the replacement many-bin lemma. In particular, an earlier linear-equivalence cleanup identity is not a costed unitary implementation, a table-cell count is not total memory, and a rank/select field-access count is not gate complexity.
+
+## Scope after the unified-proof revision
+
+The manuscript now uses one residue-search procedure at every multiplicity scale. Its conventional “Many useful bins” proof assumes `h≤f_v<2h` for the selected values and `2≤P≤N/h`. It controls `C_p = sum_a Y_a B_a` and `M_p = sum_a Y_a^2` together, discards oversized and underpopulated bins, and counts the surviving bins. With probability at least `1/2` over a uniform prime in `[P,2P]`, it gives at least `min(L,P)/(16(Gamma+1))` bins with load at most `16(Gamma+2)N/P` and at least `K0 = max(1,floor(L/(8P)))` selected values. The resulting fixed-prime trial uses `rho0 = min(1,L/P)/(64(Gamma+1))`.
+
+Neither this lemma nor the new balancing choice `P = floor(R)`, with `R = max((N²/(Lh²))^(1/4), (N⁴/(L³h⁴))^(1/7))`, is proved by the existing Lean package. This includes the rounding, the whole-list case `P = 1`, and the unified capped schedule on incorrect guesses. `CurrentExponents` remains relevant to the final real-valued exponent envelope; it does not certify this parameter choice or its algorithmic implementation. The prior isolation proof is retained as historical formal work, not a certificate for the replacement proof.
 
 ## Exact end-to-end target
 
@@ -31,7 +37,7 @@ The [obligation register](obligations_current.json) and [dependency audit](../au
 3. Actual prime/hash sampling: density, divisibility, primality-test correctness and cost, and four-wise restriction moments.
 4. The published `O*(t^(2/3))` claw-finding algorithm, including witness recovery and unconditional finite budgets.
 5. Fixed-table amplitude amplification, instantiated with the actual table-preserving trial and an unknown-success schedule.
-6. Instantiated modular-bin distributions, rounded parameters, all guesses/fallbacks, and the complete excess procedure.
+6. The replacement many-useful-bins mass/concentration lemma, instantiated modular-bin distributions, the `floor(R)` parameter balance, all guesses/whole-list cases, and the complete excess procedure.
 7. The JWZ structural reduction, witness lifting, and small-excess solver, followed by the complete PESS composition.
 8. A verified 7-SUM solver and signed-ESS wrapper for the optional stronger exponent.
 
@@ -60,6 +66,6 @@ Evidence:
 - [Clean project reproduction](logs/clean-reproduction/reproduction.json).
 - [Statement-scope review](../audits/lean_current_statement_scope.md).
 
-The original `coverage.json`, `manuscript_map.json`, `verification_certificate.json`, and earlier logs refer to the historical 236-statement snapshot. Their earlier negative flags about new exponent algebra are scoped to that snapshot; this supplemental inventory records the new algebra. The paper PDFs were subsequently refreshed on 21 September 2026 to include this scope in Appendix E. Earlier dated source archives remain immutable snapshots. Use this report for the current proof-companion status.
+The original `coverage.json`, `manuscript_map.json`, `verification_certificate.json`, and earlier logs refer to the historical 236-statement snapshot. Their earlier negative flags about new exponent algebra are scoped to that snapshot; this supplemental inventory records the new algebra. The manuscript's proof-artifact appendix describes the current coverage and explicitly excludes the replacement bin lemma and rounded schedule. Earlier dated source archives remain immutable snapshots. Use this report for the current proof-companion status; recorded checks do not expand when the manuscript changes.
 
-Accurate description: **Lean-checked components of the revised argument, with explicit probability hypotheses, verified candidate selection, and capped rejection-sampling semantics. The main quantum algorithm and its complexity guarantees remain unverified in Lean.**
+Accurate description: **340 Lean-checked component statements, with explicit probability hypotheses, verified candidate selection, and capped rejection-sampling semantics. The unified binning proof, its rounded schedule, and the main quantum algorithm and complexity guarantees remain unverified in Lean.**

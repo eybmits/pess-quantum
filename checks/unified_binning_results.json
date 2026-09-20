@@ -1,0 +1,32 @@
+{
+  "actual_signed_and_fixed_cardinality_examples": {
+    "indexed_families": 30,
+    "prime_bucketings": 1191,
+    "selected_class_intervals": 391
+  },
+  "bucket_partition_checks": {
+    "both_discard_examples": 2,
+    "inside_joint_event": 102154,
+    "outside_joint_event": 3976,
+    "oversized_discard_examples": 5,
+    "partitions": 106130,
+    "underpopulated_discard_examples": 2
+  },
+  "integer_root_cases": 4716,
+  "repetition_cases": 32,
+  "schedule_checks": {
+    "L_at_least_P": 12362,
+    "L_below_P": 2291,
+    "excess_guess_scales": 797,
+    "multiple_supplied_groups": 1332,
+    "non_power_of_two_N": 17179,
+    "nondividing_h": 12869,
+    "padding_and_rate_cases": 43959,
+    "parameter_triples": 17796,
+    "residue_cases": 14653,
+    "whole_list_cases": 3143,
+    "whole_list_multiple_groups": 2814
+  },
+  "scope": "Finite exact arithmetic and bucket examples; not a proof, Lean verification, or quantum simulation.",
+  "status": "PASS"
+}

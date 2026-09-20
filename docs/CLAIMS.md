@@ -56,7 +56,7 @@ $$
 
 The external ingredient is a worst-case indexed-list 7-SUM search theorem. The compatibility argument addresses signed integer inputs, word sizes, modularization, padding, indexed witnesses and exact verification. Its version is pinned so that the dependency is identifiable.
 
-The retained Lean exponent-transfer identities concern the previous cost envelope and its $0.269668680\ldots$ refinement. They do not check this revised exponent, the external 7-SUM algorithm or the complete reduction.
+The historical Lean exponent-transfer identities concern the previous cost envelope and its $0.269668680\ldots$ refinement. The supplemental `CurrentExponents` module checks symbolic algebra for the revised generic and 7-SUM exponent transfer. It does not instantiate the logarithmic decimal, verify the external 7-SUM algorithm or prove the complete reduction.
 
 ## Method and dependencies
 
@@ -67,13 +67,23 @@ The retained Lean exponent-transfer identities concern the previous cost envelop
 | [Jin–Williams–Zhang](https://doi.org/10.4230/LIPIcs.ESA.2025.86) | Structural reduction, small-excess subroutine and named classical benchmark |
 | [Chukhin et al., v1](https://arxiv.org/abs/2608.07309v1) | Additional worst-case 7-SUM ingredient for Theorem 3 only |
 
-Groups of $h$ equal values contribute quadratically many collision pairs, while disjoint-pair extraction retains only linearly many. A random coloring and four-wise-independent restriction retain a claw with constant probability; the published search theorem is then used with one match. In the sparse-excess regime, a counting table is built once for a fixed prime and reused while amplitude amplification searches its residues. Size-capped bins and exact verification provide a common trial budget and success flag. The dense-excess regime retains the previous modular-filtering bound.
+Groups of $h$ equal values contribute quadratically many collision pairs, while disjoint-pair extraction retains only linearly many. A random coloring and four-wise-independent restriction retain a claw with constant probability; the published search theorem is then used with one match. The excess algorithm uses the same residue-search procedure at every multiplicity scale. It builds one counting table for each sampled prime and reuses that fixed table during amplitude amplification. The residue, color and sampling seeds lie inside the amplified trial; prime sampling and table construction lie outside it.
 
-The complete discussion of related collision results is in [`manuscript/related.tex`](../manuscript/related.tex), with sources in [`manuscript/references.tex`](../manuscript/references.tex). These comparisons identify specific theorem interfaces; the repository does not certify an exhaustive novelty search.
+For $L$ selected sums with $h\le f_v<2h$ and integer $2\le P\le N/h$, the “Many useful bins” lemma controls the load encountered by selected values and their concentration across bins. With probability at least $1/2$ over a uniform prime in $[P,2P]$, at least $\min\{L,P\}/(16(\Gamma+1))$ residue bins have size at most $16(\Gamma+2)N/P$ and contain at least $K_0=\max\{1,\lfloor L/(8P)\rfloor\}$ selected values. This gives conditional fixed-prime trial success at least $\rho_0=\min\{1,L/P\}/(64(\Gamma+1))$. The selected values are analytical witnesses, not data the algorithm must identify.
+
+The resulting scale cost is
+
+$$
+O^*\!\left(P+\max\left\{\left(\frac{N^2}{PLh^2}\right)^{1/3},\left(\frac{N^4}{PL^3h^4}\right)^{1/6}\right\}\right).
+$$
+
+Set $R=\max\{(N^2/(Lh^2))^{1/4},(N^4/(L^3h^4))^{1/7}\}$ and $P=\lfloor R\rfloor$. At each non-skipped scale, $1\le R\le N/h$; rounding changes the balance by at most a constant factor, and $P=1$ uses whole-list search. Size caps, feasible supplied group counts, prescribed clocks and exact verification bound all branches, including incorrect guesses. No divisibility assumption on $N/h$ is needed.
+
+The complete discussion of related collision results is in [`manuscript/related.tex`](../manuscript/related.tex), with sources in [`manuscript/references.bib`](../manuscript/references.bib). These comparisons identify specific theorem interfaces; the repository does not certify an exhaustive novelty search.
 
 ## Internal comparison and concurrent work
 
-Holding the structural reduction and small-excess algorithm fixed, the intermediate single-bin bound gives exponent 2/7 and the fixed-table sparse-residue bound gives 3/11. Their difference is 1/77. This is an internal comparison of attained upper bounds; it does not establish optimality for single-bin methods or cite 2/7 as an independently published result.
+Holding the structural reduction and small-excess algorithm fixed, the intermediate single-bin bound gives exponent 2/7 and the unified fixed-table residue search gives 3/11. Their difference is 1/77. The single-bin derivation and its required dense-bin estimate are retained in the comparison appendix, separate from the main uniform proof. This is an internal comparison of attained upper bounds; it does not establish optimality for single-bin methods or cite 2/7 as an independently published result.
 
 The accepted FOCS 2026 paper by Bhati, Dutta, Joux, Rajasree and Węgrzycki is acknowledged. The public seminar announces algorithms in additional restricted and average-case regimes; these announcements do not supply a complete worst-case or technical comparison. No full manuscript was located in the 20 September 2026 public-source check. See the [source evidence and comparison boundary](../audits/concurrent_work_2026.md).
 
@@ -82,9 +92,9 @@ The accepted FOCS 2026 paper by Bhati, Dutta, Joux, Rajasree and Węgrzycki is a
 | Evidence | What it supports |
 | --- | --- |
 | Main article and Supplementary Information | Conventional proofs of algorithmic claims and interfaces |
-| Lean companion | 236 retained component statements in 18 modules from the previous proof; reused and historical roles are distinguished in the crosswalk |
+| Lean companion | 104 supplemental plus 236 historical checked component statements, 340 total; reused and superseded roles are distinguished in the scope report |
 | Exact Python examples | Finite frequency examples and exponent calculations |
 | Technical audit notes | Bounded, AI-assisted reviews of arguments and source compatibility |
 | Build and release checks | Document/artifact consistency and recorded reproducibility evidence |
 
-The new claw-restriction proof, sparse-residue amplification and updated exponent formulas have not been formalized. Successful witness verification and historical exponent identities do not themselves prove the complete search algorithm's success probability and running time. The [verification guide](VERIFICATION.md) describes the formal boundary explicitly.
+The full claw-restriction proof, fixed-table residue amplification, replacement many-useful-bins lemma and unified `floor(R)` schedule have not been formalized. `SparseBinControl` covers the superseded isolation argument, not the replacement mass/concentration proof. Current real-valued exponent algebra remains checked, but it does not certify the new parameter rounding or algorithmic cost derivation. Successful witness verification and exponent identities do not themselves prove the complete search algorithm's success probability and running time. The [verification guide](VERIFICATION.md) describes the formal boundary explicitly.

@@ -1,82 +1,52 @@
 \section{Technical overview}\label{sec:overview}
-The contribution is the guarantee that makes one preprocessing choice
-support sufficiently many cheap collision searches:
+The proof follows one route at every excess scale:
 \[
- \underbrace{\text{joint good bins}}_{\text{Lemma~\ref{lem:sparse-bins}}}
- \longrightarrow
- \text{fixed-table search}
- \longrightarrow
- \underbrace{\text{uniform excess}}_{\text{Theorem~\ref{thm:ess}}}
- \longrightarrow
- \underbrace{\text{PESS }3/11}_{\text{Theorem~\ref{thm:main}}}.
+ \text{multiplicity scale}
+ \longrightarrow\underbrace{\text{many useful bins}}_{\text{Lemma~\ref{lem:useful-bins}}}
+ \longrightarrow\text{fixed-table search}
+ \longrightarrow\underbrace{\text{balanced cost}}_{\text{Theorem~\ref{thm:ess}}}.
 \]
-Published claw search supplies the bin primitive through our multiplicity
-sampling lemma. The PESS application uses the structural reduction and
-small-excess routine of~\cite{jwz}; the separate 7-SUM refinement uses
-Proposition~\ref{prop:transfer}.
+Published claw search supplies the bin primitive through our sampling
+lemma. The PESS application uses the structural reduction and
+small-excess routine of~\cite{jwz}; the 7-SUM refinement is separate.
 
-\paragraph{Why separate estimates do not suffice.}
-Suppose $L$ values each have multiplicity in $[h,2h)$.
-A useful random residue may occur with probability only $\Theta(L/P)$.
-The average-size bound gives
-$\Prb[B_a>cN/P]\le1/c$ for $c>0$, which cannot certify a useful,
-small bin by subtraction when $L/P\ll1/c$.
-All useful bins could lie in the oversize event.
-Lemma~\ref{lem:sparse-bins} instead controls size at the residue of
-\emph{each selected value}, combines this with isolation, and counts
-distinct surviving bins. For suitable $P$, at least a third of the
-primes have at least $L/4$ useful bins of size $O^*(N/P)$.
-Their identities are never needed by the algorithm.
+\subsection{One search across all excess scales}
+We first group repeated sums by multiplicity. At a useful scale, $L$
+selected values each have between $h$ and $2h-1$ representations.
+They are analytical witnesses, not data the algorithm must discover.
+A single binning estimate controls both the sizes of useful bins and
+how many are available. Its proof bounds the load encountered by
+selected values and their concentration in common bins. Discarding
+oversized and underpopulated bins leaves enough selected mass to
+certify many searchable bins by Cauchy--Schwarz. This holds with
+constant probability over the prime throughout $2\le P\le N/h$.
 
-\subsection{Dense and sparse excess}
-Write $d=\max\{1,\Delta/(2m)\}$. Some dyadic scale $h$ supplies
-$L=\lceil d/h\rceil$ distinct values, each with multiplicity in $[h,2h)$.
-The algorithm tries all scales without computing these values.
-For a prime of size $P$, modular counting constructs coherent access
-to every residue bin in $O^*(P)$ time and space.
-
-When $d\ge N^{2/5}$, a random bin can retain many of these values.
-Balancing its multiplicity-search cost against preprocessing gives
-$O^*((N^2/d)^{1/4})$.
-For $d<N^{2/5}$, we instead use primes for which many selected values
-occupy distinct, size-controlled bins. After building one table, a
-single residue trial costs $O^*((N/(Ph))^{2/3})$ and succeeds with
-probability $\Omega(L/P)$ on a good prime.
-Amplification reuses that fixed table, giving
+For each prime, build one counting table and reuse it while searching
+over residues. The selected group count and useful-residue fraction
+are, up to constants and polynomial factors,
+$\max\{1,L/P\}$ and $\min\{1,L/P\}$, respectively.
+Multiplicity search followed by fixed-table amplification therefore
+costs
 \begin{equation}\label{eq:overview-cost}
- O^*\!\left(P+\sqrt{P/L}\left(\frac{N}{Ph}\right)^{2/3}\right)
- =O^*\!\left(P+\frac{N^{2/3}}{L^{1/2}h^{2/3}P^{1/6}}\right).
+ \Os\!\left(P+\max\left\{
+ (N^2/(PLh^2))^{1/3},(N^4/(PL^3h^4))^{1/6}\right\}\right).
 \end{equation}
-Here $P$ is setup, $\sqrt{P/L}$ is amplification, and
-$(N/(Ph))^{2/3}$ is the bin-search cost. Schematically, with trial
-cost $C$ and success $q$, rebuilding setup inside amplification costs
-$(P+C)/\sqrt q$; our fixed-table schedule costs $P+C/\sqrt q$.
-This accounts for these two schedules, not a lower bound on other
-uses of the imported primitives.
-Balancing these terms yields a seventh root and the sparse term of
-Theorem~\ref{thm:ess}. Capped trials guarantee the same resource bound
-on incorrect scale and excess guesses.
+The first term constructs access; the other terms account for group
+multiplicity and amplification. One balance gives
+$R=\max\{(N^2/(Lh^2))^{1/4},(N^4/(L^3h^4))^{1/7}\}$ and
+$P=\lfloor R\rfloor$, with whole-list search when $P=1$.
+Section~\ref{sec:excess} derives the cost and handles rounding.
+The same schedule applies at every scale and retains its resource
+budget when a supplied excess guess is wrong.
 
 \subsection{Why sparse excess changes the PESS exponent}
-The gain can be isolated while keeping the sampling lemma and structural
-reduction unchanged. The intermediate single-bin construction in
-\eqref{eq:dense-bound} gives
-$O^*(\max\{(N^2/d)^{1/4},(N/d)^{2/3}\})$.
-For a guess $F\asymp2^k$ on the original PESS instance, the reduction
-in Section~\ref{sec:pess} supplies $N'=O(2^k)$ and
-$d=\Omega^*(2^{2k-n})$. Substitution gives respectively
-\[
- \begin{array}{ll}
- \text{single bin:}&\max\{2^{n/4},2^{2(n-k)/3}\},\\[2pt]
- \text{amplified residues:}&\max\{2^{n/4},2^{(3n-2k)/7}\}.
- \end{array}
-\]
-The small-excess branch costs $O^*(2^{k/2})$ and handles smaller
-$k$. Its exponent meets the two decreasing terms at $k=4n/7$ and
-$k=6n/11$, respectively; the $n/4$ term lies below both crossings.
-This yields the first two rows of Table~\ref{tab:mechanism}.
-The last row separately replaces the small-excess branch by a generic
-signed-ESS routine on the reduced lists, as in Proposition~\ref{prop:transfer}.
+Appendix~\ref{app:single-bin} proves the intermediate single-bin
+bound and its PESS exponent $2/7$. Reusing the table during residue
+amplification improves this to $3/11$, with the multiplicity-search
+primitive and structural reduction unchanged. Section~\ref{sec:pess}
+explains the crossover before giving its formal parameter and lifting
+checks. Table~\ref{tab:mechanism} separates this gain from the additional
+7-SUM refinement.
 
 \begin{table}[H]
 \caption{Internal comparison of algorithmic ingredients. The first row

@@ -71,17 +71,20 @@
     },
     {
       "id": "bin_instantiation",
-      "status": "PARTIAL_COMPONENTS",
-      "available_components": [
-        "PESS.Hashing",
-        "PESS.SparseBinControl"
-      ],
+      "status": "OPEN",
+      "available_components": [],
       "requires": [
         "prime_sampling",
         "multiplicity_restriction",
         "table_oracle"
       ],
-      "closure_criterion": "Derive collision and bin-size hypotheses for the actual subset-sum experiment; implement dense/sparse bins, tagged padding, success flags and residue sampling."
+      "closure_criterion": "Instantiate C_p=sum_a Y_a B_a and M_p=sum_a Y_a^2 for actual random-prime subset-sum bins under h<=f_v<2h and 2<=P<=N/h; prove their expectation bounds, the simultaneous Markov event of probability at least 1/2, both discard bounds, and at least min(L,P)/(16(Gamma+1)) useful bins. Connect these to the capped padded trial with K_0=max(1,floor(L/(8P))) and rho_0=min(1,L/P)/(64(Gamma+1)), tagged padding and exact success flags.",
+      "historical_superseded_components": [
+        "PESS.SparseBinControl"
+      ],
+      "comparison_only_components": [
+        "PESS.Hashing"
+      ]
     },
     {
       "id": "uniform_excess",
@@ -94,7 +97,7 @@
         "bin_instantiation",
         "fixed_table_amplification"
       ],
-      "closure_criterion": "One specified excess program with dyadic-scale extraction, exact integer parameters, all fallbacks, success on promised inputs and the fourth/seventh-root resource cap on every guess."
+      "closure_criterion": "Prove one specified excess program with dyadic-scale extraction, L=ceil(d/h), skipping Lh>N, and P=floor R for the maximum of the fourth- and seventh-root optimizers, using exact integer power comparisons. Include the P=1 whole-list call with (N,L,h), the common padded fixed-table residue trial otherwise, and the new repetition/precision allocation. Establish success on promised inputs and the uniform fourth/seventh-root time and peak-space cap on every guess. Existing scalar exponent identities do not establish these program and rounding obligations."
     },
     {
       "id": "jwz_reduction_solver",
@@ -130,5 +133,7 @@
       ],
       "closure_criterion": "Costed verified 7-SUM implementation, signed-ESS wrapper and logarithmic instantiation of the symbolic exponent transfer, yielding a separate closed stronger endpoint."
     }
-  ]
+  ],
+  "manuscript_revision": "2026-09-21-unified-useful-bins",
+  "scope_note": "The replacement C_p/M_p binning proof and unified floor-R schedule are open. Existing exponent and execution-component facts retain their original checked scope; superseded isolation and single-bin comparison facts are not coverage of the new main argument."
 }

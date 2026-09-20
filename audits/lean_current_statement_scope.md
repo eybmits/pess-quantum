@@ -1,3 +1,5 @@
+> **Later revision, 21 September 2026:** The main binning proof and dense/sparse schedule described in this record have been replaced by one load/concentration lemma and one search schedule. See [the unified binning revision](unified_binning_revision.md). This record preserves the earlier audit; its isolation claims do not establish the replacement proof or its Lean coverage.
+
 # Statement-scope review of the new Lean components
 
 Independent review, 20 September 2026. Scope: `CurrentExponents`, `CurrentColoring`, `SparseBinControl`, `VerifiedComposition`, and `CappedSampling`. No formalization source was edited. The current modules make useful, appropriately bounded claims; I found no mathematical statement defect or disguised end-to-end algorithm theorem in the reviewed versions.

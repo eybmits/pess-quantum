@@ -30,8 +30,10 @@ jobs:
         run: python3 checks/check_repository.py
       - name: Check recorded source and proof evidence
         run: python3 lean/verification/check_release.py
-      - name: Reproduce finite examples
-        run: python3 checks/check_examples.py
+      - name: Reproduce finite examples and unified-binning sanity checks
+        run: |
+          python3 checks/check_examples.py
+          python3 checks/check_unified_binning.py
 
   paper:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_paper }}

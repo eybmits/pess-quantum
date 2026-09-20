@@ -1,36 +1,32 @@
 \subsection{Execution order}
-The algorithm knows the supplied parameters, not the repeated values
-used in the analysis. The following outline highlights when a table
-is constructed and when it is reused. Appendix~\ref{subsec:excess}
-gives the exact rounded parameters, caps and repetition counts.
+The algorithm uses supplied parameters; it never identifies the repeated
+values selected in the analysis. Appendix~\ref{subsec:excess} specifies
+the exact caps and coherent implementation.
 
 \begin{center}
 \begin{minipage}{.97\linewidth}\hrule\medskip
 \textbf{Algorithm 1: uniform excess search (overview)}
 \begin{enumerate}
-\item Set $N=2^m$ and $d=\max\{1,\Delta/(2m)\}$. For every
-$h\in\{2,4,\ldots,N\}$, set $L=\lceil d/h\rceil$ and skip $Lh>N$.
-Choose the dense or sparse modulus budget from~\eqref{h3:modulus-choice}.
-Use the specified whole-list fallback when that choice requires it.
-\item In the dense branch, make a capped prime/residue attempt,
-construct the counting table, reject an oversized or infeasible bin,
-and run capped multiplicity search in the remaining bin.
-\item In the sparse branch, sample a prime with a fixed timeout and
-\emph{build its counting table once}. With this prime and table fixed,
-amplify the following trial with supplied bound $\rho_0=L/(16P)$:
-prepare a residue and all varying seeds, reject oversized or infeasible
-bins, run the common padded multiplicity search, and compute an exact
-witness-success flag. Both the trial and its inverse preserve the table.
-\item Verify returned subset masks and sums exactly. Return the first
-valid collision. Repeat only up to the prescribed counts, processing
-scales and prime attempts sequentially and reusing space; otherwise
-return failure.
+\item Set $N=2^m$ and $d=\max\{1,\Delta/(2m)\}$.
+For each multiplicity scale $h$, set $L=\lceil d/h\rceil$ and skip
+$Lh>N$. Compute $R$ and $P=\lfloor R\rfloor$ from
+\eqref{eq:unified-modulus}.
+\item If $P=1$, use capped whole-list multiplicity search with
+$(N,L,h)$.
+\item Otherwise, repeat the prescribed number of prime attempts:
+sample a prime and \emph{construct its counting table once}.
+With that table fixed, amplify a uniform residue trial: reject
+oversized or infeasible bins, run the common padded multiplicity
+search, and compute an exact witness-success flag.
+\item Return only an exactly verified collision. Process scales and
+attempts sequentially, reusing space; return failure when all caps
+are exhausted.
 \end{enumerate}
 \medskip\hrule
 \end{minipage}
 \end{center}
 
-All budgets are functions of the input and supplied guesses. The excess
-promise is used only to prove success of one scale, never to terminate
-a call or bound its running time. The proof below establishes the
-sampling and bin estimates used in this schedule.
+The prime and table remain fixed during amplification. Residue
+preparation and all trial-specific randomness lie inside the trial
+and its inverse. The excess promise establishes success of one scale;
+it never determines termination or the resource budget.

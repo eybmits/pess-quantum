@@ -1,3 +1,7 @@
+## 21 September 2026 — one binning lemma and one search schedule
+
+Replaced the dense/sparse split in the main argument and implementation with the “Many useful bins” lemma, one padded multiplicity trial, and one balance with `P = floor(R)`. Recomputed the load cap, group count, success probability, repetition count and precision allocation. The original theorem statements and search primitives are unchanged. The retained single-bin construction now appears only in a comparison appendix; the 2/7 comparison and separate 7-SUM refinement remain supported. Updated the PESS explanation, abstract, introduction, overview and video together. Existing Lean inventories are unchanged and explicitly do not cover the new lemma or integer schedule. See [the revision audit](audits/unified_binning_revision.md).
+
 ## 21 September 2026 — private repository cleanup
 
 Reused the existing private `eybmits/pess-quantum` repository under the author's normal account. Shortened the README and consolidated handoff/upload guidance in `docs/REPOSITORY.md` and the submission worksheets. Removed unused TeX and raster assets; retained all mathematical sources and check provenance. Added Make targets, portable local archive paths, a repository integrity/link/current-proof-input check, and lightweight push/PR CI with manual PDF/Lean options. No public release, license change or conference submission is part of this push.

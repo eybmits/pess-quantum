@@ -12,11 +12,11 @@ Use twelve slides or board frames. Keep the exponent figure readable, give equat
 | 01:30–03:00 | 2. Prior work and scope | Name comparisons and imported ingredients |
 | 03:00–05:00 | 3. The uniform theorem | Define excess and explain the false-promise guarantee |
 | 05:00–07:00 | 4. Multiplicity search | Explain the reduction to published claw finding |
-| 07:00–10:00 | 5. Sparse-bin lemma | Derive isolation plus size control jointly |
-| 10:00–13:00 | 6. One table, many residues | Derive the amplified fixed-table cost |
-| 13:00–15:00 | 7. The seventh root | Balance setup and search; explain edge cases |
-| 15:00–17:00 | 8. Dense excess and the figure | Explain the two regimes and the guaranteed beta = 1/6 |
-| 17:00–20:00 | 9. PESS composition | Derive 2/7 versus 3/11 on the same reduction |
+| 07:00–10:00 | 5. Many useful bins | Control load and concentration; discard and count |
+| 10:00–13:00 | 6. One table, one residue trial | Derive the common padded trial and success bound |
+| 13:00–15:00 | 7. One balancing calculation | Choose `P=floor R`; include whole-list search |
+| 15:00–17:00 | 8. One search across all scales | Explain the bound's envelope and reduced beta = 1/6 |
+| 17:00–20:00 | 9. PESS composition | Derive 3/11; locate the single-bin comparison in its appendix |
 | 20:00–22:00 | 10. Optional 7-SUM branch | Explain the refined exponent and dependency |
 | 22:00–24:00 | 11. Contracts and verification | Explain caps, memory and proof-artifact scope |
 | 24:00–25:00 | 12. Takeaway | Restate the methodological contribution and limits |
@@ -37,13 +37,13 @@ Use twelve slides or board frames. Keep the exponent figure readable, give equat
 
 ## 2. Prior work and scope — 01:30–03:00
 
-**Show:** The chain `joint good-bin guarantee → fixed-table residue search → uniform sparse-excess bound → PESS improvement`, with published ingredients in a separate color and source citation keys beside them. Beside the named classical comparison, show `1/3 → 3/11`, an **18.2% reduction in the exponent**, and `2^(3n/11) = (2^(n/3))^(9/11)`.
+**Show:** The chain `multiplicity scale → many useful bins → one fixed-table search → uniform excess bound → PESS improvement`, with published ingredients in a separate color and source citation keys beside them. Beside the named classical comparison, show `1/3 → 3/11`, an **18.2% reduction in the exponent**, and `2^(3n/11) = (2^(n/3))^(9/11)`.
 
 **Draft narration:**
 
-“The named classical comparison is the two-to-the-n-over-three algorithm of Jin, Williams and Zhang. Three elevenths reduces that exponent by about eighteen percent; this is not an eighteen-percent runtime saving. Their structural reduction and small-excess routine remain ingredients. Allcock, Hamoudi, Joux, Kachigar and Santha already combine modular dynamic programming, collision search and amplitude amplification. The optional refinement uses the 7-SUM result of Chukhin, Kulikov, Levitskii and Mihajlin.
+“The named classical comparison is the two-to-the-n-over-three algorithm of Jin, Williams and Zhang. Three elevenths reduces that exponent by about eighteen percent; this is not an eighteen-percent runtime saving. Their structural reduction and small-excess routine remain ingredients. Allcock, Hamoudi, Joux, Klingelhöfer and Santha already combine modular dynamic programming, collision search and amplitude amplification. The optional refinement uses the 7-SUM result of Chukhin, Kulikov, Levitskii and Mihajlin.
 
-“The advance is a smaller worst-case upper bound in QRAQM, with preprocessing charged; it is not a classical lower-bound separation. Our multiplicity-scale guarantee supports many small useful bins under one fixed prime, yielding an excess-sensitive bound with a fixed budget even for false promises.
+“The advance is a smaller worst-case upper bound in QRAQM, with preprocessing charged; it is not a classical lower-bound separation. One binning estimate controls both the sizes of useful bins and how many are available. It supports the same search schedule at every excess scale, with a fixed budget even for false promises.
 
 “The manuscript also discusses the accepted concurrent FOCS work of Bhati, Dutta, Joux, Rajasree and Węgrzycki. The comparison is limited to the primary statements actually available at our dated literature check.”
 
@@ -85,134 +85,177 @@ T(N,\Delta)=O^*\!\left(\max\{(N^2/\Delta)^{1/4},
 
 “The resulting cost depends on the available multiplicity through K times h squared. This is useful even when the witness groups are highly uneven in the original instance. We never need to know their identities; they are objects in the analysis.
 
-“To handle arbitrary multiplicities, place repeated values into dyadic frequency classes. Some class carries enough of the excess. We try the polynomially many possible classes, with explicit resource caps on each one. For a correct class we can reason about L values with between h and twice h representations.
+“To handle arbitrary multiplicities, place repeated values into dyadic frequency classes. Some class carries enough of the excess. Set d to the larger of one and Delta over two m, and at scale h supply L equal to the ceiling of d over h. Skip a scale if L h exceeds N. For a correct scale there are at least L distinct values with between h and two h minus one representations. We select those values only in the analysis; the algorithm never identifies them.
 
 “Two interface details matter. All samples retain their original indices, so repeated values are not confused with repeated addresses. Wide signed values are mapped through one shared output hash of range proportional to the square of the list length, followed by exact verification. Independent hashes on the two sides would destroy the equality we are searching for.”
 
 **Pacing:** Do not reproduce the full second-moment expansion. Point to the complete sampling proof in the submitted paper and spend the remaining time illustrating one colored group.
 
-## 5. Sparse-bin lemma — 07:00–10:00
+## 5. Many useful bins — 07:00–10:00
 
-**Write:** `L` values, frequencies in `[h,2h)`, prime scale `4ΓL ≤ P ≤ N/h`. For a fixed selected value v:
+**Write:** `L` distinct selected values with `h ≤ f_v < 2h`, and an integer prime scale `2 ≤ P ≤ N/h`. Let `Y_a` count selected values in residue `a`, and `B_a` count all indexed subset representations there. Set `G=Γ+1`.
 
 \[
-\Pr[\text{another selected value shares its residue}]\le1/4,
+C_p=\sum_aY_aB_a,\qquad M_p=\sum_aY_a^2.
 \]
 \[
-\mathbb E[\text{size of v's bin}]\le(\Gamma+2)N/P,
-\quad
-\Pr[\text{bin size}>4(\Gamma+2)N/P]\le1/4.
+\mathbb EC_p\le(\Gamma+2)LN/P,
+\qquad \mathbb EM_p\le L+\Gamma L^2/P.
 \]
 
-Then `E[J] ≥ L/2`, `0 ≤ J ≤ L`, hence `Pr[J ≥ L/4] ≥ 1/3`.
+With probability at least `1/2`, both quantities are at most four times these bounds. On such a prime, retain bins satisfying
+
+\[
+B_a\le16(\Gamma+2)N/P,\qquad Y_a\ge L/(8P).
+\]
+
+There are at least `min{L,P}/(16G)` retained bins.
 
 **Draft narration:**
 
-“Allcock and coauthors already identify this obstruction and use variable-time amplification for Shifted-Sums: useful bins can be rare, so average-size estimates may fail on every useful bin. Here their probability is on the scale L over P. We need a joint guarantee at each multiplicity scale to support one fixed table and an excess-sensitive budget.
+“Useful residues can be rare, and an average-size bound over all residues need not control the bins containing collisions. Allcock and coauthors already recognize this obstruction in their Shifted-Sums analysis. Our task here is to guarantee enough searchable bins at the selected multiplicity scale.
 
-“We instead control size at the residue of a selected repeated value, jointly with its isolation. A nonzero difference has only a bounded number of prime divisors in the scale-P interval, giving collision probability at most Gamma over P. Gamma is polynomial in input bit length.
+“Consider two quantities for a sampled prime. The first measures how much bin load is encountered by the selected values: each selected value pays the total size of its containing bin. The second measures how strongly selected values concentrate together: a bin containing Y selected values contributes Y squared.
 
-“Fix one of the L selected values. A union bound says that it shares its residue with another selected value with probability at most one quarter, once P is large enough. Separately, its expected containing-bin size is at most a constant, including Gamma, times N over P. Markov’s inequality makes its oversize probability at most one quarter.
+“The prime-divisor estimate bounds the chance that two distinct values share a residue by Gamma over P. A selected value has fewer than two h representations, and P is at most N over h. These facts give the first expectation bound. Expanding the square of Y gives the second: the diagonal contributes L, and the off-diagonal contributes at most Gamma L squared over P.
 
-“We do not assume these events are independent. Subtracting their two failure probabilities shows that each selected value is both isolated and in a small bin with probability at least one half.
+“Apply Markov's inequality to each quantity with a factor of four. With probability at least one half, both bounds hold. No independence is assumed.
 
-“Let J count the values satisfying both conditions for the sampled prime. Its expectation is at least L over two and it never exceeds L. A simple bounded-variable estimate then gives probability at least one third of seeing at least L over four good values. Their bins are distinct because we required isolation among the selected values.
+“Now discard oversized bins. The bound on total encountered load shows that these bins contain at most one quarter of the selected values. Next discard bins containing fewer than L over eight P selected values. There are at most two P residues, so this removes at most another quarter. At least half the selected values remain in acceptable bins.
 
-“Thus a constant fraction of primes support order L distinct bins that are both small and useful. This multiplicity-scale guarantee makes keeping one table fixed productive even when useful residues form a very small fraction of all residues.”
+“To count those bins, use Cauchy–Schwarz: their number is at least the square of their retained selected mass divided by the sum of squared occupancies. Substituting our bounds gives at least L over sixteen times one plus Gamma L over P, and hence the displayed minimum of L and P over sixteen G.
 
-**Derive on board:** If q is the probability of `J ≥ L/4`, then `E[J] ≤ qL+(1−q)L/4`; combine with `E[J]≥L/2` to obtain `q≥1/3`. Reserve about 35 seconds for this calculation.
+“This statement covers both many selected values per useful bin and few selected values per useful bin. Each retained bin has controlled size and enough disjoint h-groups. The selected values and these discards describe the proof; the algorithm only tests exact bin sizes.”
 
-## 6. One table, many residues — 10:00–13:00
+**Derive on board:** Reserve about 40 seconds for
 
-**Show:** A large stationary box “prime p + counting table”; a smaller loop “residue, seeds, capped bin search, exact verification, inverse”. Above it, compare `(P+C)/√q` with `P+C/√q` as a schematic fixed-cost example. These expressions neither describe AHJKS’s actual variable-time analysis nor give a lower bound on prior approaches.
+\[
+\#\text{useful bins}\ge
+\frac{(L/2)^2}{4L(1+\Gamma L/P)}
+\ge\frac{\min\{L,P\}}{16G}.
+\]
+
+Point back to both explicit assumptions, especially the upper multiplicity bound and `P ≤ N/h`.
+
+## 6. One table, one residue trial — 10:00–13:00
+
+**Show:** A stationary box “prime p + counting table”; an inner reversible loop “residue, seeds, capped bin search, exact verification, inverse”. The prime and table remain fixed throughout amplification.
 
 \[
 C_{i,a}=C_{i-1,a}+C_{i-1,(a-w_i)\bmod p},
-\quad
-T_h=O^*((N/(Ph))^{2/3}).
+\qquad K_0=\max\{1,\lfloor L/(8P)\rfloor\},
 \]
+\[
+B_{\max}=\min\{N,\lfloor16(\Gamma+2)N/P\rfloor\},
+\qquad \rho_0=\frac{\min\{1,L/P\}}{64G}.
+\]
+\[
+T_{\rm trial}=O^*\!\left((B_{\max}^2/(K_0h^2))^{1/3}\right),
+\qquad O^*\!\left(P+T_{\rm trial}/\sqrt{\rho_0}\right).
+\]
+
+**Draft narration:**
+
+“The counting table records exact subset counts by prefix and residue. Constructing, storing and loading it costs order P up to polynomial factors. Its recurrence also lets us turn a rank in a bin into its subset coherently, evaluate the exact signed sum, and erase the temporary work. The bin is never materialized.
+
+“Prepare a uniform residue and inspect its size B. Reject if B is smaller than K-zero times h, or exceeds the common bin cap. For every other branch, use a list of exactly B-max positions. The real positions come from clean unranking; padding positions receive distinct invalid records. Run multiplicity search with the same supplied K-zero and h. Every branch has the same prescribed clock.
+
+“Each useful bin from the lemma contains at least K-zero disjoint h-groups. The multiplicity routine can be repeated a constant number of times to succeed there with probability at least one half. A good prime has at least the minimum of L and P over sixteen G such bins, among at most two P residues. Therefore the complete residue trial has success probability at least rho-zero, including its internal randomness.
+
+“All color, sampling and shared-hash seeds lie inside that reversible trial. Its success flag requires distinct valid subset masks with exactly equal integer sums. The prime and its counting table remain fixed during amplification; residue preparation and all trial-specific randomness are included inside the amplified trial.
+
+“The bounded amplification interface gives the cost shown here without knowing the actual success probability. The table is built once, outside amplification. Both the forward trial and its inverse read that same table. A bad prime or wrong multiplicity guess still receives only the prescribed budget.
+
+“The published ingredients remain essential. AHJKS supplies modular access and the claw-search interface; its Shifted-Sums algorithm uses a different variable-time analysis. Our lemma supplies the bin-count and load guarantees used by this common fixed-table schedule.”
+
+**Pacing:** Spend the final 40 seconds following one accepted branch and one rejected branch. Point separately to the table setup, padding, and randomness charged within the trial.
+
+## 7. One balancing calculation — 13:00–15:00
+
+**Write step by step:** Since `K_0=Θ(max{1,L/P})`, combining the trial and amplification bounds gives
 
 \[
-O^*\left(P+\sqrt{P/L}\,T_h\right).
+T_h(P)=O^*\!\left(P+\max\left\{
+\left(\frac{N^2}{PLh^2}\right)^{1/3},
+\left(\frac{N^4}{PL^3h^4}\right)^{1/6}
+\right\}\right).
+\]
+\[
+R=\max\left\{
+\left(\frac{N^2}{Lh^2}\right)^{1/4},
+\left(\frac{N^4}{L^3h^4}\right)^{1/7}
+\right\},\qquad \boxed{P=\lfloor R\rfloor}.
 \]
 
 **Draft narration:**
 
-“The counting table records the number of subsets of each prefix in each residue. It has polynomially many bits per entry and order P entries up to polynomial factors. Constructing and loading it costs order P in our notation. Given a rank in a residue bin, the recurrence lets us unrank the corresponding subset coherently and evaluate its exact signed sum.
+“Increasing P makes preprocessing more expensive and residue search cheaper. Balance preprocessing against both search terms, producing a fourth root and a seventh root. Their maximum ensures that neither search term exceeds the target cost.
 
-“For one fixed prime, prepare a residue in superposition and inspect its bin size. Reject bins that are too large or too small to meet the current scale. On the remaining bins, run the capped multiplicity search and verify its output. Pad all branches to a common duration. Random seeds that vary with the trial are included in the reversible trial, together with its failure flags.
+“The admissible range is automatic. Put X equal to N over h. A non-skipped scale has one at most L at most X. Both roots are between one and X, so one is at most R and R is at most N over h.
 
-“On a good prime, a fraction proportional to L over P of the residues lead to a useful bin. Each such bin has size order N over P and contains an h-group, so its collision-search cost is order N over P h, raised to the two thirds.
+“Round down. If P is at least two, it lies between R over two and R. The displayed inequalities then bound each search term by a constant times R; setup is at most R.
 
-“AHJKS’s Algorithm 4 is for Shifted-Sums; its variable-time amplified branch includes table construction. The fixed-cost comparison on the slide only illustrates setup accounting. Our multiplicity-scale guarantee supports residue amplification with one unchanged table and a fixed budget even for false excess promises. Amplification contributes the square root of P over L; its trial and inverse preserve the table. We pay P once plus the amplified search term.
+“If P equals one, search the whole list with L groups of size h. Its cost is at most R to the four thirds. Since R is below two, this is also a constant times R.
 
-“We use a bounded schedule based on a supplied success lower bound; the actual success probability need not be known. A bad prime or an incorrect scale still receives only the prescribed number of iterations.”
+“Root floors are computed by exact integer power comparisons. No floating-point decision or divisibility assumption on N and h is required.”
 
-**Pacing:** Spend the final 40 seconds tracing which registers are restored and pointing separately to the setup term and amplification factor. Avoid suggesting that loading a new table inside every trial would have the same cost.
+**Board derivation:** Give at least 30 seconds to `N²/(Lh²) ≤ R⁴`, `N⁴/(L³h⁴) ≤ R⁷`, and `P ≥ R/2`. These three inequalities prove the balanced cost directly.
 
-## 7. The seventh root — 13:00–15:00
+## 8. One search across all excess scales — 15:00–17:00
 
-**Write step by step:**
+**Show:** The paper's vector exponent figure, including the faint single-bin comparison, the envelope crossing at `beta=2/5`, and the marked reduced-instance lower-bound parameter `beta=1/6`. Beside it, put the same procedure at every scale: “compute L and P; whole list if P=1; otherwise sample prime, build table once, amplify residue trial.”
 
 \[
-P+\frac{N^{2/3}}{L^{1/2}h^{2/3}P^{1/6}},
-\qquad
-P\asymp\left(\frac{N^4}{L^3h^4}\right)^{1/7}.
+Lh\ge d\quad\Longrightarrow\quad
+R\le\max\left\{
+\left(\frac{N^2}{dh}\right)^{1/4},
+\left(\frac{N^4}{d^3h}\right)^{1/7}
+\right\}.
 \]
 
-With `Lh ≥ d`, this is at most `O*((N⁴/d³)^(1/7))`.
+**Draft narration:**
+
+“At every non-skipped scale, L h is at least d. Substitute into the roots and drop the helpful factor h. Replacing d by Delta changes only a polynomial factor. Sequentially trying all scales gives the uniform time and space bound.
+
+“The algorithm never makes a dense-versus-sparse decision. Both terms belong to one formula for one schedule. Which term dominates changes with the excess, and the figure shows that mathematical envelope.
+
+“Write Delta as N to the beta and N as two to the m. The vertical axis is the exponent per reduced coordinate m. The two displayed expressions cross at beta two fifths. This change of dominant term does not introduce another implementation.
+
+“The faint curve is the earlier single-bin bound, whose proof is retained only in the comparison appendix. It agrees with the uniform bound at larger excess and is weaker at smaller excess. Reusing the counting table during residue amplification improves the corresponding internal PESS result from two sevenths to three elevenths.
+
+“Basic PESS supplies a guaranteed reduced excess parameter beta one sixth; actual excess may be larger. The cited classical fast-excess theorem requires a square-root lower bound. Thus the improvement reaches the parameter range that determines our PESS bound. The optional generic signed-ESS routine gives another available bound, as a separate outer ingredient.”
+
+**Check:** The endpoint beta one denotes a limiting rate, not the impossible literal promise `F ≥ N`. Do not compare an ordinate measured per reduced m directly to `3/11` without converting to original n.
+
+## 9. PESS composition — 17:00–20:00
+
+**Write:** For a correct original-excess guess `F≈2^k`, the structural reduction gives `N'=O(2^k)` and a reduced excess lower bound `Ω*(2^(2k−n))`. Show the two complementary outer costs first:
+
+\[
+O^*(2^{k/2}),\qquad
+O^*\!\left(\max\{2^{n/4},2^{(3n-2k)/7}\}\right).
+\]
+\[
+\frac{k}{2}=\frac{3n-2k}{7}
+\quad\Longrightarrow\quad k=\frac{6n}{11},
+\qquad T=O^*(2^{3n/11}).
+\]
 
 **Draft narration:**
 
-“The new exponent comes from balancing the one-time table construction against residue search. Multiplying the balance by P to the one sixth gives P to the seven sixths. Raising to the sixth power gives the seventh root displayed here.
+“The structural reduction supplies smaller signed instances whose dimension and excess depend on the guess k. Our excess bound becomes cheaper as k increases, while the complementary small-excess algorithm becomes more expensive. Their intersection determines the final exponent.
 
-“At the useful dyadic scale, L h is at least d, where d is Delta divided by a polynomial factor. Thus L cubed times h to the fourth is at least d cubed times h. Dropping that final helpful factor gives the sparse bound N to the fourth over d cubed, all to the one seventh.
+“For the correct guess, Jin, Williams and Zhang's reduction gives a reduced list of at most k plus one coordinates with the displayed excess lower bound. Substituting those parameters into our theorem yields the maximum of two to the n over four and two to the three n minus two k over seven. The complementary small-excess routine costs two to the k over two.
 
-“The formal proof also checks the allowed interval for P. We enlarge the chosen scale by a polynomial factor to ensure selected values isolate. If the resulting prime scale would exceed N over h, we use a whole-list single-group search instead, which is already within the same budget. There is no assumption that an infeasible optimizer can be used.
+“Equating the increasing term with the decreasing term gives k equal to six n over eleven, and hence exponent three elevenths. The n-over-four floor lies below that crossing. The basic outer algorithm therefore uses the small-excess routine for smaller k and the reduction followed by our uniform excess routine for larger k. These two complementary outer routines remain; only the inner excess algorithm now has one schedule.
 
-“Every frequency scale is scheduled from the supplied parameters, including wrong scales. Polynomially many sequential trials and repetitions alter only the factors hidden by O-star.”
+“The formal proof checks the parameter range of the small-excess routine, handles integer rounding and small inputs, and puts a prescribed clock on every guess. The structural enumeration has a polynomial cap even for an incorrect guess. A returned reduced witness is lifted using the stored reduction data, then checked against the original weights. In particular, the diagonal reduction list does not receive an artificial zero coordinate.
 
-**Pacing:** Use at least 30 seconds to perform the balancing algebra visibly rather than displaying only its answer.
+“For comparison, the appendix derives the older single-bin bound on the same reduction. Its intersection gives two sevenths. Keeping that calculation there identifies the contribution of residue amplification without putting a second excess proof into the main route. It is an achieved internal comparison, not a universal limit on single-bin algorithms.
 
-## 8. Dense excess and the figure — 15:00–17:00
+“At our crossing, the reduced dimension is about six n over eleven and its guaranteed excess lower bound has exponent n over eleven. Their ratio is one sixth. That explains the marked point in the figure and the relevance of controlling useful bins when excess is small.”
 
-**Show:** The paper’s actual vector exponent figure, including the faint single-bin curve, the branch change at `beta=2/5`, and the marked basic PESS lower-bound parameter `beta=1/6`.
-
-**Draft narration:**
-
-“For dense excess, a single random bin retains enough of the selected multiplicity groups. A joint bound again controls both available collisions and total bin size. Balancing table construction and within-bin search gives the fourth-root term. Combining the dense and sparse schedules gives the maximum in our theorem.
-
-“To read the figure, write Delta as N to the beta and N as two to the m. The vertical axis is an exponent per reduced coordinate m. The two pieces are four minus three beta over seven in the sparse regime, and two minus beta over four in the dense regime. They meet at beta two fifths.
-
-“The faint curve is our intermediate single-bin construction: it agrees in the dense regime and is worse in the sparse regime. Basic PESS supplies only an excess lower bound at beta one sixth; actual excess can be larger. The cited classical fast-excess theorem requires a square-root lower bound. Our sparse guarantee therefore applies in the regime that actually determines the improved worst-case bound, outside that theorem’s stated range.
-
-“The optional generic signed-ESS routine gives another available horizontal bound. Choosing that routine is a separate algorithmic branch. At the endpoint beta one, the figure denotes a limiting rate; the theorem does not require the impossible literal excess promise F at least N.”
-
-**Check:** Do not compare the plotted ordinate directly to `3/11` without converting from reduced m to original n.
-
-## 9. PESS composition and the internal comparison — 17:00–20:00
-
-**Write:** For a correct original-excess guess `F≈2^k`, structural reduction gives `N'=O(2^k)` and `d=Ω*(2^(2k−n))`.
-
-| Route | Reduced-call cost, up to polynomial factors |
-|---|---|
-| Single bin | `max{2^(n/4), 2^(2(n−k)/3)}` |
-| Fixed-table residues | `max{2^(n/4), 2^((3n−2k)/7)}` |
-| Small-excess branch | `2^(k/2)` |
-
-**Draft narration:**
-
-“Now keep the classical structural reduction fixed and compare just the two excess algorithms. If the original excess is around two to the k, the reduction supplies short signed lists with the size and excess bounds shown here. Substitute those quantities into the intermediate single-bin bound. Its two terms become two to the n over four and two to the two n minus two k over three.
-
-“The improved sparse theorem instead gives the same n-over-four term and two to the three n minus two k over seven. Meanwhile the classical small-excess branch costs two to the k over two and handles smaller k.
-
-“For the single-bin construction, equating k over two with two n minus two k over three gives k equal to four n over seven and final exponent two sevenths. For the new schedule, equating k over two with three n minus two k over seven gives k equal to six n over eleven and exponent three elevenths. The n-over-four floor is below both intersections.
-
-“This comparison holds the other ingredients fixed. It shows exactly what the sparse-bin schedule contributes: one seventy-seventh in the original-input exponent. It is an achieved internal baseline, not a claim that every conceivable single-bin algorithm must stop at two sevenths.
-
-“At the new crossing, the reduced dimension is approximately six n over eleven, while the guaranteed excess lower bound has exponent n over eleven. Their ratio is one sixth, explaining the marked point; actual excess may be larger.”
-
-**Board derivation:** Reserve one minute for the two linear equations and the ratio `[(2k−n)/k] = 1/6`. Say explicitly that all output witnesses are checked and lifted through the structural reduction.
+**Board derivation:** Reserve one minute for the displayed crossing and `[(2k−n)/k]=1/6`. Point to the appendix reference for the `2/7` comparison; do not reconstruct its different search schedule here.
 
 ## 10. Optional 7-SUM branch — 20:00–22:00
 
@@ -234,13 +277,17 @@ With `Lh ≥ d`, this is at most `O*((N⁴/d³)^(1/7))`.
 
 **Show:** Three boxes: conventional mathematical proof; imported published interfaces; scoped Lean companion. Under all three, put “exact witness verification; charged time and memory”.
 
+**Optional board detail:** A complete prime attempt succeeds with probability at least `(3/4)(1/2)(3/16)=9/128≥1/16`. Thus `128q` attempts have ideal failure at most `exp(−8q)≤2^(−q)≤η/4`. The whole-list case uses `(N,L,h)` and the same repetition count. Allocate output-probability error at most `η/4` across the full predetermined circuit; per-gate operator error at most `η/(8H)` suffices for an `H`-operation circuit.
+
 **Draft narration:**
 
-“The resource model is quantum random-access quantum memory. Time includes gates and coherent memory accesses. Space includes loaded classical tables, workspace and all stored bits and qubits. These are asymptotic algorithmic guarantees with potentially exponential memory, not a claim about near-term hardware.
+“In QRAQM, time includes gates and coherent memory accesses; space includes loaded tables, workspace and stored bits and qubits. These asymptotic guarantees permit exponential memory.
 
-“The construction has fixed clocks for rejection sampling, residue trials, claw calls and amplification. It charges all randomness used by a coherent trial. Invalid guesses can reduce success but cannot increase the scheduled budget. Every reported result is checked using the original integer weights, so accidental hash or modular equalities do not become false witnesses.
+“A capped prime sampler succeeds with probability at least three quarters; at least half the resulting primes satisfy our lemma; bounded amplification succeeds with probability at least three sixteenths on those primes. Their product exceeds one sixteenth. Prescribed repetitions and a total gate-precision allocation give the error bound.
 
-“The separate reproducibility package contains exact finite examples, reproduction tooling, and a Lean companion. The Lean results cover explicitly inventoried finite combinatorial, probabilistic and composition statements. For example, the companion checks the finite joint-good-bin counting argument and actual recursive capped-sampling laws. It does not formalize the complete quantum circuit semantics, the imported algorithms, or the entire asymptotic PESS theorem.
+“Invalid guesses cannot increase the scheduled budget. Checking every output against the original weights prevents false witnesses from hash or modular equalities. Trial randomness, inverses and controls are included in the time and precision budgets.
+
+“The Lean companion checks its inventoried statements, including prior finite combinatorial arguments, exponent calculations and capped-sampling laws. The replacement many-useful-bins lemma and unified schedule are not covered. Prior isolation-based results remain historical checked components; their verification does not transfer to this replacement. Complete quantum circuit semantics, imported algorithms and the asymptotic PESS theorem also remain outside its scope.
 
 “The source-interface audits were AI-assisted and are described that way. Kernel-checked components and successful local builds support the parts they actually check; they do not substitute for independent human review of the full argument.”
 
@@ -252,7 +299,7 @@ With `Lh ≥ d`, this is at most `O*((N⁴/d³)^(1/7))`.
 
 **Draft narration:**
 
-“The contribution makes sparse collision excess algorithmically useful while charging for coherent access. A joint isolation-and-size guarantee puts many useful small bins under a constant fraction of primes. One table then supports amplified residue search, changing the setup–search tradeoff and producing the seventh-root term.
+“The contribution makes small collision excess algorithmically useful while charging for coherent access. Find a useful multiplicity scale, show that enough searchable bins exist, search them with one fixed table, and balance the table size against search cost. One binning lemma and one search schedule give the uniform excess bound.
 
 “The essential application supplies reduced excess only at lower-bound parameter beta one sixth. The new schedule improves our internal PESS comparison from two sevenths to three elevenths, independently improving the named classical one-third upper bound. A separately attributed 7-SUM ingredient sharpens the exponent to approximately 0.262777368.
 

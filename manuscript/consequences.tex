@@ -35,7 +35,9 @@ Replace modular counts by $C_{i,j,a}$ for subsets of size $j$:
 \]
 Invalid indices have count zero. Setup remains $O^*(P)$ and clean
 unranking additionally tracks $j$. For $p=1$ it is ordinary
-cardinality-constrained unranking. Use dyadic scales up to $N_q$.
+cardinality-constrained unranking. Use scales $h=2^j$ with $1\le j\le\lfloor\log_2N_q\rfloor$
+and the same floor choice $P=\lfloor R\rfloor$; this does not
+require $h$ to divide $N_q$.
 The same hashing, sampling and residue-amplification proofs apply. Outputs may overlap;
 canceling them need not preserve cardinality $q$.
 \end{proof}

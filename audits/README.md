@@ -6,12 +6,13 @@ These are scoped AI-assisted reviews and provenance records, not independent hum
 
 | Record | Question answered |
 | --- | --- |
-| [Interface reconstruction](interface_reconstruction.md) | Claw/multiplicity, coherent trial, false-guess reduction and signed 7-SUM interfaces |
+| [Unified binning revision](unified_binning_revision.md) | Replacement lemma, common search parameters, one balance and current proof boundary |
+| [Interface reconstruction](interface_reconstruction.md) | Earlier interface audit; claw, structural and 7-SUM parts retained, isolation section superseded |
 | [Concurrent work](concurrent_work_2026.md) | What primary sources establish and what full-text comparison remains open |
-| [Significance framing](significance_framing.md) | Why the joint sparse-bin guarantee changes the cost and how prior work is credited |
-| [Submission improvements](submission_improvements.md) | Requested revisions, implementation and remaining author work |
+| [Significance framing](significance_framing.md) | Earlier significance framing and prior-work credit; isolation mechanism superseded |
+| [Submission improvements](submission_improvements.md) | Earlier preparation response; current proof revision is recorded above |
 | [Visual review](submission_visual_review.md) | Inspected PDF layout and artifact hashes |
-| [Current Lean statement scope](lean_current_statement_scope.md) | Explicit hypotheses and limits of the new checked components |
+| [Current Lean statement scope](lean_current_statement_scope.md) | Explicit hypotheses and limits of the 104 added components, including superseded isolation work |
 | [Lean end-to-end attempt](lean_end_to_end_attempt.md) | Work completed and missing algorithmic bridges |
 | [Current validation](../checks/submission_revision.json) | Dated local PDF, arithmetic, source and packaging checks |
 

@@ -13,46 +13,62 @@ and a nonzero difference has at most $b\ln2/\ln P$ prime divisors
 there. Appendix~\ref{app:hashing} proves the explicit
 small-interval bounds and gives polynomial-cost capped sampling.
 
-\begin{lemma}[A dense good bin]\label{lem:goodbin}
-Fix $L$ distinct attainable sums, each with at least $h$
-representations, and take $2\le P\le L$. Choose a uniform prime in
-$[P,2P]$ and then a uniform residue $a$. Let $Y$ count selected
-values and $B_a$ count all subset representations in that bin. Then
-\begin{equation}\label{eq:joint}
- \Prb\left[Y\ge L/(4P),\quad B_a\le32GN/P\right]\ge1/(32G).
-\end{equation}
-\end{lemma}
-\begin{proof}
-We have $\E Y\ge L/(2P)$,
-$\E Y^2\le L/P+\Gamma L^2/P^2\le GL^2/P^2$, and
-$\E B_a\le N/P$. The second-moment inequality gives
-$\Prb[Y\ge L/(4P)]\ge1/(16G)$.
-Markov's inequality gives
-$\Prb[B_a>32GN/P]\le1/(32G)$. Subtracting the second failure
-probability proves the joint claim; independence is not assumed.
-\end{proof}
+At a fixed multiplicity scale, consider $L$ distinct sums, each
+represented by between $h$ and $2h-1$ subsets. Reduction modulo a
+prime groups representations into bins. We need bins that contain
+repeated sums and are small enough to search efficiently. The next
+lemma guarantees both properties simultaneously. The selected sums
+are used only in the analysis; the algorithm need not identify them.
 
-\begin{lemma}[Many distinct sparse good bins]\label{lem:sparse-bins}
-Fix $L$ distinct sum values, each with multiplicity in $[h,2h)$.
-If $4\Gamma L\le P\le N/h$, a uniform prime $p\in[P,2P]$
-has, with probability at least $1/3$, at least $L/4$ distinct
-residue bins containing an $h$-group and having size at most
-$4(\Gamma+2)N/P$.
+\begin{lemma}[Many useful bins]\label{lem:useful-bins}
+Fix $L\ge1$ distinct attainable sums with multiplicities
+$h\le f_v<2h$, where $h\ge2$. For every integer $2\le P\le N/h$,
+a uniform prime $p\in[P,2P]$ has, with probability at least $1/2$,
+at least
+\[
+ \frac{\min\{L,P\}}{16(\Gamma+1)}
+\]
+distinct residue bins, each of size at most $16(\Gamma+2)N/P$ and
+containing at least $K_0=\max\{1,\lfloor L/(8P)\rfloor\}$ selected
+values. Each such bin contains $K_0$ disjoint groups of $h$ equal
+representations.
 \end{lemma}
 \begin{proof}
-For a selected value $v$, a union bound using~\eqref{eq:prime}
-bounds the probability of sharing its residue with another selected
-value by $\Gamma(L-1)/P\le1/4$. The expected size of its
-containing bin is at most
+For a prime $p$, let $Y_a$ count selected values in residue $a$ and
+$B_a$ count all representations there. Define
 \[
- 2h+\Gamma N/P\le(\Gamma+2)N/P.
+ C_p=\sum_aY_aB_a,\qquad M_p=\sum_aY_a^2.
 \]
-Markov's inequality bounds its oversize probability by $1/4$.
-Thus each value is isolated among the selected values and has a
-size-controlled bin with probability at least $1/2$.
-If $J(p)$ counts such values, then $0\le J\le L$ and
-$\E J\ge L/2$, whence $\Prb[J\ge L/4]\ge1/3$.
-Isolation makes these bins distinct, proving the claim.
+The first quantity measures the bin load encountered by the selected
+sums; the second measures their concentration in common bins.
+For each selected $v$, \eqref{eq:prime} and $h\le N/P$ give
+$\E B_{v\bmod p}\le2h+\Gamma N/P\le(\Gamma+2)N/P$.
+Summing over selected values, and separately over pairs of them,
+yields
+\[
+ \E C_p\le(\Gamma+2)LN/P,\qquad
+ \E M_p\le L+\Gamma L^2/P.
+\]
+By two applications of Markov's inequality and a union bound, at
+least half the primes satisfy both
+\[
+ C_p\le4(\Gamma+2)LN/P,\qquad
+ M_p\le4(L+\Gamma L^2/P).
+\]
+Fix such a prime. Discard bins with $B_a>16(\Gamma+2)N/P$;
+their total selected-value mass $\sum_aY_a$ is at most $L/4$.
+Next discard bins with $Y_a<K_0$. If $K_0=1$, these carry no
+selected mass. Otherwise $Y_a<L/(8P)$ in each discarded bin,
+and $p\le2P$ bounds their total mass by $L/4$.
+Thus acceptable bins retain selected mass at least $L/2$.
+If $J$ is their number, Cauchy--Schwarz gives
+\[
+ (L/2)^2\le J M_p,
+ \qquad
+ J\ge\frac{L^2}{16(L+\Gamma L^2/P)}
+   \ge\frac{\min\{L,P\}}{16(\Gamma+1)}.
+\]
+Their size and group-count properties hold by construction.
 \end{proof}
 
 The counting table

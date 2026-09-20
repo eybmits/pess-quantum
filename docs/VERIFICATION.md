@@ -2,9 +2,9 @@
 
 **The current attempt checks 104 new component statements plus 236 unchanged historical statements. The quantum algorithm is not verified end to end.**
 
-[Current scope and obligations](../lean/CURRENT_STATUS.md) describe exactly what was added: current exponent algebra, finite coloring/bin consequences under explicit laws, candidate selection, and capped sampling semantics. A standard native Lake build now succeeds. The complete claw routine, table-preserving amplification, prime implementation, JWZ reduction/solver, and final success/resource theorems remain open.
+[Current scope and obligations](../lean/CURRENT_STATUS.md) describe the 340 checked statements: current exponent algebra, finite coloring, the superseded isolation-based sparse-bin consequences under explicit laws, candidate selection, and capped sampling semantics. A standard native Lake build succeeded for these unchanged inventories. The replacement “Many useful bins” lemma, the new `P = floor(R)` balance and unified search schedule, complete claw routine, table-preserving amplification, prime implementation, JWZ reduction/solver, and final success/resource theorems remain open in Lean.
 
-The current machine-readable status is [lean/verification_current.json](../lean/verification_current.json). The new inventory is [lean/coverage_current.json](../lean/coverage_current.json). The refreshed paper PDFs describe the current scope in Appendix E. Earlier dated STOC/Lean archives remain historical snapshots.
+The machine-readable record of the component verification attempt is [lean/verification_current.json](../lean/verification_current.json). Its supplemental inventory is [lean/coverage_current.json](../lean/coverage_current.json). The manuscript's proof-artifact appendix describes the scope after the unified-proof revision. Earlier dated STOC/Lean archives remain historical snapshots; their evidence does not certify later manuscript changes.
 
 The source bytes and historical check evidence are preserved. The crosswalk distinguishes reused finite components from historical custom-walk and exponent components; an old manuscript label is not evidence for a revised formula.
 
@@ -22,8 +22,11 @@ The preserved historical 236-statement certificate is [`verification_certificate
 | Historical sampler cleanup | Two identities under explicit sampler assumptions | Supplied linear equivalence and preparation equation are hypotheses |
 | Witness verification | Exact acceptance, cancellation and positive-weight witness properties | No search success or runtime theorem |
 | Historical exponent arithmetic | Previous modular cost envelope, $2/7$ optimization and exponent-transfer identities | No revised $(N^4/\Delta^3)^{1/7}$ term, $3/11$ or $0.262777368\ldots$ identity |
+| Historical finite hashing | Finite moment and size estimates related to the single-bin comparison | No replacement many-useful-bins mass/concentration lemma |
 
-The current proof additionally relies on conventionally proved coloring and limited-independence sampling, the published claw theorem, prime-bin isolation and size control, coherent capped residue trials and amplitude amplification. Their complete implementations/instantiations, number-theoretic sampling, integrated QRAQM costs, the structural reduction and complete 7-SUM refinement remain outside Lean. Finite coloring/bin consequences and generic capped rejection-sampling laws are now checked in the separate current modules. The prior Johnson/MNRS and sparse-memory components are preserved for provenance; they do not certify the replacement proof.
+The current proof additionally relies on conventionally proved coloring and limited-independence sampling, the published claw theorem, simultaneous control of useful-bin load and concentration, coherent capped residue trials and amplitude amplification. The new bin lemma controls `C_p = sum_a Y_a B_a` and `M_p = sum_a Y_a^2`; `SparseBinControl` instead formalizes the superseded isolation proof. Neither that module nor the historical `Hashing` module proves the new lemma, its probability `1/2`, cap `16(Gamma+2)N/P`, group count `max(1,floor(L/(8P)))`, or trial-success bound `min(1,L/P)/(64(Gamma+1))`.
+
+The current exponent module remains relevant to the final real-valued fourth/seventh-root envelope and PESS transfer, but does not certify `P = floor(R)`, its rounding or whole-list endpoint, or the unified procedure's costs on incorrect guesses. The complete implementations/instantiations, number-theoretic sampling, integrated QRAQM costs, structural reduction and complete 7-SUM refinement also remain outside Lean. The prior Johnson/MNRS and sparse-memory components are preserved for provenance; they do not certify the replacement proof.
 
 ## Current native proof check
 

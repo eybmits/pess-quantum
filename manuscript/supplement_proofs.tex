@@ -108,8 +108,9 @@ prime before residue amplification begins. Both forward and inverse
 trials use that unchanged table; internal sampling seeds and all
 trial-specific preparation are charged inside the trial.
 The principal time bounds are summarized below; total space is at most
-total time and includes the stored table. In the sparse branch,
-$T_h=O^*((N/(Ph))^{2/3})$ denotes the common padded trial budget.
+total time and includes the stored table. At every scale,
+$T_{\rm trial}=O^*((B_{\max}^2/(K_0h^2))^{1/3})$ is the common
+padded residue-trial budget.
 \begin{center}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}X@{}}
 \toprule
 Operation & Time & Guarantee\\
@@ -117,8 +118,8 @@ Operation & Time & Guarantee\\
 Modular DP and loading & $O^*(P)$ & Exact counts, signed sums\\
 Clean unranking & $O^*(1)$ & No residual work register\\
 Multiplicity search & $O^*((B^2/(Kh^2))^{1/3})$ & Implicit sampled claw lists\\
-Sparse residue trial & $T_h$ & Capped bins, verified success flag\\
-Fixed-prime amplification & $O^*(P+\sqrt{P/L}\,T_h)$ & Table setup paid once\\
+Residue trial & $T_{\rm trial}$ & Capped bins, verified success flag\\
+Fixed-prime amplification & $O^*(P+T_{\rm trial}/\sqrt{\rho_0})$ & Table setup paid once\\
 Guesses and repetitions & Polynomial factor & Prescribed caps; space reused\\
 \bottomrule
 \end{tabularx}
@@ -206,62 +207,6 @@ conditioning on stopping before the cap preserves exact uniformity.
 All arithmetic and tests use $\poly(\log P,\log(1/\zeta))$ bit operations.
 \end{proof}
 
-\begin{lemma}[A useful bin]\label{h3:good-bin}
-Consider $N$ indexed integer values, and any specified set of $L\ge1$
-distinct values among them. Let $2\le P\le L$ be an integer. Choose
-$p$ uniformly from $\mathcal P_P$, then choose $a$ uniformly modulo $p$.
-Let $Y$ count specified values congruent to $a$, and let $B_a$ count
-all indexed values congruent to $a$, with multiplicity. Then
-\begin{equation}\label{h3:joint}
- \Prb\left[Y\ge\frac{L}{4P},\quad PB_a\le32GN\right]
- \ge\frac1{32G}.
-\end{equation}
-The constants are valid for signed values, provided their nonzero
-differences have absolute value less than $2^b$.
-\end{lemma}
-\begin{proof}
-For each specified value, the conditional probability of inclusion
-given $p$ is $1/p$. For two distinct specified values $x,y$, their
-joint inclusion probability is
-$\E_p[\mathbf1[p\mid x-y]/p]\le\Gamma/P^2$. Therefore
-\[
- \E Y\ge\frac{L}{2P},\qquad
- \E Y^2\le\frac LP+\frac{\Gamma L^2}{P^2},\qquad
- \E B_a\le\frac NP.
-\]
-For completeness, any nonnegative random variable $Y$ with mean
-$\mu>0$ satisfies
-\[
- \mu\le\mu/2+
- \sqrt{\E Y^2\,\Prb[Y\ge\mu/2]},
-\]
-by splitting at $\mu/2$ and applying Cauchy--Schwarz to the second
-part. Thus $\Prb[Y\ge\mu/2]\ge\mu^2/(4\E Y^2)$.
-Since $P\le L$, this proves
-\[
- \Prb[Y\ge L/(4P)]\ge\frac1{16G}.
-\]
-Markov's inequality gives
-$\Prb[PB_a>32GN]\le1/(32G)$. Subtracting this failure probability
-proves \eqref{h3:joint}; independence of the two events is not used.
-\end{proof}
-
-The actual algorithm uses bounded sampling throughout. It samples
-$p$ with Lemma~\ref{h3:prime} at $\zeta=1/4$. Given $p$, it draws at
-most two independent $\lceil\log_2p\rceil$-bit integers and accepts the
-first one below $p$ as $a$. This succeeds with probability at least
-$3/4$, and its accepted residue is uniform for that fixed $p$.
-Consequently the probability that both samplers succeed and the
-event in \eqref{h3:joint} holds is at least
-\begin{equation}\label{h3:capped-joint}
- \frac34\cdot\frac34\cdot\frac1{32G}
- =\frac9{512G}.
-\end{equation}
-Here the second factor is a pointwise lower bound for each $p$.
-We do not assume that the prime remains uniform after conditioning
-on both samplers accepting: the residue sampler's acceptance
-probability may depend on $p$.
-
 \subsection{Exact modular counting and coherent access}\label{h3:access}
 Only the counting table is constructed; the list of subsets in the
 selected bin is never materialized. For $p\ge2$, define
@@ -299,27 +244,21 @@ When $P=1$, we instead take the whole list, use the binary encoding
 of a subset as its rank, and evaluate its exact sum directly.
 
 \subsection{The uniform excess algorithm}\label{subsec:excess}
-For a requested failure tolerance $0<\eta\le1/2$, choose an
-integer $q\ge1$ with $2^{-q}\le\eta/4$. This contributes only a
-factor polynomial in $\log(1/\eta)$.
-Set $N=2^m$ and $d=\max\{1,\Delta/(2m)\}$. The scales are
-$h=2,4,\ldots,N$, with $L=\lceil d/h\rceil$; skip $Lh>N$.
-Their modulus choices, already analysed in
-Section~\ref{sec:excess}, are
+For failure tolerance $0<\eta\le1/2$, choose an integer $q\ge1$
+with $2^{-q}\le\eta/4$. Set $N=2^m$ and
+$d=\max\{1,\Delta/(2m)\}$. At each dyadic scale $h$, let
+$L=\lceil d/h\rceil$ and skip $Lh>N$.
+The common modulus choice is
 \begin{equation}\label{h3:modulus-choice}
- \begin{aligned}
- P_{\rm dense}&=\left\lfloor\min\{(N^2/(dh))^{1/4},d/h\}\right\rfloor
-       &&(h\le d),\\
- P_{\rm sparse}&=\left\lceil4\Gamma\max\{L,
-       \lceil(N^4/(L^3h^4))^{1/7}\rceil\}\right\rceil.
- \end{aligned}
+ R=\max\left\{(N^2/(Lh^2))^{1/4},(N^4/(L^3h^4))^{1/7}\right\},
+ \qquad P=\lfloor R\rfloor.
 \end{equation}
-All comparisons, floors and ceilings can be computed by exact integer
-arithmetic. In particular $d$ is rational, fourth and seventh roots
-are rounded by binary search using fourth and seventh powers, and
-the sampling length in Lemma~\ref{lem:walk} is the least integer
-$t$ with $t^2h^2K\ge16Q^2$. Thus numerical optimization or
-floating-point decisions are not required.
+No numerical optimization is needed. Compute $P$ as the maximum of
+the largest integers $x,y$ satisfying $x^4Lh^2\le N^2$ and
+$y^7L^3h^4\le N^4$, by binary search. This is exactly
+$\lfloor R\rfloor$ and takes polynomial-bit arithmetic. The sampling
+length in Lemma~\ref{lem:walk} is likewise the least integer $t$
+with $t^2h^2K\ge16Q^2$.
 
 \begin{center}
 \begin{minipage}{.97\linewidth}\hrule\vspace{4pt}
@@ -327,82 +266,80 @@ floating-point decisions are not required.
 \begin{enumerate}
 \item Require $m\ge1$ and integer $1\le\Delta<N=2^m$.
 If all weights vanish, return the empty set and a singleton.
-Compute $b,\Gamma,G,d,q$ as above.
-\item For each dyadic $h$, set $L=\lceil d/h\rceil$ and skip
-$Lh>N$. Use the following dense or sparse branch according to
-whether $d\ge N^{2/5}$ or $d<N^{2/5}$.
-\item Dense branch: if $h>d$, use whole-list multiplicity search
-with $(N,1,h)$ for $1024Gq$ attempts and continue to the next scale.
-Otherwise set $P=P_{\rm dense}$ and
-$K_0=\max\{1,\lfloor d/(4hP)\rfloor\}$.
-For $P=1$, use the whole list. For $P\ge2$, sample a prime
-with timeout probability at most $1/4$, sample a residue with the
-two-attempt cap above, build the modular table, and read its bin
-size $B$. Reject if either sampler fails, $PB>32GN$, or $B<K_0h$.
-On any remaining bin use multiplicity search with $(B,K_0,h)$.
-Use $1024Gq$ independent attempts, reusing storage.
-\item Sparse branch: set $P=P_{\rm sparse}$. If $P>N/h$,
-use whole-list multiplicity search with $(N,1,h)$ for $128q$
-attempts. Otherwise, for each of $128q$ attempts, sample a prime
-with timeout probability at most $1/4$ and build its table once.
-For this fixed prime apply the amplification below with
-$\rho_0=L/(16P)$.
-\item In every branch, accept only distinct valid subset masks with
-exactly equal integer sums. Return the first such witness; return
-failure if all capped attempts finish without one.
+Compute $b,\Gamma,d,q$ as above.
+\item For each $h=2,4,\ldots,N$, set $L=\lceil d/h\rceil$,
+skip $Lh>N$, and compute $P$ from~\eqref{h3:modulus-choice}.
+\item If $P=1$, run $128q$ capped whole-list multiplicity searches
+with $(N,L,h)$. Otherwise set
+\[
+ K_0=\max\{1,\lfloor L/(8P)\rfloor\},\quad
+ B_{\max}=\min\{N,\lfloor16(\Gamma+2)N/P\rfloor\},\quad
+ \rho_0=\frac{\min\{1,L/P\}}{64(\Gamma+1)}.
+\]
+For each of $128q$ attempts, sample a prime using
+Lemma~\ref{h3:prime} with timeout probability at most $1/4$.
+On success, construct and load its counting table once, then apply
+the capped amplification below with supplied bound $\rho_0$.
+\item Accept only distinct valid subset masks with exactly equal
+integer sums. Return the first such witness; otherwise return failure
+when all attempts and scales finish. Reuse storage sequentially.
 \end{enumerate}
 \vspace{4pt}\hrule
 \end{minipage}
 \end{center}
 
 \paragraph{The fixed-prime unitary.}
-For the sparse branch let
-$B_{\max}=\min\{N,\lfloor4(\Gamma+2)N/P\rfloor\}$.
 Prepare a uniform residue $a\in[0,p-1]$ coherently and read
-$B=C_{m,a}$. Set a rejection flag if $B<h$ or $B>B_{\max}$.
-In every other branch use the same length-$B_{\max}$ list oracle:
-ranks below $B$ are cleanly unranked by the fixed table, and higher
-ranks have distinct dummy values. Run the capped multiplicity
-routine with $(B_{\max},1,h)$, including coherent preparations of
-all color, sampling and shared-hash seeds. It has common cost
-$\Os((N/(Ph))^{2/3})$. Pad rejected branches to that cost.
-Map reported ranks back to masks only after checking their ranges,
-and compute the exact-success bit; retained transcripts provide
-the inverse of the entire trial.
+$B=C_{m,a}$. Flag rejection when $B<K_0h$ or $B>B_{\max}$.
+All other branches use the same length-$B_{\max}$ oracle: ranks
+below $B$ are cleanly unranked, while higher ranks receive distinct
+dummy records disjoint from genuine values. Run the capped
+multiplicity routine with $(B_{\max},K_0,h)$, including coherent
+preparations of all coloring, sampling and shared-hash seeds.
+Its common budget is
+\[
+ T_{\rm trial}=\Os\!\left((B_{\max}^2/(K_0h^2))^{1/3}\right)
+ =\Os\!\left((N^2/(P^2K_0h^2))^{1/3}\right),
+\]
+where the second equality denotes the chosen common upper bound.
+Pad rejected branches to this clock. Check output-rank ranges before
+unranking masks and computing the exact-success flag. Retained
+transcripts provide the inverse of the complete trial.
+The parameters are feasible on every non-skipped scale:
+$K_0h\le N$ and $K_0h\le\max\{h,N/(8P)\}\le N/P$ imply
+$K_0h\le B_{\max}$, even when the success promise is false.
 
-A good prime from Lemma~\ref{lem:sparse-bins} has at least $L/4$
-valid bins. In each, the multiplicity routine succeeds with
-probability at least $1/2$. Since $p\le2P$, the trial success is at
-least $L/(16P)=\rho_0$. Lemma~\ref{lem:implementation} therefore
-applies without knowing its actual success. Forward and inverse
-trials use the same unmodified table; only a new prime attempt
-constructs a new table. Prime sampling and table loading are
-outside this amplification, and their costs are still included in
-\eqref{eq:sparse-trial}.
+On a good prime, Lemma~\ref{lem:useful-bins} supplies at least
+$\min\{L,P\}/(16(\Gamma+1))$ valid bins. Each search succeeds
+with probability at least $1/2$, and $p\le2P$, giving trial
+success at least $\rho_0$. Lemma~\ref{lem:implementation} applies
+without knowing actual success. The prime and counting table remain
+fixed during amplification; residue preparation and all varying seeds
+belong inside the trial. Prime sampling and table loading are outside
+it and are charged once, as in~\eqref{eq:unified-trial}.
 
-\paragraph{Success and caps on incorrect guesses.}
-The frequency-class argument and both regime cost bounds are
-proved in Section~\ref{sec:excess}. For the correct dense class,
-one attempt has success at least
-$(9/(512G))(1/2)\ge1/(128G)$, including both capped samplers.
-For the correct sparse class, prime sampling succeeds with
-probability at least $3/4$, and a conditional fraction at least
-$1/3$ of primes is good. The single amplification attempt analysed
-in Appendix~\ref{app:memory} succeeds with probability
-at least $3/16$, so a complete attempt succeeds with probability
-at least $3/64>1/32$. Whole-list cases succeed with probability
-at least $1/2$. The specified repetition counts make ideal failure
-on the correct class at most $e^{-4q}\le\eta/4$.
-Allocate total gate-approximation error at most $\eta/4$ across
-the predetermined complete computation as described above.
-These conservative allocations give failure at most $\eta$.
+\paragraph{Success, precision and incorrect guesses.}
+On a correct scale, capped prime sampling succeeds with probability
+at least $3/4$ and is uniform conditional on success. At least half
+of these primes are good. The bounded amplification attempt in
+Appendix~\ref{app:memory} succeeds with probability at least $3/16$.
+Thus a complete attempt succeeds ideally with probability at least
+\[
+ (3/4)(1/2)(3/16)=9/128\ge1/16.
+\]
+Whole-list attempts succeed with probability at least $1/2$.
+The $128q$ independent attempts therefore have ideal failure at most
+$e^{-8q}\le2^{-q}\le\eta/4$ on a correct scale.
+Choose a computable upper bound $H$ on the total predetermined gate
+count, and approximate each nonexact gate, control and inverse to
+operator error at most $\eta/(8H)$. The hybrid bound from
+Appendix~\ref{app:memory} limits the total output-probability change
+to $\eta/4$. These allocations give failure at most $\eta$.
 
-All loop counts, oracle lengths, moduli and gate precisions depend on
-supplied integers. Exact table counts determine the rejection tests;
-their explicit caps bound every branch. Neither the frequency-class
-promise nor $F\ge\Delta$ controls termination. Incorrect guesses may
-lower success but cannot enlarge the budget. Sequential scales and
-repetitions reuse storage.
+Every loop count, oracle length, modulus and precision is computed
+from the supplied parameters. Exact table counts decide rejection;
+the caps bound every branch. Incorrect guesses may reduce success
+but cannot enlarge the budget. Scales and repetitions reuse storage.
 
 \section{Structural reduction and PESS schedules}\label{app:structural}
 % Replacement for the structural-interface/application subsection.

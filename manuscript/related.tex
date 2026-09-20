@@ -57,8 +57,9 @@ identify the difficulty of combining useful-bin and size guarantees,
 and use variable-time amplification for Shifted-Sums. In the amplified
 branch of their Shifted-Sums Algorithm~4, the trial includes prime
 selection, table construction and pair search. Our distinction is the multiplicity-scale
-joint guarantee in Lemma~\ref{lem:sparse-bins}: many distinct small
-collision bins survive for a constant fraction of primes. This enables
+binning guarantee in Lemma~\ref{lem:useful-bins}: load and
+concentration bounds ensure enough small, populated bins for at least
+half the primes, without requiring selected values to be isolated. This enables
 a fixed-table schedule with a uniform excess-dependent budget, including
 false promises. The 7-SUM work also combines prime filtering and quantum
 search; it supplies the separately attributed refinement, rather than

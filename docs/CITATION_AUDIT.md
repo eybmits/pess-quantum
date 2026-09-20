@@ -4,6 +4,8 @@ Updated 21 September 2026. This is a filled worksheet for the algorithmic depend
 
 Proof-version metadata is distinct from publication metadata. Do not silently move the arXiv versions below while retaining these theorem numbers. Bibliography keys are the manuscript keys.
 
+The later unified-proof revision preserves these imported interfaces. Its local mass/concentration estimate, new success constants and `P = floor(R)` balance were checked separately against the manuscript. The earlier source-reconstruction report remains a dated record of its original scope; it does not formalize or independently human-audit the replacement argument.
+
 ## `allcock`: single-claw search and modular rank access
 
 | Field | Checked record |
@@ -61,8 +63,10 @@ Proof-version metadata is distinct from publication metadata. Do not silently mo
 |---|---|
 | `aks` | [Published Annals paper](https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n2-p12.pdf), algorithm/Theorem 4.1, pp.784–789, and Theorem 5.1, pp.789–790: exact deterministic polynomial-bit-time primality testing. The current sampler's rejection cap, uniform conditional law and reversible transcript are local constructions. |
 | `rosserschoenfeld` | [Publisher record](https://doi.org/10.1215/ijm/1255631807); original-paper [scan](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf), Corollary 1, equations (3.5)–(3.6), p.69: the two required prime-counting inequalities and their ranges were freshly inspected. The publisher PDF endpoint was unreadable, so the primary paper was read through this scan. The local interval bound, explicit P≤16 cases, divisibility estimate and timeout allocation were also rechecked. |
-| Fixed-table amplification | Local proof `lem:implementation`/`app:memory`: randomized bounded Grover rotation calculation, success lower bound L/(16P), padding, actual adjoint, and full-circuit precision allocation. It is not attributed as a new external theorem or certified by the Lean artifact. |
-| Sparse joint-bin bound | Local `lem:sparse-bins`, followed by the fixed-prime unitary. Its joint isolation/size event and distinct-bin count supply the amplification success probability; average bin size alone would not suffice. |
+| Fixed-table amplification | Local proof `lem:implementation`/`app:memory`: randomized bounded Grover rotation calculation, padding, actual adjoint, and full-circuit precision allocation. The unified trial uses `rho0 = min(1,L/P)/(64(Gamma+1))`. Residue preparation and all trial seeds are amplified; prime sampling and table construction are paid once outside amplification. This complete interface is not certified by the Lean artifact. |
+| Many useful bins | Local replacement in `manuscript/hashing.tex`, under `h≤f_v<2h` and `2≤P≤N/h`. Joint bounds on `C_p = sum_a Y_a B_a` and `M_p = sum_a Y_a²` hold for at least half of uniform primes. Discarding oversized and underpopulated bins yields at least `min(L,P)/(16(Gamma+1))` useful bins, load cap `16(Gamma+2)N/P`, and `K0 = max(1,floor(L/(8P)))` groups. This replaces the main proof's isolation lemma and is not formalized by `SparseBinControl`. |
+| Unified balance and schedule | Local proof in `manuscript/excess.tex` and full schedule in `manuscript/supplement_proofs.tex`. `R = max((N²/(Lh²))^(1/4),(N⁴/(L³h⁴))^(1/7))` satisfies `1≤R≤N/h`; `P=floor(R)` balances the unified setup/search cost. Whole-list search covers `P=1`, including non-power-of-two list sizes. With prime-sampling success `3/4`, good-prime probability `1/2` and capped-amplification success `3/16`, one ideal prime attempt succeeds with probability at least `9/128`; `128q` repetitions suffice with the stated precision allocation. Neither this rounding nor the complete schedule is covered by existing Lean checks. |
+| Retained single-bin comparison | The previous dense-bin estimate and intermediate `2/7` derivation appear only in the comparison appendix. Historical finite `Hashing` statements relate to this comparison, not the new mass/concentration lemma. The main uniform proof follows one residue-search route. |
 
 ## Contextual references and unresolved comparison
 

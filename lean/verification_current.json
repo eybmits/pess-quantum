@@ -94,5 +94,31 @@
     "No closed quantum/QRAQM program realizes the headline probability/time/space bounds in these modules.",
     "At the time of this proof check, paper PDFs and the earlier STOC source archive predated this formalization round; the paper was subsequently refreshed. Historical certificates remain scoped to 236 statements.",
     "No hosted CI result, novelty certificate or conference acceptance is asserted."
-  ]
+  ],
+  "manuscript_revision_scope": {
+    "revision": "2026-09-21-unified-useful-bins",
+    "scope": "Manuscript-to-component mapping update only; all original check facts, flags, theorem counts and 35 proof-input digests above are preserved. This metadata does not record a new Lean kernel run.",
+    "new_many_useful_bins_argument_formalized": false,
+    "unified_floor_R_schedule_formalized": false,
+    "current_scalar_exponent_facts": "The existing PESS.CurrentExponents statements remain checked; they do not prove the replacement C_p/M_p lemma, the new K_0 and rho_0 schedule, exact floor-R parameter selection, or a costed quantum program.",
+    "superseded_isolation_component": {
+      "module": "PESS.SparseBinControl",
+      "role": "historical_superseded_component",
+      "scope": "Its 15 checked statements concern the earlier isolation-and-bin-size argument under explicit input laws, not the replacement main lemma."
+    },
+    "comparison_only_component": {
+      "module": "PESS.Hashing",
+      "related_manuscript_labels": [
+        "app:single-bin",
+        "lem:goodbin"
+      ],
+      "scope": "Finite good-small-bin components are reused only for the retained single-bin comparison proof."
+    },
+    "unformalized_replacement_interfaces": [
+      "Actual random-prime expectations for C_p=sum_a Y_a B_a and M_p=sum_a Y_a^2, with h<=f_v<2h and 2<=P<=N/h.",
+      "Joint Markov bounds, discarding oversized and low-occupancy bins, and the Cauchy--Schwarz useful-bin count.",
+      "Common padded trial with K_0=max(1,floor(L/(8P))) and rho_0=min(1,L/P)/(64(Gamma+1)), including false guesses.",
+      "Exact P=floor R parameter computation, the P=1 whole-list call with (N,L,h), and the composed fixed-table runtime and error bounds."
+    ]
+  }
 }

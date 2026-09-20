@@ -1,3 +1,5 @@
+> **Later revision, 21 September 2026:** The main binning proof and dense/sparse schedule described in this record have been replaced by one load/concentration lemma and one search schedule. See [the unified binning revision](unified_binning_revision.md). This record preserves the earlier audit; its isolation claims do not establish the replacement proof or its Lean coverage.
+
 # Reconstruction of the four algorithmic interfaces
 
 Review date: 21 September 2026. This is a fresh, bounded source-level review by a separate AI agent. It is **not an independent human expert audit**, an exhaustive review of every cited algorithm, an implementation benchmark, or an end-to-end Lean proof. The reviewer read the current manuscript proofs and reopened the pinned primary sources below, rather than adopting the verdict of a historical audit. Manuscript labels identify the reviewed arguments even when section numbers change.

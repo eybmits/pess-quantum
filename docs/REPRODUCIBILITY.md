@@ -32,14 +32,18 @@ The current page counts are recorded by the document check after rebuilding.
 The combined version shares its bibliography and has no separate Supplement
 title page.
 
-## Finite examples
+## Finite examples and arithmetic checks
 
 ```sh
 python3 checks/check_examples.py
+python3 checks/check_unified_binning.py
 ```
 
 Compare with `checks/example_results.json`. These checks reproduce exact subset
 sum histograms and exponent arithmetic; they are not quantum simulations.
+The unified-binning checker exercises bounded bucket and integer-parameter
+cases, including non-power-of-two list sizes. These are sanity checks, not
+a proof of the general binning lemma or a Lean formalization.
 
 ## Lean: normal installation
 
@@ -81,12 +85,12 @@ provenance of the recorded checks. All 236 component statements in 18 modules,
 the root import and the axiom/positive/expected-rejection checks passed in that
 recorded run for the previous argument. The source proofs are unchanged.
 The current supplemental modules separately prove revised exponent algebra
-and finite probability/selection/sampling components. Complete claw search
-and sparse-residue amplification remain open; see `lean/CURRENT_STATUS.md`.
+and finite probability/selection/sampling components. Complete claw search,
+the replacement binning lemma, floor schedule and fixed-table residue amplification remain open; see `lean/CURRENT_STATUS.md`.
 
 ## Repository integrity and recorded-evidence consistency
 
-`make check` checks package hashes, local documentation links, current proof-input hashes, historical evidence and exact examples. After intentional edits, use `make manifest` to refresh only the package hashes. This never refreshes mathematical proof evidence.
+`make check` checks package hashes, local documentation links, current proof-input hashes, historical evidence, exact examples and unified-binning sanity checks. After intentional edits, use `make manifest` to refresh only the package hashes. This never refreshes mathematical proof evidence.
 
 
 ```sh
@@ -99,7 +103,7 @@ is in [VERIFICATION.md](VERIFICATION.md).
 
 ## GitHub Actions
 
-The `verify.yml` workflow runs repository integrity, recorded-evidence and exact-example checks on pushes to `main` and pull requests. A manual dispatch can additionally enable a document rebuild or a fresh normal-Lake check. Local checks do not establish a hosted CI
+The `verify.yml` workflow runs repository integrity, recorded-evidence, exact-example and unified-binning checks on pushes to `main` and pull requests. A manual dispatch can additionally enable a document rebuild or a fresh normal-Lake check. Local checks do not establish a hosted CI
 result for this revision; that requires a successful run of the corresponding
 workflow on the revision.
 The workflow has read-only repository permissions and does not publish or push

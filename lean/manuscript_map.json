@@ -1,14 +1,23 @@
 {
-  "scope": "236 unchanged checked statements from the previous argument. Current roles distinguish reused finite components from historical or alternative components. New claw, sparse-residue and exponent arguments are not formalized.",
+  "scope": "236 unchanged checked statements from the historical argument. This map distinguishes reused finite components, comparison-appendix components and historical alternatives. The additional 104 checked statements have a separate inventory in coverage_current.json. The replacement C_p/M_p many-useful-bins argument and unified floor-R schedule are not formalized.",
   "manuscript_labels_stable_between_main_and_supplement": true,
   "closed_main_algorithm_theorem": null,
   "schema_version": 2,
   "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
   "historical_manuscript_url": "https://github.com/eybmits/pess-quantum/tree/f76d19d136a8a6606cfd22b29ea687c9bd6790e6/manuscript",
-  "current_manuscript_revision": "2026-09-20-three-elevenths",
+  "current_manuscript_revision": "2026-09-21-unified-useful-bins",
   "current_claw_restriction_formalized": false,
   "current_sparse_residue_search_formalized": false,
   "current_exponent_formulas_formalized": false,
+  "new_many_useful_bins_argument_formalized": false,
+  "unified_floor_R_schedule_formalized": false,
+  "separate_current_inventory": "coverage_current.json",
+  "superseded_isolation_component": {
+    "module": "PESS.SparseBinControl",
+    "inventory": "coverage_current.json",
+    "role": "historical_superseded_component",
+    "scope": "The 15 unchanged statements check the earlier isolation-and-bin-size argument under explicit input laws. They do not formalize the replacement C_p/M_p lemma or its search schedule."
+  },
   "modules": [
     {
       "module": "PESS.CanonicalMemory",
@@ -125,8 +134,8 @@
       "source": "PESS/Hashing.lean",
       "theorem_count": 8,
       "related_manuscript_labels": [
-        "lem:goodbin",
-        "app:hashing"
+        "app:single-bin",
+        "lem:goodbin"
       ],
       "supported_component": "Finite first/second moments and good-small-bin probability/count bounds from explicit numerical hypotheses.",
       "formalization_boundary": "Prime density, divisibility, the actual modular sampler, and deriving those hypotheses from it remain conventional proofs.",
@@ -137,7 +146,7 @@
         "app:hashing"
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
-      "current_manuscript_scope": "Finite good-bin inequalities remain relevant to the dense branch; sparse-prime isolation, amplified residue trials and number-theoretic sampling are not formalized.",
+      "current_manuscript_scope": "Finite good-small-bin inequalities are reused only in the single-bin comparison appendix (app:single-bin, lem:goodbin). They do not formalize the current main C_p/M_p many-useful-bins lemma, its prime instantiation, or the unified residue-search schedule.",
       "current_manuscript_role": "reused_component"
     },
     {
@@ -1806,8 +1815,8 @@
       "module": "PESS.Hashing",
       "source": "PESS/Hashing.lean",
       "related_manuscript_labels": [
-        "lem:goodbin",
-        "app:hashing"
+        "app:single-bin",
+        "lem:goodbin"
       ],
       "supported_component": "Finite first/second moments and good-small-bin probability/count bounds from explicit numerical hypotheses.",
       "formalization_boundary": "Prime density, divisibility, the actual modular sampler, and deriving those hypotheses from it remain conventional proofs.",
@@ -1818,7 +1827,7 @@
         "app:hashing"
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
-      "current_manuscript_scope": "Finite good-bin inequalities remain relevant to the dense branch; sparse-prime isolation, amplified residue trials and number-theoretic sampling are not formalized.",
+      "current_manuscript_scope": "Finite good-small-bin inequalities are reused only in the single-bin comparison appendix (app:single-bin, lem:goodbin). They do not formalize the current main C_p/M_p many-useful-bins lemma, its prime instantiation, or the unified residue-search schedule.",
       "current_manuscript_role": "reused_component",
       "theorem": "PESS.count_first_moment",
       "source_sha256": "3af5a90896f5021e18d2506bca246d63bb6d60b84c49e30326ab22737d6f1752",
@@ -1828,8 +1837,8 @@
       "module": "PESS.Hashing",
       "source": "PESS/Hashing.lean",
       "related_manuscript_labels": [
-        "lem:goodbin",
-        "app:hashing"
+        "app:single-bin",
+        "lem:goodbin"
       ],
       "supported_component": "Finite first/second moments and good-small-bin probability/count bounds from explicit numerical hypotheses.",
       "formalization_boundary": "Prime density, divisibility, the actual modular sampler, and deriving those hypotheses from it remain conventional proofs.",
@@ -1840,7 +1849,7 @@
         "app:hashing"
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
-      "current_manuscript_scope": "Finite good-bin inequalities remain relevant to the dense branch; sparse-prime isolation, amplified residue trials and number-theoretic sampling are not formalized.",
+      "current_manuscript_scope": "Finite good-small-bin inequalities are reused only in the single-bin comparison appendix (app:single-bin, lem:goodbin). They do not formalize the current main C_p/M_p many-useful-bins lemma, its prime instantiation, or the unified residue-search schedule.",
       "current_manuscript_role": "reused_component",
       "theorem": "PESS.weighted_square_sum",
       "source_sha256": "3af5a90896f5021e18d2506bca246d63bb6d60b84c49e30326ab22737d6f1752",
@@ -1850,8 +1859,8 @@
       "module": "PESS.Hashing",
       "source": "PESS/Hashing.lean",
       "related_manuscript_labels": [
-        "lem:goodbin",
-        "app:hashing"
+        "app:single-bin",
+        "lem:goodbin"
       ],
       "supported_component": "Finite first/second moments and good-small-bin probability/count bounds from explicit numerical hypotheses.",
       "formalization_boundary": "Prime density, divisibility, the actual modular sampler, and deriving those hypotheses from it remain conventional proofs.",
@@ -1862,7 +1871,7 @@
         "app:hashing"
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
-      "current_manuscript_scope": "Finite good-bin inequalities remain relevant to the dense branch; sparse-prime isolation, amplified residue trials and number-theoretic sampling are not formalized.",
+      "current_manuscript_scope": "Finite good-small-bin inequalities are reused only in the single-bin comparison appendix (app:single-bin, lem:goodbin). They do not formalize the current main C_p/M_p many-useful-bins lemma, its prime instantiation, or the unified residue-search schedule.",
       "current_manuscript_role": "reused_component",
       "theorem": "PESS.binary_count_second_moment",
       "source_sha256": "3af5a90896f5021e18d2506bca246d63bb6d60b84c49e30326ab22737d6f1752",
@@ -1872,8 +1881,8 @@
       "module": "PESS.Hashing",
       "source": "PESS/Hashing.lean",
       "related_manuscript_labels": [
-        "lem:goodbin",
-        "app:hashing"
+        "app:single-bin",
+        "lem:goodbin"
       ],
       "supported_component": "Finite first/second moments and good-small-bin probability/count bounds from explicit numerical hypotheses.",
       "formalization_boundary": "Prime density, divisibility, the actual modular sampler, and deriving those hypotheses from it remain conventional proofs.",
@@ -1884,7 +1893,7 @@
         "app:hashing"
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
-      "current_manuscript_scope": "Finite good-bin inequalities remain relevant to the dense branch; sparse-prime isolation, amplified residue trials and number-theoretic sampling are not formalized.",
+      "current_manuscript_scope": "Finite good-small-bin inequalities are reused only in the single-bin comparison appendix (app:single-bin, lem:goodbin). They do not formalize the current main C_p/M_p many-useful-bins lemma, its prime instantiation, or the unified residue-search schedule.",
       "current_manuscript_role": "reused_component",
       "theorem": "PESS.good_bin_pointwise",
       "source_sha256": "3af5a90896f5021e18d2506bca246d63bb6d60b84c49e30326ab22737d6f1752",
@@ -1894,8 +1903,8 @@
       "module": "PESS.Hashing",
       "source": "PESS/Hashing.lean",
       "related_manuscript_labels": [
-        "lem:goodbin",
-        "app:hashing"
+        "app:single-bin",
+        "lem:goodbin"
       ],
       "supported_component": "Finite first/second moments and good-small-bin probability/count bounds from explicit numerical hypotheses.",
       "formalization_boundary": "Prime density, divisibility, the actual modular sampler, and deriving those hypotheses from it remain conventional proofs.",
@@ -1906,7 +1915,7 @@
         "app:hashing"
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
-      "current_manuscript_scope": "Finite good-bin inequalities remain relevant to the dense branch; sparse-prime isolation, amplified residue trials and number-theoretic sampling are not formalized.",
+      "current_manuscript_scope": "Finite good-small-bin inequalities are reused only in the single-bin comparison appendix (app:single-bin, lem:goodbin). They do not formalize the current main C_p/M_p many-useful-bins lemma, its prime instantiation, or the unified residue-search schedule.",
       "current_manuscript_role": "reused_component",
       "theorem": "PESS.good_small_bin_probability",
       "source_sha256": "3af5a90896f5021e18d2506bca246d63bb6d60b84c49e30326ab22737d6f1752",
@@ -1916,8 +1925,8 @@
       "module": "PESS.Hashing",
       "source": "PESS/Hashing.lean",
       "related_manuscript_labels": [
-        "lem:goodbin",
-        "app:hashing"
+        "app:single-bin",
+        "lem:goodbin"
       ],
       "supported_component": "Finite first/second moments and good-small-bin probability/count bounds from explicit numerical hypotheses.",
       "formalization_boundary": "Prime density, divisibility, the actual modular sampler, and deriving those hypotheses from it remain conventional proofs.",
@@ -1928,7 +1937,7 @@
         "app:hashing"
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
-      "current_manuscript_scope": "Finite good-bin inequalities remain relevant to the dense branch; sparse-prime isolation, amplified residue trials and number-theoretic sampling are not formalized.",
+      "current_manuscript_scope": "Finite good-small-bin inequalities are reused only in the single-bin comparison appendix (app:single-bin, lem:goodbin). They do not formalize the current main C_p/M_p many-useful-bins lemma, its prime instantiation, or the unified residue-search schedule.",
       "current_manuscript_role": "reused_component",
       "theorem": "PESS.good_small_bin_probability_scaled",
       "source_sha256": "3af5a90896f5021e18d2506bca246d63bb6d60b84c49e30326ab22737d6f1752",
@@ -1938,8 +1947,8 @@
       "module": "PESS.Hashing",
       "source": "PESS/Hashing.lean",
       "related_manuscript_labels": [
-        "lem:goodbin",
-        "app:hashing"
+        "app:single-bin",
+        "lem:goodbin"
       ],
       "supported_component": "Finite first/second moments and good-small-bin probability/count bounds from explicit numerical hypotheses.",
       "formalization_boundary": "Prime density, divisibility, the actual modular sampler, and deriving those hypotheses from it remain conventional proofs.",
@@ -1950,7 +1959,7 @@
         "app:hashing"
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
-      "current_manuscript_scope": "Finite good-bin inequalities remain relevant to the dense branch; sparse-prime isolation, amplified residue trials and number-theoretic sampling are not formalized.",
+      "current_manuscript_scope": "Finite good-small-bin inequalities are reused only in the single-bin comparison appendix (app:single-bin, lem:goodbin). They do not formalize the current main C_p/M_p many-useful-bins lemma, its prime instantiation, or the unified residue-search schedule.",
       "current_manuscript_role": "reused_component",
       "theorem": "PESS.good_small_bin_count",
       "source_sha256": "3af5a90896f5021e18d2506bca246d63bb6d60b84c49e30326ab22737d6f1752",
@@ -1960,8 +1969,8 @@
       "module": "PESS.Hashing",
       "source": "PESS/Hashing.lean",
       "related_manuscript_labels": [
-        "lem:goodbin",
-        "app:hashing"
+        "app:single-bin",
+        "lem:goodbin"
       ],
       "supported_component": "Finite first/second moments and good-small-bin probability/count bounds from explicit numerical hypotheses.",
       "formalization_boundary": "Prime density, divisibility, the actual modular sampler, and deriving those hypotheses from it remain conventional proofs.",
@@ -1972,7 +1981,7 @@
         "app:hashing"
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
-      "current_manuscript_scope": "Finite good-bin inequalities remain relevant to the dense branch; sparse-prime isolation, amplified residue trials and number-theoretic sampling are not formalized.",
+      "current_manuscript_scope": "Finite good-small-bin inequalities are reused only in the single-bin comparison appendix (app:single-bin, lem:goodbin). They do not formalize the current main C_p/M_p many-useful-bins lemma, its prime instantiation, or the unified residue-search schedule.",
       "current_manuscript_role": "reused_component",
       "theorem": "PESS.exists_good_small_bin",
       "source_sha256": "3af5a90896f5021e18d2506bca246d63bb6d60b84c49e30326ab22737d6f1752",

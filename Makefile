@@ -6,6 +6,7 @@ check:
 	$(PYTHON) checks/check_repository.py
 	$(PYTHON) lean/verification/check_release.py
 	$(PYTHON) checks/check_examples.py
+	$(PYTHON) checks/check_unified_binning.py
 
 paper:
 	$(PYTHON) build_paper.py

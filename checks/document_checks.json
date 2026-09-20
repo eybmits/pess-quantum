@@ -9,7 +9,7 @@
     "scoped_lean_count": null
   },
   "PESS_Supplementary_Information": {
-    "pages": 14,
+    "pages": 15,
     "unresolved_references": false,
     "blank_pages": false,
     "paper_size": "US Letter",
@@ -18,7 +18,7 @@
     "scoped_lean_count": 340
   },
   "PESS_Complete_Paper": {
-    "pages": 29,
+    "pages": 30,
     "unresolved_references": false,
     "blank_pages": false,
     "paper_size": "US Letter",
@@ -26,7 +26,7 @@
     "lean_scope_present": true,
     "scoped_lean_count": 340
   },
-  "abstract_words_formula_as_one": 213,
+  "abstract_words_formula_as_one": 229,
   "discussion_words_formula_as_one": 119,
   "manuscript_labels": [
     "app:artifact",
@@ -37,6 +37,7 @@
     "app:seven",
     "app:seven-interface",
     "app:seven-reduction",
+    "app:single-bin",
     "app:structural",
     "cor:cardinality",
     "cor:regimes",
@@ -47,7 +48,6 @@
     "eq:dp",
     "eq:epsilon",
     "eq:ess",
-    "eq:joint",
     "eq:jwz",
     "eq:moment",
     "eq:overview-cost",
@@ -55,10 +55,11 @@
     "eq:prime",
     "eq:reduced-list-definition",
     "eq:seven-fingerprint",
-    "eq:sparse-trial",
+    "eq:single-bin-trial",
     "eq:structural-geometric",
     "eq:template-filters",
-    "eq:trial",
+    "eq:unified-modulus",
+    "eq:unified-trial",
     "fig:spectrum",
     "h3:access",
     "h3:capped-joint",
@@ -73,7 +74,7 @@
     "lem:goodbin",
     "lem:implementation",
     "lem:seven-signed",
-    "lem:sparse-bins",
+    "lem:useful-bins",
     "lem:walk",
     "prop:transfer",
     "sec:ai",

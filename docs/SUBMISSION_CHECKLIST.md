@@ -4,13 +4,14 @@ Working checklist, 21 September 2026. Boxes are deliberately unchecked: a prepar
 
 ## Completed local preparation
 
-The current revision has a rebuilt complete PDF, mechanical preflight, primary-source interface reconstruction, updated BibTeX, clean arXiv-source extraction/build and rendered-page review. The dated results and their limits are in [submission_revision.json](../checks/submission_revision.json) and [the improvement response](../audits/submission_improvements.md). The boxes below are the final author freeze/upload checklist; leaving them unchecked does not erase those completed local checks.
+The current revision has a rebuilt complete PDF, mechanical preflight, primary-source interface reconstruction, updated BibTeX, clean arXiv-source extraction/build and rendered-page review. The dated results and their limits are in [submission_revision.json](../checks/submission_revision.json) and [the unified-proof revision](../audits/unified_binning_revision.md). The boxes below are the final author freeze/upload checklist; leaving them unchecked does not erase those completed local checks.
 
 ## Scientific freeze
 
 - [ ] Author reads and accepts every theorem, probability guarantee, resource-model assumption and citation in the final document.
 - [ ] Independent human expert review, if obtained, is recorded with its actual scope; AI-assisted audits are labeled accurately.
 - [ ] Uniform-excess theorem explicitly charges construction/loading of modular access and caps every false-promise call.
+- [ ] The unified binning lemma, common `K0`, load cap, success lower bound and `P = floor(R)` schedule agree between the main proof and implementation.
 - [ ] The fixed prime/table stays outside amplification; changing residues and internal random seeds stay inside the reversible trial.
 - [ ] Exact witness verification, signed integer word sizes, dummy records, padding, repeated indices and no-instance clocks remain explicit in the source interfaces.
 - [ ] The abstract separates the imported 7-SUM refinement from the independent 3/11 route.
@@ -18,7 +19,7 @@ The current revision has a rebuilt complete PDF, mechanical preflight, primary-s
 - [ ] Figure axes distinguish reduced input size from original PESS size; the basic crossover is marked at beta = 1/6.
 - [ ] Concurrent PESS literature is rechecked at the freeze, and every unavailable-text qualification is dated and bounded.
 - [ ] The exact theorem/version citations agree with [CITATION_AUDIT.md](CITATION_AUDIT.md) and `manuscript/references.bib`.
-- [ ] Lean claims match the declaration inventory; no text calls the whole quantum algorithm kernel-verified.
+- [ ] Lean claims match the declaration inventory; the replacement binning lemma and integer schedule are excluded, and no text calls the whole quantum algorithm kernel-verified.
 
 ## Document and artifact freeze
 

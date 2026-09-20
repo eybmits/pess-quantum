@@ -1,3 +1,5 @@
+> **Later revision, 21 September 2026:** The main binning proof and dense/sparse schedule described in this record have been replaced by one load/concentration lemma and one search schedule. See [the unified binning revision](unified_binning_revision.md). This record preserves the earlier audit; its isolation claims do not establish the replacement proof or its Lean coverage.
+
 # Response to the submission-improvement review
 
 Revision: 21 September 2026. The current complete paper is **Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. This records implemented changes and remaining external/author work; it is not a submission or a claim of complete scientific clearance.

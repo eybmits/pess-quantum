@@ -13,14 +13,16 @@ $N=2^m$ implicit subset sums. A supplied excess lower bound $\Delta$
 gives time and space
 $O^*(\max\{(N^2/\Delta)^{1/4},(N^4/\Delta^3)^{1/7}\})$,
 including the construction of coherent access.
-The key difficulty is ensuring that rare collisions occur in bins
-that are cheap to search. We prove a joint isolation-and-size guarantee:
-a constant fraction of primes support many distinct, small bins
-containing repeated values. One modular counting table then supports
-amplification over residues, with its setup paid once. This changes
-the setup--search tradeoff and gives the sparse seventh-root term.
-That regime is essential: the basic PESS crossover uses a reduced excess lower bound
-$\Delta\approx(N')^{1/6}$, up to polynomial factors.
+The key difficulty is ensuring that useful collisions occur in bins
+that are cheap to search. A single binning estimate controls both
+their sizes and how many such bins are available, allowing one search
+schedule across all excess scales. For each sampled prime, one modular
+counting table supports the entire amplified residue search, with
+setup paid once. Balancing table construction against that search
+yields both terms of the uniform bound.
+The sparse range is essential to the application: the basic PESS
+crossover uses an excess lower bound $\Delta\approx(N')^{1/6}$
+on reduced subset representations, up to polynomial factors.
 Multiplicity sampling connects the bins to published claw finding.
 All calls retain prescribed budgets on incorrect excess guesses and
 return only exactly verified witnesses. The bounds allow exponential

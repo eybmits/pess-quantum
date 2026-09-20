@@ -7,15 +7,21 @@ statements in 18 modules. These counts measure inventory size, not
 how much of the algorithm is verified.
 
 \subsection{Current checked scope}
-The new modules prove the fourth/seventh-root exponent algebra and
-$3/11$ envelope; coloring probabilities from an explicit pairwise law;
-finite sparse-bin consequences from explicit collision and bin-mass
-bounds; correctness and inspected-slot bounds of a recursive candidate
-selector; and capped rejection-sampling laws with an unconditional draw
-bound. The coloring and bin hypotheses still need to be instantiated
-by the actual random constructions. Draws and inspected slots are not
-quantum gate costs. The symbolic 7-SUM transfer does not certify the
-imported 7-SUM algorithm or its numerical logarithmic instantiation.
+The five newer modules prove fourth/seventh-root exponent algebra
+and the $3/11$ envelope; coloring probabilities from an explicit
+pairwise law; finite bin consequences for the earlier isolation-based
+argument; a recursive candidate selector and its inspected-slot bounds;
+and capped rejection-sampling laws with an unconditional draw bound.
+The replacement load/concentration lemma and its discard-and-count
+proof, the common $\lfloor R\rfloor$ choice, and the unified search
+schedule are not formalized by these modules. In particular,
+\texttt{SparseBinControl} retains the superseded isolation argument;
+its checked statement is not Lemma~\ref{lem:useful-bins}.
+The unchanged exponent identities do not certify the new rounding or
+algorithmic cost derivation. Explicit probability-law hypotheses still
+need instantiation by actual random constructions; draws and slots
+are not gate costs. The symbolic 7-SUM transfer does not certify the
+imported algorithm or its numerical logarithmic instantiation.
 
 The historical modules include modular-counting semantics, memoized
 table entries, witness cancellation and finite probability identities.

@@ -1,8 +1,10 @@
 {
-  "recorded_at_utc": "2026-09-20T22:32:05.063550+00:00",
+  "recorded_at_utc": "2026-09-20T22:57:47.804925+00:00",
   "revision_date_local": "2026-09-21",
+  "revision_kind": "UNIFIED_BINNING_PROOF_AND_ALGORITHM",
   "status": "LOCAL_REVISION_VALIDATED_SCIENTIFIC_GATES_OPEN",
   "title": "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
+  "baseline_commit": "7997255be778ce948e03154a0574b14a2ee79cc5",
   "document_build": {
     "PESS_Quantum_Paper": {
       "pdf": "build/PESS_Quantum_Paper.pdf",
@@ -22,46 +24,48 @@
   },
   "document_checks": "checks/document_checks.json",
   "pages": {
-    "complete": 29,
+    "complete": 30,
     "main_reading_copy": 16,
-    "standalone_supplement": 14
+    "standalone_supplement": 15
   },
-  "abstract_words_formula_as_one": 213,
+  "abstract_words_formula_as_one": 229,
   "bibtex_records": 14,
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "5635578b802983c961db603625527e9516355774d4836a27c090984517601ed8",
-    "PESS_Quantum_Paper.pdf": "60a534c8f114a4b1d43ba2b01f7edb5f9613a34b8fc8900377b2b8d413a0560c",
-    "PESS_Supplementary_Information.pdf": "fabaef131a8eedf9857fdabea85baf42ae3561d710e9199bb1d8fd9aa92d95f7"
+    "PESS_Complete_Paper.pdf": "75c433fbb0d4097a0718682e325fa0bd151af111fae8d3ea3fbe3d319ce7be48",
+    "PESS_Quantum_Paper.pdf": "b3d8aaba3d5ea93a3593422f0c4db464e9aa6bdbd31db7049e0512086e613f78",
+    "PESS_Supplementary_Information.pdf": "68ba2c64eda8205e1455ffadcb4c3ec1ef827c7a7ee7749bd1b797a31e8dccc9"
   },
   "rendered_visual_review": {
     "status": "PASS",
     "record": "audits/submission_visual_review.md",
+    "first_14_physical_main_pages_text_identical_to_complete": true,
     "scope": "Rendered layout, not mathematical validation."
   },
   "mechanical_preflight": {
     "status": "PASS",
-    "record": "checks/submission_preflight.json",
-    "pdf_identity_guard_controls": {
-      "status": "PASS",
-      "cases": [
-        {
-          "case": "same",
-          "expected_exit": 0,
-          "actual_exit": 0
-        },
-        {
-          "case": "different",
-          "expected_exit": 1,
-          "actual_exit": 1
-        }
-      ],
-      "scope": "Guard behavior on local files, not an actual arXiv comparison."
-    }
+    "record": "checks/submission_preflight.json"
   },
   "example_and_exponent_checks": {
     "status": "PASS",
     "record": "checks/example_results.json",
     "scope": "Exact illustrations and scalar arithmetic, not quantum simulation."
+  },
+  "unified_binning_finite_checks": {
+    "status": "PASS",
+    "script": "checks/check_unified_binning.py",
+    "record": "checks/unified_binning_results.json",
+    "scope": "Finite exact arithmetic and bucket examples; not a proof, Lean verification, or quantum simulation."
+  },
+  "proof_revision_review": {
+    "record": "audits/unified_binning_revision.md",
+    "ai_assisted_derivation_and_separate_reviews": true,
+    "independent_human_review": false,
+    "headline_theorem_statements_unchanged": true,
+    "main_dense_sparse_split_removed": true,
+    "single_bin_comparison_retained_in_appendix": true,
+    "new_headline_bound_claimed": false,
+    "replacement_lemma_lean_formalized": false,
+    "unified_integer_schedule_lean_formalized": false
   },
   "historical_lean_evidence_consistency": {
     "status": "PASS",
@@ -77,17 +81,17 @@
     "new_theorems": 104,
     "total_component_theorems": 340,
     "new_kernel_run_this_revision": false,
-    "scope": "Input hashes match the recorded native Lean and clean-project checks from the preceding formalization round; this manuscript revision does not change mathematical proof sources.",
+    "scope": "All 35 recorded proof-input hashes are preserved; no mathematical Lean sources changed and no new kernel run occurred. Superseded isolation proofs do not cover the replacement lemma or floor-R schedule.",
     "end_to_end_algorithm_verified": false
   },
   "arxiv_source_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_arXiv_sources.zip",
-    "archive_sha256": "4eaff7dcb16b068d2ed1c6cc4957619a8d1ccb2631071a9863a916c4eaaeebd7",
-    "review_pdf_sha256": "5635578b802983c961db603625527e9516355774d4836a27c090984517601ed8",
-    "rebuilt_pdf_sha256": "5c228e09915c751893521ac6a3f99395708b036f81876144365101db21858459",
+    "archive_sha256": "bd9b381de0b01a9b67cc2f7659aa4dd9297964ff2886265284c147b54035ccdd",
+    "review_pdf_sha256": "75c433fbb0d4097a0718682e325fa0bd151af111fae8d3ea3fbe3d319ce7be48",
+    "rebuilt_pdf_sha256": "16ada76db46497afb467fccac5ef8aff82dc4a64c580617a8aad784f14ae4260",
     "clean_extraction_build": "PASS",
-    "pages": 29,
+    "pages": 30,
     "latex_warnings": [],
     "page_by_page_extracted_text_identical": true,
     "arxiv_server_processing_performed": false,
@@ -95,34 +99,17 @@
     "comparison_scope": "Local fresh-directory source build with equal pagination and extracted text; not byte identity with an arXiv-processed file."
   },
   "open_scientific_gates": [
-    "Full theorem-level comparison with Bhati–Dutta–Joux–Rajasree–Węgrzycki: full manuscript not located.",
+    "Full theorem-level comparison with Bhati\u2013Dutta\u2013Joux\u2013Rajasree\u2013W\u0119grzycki: full manuscript not located.",
     "Independent human review of the complete mathematical argument has not been recorded."
   ],
-  "formalization_limit": "No closed costed quantum/QRAQM implementation verifies the entire headline success/time/space theorem in Lean.",
+  "formalization_limit": "The replacement C_p/M_p binning lemma and floor-R schedule are not formalized. No closed costed quantum/QRAQM implementation verifies the entire headline success/time/space theorem in Lean.",
   "administrative_state": {
     "arxiv_posted": false,
     "conference_submitted": false,
     "video_recorded": false,
     "external_messages_sent": false,
-    "git_pushed": false,
-    "hosted_ci_verified": false,
     "author_metadata_complete": false
   },
-  "scope": "Local editorial, proof-interface audit, documentation and packaging work. Successful checks do not certify novelty or acceptance.",
-  "revision_kind": "SIGNIFICANCE_FRAMING",
-  "framing_review": {
-    "status": "PASS",
-    "record": "audits/significance_framing.md",
-    "separate_ai_assisted_claim_review": true,
-    "independent_human_review": false,
-    "new_mathematical_result_claimed": false,
-    "exact_exponent_comparison": {
-      "absolute_gap": "2/33",
-      "relative_exponent_decrease": "2/11",
-      "new_over_old_exponent": "9/11"
-    },
-    "standalone_supplement_text_and_pagination_unchanged": true,
-    "first_14_physical_main_pages_text_identical_to_complete": true
-  },
-  "artifact_paths_refreshed_for_private_repository": true
+  "repository_state_scope": "Local validation record before commit; actual private push and hosted CI are tracked by GitHub for the resulting commit, not inferred from these local checks.",
+  "scope": "Local proof revision, separate AI-assisted mathematical and implementation audits, finite sanity checks, documentation and packaging. Successful checks do not certify novelty or acceptance."
 }

@@ -1,4 +1,19 @@
 \subsection{Application to PESS}\label{sec:pess}
+The reduction supplies smaller instances whose size and guaranteed
+excess depend on a guess $k$. Our excess bound becomes cheaper as
+$k$ increases, while the complementary small-excess algorithm becomes
+more expensive. Their costs, up to polynomial factors, are
+\[
+ \Os(2^{k/2})\qquad\text{and}\qquad
+ \Os\!\left(\max\{2^{n/4},2^{(3n-2k)/7}\}\right).
+\]
+The nonconstant exponents meet at
+\[
+ k/2=(3n-2k)/7\quad\Longrightarrow\quad k=6n/11,
+\]
+and $n/4<3n/11$. This gives the $\Os(2^{3n/11})$ bound.
+We now specify ranges, rounding, false-guess budgets and witness lifting.
+
 Sort the positive weights, returning equal singleton weights immediately.
 Retain the shortest prefix satisfying PESS and call its length $n$.
 Then $w([i])\ge2^i-1$ for every proper prefix. Normalization does not
