@@ -1,24 +1,26 @@
-# Rendered-page review — no-graphics revision, 21 September 2026
+# Rendered-page review — selective 25-page revision, 21 September 2026
 
-All three PDFs were rendered with Poppler. Root and a separate AI-assisted
-reviewer inspected all five complete-paper sheets, both supplement sheets and
-the main copy's closing sheet. Full-size review covered complete physical pages
-4, 5, 13 and 17 and supplement page 12. The final rebuild changed only nonprinted
-preamble comments after rendering; no printed source changed.
+All three final PDFs were rendered with Poppler. Root inspected complete-paper
+contact sheets 1, 2 and 5 and the main closing sheet; a separate AI-assisted
+reviewer inspected complete sheets 3 and 4 and both supplement sheets.
+Full-size checks covered complete physical pages 1, 4, 8, 18 and 24 and
+supplement pages 4 and 6.
 
-No graphics, clipped text, overflowing equations or table columns were found.
-The body ends partway down physical page 13 before the deliberately separate
-proof appendices. The standalone main reading copy ends with one reference on
-its final page; the complete review manuscript has a filled final reference
-page. These are layout observations, not mathematical verification.
+No graphics, clipped text, overlapping elements, blank pages, overflowing
+formulas or table columns were found. The revised abstract, prior-work table,
+crossover example and simplified binning proof are readable. Algorithm boxes
+and structural-reduction formulas fit the margins. The main reading copy's
+reference tail now fits without its previous single-reference final page.
 
-Page counts: complete 26 (one title, twelve main, thirteen remaining); main
-reading copy 15; supplement 12. The main copy's first twelve physical pages
-match the complete paper in extracted text. All three LaTeX logs are clean.
-The abstract is unchanged at 229 words with each formula counted as one.
+Page counts: complete 25 (one title, eleven main, thirteen remaining); main
+reading copy 14; supplement 12. The main copy's first twelve physical pages
+match the complete paper in extracted text. All LaTeX logs are clean.
+The abstract contains 211 words when each formula counts as one. Font sizes,
+margins and preamble are unchanged. These are layout and consistency checks,
+not mathematical certification.
 
 ## Reviewed PDF SHA-256 hashes
 
-- `PESS_Complete_Paper.pdf`: `e694a9201b315088c60b6ea79229776c9fea31e0abb8e6c429e0901335176b00`
-- `PESS_Quantum_Paper.pdf`: `37efaf008e5a5ec7c44babbdaf9cc2cd46636ffd17138c30400f3114b52d6e38`
-- `PESS_Supplementary_Information.pdf`: `408e770c33de4710be91431caa7df1120bfe516e8fc394c284bb173ce7747b8d`
+- `PESS_Complete_Paper.pdf`: `aefac93d0f157064729800ed4ed58019e3af0831b84a077b956912f21ccde184`
+- `PESS_Quantum_Paper.pdf`: `2550b39a45079e7d0b44d275b6bd001a436f50044a1810daa310f922c02e58f8`
+- `PESS_Supplementary_Information.pdf`: `9504f9e0c887dd47d5ea3311fc3f9fd714f76ccf44704ee1cd9795e0924918ef`

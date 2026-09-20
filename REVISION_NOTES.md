@@ -1,3 +1,7 @@
+## 21 September 2026 — selective simplification, 25 pages
+
+Adopted the revision pack's integer underpopulation bound in place of a case split and replaced repeated overview formulas with a worked PESS crossover example. Rewrote the abstract to 211 words, leading with the independent 3/11 result and separating the pinned-preprint 7-SUM refinement. Tightened prior-work attribution after primary-source checks. The full paper now has 25 pages without changing font sizes or margins; all 13 statement blocks and every other proof are unchanged. No redundant certificate or new result was added. See [the selective revision audit](audits/selective_revision.md).
+
 ## 21 September 2026 — paper without graphics
 
 Removed the exponent figure and plotting script, replaced the arrow diagram with prose, and removed unused dependencies. Equations, tables and all statement/proof environments are unchanged. Current checks enforce the no-graphics requirement. Rechecked the official STOC 2027 call: the manuscript uses its required submission layout; the ACM `sigconf` template applies to accepted proceedings. The complete PDF remains 26 pages. See [the revision audit](audits/no_graphics_revision.md).

@@ -1,40 +1,27 @@
 \section{Technical overview}\label{sec:overview}
-At every excess scale, the proof identifies a multiplicity scale,
-certifies many useful bins with Lemma~\ref{lem:useful-bins}, and searches
-them using one fixed table. Balancing setup and search then gives
-Theorem~\ref{thm:ess}.
-Our sampling lemma supplies the bin primitive using published claw
-search. The PESS application imports the structural reduction and
-small-excess routine of~\cite{jwz}; 7-SUM is a separate refinement.
-
 \subsection{One search across all excess scales}
-At a useful multiplicity scale, $L$ selected values each have between
-$h$ and $2h-1$ representations. These are analytical witnesses, not
-data the algorithm discovers. Load and concentration estimates let
-us discard oversized and underpopulated bins while retaining enough
-selected mass. Cauchy--Schwarz then certifies many searchable bins,
-with constant probability over primes throughout $2\le P\le N/h$.
+At a multiplicity scale, $L$ selected sums each have between $h$ and
+$2h-1$ representations. They are analytical witnesses; the algorithm
+does not identify them. Lemma~\ref{lem:useful-bins} controls their
+bin load and concentration jointly. Discarding oversized and
+underpopulated bins retains enough selected mass for Cauchy--Schwarz
+to certify many searchable bins for at least half the primes,
+throughout $2\le P\le N/h$.
 
-Build one counting table per prime and reuse it during residue search.
-Up to constants and polynomial factors, the group count and useful
-residue fraction are $\max\{1,L/P\}$ and $\min\{1,L/P\}$.
-Multiplicity search and fixed-table amplification cost
-\begin{equation}\label{eq:overview-cost}
- \Os\!\left(P+\max\left\{
- (N^2/(PLh^2))^{1/3},(N^4/(PL^3h^4))^{1/6}\right\}\right).
-\end{equation}
-Balancing setup against the larger search term gives
-$R=\max\{(N^2/(Lh^2))^{1/4},(N^4/(L^3h^4))^{1/7}\}$.
-Choose $P=\lfloor R\rfloor$, using whole-list search if $P=1$.
-Section~\ref{sec:excess} proves the bound, rounding and resource cap
-for false excess guesses.
+For each sampled prime, build one counting table and keep it fixed
+during residue amplification. On a good prime, the useful-bin fraction is
+$\Omega^*(\min\{1,L/P\})$, and each useful bin contains
+$\Omega(\max\{1,L/P\})$ disjoint equal-value groups.
+Multiplicity sampling reduces bin search to the single-claw
+primitive of~\cite{allcock}. Balancing table construction and amplified
+search gives Theorem~\ref{thm:ess}; Section~\ref{sec:excess} derives
+the common budget and its integer parameters.
 
 \subsection{Why sparse excess changes the PESS exponent}
-Table~\ref{tab:mechanism} separates the gain from reusing the table
-from the additional 7-SUM refinement. The first two rows keep the same
-multiplicity-search primitive and structural reduction.
-Appendix~\ref{app:single-bin} proves the intermediate bound;
-Section~\ref{sec:pess} proves the improved crossover and lifting checks.
+Table~\ref{tab:mechanism} keeps the structural reduction and small-excess
+routine of~\cite{jwz} fixed in its first two rows. The comparison
+proof is in Appendix~\ref{app:single-bin}; 7-SUM supplies the separate
+refinement.
 
 \begin{table}[H]
 \caption{Internal comparison of algorithmic ingredients. The first row
@@ -53,6 +40,13 @@ Fixed-table residue amplification and imported 7-SUM & $0.262777368\ldots$\\
 \end{table}
 
 At the basic crossover, $N'\approx2^{6n/11}$ and
-$\Delta\approx(N')^{1/6}$, up to polynomial factors.
-Thus sparse excess determines the PESS bound: residue amplification
-gains $1/77$ in the exponent without generic-ESS refinement.
+$\Delta\approx(N')^{1/6}$, suppressing polynomial factors.
+For the smallest multiplicity scale $h=2$, take $L\approx\Delta$.
+The balanced modulus is $P\approx(N')^{1/2}$, so useful bins have size
+$O^*((N')^{1/2})$ and single-group search costs $O^*((N')^{1/3})$.
+The useful-residue fraction is $\Omega^*((N')^{-1/3})$.
+Amplification therefore raises search cost to $O^*((N')^{1/2})$,
+matching table construction and giving $O^*(2^{3n/11})$.
+This illustrates the worst scale of the uniform bound; it does not
+assume that the input has multiplicity two. The same schedule covers
+larger multiplicities.

@@ -23,25 +23,25 @@ Use twelve slides or board frames. Keep the exponent formulas readable, give equ
 
 ## 1. Problem and result — 00:00–01:30
 
-**Show:** Positive integers `w_1,...,w_n`, total `< 2^n−1`; distinct subsets `A,B` with `w(A)=w(B)`. Beside it, two result boxes: `0.262777368…` with imported 7-SUM, and `3/11` without that ingredient.
+**Show:** Positive integers `w_1,...,w_n`, total `< 2^n−1`; distinct subsets `A,B` with `w(A)=w(B)`. Beside it, two result boxes: independent `3/11`, then `0.262777368…` using the pinned 7-SUM preprint.
 
 **Draft narration:**
 
 “Pigeonhole Equal Subset Sum asks us to find two different subsets with exactly the same sum. The input is a list of positive integers whose total is less than two to the n minus one. There are two to the n subsets but too few possible sum values, so a collision exists. The challenge is to find one without listing all subsets.
 
-“Our strongest bound is exponential with exponent approximately 0.262777368, in both time and space, in the quantum random-access quantum-memory model. This bound combines the new excess algorithm with an imported worst-case 7-SUM algorithm. There is also a simpler route with exponent three elevenths, approximately 0.272727, that does not use 7-SUM.
+“We give an algorithm with exponent three elevenths, approximately 0.272727, in both time and space, in the quantum random-access quantum-memory model. A separate composition with the worst-case 7-SUM theorem in the pinned preprint improves the exponent to approximately 0.262777368. The three-elevenths result is independent of that ingredient.
 
-“The significance is that sparse collision excess becomes usable in the regime that determines the worst-case PESS improvement. We prove that a constant fraction of primes give many small, useful bins, then search those bins with one counting table. Constructing coherent access is included in the bound.”
+“The contribution is a uniform resource guarantee that reaches the sparse-excess regime determining the worst-case PESS improvement. We prove that a constant fraction of primes give many small, useful bins, then search those bins with one counting table. Constructing coherent access is included in the bound.”
 
 **Pause:** Point to the separate dependency labels. State that `O*` hides polynomial factors in input bit length, and that exponential memory is allowed.
 
 ## 2. Prior work and scope — 01:30–03:00
 
-**Show:** The chain `multiplicity scale → many useful bins → one fixed-table search → uniform excess bound → PESS improvement`, with published ingredients in a separate color and source citation keys beside them. Beside the named classical comparison, show `1/3 → 3/11`, an **18.2% reduction in the exponent**, and `2^(3n/11) = (2^(n/3))^(9/11)`.
+**Show:** The chain `multiplicity scale → many useful bins → one fixed-table search → uniform excess bound → PESS improvement`, with imported ingredients in a separate color and source citation keys beside them. Beside the named classical comparison, show `1/3 → 3/11`, an **18.2% reduction in the exponent**, and `2^(3n/11) = (2^(n/3))^(9/11)`.
 
 **Draft narration:**
 
-“The named classical comparison is the two-to-the-n-over-three algorithm of Jin, Williams and Zhang. Three elevenths reduces that exponent by about eighteen percent; this is not an eighteen-percent runtime saving. Their structural reduction and small-excess routine remain ingredients. Allcock, Hamoudi, Joux, Klingelhöfer and Santha already combine modular dynamic programming, collision search and amplitude amplification. The optional refinement uses the 7-SUM result of Chukhin, Kulikov, Levitskii and Mihajlin.
+“The named classical comparison is the two-to-the-n-over-three algorithm of Jin, Williams and Zhang. Three elevenths reduces that exponent by about eighteen percent; this is not an eighteen-percent runtime saving. Their structural reduction and small-excess routine remain ingredients. Allcock, Hamoudi, Joux, Klingelhöfer and Santha already combine modular dynamic programming, collision search and amplitude amplification. The optional refinement uses the pinned 7-SUM preprint of Chukhin, Kulikov, Levitskii and Mihajlin.
 
 “The advance is a smaller worst-case upper bound in QRAQM, with preprocessing charged; it is not a classical lower-bound separation. One binning estimate controls both the sizes of useful bins and how many are available. It supports the same search schedule at every excess scale, with a fixed budget even for false promises.
 
@@ -106,14 +106,15 @@ C_p=\sum_aY_aB_a,\qquad M_p=\sum_aY_a^2.
 With probability at least `1/2`, both quantities are at most four times these bounds. On such a prime, retain bins satisfying
 
 \[
-B_a\le16(\Gamma+2)N/P,\qquad Y_a\ge L/(8P).
+B_a\le16(\Gamma+2)N/P,\qquad
+Y_a\ge K_0=\max\{1,\lfloor L/(8P)\rfloor\}.
 \]
 
 There are at least `min{L,P}/(16G)` retained bins.
 
 **Draft narration:**
 
-“Useful residues can be rare, and an average-size bound over all residues need not control the bins containing collisions. Allcock and coauthors already recognize this obstruction in their Shifted-Sums analysis. Our task here is to guarantee enough searchable bins at the selected multiplicity scale.
+“Useful residues can be rare, and an average-size bound over all residues need not control the bins containing collisions. Allcock and coauthors already recognize this obstruction in their Shifted-Sums analysis and give a fixed-target load estimate in the proof of Theorem 4.1. Jin and Wu provide concentration-based bin counting. Our task here is the joint guarantee of enough searchable bins throughout the feasible modulus range.
 
 “Consider two quantities for a sampled prime. The first measures how much bin load is encountered by the selected values: each selected value pays the total size of its containing bin. The second measures how strongly selected values concentrate together: a bin containing Y selected values contributes Y squared.
 
@@ -121,7 +122,7 @@ There are at least `min{L,P}/(16G)` retained bins.
 
 “Apply Markov's inequality to each quantity with a factor of four. With probability at least one half, both bounds hold. No independence is assumed.
 
-“Now discard oversized bins. The bound on total encountered load shows that these bins contain at most one quarter of the selected values. Next discard bins containing fewer than L over eight P selected values. There are at most two P residues, so this removes at most another quarter. At least half the selected values remain in acceptable bins.
+“Now discard oversized bins. The bound on total encountered load shows that these bins contain at most one quarter of the selected values. Next discard bins with fewer than K-zero selected values. Integer occupancy bounds their total mass by p times the quantity K-zero minus one, at most p L over eight P, hence at most L over four. This also covers K-zero equal to one. At least half the selected values remain in acceptable bins.
 
 “To count those bins, use Cauchy–Schwarz: their number is at least the square of their retained selected mass divided by the sum of squared occupancies. Substituting our bounds gives at least L over sixteen times one plus Gamma L over P, and hence the displayed minimum of L and P over sixteen G.
 
@@ -223,7 +224,7 @@ R\le\max\left\{
 
 “The earlier single-bin bound is proved only in the comparison appendix. It agrees with the uniform bound at larger excess and is weaker at smaller excess. Reusing the counting table during residue amplification improves the corresponding internal PESS result from two sevenths to three elevenths.
 
-“Basic PESS supplies a guaranteed reduced excess parameter beta one sixth; actual excess may be larger. The cited classical fast-excess theorem requires a square-root lower bound. Thus the improvement reaches the parameter range that determines our PESS bound. The optional generic signed-ESS routine gives another available bound, as a separate outer ingredient.”
+“Basic PESS supplies a guaranteed reduced excess parameter beta one sixth; actual excess may be larger. Jin and Wu's stated fast-excess theorem assumes a square-root lower bound, but their preceding analysis retains an N-over-Delta term. That threshold is not a hardness barrier. Our uniform quantum budget improves the parameter range that determines the PESS bound. The optional generic signed-ESS routine supplies a separate outer ingredient.”
 
 **Check:** The endpoint beta one denotes a limiting rate, not the impossible literal promise `F ≥ N`. Do not compare an exponent measured per reduced m directly to `3/11` without converting to original n.
 
@@ -265,7 +266,7 @@ O^*\!\left(\max\{2^{n/4},2^{(3n-2k)/7}\}\right).
 
 “The final refinement replaces the small-excess branch by a generic signed equal-subset-sum algorithm on the reduced lists. Any fixed-budget algorithm of exponent a in the stated interval gives the transfer formula three a over two plus seven a.
 
-“To instantiate it, fix a nonzero ternary coefficient as a pivot and divide the remaining coordinates into seven blocks. Enumerate the labeled ternary sums in each block. The pivot rules out the all-zero relation. The imported indexed-list 7-SUM theorem searches for one entry from each list meeting the target, in time nearly quadratic in list length. This yields signed ESS time three to the two m over seven.
+“To instantiate it, fix a nonzero ternary coefficient as a pivot and divide the remaining coordinates into seven blocks. Enumerate the labeled ternary sums in each block. The pivot rules out the all-zero relation. The indexed-list 7-SUM theorem in the pinned preprint searches for one entry from each list meeting the target, in time nearly quadratic in list length. This yields signed ESS time three to the two m over seven.
 
 “The wrapper matters: list entries carry reconstruction labels, repetitions and padding preserve valid choices, and all construction and loading costs are charged. Wide signed inputs are reduced to the imported theorem’s bounded-word interface with an explicitly budgeted random-prime step and exact final verification.
 
@@ -275,7 +276,7 @@ O^*\!\left(\max\{2^{n/4},2^{(3n-2k)/7}\}\right).
 
 ## 11. Contracts and verification — 22:00–24:00
 
-**Show:** Three boxes: conventional mathematical proof; imported published interfaces; scoped Lean companion. Under all three, put “exact witness verification; charged time and memory”.
+**Show:** Three boxes: conventional mathematical proof; imported source interfaces; scoped Lean companion. Under all three, put “exact witness verification; charged time and memory”.
 
 **Optional board detail:** A complete prime attempt succeeds with probability at least `(3/4)(1/2)(3/16)=9/128≥1/16`. Thus `128q` attempts have ideal failure at most `exp(−8q)≤2^(−q)≤η/4`. The whole-list case uses `(N,L,h)` and the same repetition count. Allocate output-probability error at most `η/4` across the full predetermined circuit; per-gate operator error at most `η/(8H)` suffices for an `H`-operation circuit.
 
@@ -299,7 +300,7 @@ O^*\!\left(\max\{2^{n/4},2^{(3n-2k)/7}\}\right).
 
 **Draft narration:**
 
-“The contribution makes small collision excess algorithmically useful while charging for coherent access. Find a useful multiplicity scale, show that enough searchable bins exist, search them with one fixed table, and balance the table size against search cost. One binning lemma and one search schedule give the uniform excess bound.
+“The contribution is a uniform quantum resource bound that exploits small collision excess while charging for coherent access. Find a useful multiplicity scale, show that enough searchable bins exist, search them with one fixed table, and balance the table size against search cost. One binning lemma and one search schedule give the uniform excess bound.
 
 “The essential application supplies reduced excess only at lower-bound parameter beta one sixth. The new schedule improves our internal PESS comparison from two sevenths to three elevenths, independently improving the named classical one-third upper bound. A separately attributed 7-SUM ingredient sharpens the exponent to approximately 0.262777368.
 

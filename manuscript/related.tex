@@ -8,11 +8,11 @@ modular PESS and Subset Sum have different promises and witnesses.
 \toprule
 Reference & Contribution and role here\\
 \midrule
-Jin--Wu~\cite[\S3.2]{jinwu} &
-Excess parameter, dyadic frequencies, prime filtering and
-multiplicity-sensitive birthday sampling; their excess theorem
-requires $\Delta\ge\sqrt N$.\\[3pt]
-Allcock et al.~\cite[Thms.\ 2.8, 3.5, 6.3]{allcock} &
+Jin--Wu~\cite[\S3.2, p.~94:8]{jinwu} &
+Excess, dyadic frequencies, prime filtering and birthday sampling.
+Their stated excess bound assumes $\Delta\ge\sqrt N$; the preceding
+analysis retains an $N/\Delta$ term.\\[3pt]
+\cite[Thms.\ 2.8, 3.5, 6.3]{allcock} &
 Claw finding, modular counting/unranking and quantum PESS time
 $\Os(2^{2n/5})$. We use single-claw search and implicit-list access.\\[3pt]
 Jin--Williams--Zhang~\cite[Lemmas 5, 9--10]{jwz} &
@@ -29,36 +29,30 @@ Bhati, Dutta, Joux, Rajasree and W\k{e}grzycki's work is accepted at
 FOCS 2026~\cite{bhati}. Its seminar abstract~\cite{dutta-talk} announces
 deterministic PESS time $\poly(n)M^{o(1)}$ for weights bounded by
 $M=2^{o(n)}$, and average-case time $\poly(n)M^{1/4}$.
-Here $M$ bounds weights, not the $2^n$ subsets; ordinary PESS permits
-$M=2^{\Theta(n)}$. The dense-regime bound is stronger on its stated
-restricted domain. The average-case distribution and success
-quantifiers, memory and space bounds, and assumptions of the announced
-lattice-based lower bounds are unspecified. No full manuscript was
-located in our public-source check of 21 September 2026, so a complete
-comparison remains open; these announcements alone do not imply our
-worst-case or uniform-excess guarantees.
+Here $M$ bounds weights, not subset representations; ordinary PESS
+allows $M=2^{\Theta(n)}$. The dense bound is stronger on its restricted
+domain. Distribution, success, space and lower-bound assumptions
+remain unspecified. No full manuscript was located in our public-source
+check of 21 September 2026; comparison remains open, and these
+announcements alone do not imply our worst-case or excess guarantees.
 
-Allcock et al.~\cite[\S1.2 and Algorithm~4]{allcock} already identify
-the useful-bin/size obstruction and apply variable-time amplification
-to Shifted-Sums. Their amplified trial includes prime selection, table
-construction and pair search. Our Lemma~\ref{lem:useful-bins} ensures
-enough small, populated bins for at least half the primes, without
-isolating selected values. This permits one fixed table and a uniform
-budget, even on false promises. The 7-SUM work also combines prime
-filtering and quantum search, supplying the separate refinement.
+Concentration-based bin counting~\cite[Lemma~9]{jinwu} and a
+fixed-target load estimate~\cite[proof of Theorem~4.1]{allcock}
+precede our analysis. The useful-bin/size obstruction is already
+identified in~\cite[\S1.2]{allcock}; its Shifted-Sums Algorithm~4
+amplifies prime selection, table construction and pair search together.
+Our joint guarantee gives enough small, populated bins throughout the
+feasible modulus range, permitting a fixed table and a uniform budget.
+The earlier $\Delta\ge\sqrt N$ theorem hypothesis is not a hardness
+barrier below that threshold. Multiplicity-sensitive sampling is also
+an antecedent~\cite{jinwu}; our quantum routine reduces it to
+single-claw search.
 
-For $K$ disjoint equal-value groups of size $h$, our second-moment
-sampling lemma exploits $\Theta(Kh^2)$ pairs rather than only
-$\Theta(Kh)$ disjoint pairs. Short implicit sample lists retain a claw
-with constant probability; published claw search supplies the quantum
-primitive, without a custom quantum-walk data structure.
-
-Other collision results do not directly provide this excess guarantee
-with charged implicit-list access. Theorem~5.5 of~\cite{allcock} uses
-maximum solution support. Montanaro~\cite[Lemma~4]{montanaro} treats
-overlapping collision indicators through frequency moments, but
-constant-relative-error estimation of $F_2=\sum_t f_t^2$ does not
-detect small excess uniformly. Ebrahimi--Unruh~\cite{nonuniform} and
-Peng--Xue~\cite{pengxue} study independently drawn nonuniform outputs;
-\cite{manycollisions} study random functions. Le Gall and
-Ng's~\cite{counting} collision-counting application assumes injective lists.
+Other collision results address different guarantees.
+Theorem~5.5 of~\cite{allcock} uses maximum solution support.
+Montanaro~\cite[Lemma~4]{montanaro} treats overlapping collision
+indicators through frequency moments; constant-relative-error estimation of
+$F_2=\sum_t f_t^2$ does not detect small excess uniformly.
+\cite{nonuniform,pengxue} study independent nonuniform outputs,
+\cite{manycollisions} random functions, and the collision-counting
+application of~\cite{counting} assumes injective lists.

@@ -57,9 +57,8 @@ least half the primes satisfy both
 \]
 Fix such a prime. Discard bins with $B_a>16(\Gamma+2)N/P$;
 their total selected-value mass $\sum_aY_a$ is at most $L/4$.
-Next discard bins with $Y_a<K_0$. If $K_0=1$, these carry no
-selected mass. Otherwise $Y_a<L/(8P)$ in each discarded bin,
-and $p\le2P$ bounds their total mass by $L/4$.
+Since $Y_a$ is an integer, bins with $Y_a<K_0$ carry total mass at
+most $p(K_0-1)\le pL/(8P)\le L/4$, including when $K_0=1$.
 Thus acceptable bins retain selected mass at least $L/2$.
 If $J$ is their number, Cauchy--Schwarz gives
 \[

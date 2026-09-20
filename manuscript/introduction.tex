@@ -1,38 +1,30 @@
 \section{Introduction}
 Pigeonhole Equal Subset Sum (PESS) asks for two distinct equal-sum
 subsets of positive integers $w_1,\ldots,w_n$ satisfying
-$\sum_iw_i<2^n-1$. A witness exists because the $2^n$ subsets attain
-at most $1+\sum_iw_i$ sums; the task is to construct it.
-We give a quantum algorithm with worst-case exponent
-$0.262777368\ldots$ in the quantum random-access quantum memory
-(QRAQM) model. An independent $\Os(2^{3n/11})$-time and -space
-algorithm improves the classical $\Os(2^{n/3})$ bound of
-Jin, Williams and Zhang~\cite{jwz} without the imported 7-SUM theorem
-used for our strongest bound. Section~\ref{sec:related} qualifies the
-comparison with concurrent PESS announcements.
+$\sum_iw_i<2^n-1$. The $2^n$ subsets attain at most
+$1+\sum_iw_i$ sums, so a witness exists; the task is to construct it.
+We give a bounded-error quantum algorithm with $\Os(2^{3n/11})$
+time and space, improving the classical $\Os(2^{n/3})$ bound of
+Jin, Williams and Zhang~\cite{jwz}. A separate composition with the
+worst-case 7-SUM theorem in~\cite{chukhin} improves the exponent to
+$0.262777368\ldots$. Both bounds use quantum random-access quantum
+memory (QRAQM). Section~\ref{sec:related} distinguishes these results
+from concurrent PESS announcements.
 
-\paragraph{Significance and technical novelty.}
-Our central contribution is a uniform collision-excess theorem with
-charged coherent-access construction. For $N=2^m$ implicit subset
-sums, excess is $N$ minus the number of distinct sums. Given an excess
-lower bound, the algorithm exploits repetitions without knowing their
-values or multiplicities. Its resource budget holds on false promises,
-allowing reductions to invoke it on uncertified candidate lists.
+\paragraph{Technical contribution.}
+For $N=2^m$ implicit subset sums, collision excess is $N$ minus the
+number of distinct sums. We give a uniform excess-dependent search
+budget that includes coherent-access construction and holds even
+on false supplied promises. This permits reductions to invoke the
+algorithm on uncertified candidate lists.
 
-The obstacle is to find useful collisions in cheaply searchable bins:
-separate collision-survival and average-size estimates need not provide
-both properties together. Lemma~\ref{lem:useful-bins} controls the load
-encountered by selected values and their concentration, ensuring many
-bounded-size bins containing repeated values. One modular counting
-table supports the entire amplified residue search. A single balance
-yields both root terms of Theorem~\ref{thm:ess}, with no dense/sparse
-case split. Modular access, claw search and amplification are
-established ingredients~\cite{allcock}; our sampling and binning
-analysis gives them a uniform excess-dependent budget.
-
-At the basic PESS crossover, the structural reduction supplies
-$\Delta\approx(N')^{1/6}$ excess among $N'$ representations, up to
-polynomial factors. This lies below the $\sqrt{N'}$ hypothesis of the
-earlier classical excess theorem~\cite[Section~3.2]{jinwu}.
-Section~\ref{sec:overview} isolates how exploiting this sparse excess
-improves the PESS exponent independently of the 7-SUM refinement.
+The obstacle is that bins containing repeated values may be too large
+to search cheaply. Lemma~\ref{lem:useful-bins} jointly controls the
+load encountered by selected values and their concentration, ensuring
+many small, useful bins. This guarantee permits one counting table
+to support the entire amplified residue search. Balancing its
+construction against search yields both terms of Theorem~\ref{thm:ess}
+with one schedule across all excess scales. Modular access, birthday
+sampling and quantum search have antecedents discussed below;
+the contribution is the joint bin guarantee and its uniform, budgeted
+composition with these ingredients.

@@ -6,7 +6,8 @@ These are scoped AI-assisted reviews and provenance records, not independent hum
 
 | Record | Question answered |
 | --- | --- |
-| [No-graphics revision](no_graphics_revision.md) | Graphics removal, preserved proofs and official submission-format distinction |
+| [Selective simplification](selective_revision.md) | Checked proof simplification, revised abstract and 25-page layout |
+| [No-graphics revision](no_graphics_revision.md) | Preceding graphics removal and official submission-format distinction |
 | [Compact paper revision](length_revision.md) | Preceding 26-page revision, proof-preserving cuts and twelve-page reading path |
 | [Unified binning revision](unified_binning_revision.md) | Replacement lemma, common search parameters, one balance and current proof boundary |
 | [Interface reconstruction](interface_reconstruction.md) | Earlier interface audit; claw, structural and 7-SUM parts retained, isolation section superseded |

@@ -1,10 +1,10 @@
 {
-  "recorded_at_utc": "2026-09-20T23:22:54.630012+00:00",
+  "recorded_at_utc": "2026-09-20T23:37:48.962593+00:00",
   "revision_date_local": "2026-09-21",
-  "revision_kind": "NO_GRAPHICS_STOC_SUBMISSION_FORMAT",
+  "revision_kind": "SELECTIVE_SIMPLIFICATION_25_PAGE_REVISION",
   "status": "LOCAL_REVISION_VALIDATED_SCIENTIFIC_GATES_OPEN",
   "title": "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
-  "baseline_commit": "c286fd9ab0faa45900803a34ddf9e96d31d4d6db",
+  "baseline_commit": "af27ac4b84f21fb7f99c10bddcfe5b9578a077b3",
   "document_build": {
     "PESS_Quantum_Paper": {
       "pdf": "build/PESS_Quantum_Paper.pdf",
@@ -24,16 +24,16 @@
   },
   "document_checks": "checks/document_checks.json",
   "pages": {
-    "complete": 26,
-    "main_reading_copy": 15,
+    "complete": 25,
+    "main_reading_copy": 14,
     "standalone_supplement": 12
   },
-  "abstract_words_formula_as_one": 229,
+  "abstract_words_formula_as_one": 211,
   "bibtex_records": 14,
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "e694a9201b315088c60b6ea79229776c9fea31e0abb8e6c429e0901335176b00",
-    "PESS_Quantum_Paper.pdf": "37efaf008e5a5ec7c44babbdaf9cc2cd46636ffd17138c30400f3114b52d6e38",
-    "PESS_Supplementary_Information.pdf": "408e770c33de4710be91431caa7df1120bfe516e8fc394c284bb173ce7747b8d"
+    "PESS_Complete_Paper.pdf": "aefac93d0f157064729800ed4ed58019e3af0831b84a077b956912f21ccde184",
+    "PESS_Quantum_Paper.pdf": "2550b39a45079e7d0b44d275b6bd001a436f50044a1810daa310f922c02e58f8",
+    "PESS_Supplementary_Information.pdf": "9504f9e0c887dd47d5ea3311fc3f9fd714f76ccf44704ee1cd9795e0924918ef"
   },
   "rendered_visual_review": {
     "status": "PASS",
@@ -76,11 +76,11 @@
   "arxiv_source_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_arXiv_sources.zip",
-    "archive_sha256": "93105ca103396e1a3901dbcd5aced84a6838571785c91760a6df59706c82431f",
-    "review_pdf_sha256": "e694a9201b315088c60b6ea79229776c9fea31e0abb8e6c429e0901335176b00",
-    "rebuilt_pdf_sha256": "6b985a8ecfbc25a762749e5128d4036613c4ebc8a95d0151e8b5f609506ab7e9",
+    "archive_sha256": "94d6dcc2a681f8e4c2becc3cae3d5df2443ab5e8f3b48a6995fea999d98c7f60",
+    "review_pdf_sha256": "aefac93d0f157064729800ed4ed58019e3af0831b84a077b956912f21ccde184",
+    "rebuilt_pdf_sha256": "055fff365f09dc50d1f795e11105a0ccbe8fb16263cf70648fc8b2228d79af98",
     "clean_extraction_build": "PASS",
-    "pages": 26,
+    "pages": 25,
     "latex_warnings": [],
     "page_by_page_extracted_text_identical": true,
     "arxiv_server_processing_performed": false,
@@ -100,7 +100,7 @@
     "author_metadata_complete": false
   },
   "repository_state_scope": "Local validation record before commit; actual private push and hosted CI are tracked by GitHub for the resulting commit, not inferred from these local checks.",
-  "scope": "Graphic removal, official submission-format check, AI-assisted preservation review, local builds, finite sanity checks and packaging. Successful checks do not certify mathematical completeness, novelty or acceptance.",
+  "scope": "Selective proof simplification, primary-source checks of presentation corrections, AI-assisted preservation review, local builds, finite sanity checks and packaging. Successful checks do not certify mathematical completeness, novelty or acceptance.",
   "retained_mathematical_revision": {
     "record": "audits/unified_binning_revision.md",
     "ai_assisted_derivation_and_separate_reviews": true,
@@ -112,7 +112,7 @@
     "replacement_lemma_lean_formalized": false,
     "unified_integer_schedule_lean_formalized": false
   },
-  "length_revision": {
+  "preceding_length_revision": {
     "status": "PASS",
     "record": "checks/length_revision.json",
     "review": "audits/length_revision.md",
@@ -125,15 +125,43 @@
     "independent_human_review": false,
     "new_result_added": false
   },
-  "no_graphics_revision": {
+  "preceding_no_graphics_revision": {
     "record": "audits/no_graphics_revision.md",
-    "no_graphics_preflight": "PASS",
-    "all_27_statement_and_proof_environments_unchanged": true,
-    "official_submission_template_linked": false,
-    "format_basis": "https://acm-stoc.org/stoc2027/stoc2027-cfp.html",
-    "format": "11pt, single column, US Letter, one-inch margins, named title/abstract page",
-    "local_class": "article",
-    "official_acm_proceedings_template_used": false,
+    "scope": "Historical graphic-removal revision; no graphics remain in the current paper."
+  },
+  "selective_revision": {
+    "record": "audits/selective_revision.md",
+    "preservation": {
+      "baseline_commit": "af27ac4b84f21fb7f99c10bddcfe5b9578a077b3",
+      "source_document": "PESS_STOC_revision_pack.pdf",
+      "source_document_sha256": "38d24a71a771885560e2eeb22692e4e13a7d17b91c8129b8c33249df458411bb",
+      "complete_pages_before": 26,
+      "complete_pages_after": 25,
+      "title_pages": 1,
+      "main_body_pages": 11,
+      "remaining_appendices_disclosures_references_pages": 13,
+      "main_reading_copy_pages": 14,
+      "standalone_supplement_pages": 12,
+      "abstract_words_formula_as_one": 211,
+      "all_statement_blocks_unchanged": true,
+      "statement_count": 13,
+      "changed_proof_files": [
+        "hashing.tex"
+      ],
+      "all_other_proofs_unchanged": true,
+      "preamble_typography_unchanged": true,
+      "matching_main_complete_prefix_pages": 12,
+      "new_result_added": false,
+      "new_lean_kernel_run": false,
+      "scope": "Selective mathematical simplification, preservation and layout checks; not an independent correctness or novelty certificate."
+    },
+    "separate_ai_assisted_proof_review": "PASS",
+    "independent_human_review": false,
+    "new_lean_kernel_run": false,
+    "abstract_maximum_words": 250,
+    "complete_paper_maximum_pages": 25,
+    "layout_targets_are_editorial_not_conference_limits": true,
+    "no_graphics": true,
     "new_result_added": false
   }
 }

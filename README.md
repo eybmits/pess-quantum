@@ -2,7 +2,7 @@
 
 **[Read the complete paper](build/PESS_Complete_Paper.pdf)** · [Main article](build/PESS_Quantum_Paper.pdf) · [Supplement](build/PESS_Supplementary_Information.pdf)
 
-Private research repository of Markus Baumann, LMU Munich: manuscript, reproducible checks and Lean proof companion. The paper presents its argument through text, equations and tables, without graphics. The complete PDF has 26 pages, including a twelve-page main argument, in the [officially required STOC 2027 submission format](docs/STOC_2027.md).
+Private research repository of Markus Baumann, LMU Munich: manuscript, reproducible checks and Lean proof companion. The paper presents its argument through text, equations and tables, without graphics. The complete PDF has 25 pages, including an eleven-page main argument, in the [officially required STOC 2027 submission format](docs/STOC_2027.md).
 
 ## Central result
 

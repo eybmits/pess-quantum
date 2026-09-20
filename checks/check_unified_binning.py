@@ -52,12 +52,14 @@ def inspect_partition(selected, loads, P, h, gamma, counts):
     C = sum(y * b for y, b in zip(selected, loads))
     M = sum(y * y for y in selected)
     counts["partitions"] += 1
+    underpopulated = sum(y for y in selected if y < K)
+    require(underpopulated <= p * (K - 1) <= Q(p * L, 8 * P) <= Q(L, 4),
+            "integer underpopulation mass, including K=1")
     if C > Q(4 * (gamma + 2) * L * N, P) or M > 4 * (L + Q(gamma * L * L, P)):
         counts["outside_joint_event"] += 1
         return False
     counts["inside_joint_event"] += 1
     oversized = sum(y for y, b in zip(selected, loads) if b > cap)
-    underpopulated = sum(y for y in selected if y < K)
     good = [(y, b) for y, b in zip(selected, loads) if b <= cap and y >= K]
     mass = sum(y for y, _ in good)
     J = len(good)

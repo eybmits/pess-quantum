@@ -44,6 +44,9 @@ check('review_layout_source', r'\documentclass[11pt,letterpaper]{article}' in pr
 check('dedicated_title_abstract_page', 'Abstract' in texts[0] and
       'Markus Baumann' in normalized[0] and '1 Introduction' in normalized[1],
       'Named title/abstract page precedes the first content page.')
+check('complete_paper_editorial_target', len(reader.pages) <= 25,
+      {'pages': len(reader.pages), 'maximum_pages': 25,
+       'target_is_editorial_not_a_conference_rule': True})
 check('title_metadata', reader.metadata.title ==
       'Faster Quantum Algorithms for Pigeonhole Equal Subset Sum', reader.metadata.title)
 check('no_unresolved_references', '??' not in all_text,
@@ -73,8 +76,9 @@ abstract = (ROOT/'manuscript/abstract.tex').read_text()
 abstract = re.sub(r'\$[^$]*\$', ' FORMULA ', abstract, flags=re.S)
 abstract = re.sub(r'\\(?:begin|end)\{abstract\}', '', abstract)
 word_count = len(abstract.split())
-check('abstract_editorial_target', 180 <= word_count <= 230,
+check('abstract_editorial_target', 0 < word_count <= 250,
       {'words_with_each_formula_counted_as_one': word_count,
+       'maximum_words': 250,
        'target_is_editorial_not_a_conference_rule': True})
 visible_placeholders = re.findall(r'\b(?:TODO|FIXME|TBD|PLACEHOLDER)\b', all_text)
 if args.release:

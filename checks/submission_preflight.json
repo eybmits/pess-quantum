@@ -3,8 +3,8 @@
   "errors": [],
   "scope": "Mechanical review-manuscript checks only; no scientific clearance, arXiv submission, receipt or conference acceptance.",
   "pdf": "build/PESS_Complete_Paper.pdf",
-  "pdf_sha256": "e694a9201b315088c60b6ea79229776c9fea31e0abb8e6c429e0901335176b00",
-  "pages": 26,
+  "pdf_sha256": "aefac93d0f157064729800ed4ed58019e3af0831b84a077b956912f21ccde184",
+  "pages": 25,
   "release_placeholder_guard": true,
   "arxiv_pdf_comparison_performed": false,
   "checks": {
@@ -19,6 +19,14 @@
     "dedicated_title_abstract_page": {
       "passed": true,
       "detail": "Named title/abstract page precedes the first content page."
+    },
+    "complete_paper_editorial_target": {
+      "passed": true,
+      "detail": {
+        "pages": 25,
+        "maximum_pages": 25,
+        "target_is_editorial_not_a_conference_rule": true
+      }
     },
     "title_metadata": {
       "passed": true,
@@ -61,7 +69,8 @@
     "abstract_editorial_target": {
       "passed": true,
       "detail": {
-        "words_with_each_formula_counted_as_one": 229,
+        "words_with_each_formula_counted_as_one": 211,
+        "maximum_words": 250,
         "target_is_editorial_not_a_conference_rule": true
       }
     },
@@ -75,7 +84,7 @@
     },
     "fonts_embedded": {
       "passed": true,
-      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBENUJI+LMRoman17-Regular             Type 1            Custom           yes yes yes    144  0\nVRCTKR+LMRoman12-Regular             Type 1            Custom           yes yes yes    145  0\nLBUWVZ+LMRoman10-Regular             Type 1            Custom           yes yes yes    146  0\nDDTVOD+LMRoman10-Bold                Type 1            Custom           yes yes yes    147  0\nLBUWVZ+LMRoman10-Regular             Type 1            Custom           yes yes yes    148  0\nFBGYPB+LMMathItalic7-Regular         Type 1            Custom           yes yes yes    149  0\nHMGGUV+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes    150  0\nCSESQB+LMMathItalic10-Regular        Type 1            Custom           yes yes yes    151  0\nKBRVEV+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes    152  0\nWHRCQJ+LMRoman7-Regular              Type 1            Custom           yes yes yes    153  0\nJYBJNC+LMRoman12-Bold                Type 1            Custom           yes yes yes    169  0\nEPLWRY+LMRoman8-Regular              Type 1            Custom           yes yes yes    170  0\nMICJNF+LMMathItalic8-Regular         Type 1            Custom           yes yes yes    171  0\nSATFUG+LMMathExtension10-Regular     Type 1            Custom           yes yes yes    172  0\nSQWGBQ+LMMathSymbols8-Regular        Type 1            Custom           yes yes yes    173  0\nQVPZPJ+LMRoman10-Italic              Type 1            Custom           yes yes yes    176  0\nIADUJI+MSBM10                        Type 1            Builtin          yes yes yes    266  0\nCCSTXP+LMRoman6-Regular              Type 1            Custom           yes yes yes    279  0\nVXXAJP+LMMathItalic6-Regular         Type 1            Custom           yes yes yes    301  0\nDDTVOD+LMRoman10-Bold                Type 1            Custom           yes yes yes    302  0\nKDUOLY+LMMono10-Regular              Type 1            Custom           yes yes yes    482  0"
+      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBENUJI+LMRoman17-Regular             Type 1            Custom           yes yes yes    144  0\nVRCTKR+LMRoman12-Regular             Type 1            Custom           yes yes yes    145  0\nLBUWVZ+LMRoman10-Regular             Type 1            Custom           yes yes yes    146  0\nDDTVOD+LMRoman10-Bold                Type 1            Custom           yes yes yes    147  0\nCSESQB+LMMathItalic10-Regular        Type 1            Custom           yes yes yes    148  0\nLBUWVZ+LMRoman10-Regular             Type 1            Custom           yes yes yes    149  0\nIQTVTM+LMMathItalic7-Regular         Type 1            Custom           yes yes yes    150  0\nHMGGUV+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes    151  0\nNTCDCR+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes    152  0\nVCOALS+LMRoman7-Regular              Type 1            Custom           yes yes yes    153  0\nJYBJNC+LMRoman12-Bold                Type 1            Custom           yes yes yes    167  0\nEPLWRY+LMRoman8-Regular              Type 1            Custom           yes yes yes    168  0\nMICJNF+LMMathItalic8-Regular         Type 1            Custom           yes yes yes    169  0\nSATFUG+LMMathExtension10-Regular     Type 1            Custom           yes yes yes    170  0\nSQWGBQ+LMMathSymbols8-Regular        Type 1            Custom           yes yes yes    171  0\nQVPZPJ+LMRoman10-Italic              Type 1            Custom           yes yes yes    174  0\nIADUJI+MSBM10                        Type 1            Builtin          yes yes yes    268  0\nCCSTXP+LMRoman6-Regular              Type 1            Custom           yes yes yes    272  0\nVXXAJP+LMMathItalic6-Regular         Type 1            Custom           yes yes yes    292  0\nDDTVOD+LMRoman10-Bold                Type 1            Custom           yes yes yes    293  0\nKDUOLY+LMMono10-Regular              Type 1            Custom           yes yes yes    477  0"
     }
   }
 }
