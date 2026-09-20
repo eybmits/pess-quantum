@@ -1,6 +1,6 @@
 # Lean verification attempt — 20 September 2026
 
-**The PESS algorithm is not verified end to end.** The 20 September attempt added 104 checked component theorems in five modules and reproduced the unchanged 236 earlier component theorems with standard native Lean/Lake: 340 statements in total. The subsequent unified-proof revision changes no Lean source or inventory. Its “Many useful bins” lemma and rounded search schedule are not covered by those checks. There is still no closed theorem about a specified quantum program achieving the paper's success probability and worst-case time/space bounds. Counts are inventories, not a completion percentage.
+**The PESS algorithm is not verified end to end.** The 20 September attempt added 104 checked component theorems in five modules and reproduced the unchanged 236 earlier component theorems with standard native Lean/Lake: 340 statements in total. The subsequent unified-proof revision changes no Lean source or inventory. Its “Many useful bins” lemma and global-budget search schedule are not covered by those checks. There is still no closed theorem about a specified quantum program achieving the paper's success probability and worst-case time/space bounds. Counts are inventories, not a completion percentage.
 
 ## What this attempt establishes
 
@@ -16,11 +16,11 @@ All 104 statements were compiled and their transitive axiom reports checked. Onl
 
 The older 18 mathematical modules are byte-for-byte unchanged. Their 236 statements remain useful finite semantics, probability, state-identity, and historical-exponent components. The earlier finite `Hashing` estimates relate to the retained single-bin comparison, not the replacement many-bin lemma. In particular, an earlier linear-equivalence cleanup identity is not a costed unitary implementation, a table-cell count is not total memory, and a rank/select field-access count is not gate complexity.
 
-## Scope after the unified-proof revision
+## Scope after the fixed-budget revision
 
 The manuscript now uses one residue-search procedure at every multiplicity scale. Its conventional “Many useful bins” proof assumes `h≤f_v<2h` for the selected values and `2≤P≤N/h`. It controls `C_p = sum_a Y_a B_a` and `M_p = sum_a Y_a^2` together, discards oversized and underpopulated bins, and counts the surviving bins. With probability at least `1/2` over a uniform prime in `[P,2P]`, it gives at least `min(L,P)/(16(Gamma+1))` bins with load at most `16(Gamma+2)N/P` and at least `K0 = max(1,floor(L/(8P)))` selected values. The resulting fixed-prime trial uses `rho0 = min(1,L/P)/(64(Gamma+1))`.
 
-Neither this lemma nor the new balancing choice `P = floor(R)`, with `R = max((N²/(Lh²))^(1/4), (N⁴/(L³h⁴))^(1/7))`, is proved by the existing Lean package. This includes the rounding, the whole-list case `P = 1`, and the unified capped schedule on incorrect guesses. `CurrentExponents` remains relevant to the final real-valued exponent envelope; it does not certify this parameter choice or its algorithmic implementation. The prior isolation proof is retained as historical formal work, not a certificate for the replacement proof.
+Neither this lemma nor the global dyadic budget `N²≤dP⁴`, `N⁴≤d³P⁷` is proved by the existing Lean package. This includes the preliminary call with `(N,1,N/P+1)`, table reuse across scales for each prime, and the capped schedule on incorrect guesses. `CurrentExponents` remains relevant to the final real-valued exponent envelope; it does not certify this parameter choice or its algorithmic implementation. The prior isolation proof is retained as historical formal work, not a certificate for the replacement proof.
 
 ## Exact end-to-end target
 
@@ -37,7 +37,7 @@ The [obligation register](obligations_current.json) and [dependency audit](../au
 3. Actual prime/hash sampling: density, divisibility, primality-test correctness and cost, and four-wise restriction moments.
 4. The published `O*(t^(2/3))` claw-finding algorithm, including witness recovery and unconditional finite budgets.
 5. Fixed-table amplitude amplification, instantiated with the actual table-preserving trial and an unknown-success schedule.
-6. The replacement many-useful-bins mass/concentration lemma, instantiated modular-bin distributions, the `floor(R)` parameter balance, all guesses/whole-list cases, and the complete excess procedure.
+6. The replacement many-useful-bins mass/concentration lemma, instantiated modular-bin distributions, the global budget and high-multiplicity phase, all guesses, and the complete excess procedure.
 7. The JWZ structural reduction, witness lifting, and small-excess solver, followed by the complete PESS composition.
 8. A verified 7-SUM solver and signed-ESS wrapper for the optional stronger exponent.
 
@@ -66,6 +66,6 @@ Evidence:
 - [Clean project reproduction](logs/clean-reproduction/reproduction.json).
 - [Statement-scope review](../audits/lean_current_statement_scope.md).
 
-The original `coverage.json`, `manuscript_map.json`, `verification_certificate.json`, and earlier logs refer to the historical 236-statement snapshot. Their earlier negative flags about new exponent algebra are scoped to that snapshot; this supplemental inventory records the new algebra. The manuscript's proof-artifact appendix describes the current coverage and explicitly excludes the replacement bin lemma and rounded schedule. Earlier dated source archives remain immutable snapshots. Use this report for the current proof-companion status; recorded checks do not expand when the manuscript changes.
+The original `coverage.json`, `manuscript_map.json`, `verification_certificate.json`, and earlier logs refer to the historical 236-statement snapshot. Their earlier negative flags about new exponent algebra are scoped to that snapshot; this supplemental inventory records the new algebra. The manuscript's proof-artifact appendix describes the current coverage and explicitly excludes the replacement bin lemma and global-budget schedule. Earlier dated source archives remain immutable snapshots. Use this report for the current proof-companion status; recorded checks do not expand when the manuscript changes.
 
-Accurate description: **340 Lean-checked component statements, with explicit probability hypotheses, verified candidate selection, and capped rejection-sampling semantics. The unified binning proof, its rounded schedule, and the main quantum algorithm and complexity guarantees remain unverified in Lean.**
+Accurate description: **340 Lean-checked component statements, with explicit probability hypotheses, verified candidate selection, and capped rejection-sampling semantics. The unified binning proof, its global-budget schedule, and the main quantum algorithm and complexity guarantees remain unverified in Lean.**

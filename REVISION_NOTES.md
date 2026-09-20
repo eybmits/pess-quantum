@@ -1,3 +1,7 @@
+## 21 September 2026 — one fixed budget across excess scales
+
+Choose one dyadic budget from two inequalities, handle high multiplicities with a capped whole-list call, and reuse each prime's counting table across all remaining scales. This replaces scale-dependent optimization and rounding without adding a seed-freezing lemma or changing any of the 13 statement blocks. Updated both algorithms, the fixed-cardinality proof, finite arithmetic checks and formalization-scope records. The paper remains 25 pages with a 211-word abstract and no graphics; all recorded Lean proof inputs are unchanged. See [the fixed-budget audit](audits/fixed_budget_revision.md).
+
 ## 21 September 2026 — selective simplification, 25 pages
 
 Adopted the revision pack's integer underpopulation bound in place of a case split and replaced repeated overview formulas with a worked PESS crossover example. Rewrote the abstract to 211 words, leading with the independent 3/11 result and separating the pinned-preprint 7-SUM refinement. Tightened prior-work attribution after primary-source checks. The full paper now has 25 pages without changing font sizes or margins; all 13 statement blocks and every other proof are unchanged. No redundant certificate or new result was added. See [the selective revision audit](audits/selective_revision.md).

@@ -14,7 +14,7 @@ Use twelve slides or board frames. Keep the exponent formulas readable, give equ
 | 05:00–07:00 | 4. Multiplicity search | Explain the reduction to published claw finding |
 | 07:00–10:00 | 5. Many useful bins | Control load and concentration; discard and count |
 | 10:00–13:00 | 6. One table, one residue trial | Derive the common padded trial and success bound |
-| 13:00–15:00 | 7. One balancing calculation | Choose `P=floor R`; include whole-list search |
+| 13:00–15:00 | 7. One global budget | Choose dyadic `P`; handle very high multiplicities |
 | 15:00–17:00 | 8. One search across all scales | Explain the bound's envelope and reduced beta = 1/6 |
 | 17:00–20:00 | 9. PESS composition | Derive 3/11; locate the single-bin comparison in its appendix |
 | 20:00–22:00 | 10. Optional 7-SUM branch | Explain the refined exponent and dependency |
@@ -85,7 +85,7 @@ T(N,\Delta)=O^*\!\left(\max\{(N^2/\Delta)^{1/4},
 
 “The resulting cost depends on the available multiplicity through K times h squared. This is useful even when the witness groups are highly uneven in the original instance. We never need to know their identities; they are objects in the analysis.
 
-“To handle arbitrary multiplicities, place repeated values into dyadic frequency classes. Some class carries enough of the excess. Set d to the larger of one and Delta over two m, and at scale h supply L equal to the ceiling of d over h. Skip a scale if L h exceeds N. For a correct scale there are at least L distinct values with between h and two h minus one representations. We select those values only in the analysis; the algorithm never identifies them.
+“To handle arbitrary multiplicities, place repeated values into dyadic frequency classes. Some class carries enough of the excess. Set d to the larger of one and Delta over two m, and at scale h supply L equal to the ceiling of d over h. Skip a scale if L h exceeds N. For a correct scale there are at least L distinct values with between h and two h minus one representations. We select those values only in the analysis; the algorithm never identifies them. After a cheap whole-list call handles very high multiplicities, these remaining scales all use the same table-size budget, as we show next.
 
 “Two interface details matter. All samples retain their original indices, so repeated values are not confused with repeated addresses. Wide signed values are mapped through one shared output hash of range proportional to the square of the list length, followed by exact verification. Independent hashes on the two sides would destroy the equality we are searching for.”
 
@@ -165,15 +165,39 @@ T_{\rm trial}=O^*\!\left((B_{\max}^2/(K_0h^2))^{1/3}\right),
 
 “All color, sampling and shared-hash seeds lie inside that reversible trial. Its success flag requires distinct valid subset masks with exactly equal integer sums. The prime and its counting table remain fixed during amplification; residue preparation and all trial-specific randomness are included inside the amplified trial.
 
-“The bounded amplification interface gives the cost shown here without knowing the actual success probability. The table is built once, outside amplification. Both the forward trial and its inverse read that same table. A bad prime or wrong multiplicity guess still receives only the prescribed budget.
+“The bounded amplification interface gives the cost shown here without knowing the actual success probability. The table is built once per prime, outside amplification, and reused across the remaining multiplicity scales. Both the forward trial and its inverse read that same table. A bad prime or wrong multiplicity guess still receives only the prescribed budget.
 
 “The published ingredients remain essential. AHJKS supplies modular access and the claw-search interface; its Shifted-Sums algorithm uses a different variable-time analysis. Our lemma supplies the bin-count and load guarantees used by this common fixed-table schedule.”
 
 **Pacing:** Spend the final 40 seconds following one accepted branch and one rejected branch. Point separately to the table setup, padding, and randomness charged within the trial.
 
-## 7. One balancing calculation — 13:00–15:00
+## 7. One global budget — 13:00–15:00
 
-**Write step by step:** Since `K_0=Θ(max{1,L/P})`, combining the trial and amplification bounds gives
+**Write step by step:** Set `d=max{1,Delta/(2m)}` and choose the smallest power of two `P` satisfying
+
+\[
+\boxed{N^2\le dP^4,\qquad N^4\le d^3P^7.}
+\]
+\[
+2\le P\le N,\qquad h_0=N/P+1,\qquad
+O^*((N/h_0)^{2/3})\le O^*(P^{2/3}).
+\]
+
+**Draft narration:**
+
+“Choose the budget before choosing a multiplicity scale. These two inequalities determine one table size for the whole excess algorithm. Find the smallest suitable power of two by exact comparisons. Since N is a power of two, P lies between two and N and N over P is an integer.
+
+“First run capped whole-list multiplicity search with one promised group of size N over P plus one. If any value has that many representations, constant repetition gives a collision with constant probability for at most order P to the two thirds. The prescribed clock is valid even if the promise is false.
+
+“We do not test whether such a value exists. Execute this preliminary call regardless. If high multiplicity is absent, every relevant scale h is at most N over P, which is exactly the admissibility condition needed by the binning lemma.
+
+“Now every prime is sampled from the same interval. Build its counting table once, and try all remaining dyadic scales with that table. The binning argument is needed only for one correct scale; it need not hold for all scales simultaneously.”
+
+**Board derivation:** Explain why `P=N` satisfies both inequalities, why `P=1` fails, and why powers of two ensure that `N/P` is integral. Then point to `h≤N/P` in the binning lemma.
+
+## 8. Two inequalities for every scale — 15:00–17:00
+
+**Write:** With `L=ceil(d/h)`, skip `Lh>N`. The existing fixed-table bound is
 
 \[
 T_h(P)=O^*\!\left(P+\max\left\{
@@ -181,50 +205,28 @@ T_h(P)=O^*\!\left(P+\max\left\{
 \left(\frac{N^4}{PL^3h^4}\right)^{1/6}
 \right\}\right).
 \]
+
+Since `Lh≥d` and `h≥1`,
+
 \[
-R=\max\left\{
-\left(\frac{N^2}{Lh^2}\right)^{1/4},
-\left(\frac{N^4}{L^3h^4}\right)^{1/7}
-\right\},\qquad \boxed{P=\lfloor R\rfloor}.
+\left(\frac{N^2}{PLh^2}\right)^{1/3}
+\le\left(\frac{N^2}{Pd}\right)^{1/3}\le P,
+\qquad
+\left(\frac{N^4}{PL^3h^4}\right)^{1/6}
+\le\left(\frac{N^4}{Pd^3}\right)^{1/6}\le P.
 \]
 
 **Draft narration:**
 
-“Increasing P makes preprocessing more expensive and residue search cheaper. Balance preprocessing against both search terms, producing a fourth root and a seventh root. Their maximum ensures that neither search term exceeds the target cost.
+“The whole parameter calculation is now these two inequalities. L times h is at least d; any remaining factor h only helps. The last inequality in each chain is precisely how we chose P. Every scale therefore fits order P time and space. There are at most m scales, run sequentially, so the extra factor is polynomial.
 
-“The admissible range is automatic. Put X equal to N over h. A non-skipped scale has one at most L at most X. Both roots are between one and X, so one is at most R and R is at most N over h.
+“The smallest dyadic budget is within a factor of two of the maximum of the fourth and seventh roots. Replacing d by Delta changes only a polynomial factor. This gives the same uniform excess theorem and the same PESS exponents.
 
-“Round down. If P is at least two, it lies between R over two and R. The displayed inequalities then bound each search term by a constant times R; setup is at most R.
+“Write Delta as N to the beta. The exponent per reduced coordinate is the maximum of the quantities two minus beta over four and four minus three beta over seven. They cross at beta two fifths. A change in the dominant term does not require a different algorithm.
 
-“If P equals one, search the whole list with L groups of size h. Its cost is at most R to the four thirds. Since R is below two, this is also a constant times R.
+“The earlier single-bin bound is proved only in the comparison appendix. It agrees with the uniform bound at larger excess and is weaker at smaller excess. The fixed-table method improves the corresponding internal PESS result from two sevenths to three elevenths.
 
-“Root floors are computed by exact integer power comparisons. No floating-point decision or divisibility assumption on N and h is required.”
-
-**Board derivation:** Give at least 30 seconds to `N²/(Lh²) ≤ R⁴`, `N⁴/(L³h⁴) ≤ R⁷`, and `P ≥ R/2`. These three inequalities prove the balanced cost directly.
-
-## 8. One search across all excess scales — 15:00–17:00
-
-**Write:** For `Delta=N^beta`, put `g(beta)=max{(2−beta)/4,(4−3beta)/7}` beside the same procedure at every scale: “compute L and P; whole list if P=1; otherwise sample prime, build table once, amplify residue trial.” Then substitute `beta=2/5` to show the crossing of the two terms, and `beta=1/6` to connect the bound to the PESS reduction.
-
-\[
-Lh\ge d\quad\Longrightarrow\quad
-R\le\max\left\{
-\left(\frac{N^2}{dh}\right)^{1/4},
-\left(\frac{N^4}{d^3h}\right)^{1/7}
-\right\}.
-\]
-
-**Draft narration:**
-
-“At every non-skipped scale, L h is at least d. Substitute into the roots and drop the helpful factor h. Replacing d by Delta changes only a polynomial factor. Sequentially trying all scales gives the uniform time and space bound.
-
-“The algorithm never makes a dense-versus-sparse decision. Both terms belong to one formula for one schedule. Which term dominates changes with the excess.
-
-“Write Delta as N to the beta and N as two to the m. The function g gives the exponent per reduced coordinate m. The two displayed expressions cross at beta two fifths. This change of dominant term does not introduce another implementation.
-
-“The earlier single-bin bound is proved only in the comparison appendix. It agrees with the uniform bound at larger excess and is weaker at smaller excess. Reusing the counting table during residue amplification improves the corresponding internal PESS result from two sevenths to three elevenths.
-
-“Basic PESS supplies a guaranteed reduced excess parameter beta one sixth; actual excess may be larger. Jin and Wu's stated fast-excess theorem assumes a square-root lower bound, but their preceding analysis retains an N-over-Delta term. That threshold is not a hardness barrier. Our uniform quantum budget improves the parameter range that determines the PESS bound. The optional generic signed-ESS routine supplies a separate outer ingredient.”
+“Basic PESS supplies a guaranteed reduced excess parameter beta one sixth; actual excess may be larger. Jin and Wu's stated fast-excess theorem assumes a square-root lower bound, but their preceding analysis retains an N-over-Delta term. That threshold is not a hardness barrier. Our uniform quantum budget improves the parameter range that determines the PESS bound.”
 
 **Check:** The endpoint beta one denotes a limiting rate, not the impossible literal promise `F ≥ N`. Do not compare an exponent measured per reduced m directly to `3/11` without converting to original n.
 
@@ -278,7 +280,7 @@ O^*\!\left(\max\{2^{n/4},2^{(3n-2k)/7}\}\right).
 
 **Show:** Three boxes: conventional mathematical proof; imported source interfaces; scoped Lean companion. Under all three, put “exact witness verification; charged time and memory”.
 
-**Optional board detail:** A complete prime attempt succeeds with probability at least `(3/4)(1/2)(3/16)=9/128≥1/16`. Thus `128q` attempts have ideal failure at most `exp(−8q)≤2^(−q)≤η/4`. The whole-list case uses `(N,L,h)` and the same repetition count. Allocate output-probability error at most `η/4` across the full predetermined circuit; per-gate operator error at most `η/(8H)` suffices for an `H`-operation circuit.
+**Optional board detail:** A complete prime attempt succeeds with probability at least `(3/4)(1/2)(3/16)=9/128≥1/16`. Thus `128q` attempts have ideal failure at most `exp(−8q)≤2^(−q)≤η/4`. The high-multiplicity preliminary call uses `(N,1,N/P+1)`; its prescribed repetitions give the same error target. Allocate output-probability error at most `η/4` across the full predetermined circuit; per-gate operator error at most `η/(8H)` suffices for an `H`-operation circuit.
 
 **Draft narration:**
 
@@ -300,7 +302,7 @@ O^*\!\left(\max\{2^{n/4},2^{(3n-2k)/7}\}\right).
 
 **Draft narration:**
 
-“The contribution is a uniform quantum resource bound that exploits small collision excess while charging for coherent access. Find a useful multiplicity scale, show that enough searchable bins exist, search them with one fixed table, and balance the table size against search cost. One binning lemma and one search schedule give the uniform excess bound.
+“The contribution is a uniform quantum resource bound that exploits small collision excess while charging for coherent access. Choose one budget, handle very high multiplicities cheaply, then reuse each prime’s table across the remaining scales. One binning lemma and two budget inequalities give the uniform excess bound.
 
 “The essential application supplies reduced excess only at lower-bound parameter beta one sixth. The new schedule improves our internal PESS comparison from two sevenths to three elevenths, independently improving the named classical one-third upper bound. A separately attributed 7-SUM ingredient sharpens the exponent to approximately 0.262777368.
 

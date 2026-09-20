@@ -6,10 +6,11 @@ These are scoped AI-assisted reviews and provenance records, not independent hum
 
 | Record | Question answered |
 | --- | --- |
+| [One global budget](fixed_budget_revision.md) | Current parameter-selection simplification, high-multiplicity call and table reuse across scales |
 | [Selective simplification](selective_revision.md) | Checked proof simplification, revised abstract and 25-page layout |
 | [No-graphics revision](no_graphics_revision.md) | Preceding graphics removal and official submission-format distinction |
 | [Compact paper revision](length_revision.md) | Preceding 26-page revision, proof-preserving cuts and twelve-page reading path |
-| [Unified binning revision](unified_binning_revision.md) | Replacement lemma, common search parameters, one balance and current proof boundary |
+| [Unified binning revision](unified_binning_revision.md) | Retained replacement lemma and historical scale-dependent parameter selection |
 | [Interface reconstruction](interface_reconstruction.md) | Earlier interface audit; claw, structural and 7-SUM parts retained, isolation section superseded |
 | [Concurrent work](concurrent_work_2026.md) | What primary sources establish and what full-text comparison remains open |
 | [Significance framing](significance_framing.md) | Earlier significance framing and prior-work credit; isolation mechanism superseded |

@@ -1,77 +1,70 @@
 \subsection{Proof of the uniform excess bound}\label{sec:excess}
-For $h\in\{2,4,\ldots,N\}$ let $L_h$ count values with
-$h\le f_t<2h$. Since $F\le2\sum_hL_hh$, the promise $F\ge\Delta$
-implies that some nonempty class satisfies
-\[
- L_hh\ge d:=\max\{1,\Delta/(2m)\}.
-\]
-For $d=1$, any repeated value suffices. The algorithm tries every
-scale and sets $L=\lceil d/h\rceil$, without computing $L_h$ or
-the value identities. A scale with $Lh>N$ is skipped. At a correct
-scale, choose $L$ values from the class for analysis only.
-
 \begin{proof}[Proof of Theorem~\ref{thm:ess}]
-We use the same search procedure at every scale. For each sampled
-prime, construct its counting table once and reuse it while searching
-over residue bins. Lemma~\ref{lem:useful-bins} determines the group
-count and fraction of residues on which the search succeeds.
+Put $d=\max\{1,\Delta/(2m)\}$. Choose once the smallest power of
+two $P$ satisfying
+\begin{equation}\label{eq:unified-modulus}
+ \boxed{N^2\le dP^4,\qquad N^4\le d^3P^7.}
+\end{equation}
+Since $d\ge1$ and $\Delta<N$, we have $2\le P\le N$ and $P\mid N$.
+First run capped whole-list multiplicity search with
+$(B,K,h)=(N,1,h_0)$, where $h_0=N/P+1$, using binary subset indices.
+Its cost is $\Os((N/h_0)^{2/3})\le\Os(P^{2/3})$ even if the promise
+is false. If a value occurs more than $N/P$ times, constant repetition
+finds a collision with probability at least $2/3$.
 
-Fix $2\le P\le N/h$ and supply
+For the remaining success analysis, suppose every multiplicity is
+at most $N/P$. Let $L_h$ count values with $h\le f_t<2h$ at dyadic
+scales $h\ge2$. Since $F\le2\sum_hL_hh$, some class has
+$L_hh\ge d$ when $F\ge\Delta$; for $d=1$, any repeated value suffices.
+Its scale satisfies $h\le N/P$. The algorithm tries all such scales
+with $L=\lceil d/h\rceil$, skipping $Lh>N$, without identifying the
+selected values. A correct scale contains $L$ values for analysis.
+
+In each prime attempt, sample $p\in[P,2P]$ and construct its counting
+table once. Reuse it across all retained scales. At each scale set
 \[
- K_0=\max\{1,\lfloor L/(8P)\rfloor\},\qquad
- B_{\max}=\min\{N,\lfloor16(\Gamma+2)N/P\rfloor\},\qquad
+ K_0=\max\{1,\lfloor L/(8P)\rfloor\},\quad
+ B_{\max}=\min\{N,\lfloor16(\Gamma+2)N/P\rfloor\},\quad
  \rho_0=\frac{\min\{1,L/P\}}{64(\Gamma+1)}.
 \]
-A residue trial rejects bins of size $B<K_0h$ or $B>B_{\max}$.
-Otherwise it pads to a common domain of length $B_{\max}$ and uses
-Lemma~\ref{lem:walk} with $(B_{\max},K_0,h)$, including exact witness
-verification. Its common capped cost is
-$T_{\rm trial}=\Os((N^2/(P^2K_0h^2))^{1/3})$.
-On a good prime, each useful bin succeeds with probability at least
-$1/2$. There are at least $\min\{L,P\}/(16(\Gamma+1))$ such bins
-among at most $2P$ residues, so the trial succeeds with probability
+Reject bins with size $B<K_0h$ or $B>B_{\max}$. Otherwise pad to
+length $B_{\max}$ and run Lemma~\ref{lem:walk} with
+$(B_{\max},K_0,h)$, including exact verification.
+The common trial cost is $\Os((N^2/(P^2K_0h^2))^{1/3})$.
+On a good prime for the correct scale, Lemma~\ref{lem:useful-bins}
+gives at least $\min\{L,P\}/(16(\Gamma+1))$ useful bins, each
+succeeding with probability at least $1/2$; thus trial success is
 at least $\rho_0$.
 
-The prime and counting table remain fixed during amplification;
-residue preparation and all trial-specific randomness are inside the
-amplified trial. Lemma~\ref{lem:implementation} charges construction
-as $\Os(P)$ and search as $\Os(T_{\rm trial}/\sqrt{\rho_0})$.
-Since $K_0=\Theta(\max\{1,L/P\})$, their sum is
+With prime and table fixed, Lemma~\ref{lem:implementation} gives
+amplified search cost
 \begin{equation}\label{eq:unified-trial}
- T_h(P)=\Os\!\left(P+\max\left\{
+ \Os\!\left(\max\left\{
  \left(\frac{N^2}{PLh^2}\right)^{1/3},
  \left(\frac{N^4}{PL^3h^4}\right)^{1/6}\right\}\right).
 \end{equation}
-Capped prime sampling, followed by this search, has constant success
-on a correct scale. The supplied caps bound every other call as well;
-Appendix~\ref{subsec:excess} gives the explicit probabilities and clocks.
-
-Increasing $P$ makes preprocessing dearer and residue search cheaper.
-Balance preprocessing against both search terms by setting
-\begin{equation}\label{eq:unified-modulus}
- R=\max\left\{\left(\frac{N^2}{Lh^2}\right)^{1/4},
-              \left(\frac{N^4}{L^3h^4}\right)^{1/7}\right\},
- \qquad \boxed{P=\lfloor R\rfloor}.
-\end{equation}
-Writing $H=N/h\ge L\ge1$ shows $1\le R\le H$.
-Thus $R/2\le P\le R\le N/h$, without requiring $h$ to divide $N$.
-If $P\ge2$, the two search terms in~\eqref{eq:unified-trial} are
-at most $(R^4/P)^{1/3}$ and $(R^7/P)^{1/6}$, both $O(R)$.
-If $P=1$, use whole-list multiplicity search with $(N,L,h)$.
-Its cost is $\Os((N^2/(Lh^2))^{1/3})\le\Os(R^{4/3})=\Os(R)$,
-since $1\le R<2$.
-
-Finally, $Lh\ge d$ gives, on every non-skipped scale,
+Since $Lh\ge d$ and $h\ge1$, the two terms are at most
 \[
- R\le\max\{(N^2/(dh))^{1/4},(N^4/(d^3h))^{1/7}\}
-   \le\max\{(N^2/d)^{1/4},(N^4/d^3)^{1/7}\}.
+ \left(\frac{N^2}{Pd}\right)^{1/3}\le P,
+ \qquad
+ \left(\frac{N^4}{Pd^3}\right)^{1/6}\le P,
 \]
-All $m$ scales and capped repetitions run sequentially and reuse space.
-Since $\Delta/(2m)\le d\le\Delta$, replacing $d$ by $\Delta$
-changes only polynomial factors. Repetition gives success at least
-$2/3$ on the promised input and proves~\eqref{eq:ess}.
+exactly by~\eqref{eq:unified-modulus}. Table construction costs
+$\Os(P)$, and at most $m$ sequential scales reuse its storage.
+Only the correct scale needs a good prime, an event of probability
+at least $1/2$. Capped repetition gives success at least $2/3$;
+Appendix~\ref{subsec:excess} specifies the clocks and error allocation.
+If $P=N$, no modular scale remains and the preliminary call suffices.
+Every call keeps its supplied budget even on false promises.
+
+Finally, the least dyadic choice obeys
+\[
+ P<2\max\{(N^2/d)^{1/4},(N^4/d^3)^{1/7}\}.
+\]
+As $\Delta/(2m)\le d\le\Delta$, the total time and space $\Os(P)$
+give~\eqref{eq:ess}. Both phases return only exactly verified witnesses.
 \end{proof}
 
-For comparison, Appendix~\ref{app:single-bin} derives the single-bin
-bound~\eqref{eq:dense-bound}. Reusing the table during residue
-amplification improves its PESS exponent from $2/7$ to $3/11$.
+Appendix~\ref{app:single-bin} derives the comparison
+bound~\eqref{eq:dense-bound}; fixed-table residue amplification
+improves its PESS exponent from $2/7$ to $3/11$.

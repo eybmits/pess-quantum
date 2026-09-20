@@ -34,11 +34,15 @@ Replace modular counts by $C_{i,j,a}$ for subsets of size $j$:
  C_{0,j,a}=\mathbf1[j=a=0].
 \]
 Invalid indices have count zero. Setup remains $O^*(P)$ and clean
-unranking additionally tracks $j$. For $p=1$ it is ordinary
-cardinality-constrained unranking. Use scales $h=2^j$ with $1\le j\le\lfloor\log_2N_q\rfloor$
-and the same floor choice $P=\lfloor R\rfloor$; this does not
-require $h$ to divide $N_q$.
-The same hashing, sampling and residue-amplification proofs apply. Outputs may overlap;
+unranking tracks $j$. Since $N_q\le2^m$, at most $m$ dyadic scales
+suffice. Use the same budget with $N=N_q$, replacing
+$P$ by $\min\{P,N_q\}$; both inequalities remain true since $N_q$
+itself satisfies them. Set $h_0=\lfloor N_q/P\rfloor+1$ and use
+ordinary cardinality-constrained unranking for the whole-list call.
+If its multiplicity promise is false, every relevant dyadic scale
+has $hP\le N_q$, so the same binning and amplification proofs apply.
+For all-zero weights, return any two distinct $q$-subsets.
+Outputs may overlap;
 canceling them need not preserve cardinality $q$.
 \end{proof}
 This corollary demonstrates a further scope of the method; no separate

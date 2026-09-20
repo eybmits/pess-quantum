@@ -1,16 +1,15 @@
 {
-  "scope": "236 unchanged checked statements from the historical argument. This map distinguishes reused finite components, comparison-appendix components and historical alternatives. The additional 104 checked statements have a separate inventory in coverage_current.json. The replacement C_p/M_p many-useful-bins argument and unified floor-R schedule are not formalized.",
+  "scope": "236 unchanged checked statements from the historical argument. This map distinguishes reused finite components, comparison-appendix components and historical alternatives. The additional 104 checked statements have a separate inventory in coverage_current.json. The replacement C_p/M_p many-useful-bins argument and global dyadic-budget schedule are not formalized.",
   "manuscript_labels_stable_between_main_and_supplement": true,
   "closed_main_algorithm_theorem": null,
   "schema_version": 2,
   "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
   "historical_manuscript_url": "https://github.com/eybmits/pess-quantum/tree/f76d19d136a8a6606cfd22b29ea687c9bd6790e6/manuscript",
-  "current_manuscript_revision": "2026-09-21-unified-useful-bins",
+  "current_manuscript_revision": "2026-09-21-fixed-global-budget",
   "current_claw_restriction_formalized": false,
   "current_sparse_residue_search_formalized": false,
   "current_exponent_formulas_formalized": false,
   "new_many_useful_bins_argument_formalized": false,
-  "unified_floor_R_schedule_formalized": false,
   "separate_current_inventory": "coverage_current.json",
   "superseded_isolation_component": {
     "module": "PESS.SparseBinControl",
@@ -18,6 +17,7 @@
     "role": "historical_superseded_component",
     "scope": "The 15 unchanged statements check the earlier isolation-and-bin-size argument under explicit input laws. They do not formalize the replacement C_p/M_p lemma or its search schedule."
   },
+  "global_dyadic_budget_schedule_formalized": false,
   "modules": [
     {
       "module": "PESS.CanonicalMemory",

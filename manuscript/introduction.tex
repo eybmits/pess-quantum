@@ -22,9 +22,9 @@ The obstacle is that bins containing repeated values may be too large
 to search cheaply. Lemma~\ref{lem:useful-bins} jointly controls the
 load encountered by selected values and their concentration, ensuring
 many small, useful bins. This guarantee permits one counting table
-to support the entire amplified residue search. Balancing its
-construction against search yields both terms of Theorem~\ref{thm:ess}
-with one schedule across all excess scales. Modular access, birthday
+to support residue search across all remaining multiplicity scales,
+after a cheap whole-list call handles very high multiplicities.
+One global budget gives both terms of Theorem~\ref{thm:ess}. Modular access, birthday
 sampling and quantum search have antecedents discussed below;
 the contribution is the joint bin guarantee and its uniform, budgeted
 composition with these ingredients.

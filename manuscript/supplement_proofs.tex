@@ -192,20 +192,16 @@ For $P=1$, use binary subset masks as whole-list ranks and sum directly.
 
 \subsection{The uniform excess algorithm}\label{subsec:excess}
 For failure tolerance $0<\eta\le1/2$, choose an integer $q\ge1$
-with $2^{-q}\le\eta/4$. Set $N=2^m$ and
-$d=\max\{1,\Delta/(2m)\}$. At each dyadic scale $h$, let
-$L=\lceil d/h\rceil$ and skip $Lh>N$.
-The common modulus choice is
+with $2^{-q}\le\eta/4$. Set $N=2^m$, $d=\max\{1,\Delta/(2m)\}$
+and $D=\max\{2m,\Delta\}$. Compute one modulus scale by doubling:
 \begin{equation}\label{h3:modulus-choice}
- R=\max\left\{(N^2/(Lh^2))^{1/4},(N^4/(L^3h^4))^{1/7}\right\},
- \qquad P=\lfloor R\rfloor.
+ P=\min\{2^j:j\ge1,\quad
+ 2mN^2\le D\,2^{4j},\quad (2m)^3N^4\le D^3\,2^{7j}\}.
 \end{equation}
-No numerical optimization is needed. Compute $P$ as the maximum of
-the largest integers $x,y$ satisfying $x^4Lh^2\le N^2$ and
-$y^7L^3h^4\le N^4$, by binary search. This is exactly
-$\lfloor R\rfloor$ and takes polynomial-bit arithmetic. The sampling
-length in Lemma~\ref{lem:walk} is likewise the least integer $t$
-with $t^2h^2K\ge16Q^2$.
+These are~\eqref{eq:unified-modulus} with denominators cleared.
+At most $m$ candidates are tested with polynomial-bit arithmetic.
+Set $h_0=N/P+1$. The sampling length in Lemma~\ref{lem:walk} is
+the least integer $t$ with $t^2h^2K\ge16Q^2$.
 
 \begin{center}
 \begin{minipage}{.97\linewidth}\hrule\vspace{4pt}
@@ -213,23 +209,24 @@ with $t^2h^2K\ge16Q^2$.
 \begin{enumerate}
 \item Require $m\ge1$ and integer $1\le\Delta<N=2^m$.
 If all weights vanish, return the empty set and a singleton.
-Compute $b,\Gamma,d,q$ as above.
-\item For each $h=2,4,\ldots,N$, set $L=\lceil d/h\rceil$,
-skip $Lh>N$, and compute $P$ from~\eqref{h3:modulus-choice}.
-\item If $P=1$, run $128q$ capped whole-list multiplicity searches
-with $(N,L,h)$. Otherwise set
+Compute $b,\Gamma,d,q,P,h_0$ as above.
+\item Run $128q$ capped whole-list multiplicity searches with
+$(N,1,h_0)$, using binary subset indices and exact sum evaluation.
+\item If $N/P\ge2$, perform $128q$ prime attempts.
+Sample a prime with Lemma~\ref{h3:prime}, with timeout probability
+at most $1/4$. On success, construct and load its counting table once.
+For each $h=2,4,\ldots,N/P$, set $L=\lceil d/h\rceil$ and skip
+$Lh>N$. With
 \[
  K_0=\max\{1,\lfloor L/(8P)\rfloor\},\quad
  B_{\max}=\min\{N,\lfloor16(\Gamma+2)N/P\rfloor\},\quad
- \rho_0=\frac{\min\{1,L/P\}}{64(\Gamma+1)}.
+ \rho_0=\frac{\min\{1,L/P\}}{64(\Gamma+1)},
 \]
-For each of $128q$ attempts, sample a prime using
-Lemma~\ref{h3:prime} with timeout probability at most $1/4$.
-On success, construct and load its counting table once, then apply
-the capped amplification below with supplied bound $\rho_0$.
-\item Accept only distinct valid subset masks with exactly equal
-integer sums. Return the first such witness; otherwise return failure
-when all attempts and scales finish. Reuse storage sequentially.
+run the capped amplification below, using this same table.
+\item Throughout, accept only distinct valid subset masks with exactly
+equal integer sums; return the first witness. Otherwise return failure
+when all calls finish. Reset search work between scales and attempts,
+retaining the current table across scales and reusing storage.
 \end{enumerate}
 \vspace{4pt}\hrule
 \end{minipage}
@@ -256,37 +253,40 @@ The parameters are feasible on every non-skipped scale:
 $K_0h\le N$ and $K_0h\le\max\{h,N/(8P)\}\le N/P$ imply
 $K_0h\le B_{\max}$, even when the success promise is false.
 
-On a good prime, Lemma~\ref{lem:useful-bins} supplies at least
-$\min\{L,P\}/(16(\Gamma+1))$ valid bins. Each search succeeds
-with probability at least $1/2$, and $p\le2P$, giving trial
-success at least $\rho_0$. Lemma~\ref{lem:implementation} applies
-without knowing actual success. The prime and counting table remain
-fixed during amplification; residue preparation and all varying seeds
-belong inside the trial. Prime sampling and table loading are outside
-it and are charged once, as in~\eqref{eq:unified-trial}.
+On a good prime for the correct scale, Lemma~\ref{lem:useful-bins}
+supplies at least $\min\{L,P\}/(16(\Gamma+1))$ valid bins.
+Each search succeeds with probability at least $1/2$, and $p\le2P$,
+giving trial success at least $\rho_0$.
+Lemma~\ref{lem:implementation} applies without knowing actual success.
+The prime and table stay fixed during amplification; residue
+preparation and all varying seeds belong inside the trial.
+Prime sampling and table loading are paid once per attempt.
 
 \paragraph{Success, precision and incorrect guesses.}
-On a correct scale, capped prime sampling succeeds with probability
-at least $3/4$ and is uniform conditional on success. At least half
-of these primes are good. The bounded amplification attempt in
-Appendix~\ref{app:memory} succeeds with probability at least $3/16$.
-Thus a complete attempt succeeds ideally with probability at least
-\[
- (3/4)(1/2)(3/16)=9/128\ge1/16.
-\]
-Whole-list attempts succeed with probability at least $1/2$.
-The $128q$ independent attempts therefore have ideal failure at most
-$e^{-8q}\le2^{-q}\le\eta/4$ on a correct scale.
-Choose a computable upper bound $H$ on the total predetermined gate
+Normalize each multiplicity call to success at least $1/2$ by constant
+repetition. If a value has at least $h_0$ representations, the
+preliminary $128q$ calls fail ideally with probability at most
+$2^{-128q}\le\eta/4$. Otherwise, on a promised input fix a correct
+scale before drawing primes. In each prime attempt, capped sampling
+succeeds with probability at least $3/4$ and is uniform conditional
+on success; at least half these primes are good for that scale.
+The bounded amplification in Appendix~\ref{app:memory} succeeds with
+probability at least $3/16$. Earlier scales either return a valid
+witness or leave the table unchanged and reset their work.
+Thus each attempt succeeds ideally with probability at least
+$(3/4)(1/2)(3/16)=9/128\ge1/16$.
+The $128q$ independent attempts have failure at most
+$e^{-8q}\le2^{-q}\le\eta/4$.
+No prime needs to be good for every scale simultaneously.
+
+Choose a computable upper bound $H$ on the predetermined total gate
 count, and approximate each nonexact gate, control and inverse to
 operator error at most $\eta/(8H)$. The hybrid bound from
-Appendix~\ref{app:memory} limits the total output-probability change
-to $\eta/4$. These allocations give failure at most $\eta$.
-
-Every loop count, oracle length, modulus and precision is computed
-from the supplied parameters. Exact table counts decide rejection;
-the caps bound every branch. Incorrect guesses may reduce success
-but cannot enlarge the budget. Scales and repetitions reuse storage.
+Appendix~\ref{app:memory} limits total output-probability change to
+$\eta/4$. These allocations give failure at most $\eta$.
+Every loop count, domain length, budget and precision depends only
+on supplied parameters. Incorrect guesses can reduce success but
+cannot enlarge the budget; both phases reuse storage sequentially.
 
 \section{Structural reduction and PESS schedules}\label{app:structural}
 

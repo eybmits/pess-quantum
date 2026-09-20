@@ -4,14 +4,14 @@ Working checklist, 21 September 2026. Boxes are deliberately unchecked: a prepar
 
 ## Completed local preparation
 
-The current revision has a rebuilt complete PDF, mechanical preflight, primary-source interface reconstruction, updated BibTeX, clean arXiv-source extraction/build and rendered-page review. The dated results and their limits are in [submission_revision.json](../checks/submission_revision.json) and [the unified-proof revision](../audits/unified_binning_revision.md). The boxes below are the final author freeze/upload checklist; leaving them unchecked does not erase those completed local checks.
+The current revision has a rebuilt complete PDF, mechanical preflight, primary-source interface reconstruction, updated BibTeX, clean arXiv-source extraction/build and rendered-page review. The dated results and their limits are in [submission_revision.json](../checks/submission_revision.json) and [the fixed-budget revision](../audits/fixed_budget_revision.md). The boxes below are the final author freeze/upload checklist; leaving them unchecked does not erase those completed local checks.
 
 ## Scientific freeze
 
 - [ ] Author reads and accepts every theorem, probability guarantee, resource-model assumption and citation in the final document.
 - [ ] Independent human expert review, if obtained, is recorded with its actual scope; AI-assisted audits are labeled accurately.
 - [ ] Uniform-excess theorem explicitly charges construction/loading of modular access and caps every false-promise call.
-- [ ] The unified binning lemma, common `K0`, load cap, success lower bound and `P = floor(R)` schedule agree between the main proof and implementation.
+- [ ] The binning lemma, global dyadic budget, high-multiplicity preliminary call, common `K0`, load cap and success lower bound agree between the main proof and implementation.
 - [ ] The fixed prime/table stays outside amplification; changing residues and internal random seeds stay inside the reversible trial.
 - [ ] Exact witness verification, signed integer word sizes, dummy records, padding, repeated indices and no-instance clocks remain explicit in the source interfaces.
 - [ ] The abstract separates the imported 7-SUM refinement from the independent 3/11 route.

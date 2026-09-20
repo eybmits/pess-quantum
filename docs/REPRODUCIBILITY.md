@@ -45,8 +45,9 @@ python3 checks/check_unified_binning.py
 Compare with `checks/example_results.json`. These checks reproduce exact subset
 sum histograms and exponent arithmetic; they are not quantum simulations.
 The unified-binning checker exercises bounded bucket and integer-parameter
-cases, including non-power-of-two list sizes. These are sanity checks, not
-a proof of the general binning lemma or a Lean formalization.
+cases, including the global dyadic budget and its high-multiplicity threshold.
+These are sanity checks, not a proof of the general binning lemma or a Lean
+formalization.
 
 ## Lean: normal installation
 
@@ -89,7 +90,7 @@ the root import and the axiom/positive/expected-rejection checks passed in that
 recorded run for the previous argument. The source proofs are unchanged.
 The current supplemental modules separately prove revised exponent algebra
 and finite probability/selection/sampling components. Complete claw search,
-the replacement binning lemma, floor schedule and fixed-table residue amplification remain open; see `lean/CURRENT_STATUS.md`.
+the replacement binning lemma, global-budget schedule and fixed-table residue amplification remain open; see `lean/CURRENT_STATUS.md`.
 
 ## Repository integrity and recorded-evidence consistency
 

@@ -6,7 +6,7 @@ Private research repository of Markus Baumann, LMU Munich: manuscript, reproduci
 
 ## Central result
 
-One binning lemma controls both useful-bin size and abundance. The same search procedure works at every excess scale with one fixed modular counting table. Paying for setup once gives a uniform collision-excess algorithm and a worst-case PESS bound of **O*(2^(3n/11))** in QRAQM. Compared with the named classical **O*(2^(n/3))** bound, this is an **18.2% decrease in the exponent**. A separately attributed 7-SUM composition improves the exponent to **0.262777368…**.
+One binning lemma controls both useful-bin size and abundance. The algorithm chooses one table-size budget from the excess promise, handles very high multiplicities by a capped whole-list search, and reuses each prime's counting table across all remaining scales. Two budget inequalities give a uniform collision-excess algorithm and a worst-case PESS bound of **O*(2^(3n/11))** in QRAQM. Compared with the named classical **O*(2^(n/3))** bound, this is an **18.2% decrease in the exponent**. A separately attributed 7-SUM composition improves the exponent to **0.262777368…**.
 
 | Result | Time and space |
 | --- | --- |
@@ -45,7 +45,7 @@ Fresh Lean checks use pinned **Lean 4.19.0** and mathlib **c44e0c8**. Follow [th
 
 ## Limits
 
-The Lean companion checks **340 component statements: 104 new and 236 historical**. The replacement binning lemma and unified integer schedule are **not** covered by those proofs. The companion also does **not** verify the complete quantum algorithm or its end-to-end success/time/space theorem. The method permits exponential QRAQM storage. The numerical comparisons concern upper bounds, not classical lower bounds or measured hardware speedups.
+The Lean companion checks **340 component statements: 104 new and 236 historical**. The replacement binning lemma and global-budget schedule are **not** covered by those proofs. The companion also does **not** verify the complete quantum algorithm or its end-to-end success/time/space theorem. The method permits exponential QRAQM storage. The numerical comparisons concern upper bounds, not classical lower bounds or measured hardware speedups.
 
 The full theorem-level comparison with concurrent FOCS work remains incomplete, and independent human expert review has not been recorded. No arXiv or conference submission is implied by this private repository. See [current proof status](lean/CURRENT_STATUS.md) and [literature scope](audits/concurrent_work_2026.md).
 

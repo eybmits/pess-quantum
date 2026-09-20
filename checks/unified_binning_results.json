@@ -12,21 +12,38 @@
     "partitions": 106130,
     "underpopulated_discard_examples": 2
   },
-  "integer_root_cases": 4716,
-  "repetition_cases": 32,
-  "schedule_checks": {
-    "L_at_least_P": 12362,
-    "L_below_P": 2291,
-    "excess_guess_scales": 797,
-    "multiple_supplied_groups": 1332,
-    "non_power_of_two_N": 17179,
-    "nondividing_h": 12869,
-    "padding_and_rate_cases": 43959,
-    "parameter_triples": 17796,
-    "residue_cases": 14653,
-    "whole_list_cases": 3143,
-    "whole_list_multiple_groups": 2814
+  "explicit_family_schedule_checks": {
+    "arithmetic_budget_cases": 670,
+    "arithmetic_padding_and_rate_cases": 3561,
+    "arithmetic_retained_scale_checks": 1187,
+    "cardinality_retained_scale_required": 18,
+    "checked_delta_guesses": 670,
+    "false_excess_promises": 468,
+    "false_high_multiplicity_promises": 538,
+    "false_scale_guesses": 637,
+    "high_call_covers_true_promise": 94,
+    "indexed_families": 44,
+    "retained_scale_required": 108,
+    "true_excess_promises": 202
   },
+  "fixed_budget_schedule_checks": {
+    "L_at_least_P": 6489,
+    "L_below_P": 18563,
+    "budget_cases": 4057,
+    "cardinality_budget_cases": 3726,
+    "cardinality_cap_reductions": 0,
+    "empty_retained_scale_cases": 131,
+    "m_one_cases": 2,
+    "multiple_supplied_groups": 5258,
+    "non_dyadic_h0_cases": 2962,
+    "non_power_of_two_N": 3587,
+    "nondividing_h": 17764,
+    "padding_and_rate_cases": 75156,
+    "rational_d_cases": 2239,
+    "retained_scale_checks": 25052,
+    "skipped_scale_guesses": 29808
+  },
+  "repetition_cases": 32,
   "scope": "Finite exact arithmetic and bucket examples; not a proof, Lean verification, or quantum simulation.",
   "status": "PASS"
 }

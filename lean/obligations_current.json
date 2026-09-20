@@ -97,7 +97,7 @@
         "bin_instantiation",
         "fixed_table_amplification"
       ],
-      "closure_criterion": "Prove one specified excess program with dyadic-scale extraction, L=ceil(d/h), skipping Lh>N, and P=floor R for the maximum of the fourth- and seventh-root optimizers, using exact integer power comparisons. Include the P=1 whole-list call with (N,L,h), the common padded fixed-table residue trial otherwise, and the new repetition/precision allocation. Establish success on promised inputs and the uniform fourth/seventh-root time and peak-space cap on every guess. Existing scalar exponent identities do not establish these program and rounding obligations."
+      "closure_criterion": "Prove one specified excess program with d=max(1,Delta/(2m)), least dyadic P satisfying N^2<=dP^4 and N^4<=d^3P^7, capped whole-list calls with (N,1,N/P+1), and sequential dyadic scales h<=N/P with L=ceil(d/h), skipping Lh>N. Each sampled prime has one table reused across scales. Prove the common padded residue trials, conditional success at one correct scale, repetition and precision allocation, and the uniform fourth/seventh-root time and peak-space cap on all guesses. Include the capped-P fixed-cardinality adaptation. Existing scalar exponent identities do not establish these program obligations."
     },
     {
       "id": "jwz_reduction_solver",
@@ -134,6 +134,6 @@
       "closure_criterion": "Costed verified 7-SUM implementation, signed-ESS wrapper and logarithmic instantiation of the symbolic exponent transfer, yielding a separate closed stronger endpoint."
     }
   ],
-  "manuscript_revision": "2026-09-21-unified-useful-bins",
-  "scope_note": "The replacement C_p/M_p binning proof and unified floor-R schedule are open. Existing exponent and execution-component facts retain their original checked scope; superseded isolation and single-bin comparison facts are not coverage of the new main argument."
+  "manuscript_revision": "2026-09-21-fixed-global-budget",
+  "scope_note": "The replacement C_p/M_p binning proof and global dyadic-budget schedule are open. Existing exponent and execution-component facts retain their original checked scope; superseded isolation and single-bin comparison facts are not coverage of the new main argument."
 }

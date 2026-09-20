@@ -1,21 +1,22 @@
 \section{Technical overview}\label{sec:overview}
 \subsection{One search across all excess scales}
-At a multiplicity scale, $L$ selected sums each have between $h$ and
-$2h-1$ representations. They are analytical witnesses; the algorithm
-does not identify them. Lemma~\ref{lem:useful-bins} controls their
-bin load and concentration jointly. Discarding oversized and
-underpopulated bins retains enough selected mass for Cauchy--Schwarz
-to certify many searchable bins for at least half the primes,
-throughout $2\le P\le N/h$.
+Choose one modulus scale $P$ from $N$ and $\Delta$. A capped
+whole-list search first handles values occurring more than $N/P$
+times. Otherwise every relevant dyadic multiplicity scale is
+admissible for Lemma~\ref{lem:useful-bins}. At such a scale,
+$L$ selected sums each have between $h$ and $2h-1$ representations;
+they are analytical witnesses, not values the algorithm identifies.
+Joint load and concentration estimates certify many small, useful
+bins for at least half the primes.
 
-For each sampled prime, build one counting table and keep it fixed
-during residue amplification. On a good prime, the useful-bin fraction is
-$\Omega^*(\min\{1,L/P\})$, and each useful bin contains
+Build one table per sampled prime and reuse it across all remaining
+scales. On a good prime for the correct scale, the useful-bin fraction
+is $\Omega^*(\min\{1,L/P\})$, and each useful bin contains
 $\Omega(\max\{1,L/P\})$ disjoint equal-value groups.
 Multiplicity sampling reduces bin search to the single-claw
-primitive of~\cite{allcock}. Balancing table construction and amplified
-search gives Theorem~\ref{thm:ess}; Section~\ref{sec:excess} derives
-the common budget and its integer parameters.
+primitive of~\cite{allcock}. Section~\ref{sec:excess} bounds each
+scale's amplified search by the same budget $\Os(P)$ using only
+the two inequalities defining $P$.
 
 \subsection{Why sparse excess changes the PESS exponent}
 Table~\ref{tab:mechanism} keeps the structural reduction and small-excess
@@ -42,7 +43,7 @@ Fixed-table residue amplification and imported 7-SUM & $0.262777368\ldots$\\
 At the basic crossover, $N'\approx2^{6n/11}$ and
 $\Delta\approx(N')^{1/6}$, suppressing polynomial factors.
 For the smallest multiplicity scale $h=2$, take $L\approx\Delta$.
-The balanced modulus is $P\approx(N')^{1/2}$, so useful bins have size
+The common modulus scale is $P\approx(N')^{1/2}$, so useful bins have size
 $O^*((N')^{1/2})$ and single-group search costs $O^*((N')^{1/3})$.
 The useful-residue fraction is $\Omega^*((N')^{-1/3})$.
 Amplification therefore raises search cost to $O^*((N')^{1/2})$,
