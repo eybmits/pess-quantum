@@ -1,11 +1,11 @@
-\subsection{Relation to earlier algorithms}
-The comparison in Table~\ref{tab:prior} concerns the stated tasks and assumptions of
-specific results. Ordinary PESS, modular PESS and Subset Sum have
+\subsection{Relation to earlier and concurrent work}\label{sec:related}
+Table~\ref{tab:prior} separates imported theorems from publicly announced
+concurrent results. Ordinary PESS, modular PESS and Subset Sum have
 different promises and witness requirements.
 \begin{table}[t]
-\caption{Theorem-level comparison with the ingredients used in this paper.}
+\caption{Imported results and concurrent announcements. The last two rows
+report seminar statements, not a comparison with a full manuscript.}
 \label{tab:prior}
-\small
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Reference & Relevant result & Relationship to this paper\\
@@ -15,51 +15,70 @@ Excess parameter, dyadic frequencies, prime-modular filtering and
 multiplicity-sensitive birthday sampling &
 Direct methodological predecessor. Their published excess guarantee
 requires $\Delta\ge\sqrt N$.\\[4pt]
-Allcock et al.~\cite{allcock}, arXiv v2, Thms.\ 2.8, 3.5, 6.3 &
-Disjoint-pair quantum search, modular counting/unranking, quantum
+Claw search~\cite{allcock}, arXiv v2, Thms.\ 2.8, 3.5, 6.3 &
+Quantum claw finding, modular counting/unranking, quantum
 PESS time $O^*(2^{2n/5})$ &
-Access tools and quantum PESS baseline. Disjoint pairs alone retain
-only linear, rather than quadratic, dependence on group size.\\[4pt]
-MNRS~\cite{mnrs} &
-Quantum search in terms of marked mass and spectral gap &
-The walk is an application of the existing theorem, with the marked
-mass established here.\\[4pt]
+Our sampled lists use the single-claw case of their search theorem;
+modular tables supply implicit-list access.\\[4pt]
 Jin--Williams--Zhang~\cite{jwz}, Lemmas 5, 9--10 &
 Classical PESS time $O^*(2^{n/3})$; small-excess algorithm and reduced ESS lists &
 Structural interface for the PESS application.\\[4pt]
-Chukhin et al.~\cite{chukhin}, v1, Def.\ 2.2, Thm.\ 1.2, \S2.3 &
+7-SUM~\cite{chukhin}, v1, Def.\ 2.2, Thm.\ 1.2, \S2.3 &
 Worst-case 7-SUM in $\widetilde O(L^2)$, indexed witnesses, QRAQM &
 Additional ingredient for Theorem~\ref{thm:strong}; not used for
-Theorem~\ref{thm:main}.\\
+Theorem~\ref{thm:main}.\\[4pt]
+Concurrent dense-regime announcement~\cite{dutta-talk} &
+Positive PESS weights at most $M=2^{o(n)}$;
+deterministic time $\poly(n)M^{o(1)}$ &
+Stronger time bound on this restricted regime; it does not cover
+every input of Theorem~\ref{thm:main}.\\[4pt]
+Concurrent average-case announcement~\cite{dutta-talk} &
+Time $\poly(n)M^{1/4}$; input distribution and success quantifiers
+not specified in the abstract &
+An average-case statement alone does not imply our worst-case
+PESS or uniform-excess guarantee.\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The supporting walk analysis uses the existing quantum-search theorem. For $K$ disjoint equal-value groups of size $h$,
-a direct use of a theorem counting disjoint pairs exploits only
-$\Theta(Kh)$ pairs. The second-moment analysis below retains
-$K\binom h2=\Theta(Kh^2)$ pairs. Standard quantum-walk search can use
-this marked fraction. The additional work is to implement the search
-on modular bins without explicitly constructing the sampled list.
+The work of Bhati, Dutta, Joux, Rajasree and W\k{e}grzycki is accepted
+at FOCS 2026~\cite{bhati}. In its public seminar description~\cite{dutta-talk},
+$M$ bounds each input weight; it is not the number $2^n$ of subsets.
+Ordinary PESS allows $M=2^{\Theta(n)}$, beyond the stated dense regime.
+The abstract also announces lattice-based conditional lower bounds,
+but does not specify their assumptions or the algorithms' memory model
+and space bounds. A full manuscript was not located in our public-source
+check of 21 September 2026. Thus the announcements do not establish that
+their results imply ours; a complete comparison of theorem scope and
+techniques remains open.
 
-Other collision results use different information or access models.
-Allcock et al.'s Theorem~5.5 parameterizes maximum solution support,
-not collision excess. Montanaro's Lemma~4~\cite{montanaro} already analyzes overlapping
-collision indicators through frequency moments. For the second moment,
-$F_2=\sum_t f_t^2=N+2\sum_t\binom{f_t}{2}$; a constant-relative-error
-estimate does not uniformly detect small collision excess. Our use of
-these ideas additionally requires distinct input indices and charged
-access to the implicit modular bin.
+Allcock et al.~\cite[Section~1.2 and Algorithm~4]{allcock} already
+identify the difficulty of combining useful-bin and size guarantees,
+and use variable-time amplification for Shifted-Sums. In the amplified
+branch of their Shifted-Sums Algorithm~4, the trial includes prime
+selection, table construction and pair search. Our distinction is the multiplicity-scale
+joint guarantee in Lemma~\ref{lem:sparse-bins}: many distinct small
+collision bins survive for a constant fraction of primes. This enables
+a fixed-table schedule with a uniform excess-dependent budget, including
+false promises. The 7-SUM work also combines prime filtering and quantum
+search; it supplies the separately attributed refinement, rather than
+this excess guarantee.
+
+For $K$ disjoint equal-value groups of size $h$, counting only disjoint
+pairs retains $\Theta(Kh)$ pairs. Our sampling lemma instead exploits
+$\Theta(Kh^2)$ pairs: a second-moment bound shows that short implicit
+sample lists retain at least one claw with constant probability.
+The quantum search itself is supplied by the published claw theorem.
+No custom quantum-walk data structure is needed for this reduction.
+
+Other collision results use different parameters or access models.
+Theorem~5.5 of~\cite{allcock} parameterizes maximum solution support,
+not collision excess. Montanaro's Lemma~4~\cite{montanaro} already
+analyzes overlapping collision indicators through frequency moments.
+Estimating the second moment $F_2=\sum_t f_t^2$ to constant
+relative error does not uniformly detect small excess.
 Ebrahimi--Unruh~\cite{nonuniform} and Peng--Xue~\cite{pengxue}
-study independently drawn nonuniform outputs. Bonnetain et al.~\cite{manycollisions}
-study multiple collisions in random functions. Le Gall and Ng~\cite{counting}
-assume injective lists for their collision-counting application.
-These statements do not directly provide the full implicit-list runtime
-and uniform success promise of Theorem~\ref{thm:ess}.
-
-At the basic PESS crossover the reduced instance has
-$N'\approx2^{4n/7}$ and excess $\Delta\approx(N')^{1/4}$, up to
-polynomial factors. This is below the $\sqrt{N'}$ threshold of the
-published classical excess guarantee. Extending the usable excess
-range, together with its quantum runtime, is the part required by the
-new composition.
+study independently drawn nonuniform outputs; \cite{manycollisions} study multiple collisions in random functions.
+Le Gall and Ng~\cite{counting} assume injective lists for their
+collision-counting application. These statements do not directly supply
+the charged implicit-list access and uniform excess guarantee used here.

@@ -23,6 +23,7 @@
     "PESS.UniformSetup.controlled_member_cleanup"
   ],
   "scope_notes": [
+    "All 236 checked statements predate the revised proof. Modular DP, witness and selected finite-probability statements remain relevant; custom-walk and old exponent statements are historical components, not checks of the revised bounds.",
     "Conditional cleanup takes a supplied linear equivalence and its preparation equation; it does not construct an efficient unitary sampler.",
     "The rank/select reference tree is dense. Its 2d charged cache-field accesses are a stated instrumentation, not compiled machine execution costs.",
     "The memoized modular table has proved finite entries and dimensions. Reversible compilation and bit/gate costs remain unproved.",
@@ -30,6 +31,9 @@
     "Named theorem counts and axiom checks do not independently establish semantic adequacy or a main algorithm theorem."
   ],
   "not_formalized": [
+    "coloring and four-wise-independent restriction followed by published claw search",
+    "fixed-prime table reuse and coherent capped sparse-residue amplitude amplification",
+    "revised collision-excess budget and 3/11 and 0.262777368328 exponent formulas",
     "uniform costed executable construction of the entire PESS quantum algorithm",
     "Johnson spectral gap and MNRS capped quantum search",
     "BLPS sparse-memory compression construction and complexity",
@@ -46,10 +50,17 @@
     "combined_check": "lean/logs/recheck.json",
     "axiom_audit": "lean/logs/Audit.log",
     "baseline_check": "lean/logs/baseline-recheck.json",
-    "semantic_review": "audits/end_to_end_scope.md"
+    "semantic_review": "audits/three_elevenths_revision.md",
+    "historical_semantic_review": "audits/end_to_end_scope.md"
   },
   "artifact_name": "PESS Lean proof companion",
   "standard_lake_build_completed_in_container": false,
   "manuscript_crosswalk": "lean/manuscript_map.json",
-  "release_scope": "236 named component statements in18modules; no complete quantum algorithm or headline resource theorem."
+  "release_scope": "236 retained component statements in 18 modules from the previous argument; reused and historical roles are explicit. Revised claw, sparse-residue and exponent results are not Lean-checked.",
+  "current_manuscript_revision": "2026-09-20-three-elevenths",
+  "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+  "current_claw_restriction_formalized": false,
+  "current_sparse_residue_search_formalized": false,
+  "current_exponent_formulas_formalized": false,
+  "formalization_count_history": "baseline_theorems=97 and new_theorems=139 describe the earlier formalization round; this manuscript revision adds no Lean statements."
 }

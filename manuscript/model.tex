@@ -1,0 +1,23 @@
+\section{Preliminaries and computational model}\label{sec:prelim}
+We use indexed subsets: equal weights at different positions are
+different items. For signed weights, a witness is equivalently a
+nonzero vector $z\in\{-1,0,1\}^m$ with $\sum_i z_iw_i=0$.
+Canceling the intersection of equal-sum subsets gives this vector.
+For positive weights both remaining subsets are nonempty.
+
+A clean value oracle maps $|i,y,0\rangle$ to
+$|i,y\mathbin\oplus f(i),0\rangle$ in polynomial time in index and
+value lengths. QRAQM permits coherent reads and writes to addressed
+qubits; its random-access gates are charged, rather than expanded
+into a linear scan over the address space. We make no bound in a
+model without this memory primitive. Stored space, input loading and
+initialization are charged throughout.
+
+The quantum search input is the single-claw case of~\cite[Theorem~2.8]{allcock}: a shared value between two implicit
+lists of length $t$ can be found in $O^*(t^{2/3})$ time and space,
+with polynomial-cost value oracles. Section~\ref{sec:implementation}
+explains the common output hash, exact verification and prescribed caps
+used to meet that theorem's interface. Our multiplicity lemma reduces
+$K$ disjoint equal-value groups of size $h$ in a length-$B$ list to
+such a claw search at cost $O^*((B^2/(Kh^2))^{1/3})$.
+

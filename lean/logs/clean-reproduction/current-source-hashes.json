@@ -1,0 +1,11 @@
+{
+  "CurrentAudit.lean": "587f8bcb8218361f6b229a80886bc71e51967deeb655f07b030fcd842d66d151",
+  "PESS/CappedSampling.lean": "94d3b5614213c7f4b0053b85914a84dedfc0c3349a70f877444a5380d6c88056",
+  "PESS/Current.lean": "2e2fa5167e7b0e0967d86286ac0630c27d6b6deb57d612e848c2443400271428",
+  "PESS/CurrentColoring.lean": "c6eaf591a20c17f06144225f80e3a6e52411eb1766dac65b3626567041ba295f",
+  "PESS/CurrentExponents.lean": "c88d983218294a3bbd1cb3bba5aa04267fcc1f719ff84b41481786ea804bd120",
+  "PESS/SparseBinControl.lean": "7f880fb301e7c68a9b1ef684f79fea6aa34dc913baa4d98a6cfcdcb01a88b4ad",
+  "PESS/VerifiedComposition.lean": "2a8798c9b59d6c8242f4bc440fd6c350f3ec09098d55e72f01da93e4201d0514",
+  "coverage_current.json": "8b19108c34ca2b36a16b682ccbb23e957c7b442090e9b8713564dd671c4f05bd",
+  "verification/check_current.py": "bcd43a5827694795709abac0167217bc1658acd33c2e148558d81babae24f792"
+}

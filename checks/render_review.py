@@ -1,14 +1,21 @@
 """Render each page and make contact sheets for visual inspection."""
 from pathlib import Path
+import argparse
 import subprocess
 from PIL import Image,ImageOps,ImageDraw
 
 root=Path(__file__).resolve().parents[1]
-dest=root/'visual_review'
-dest.mkdir(exist_ok=True)
-for name in ['PESS_Quantum_Paper','PESS_Supplementary_Information']:
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output',type=Path,default=root/'visual_review')
+dest=parser.parse_args().output.resolve()
+dest.mkdir(parents=True,exist_ok=True)
+for name in ['PESS_Quantum_Paper','PESS_Supplementary_Information','PESS_Complete_Paper']:
     pages=dest/name
     pages.mkdir(exist_ok=True)
+    for stale in pages.glob('page-*.png'):
+        stale.unlink()
+    for stale in dest.glob(name+'_sheet_*.jpg'):
+        stale.unlink()
     subprocess.run(['pdftoppm','-scale-to','1400','-png',str(root/'build'/(name+'.pdf')),str(pages/'page')],check=True)
     paths=sorted(pages.glob('page-*.png'))
     for start in range(0,len(paths),6):

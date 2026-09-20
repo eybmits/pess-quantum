@@ -4,5 +4,8 @@
   "named_statements": 236,
   "manuscript_map_destinations_valid": true,
   "full_algorithm_formalized": false,
-  "source_files": 125
+  "source_files": 125,
+  "historical_record": true,
+  "baseline_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+  "scope_for_current_revision": "Historical provenance only; not validation of the three-elevenths revision."
 }

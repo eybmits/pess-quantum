@@ -1,0 +1,24 @@
+{
+  "source_package": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/repo/lean",
+  "clean_package": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/work/lean-end-to-end/clean-reproduction",
+  "dependency_packages_symlink": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/work/lean-end-to-end/clean-reproduction/.lake/packages",
+  "dependency_packages_target": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/repo/lean/.lake/packages",
+  "copied_project_binaries": false,
+  "copied_historical_logs": false,
+  "deferred_current_files": [
+    "CurrentAudit.lean",
+    "PESS/CappedSampling.lean",
+    "PESS/Current.lean",
+    "PESS/CurrentColoring.lean",
+    "PESS/CurrentExponents.lean",
+    "PESS/SparseBinControl.lean",
+    "PESS/VerifiedComposition.lean",
+    "coverage_current.json"
+  ],
+  "excluded_evidence_artifacts": [
+    "audit-output.txt",
+    "reject-output.txt",
+    "smoke-output.txt",
+    "verification_certificate.json"
+  ]
+}

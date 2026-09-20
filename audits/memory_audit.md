@@ -1,5 +1,7 @@
 # Focused audit of the collision-walk implementation
 
+> Historical audit of baseline commit `f76d19d136a8a6606cfd22b29ea687c9bd6790e6`. Retained as provenance; it does not audit the revised three-elevenths proof. See [the revision audit](three_elevenths_revision.md) for the current scope.
+
 Date: 9 September 2026. Scope: original manuscript Lemmas 4--5 and
 Appendix A. This is a conventional technical audit, not a Lean proof or
 independent human peer review. It does not audit modular hashing,

@@ -1,6 +1,9 @@
 name: Verify research artifact
 
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
     inputs:
       build_paper:
@@ -20,38 +23,42 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+      - name: Check repository integrity and documentation links
+        run: python3 checks/check_repository.py
       - name: Check recorded source and proof evidence
         run: python3 lean/verification/check_release.py
       - name: Reproduce finite examples
         run: python3 checks/check_examples.py
 
   paper:
-    if: ${{ inputs.build_paper }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_paper }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - name: Install document dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended lmodern texlive-science
+          sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended lmodern texlive-science poppler-utils
           python3 -m pip install pypdf==6.10.0
       - name: Rebuild article and supplement
         run: python3 build_paper.py
       - name: Check rendered-document content
-        run: python3 checks/validate_documents.py
+        run: |
+          python3 checks/validate_documents.py
+          python3 checks/preflight.py --release
 
   lean:
-    if: ${{ inputs.check_lean }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.check_lean }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - name: Install elan
@@ -66,4 +73,6 @@ jobs:
           lake exe cache get
       - name: Check component proofs and controls
         working-directory: lean
-        run: bash verify.sh
+        run: |
+          bash verify.sh
+          python3 verification/check_current.py

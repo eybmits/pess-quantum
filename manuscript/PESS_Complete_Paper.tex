@@ -1,20 +1,23 @@
 \input{preamble}
-\title{Quantum Pigeonhole Equal Subset Sum\\in $O^*(2^{2n/7})$ Time}
+\title{Faster Quantum Algorithms for\\Pigeonhole Equal Subset Sum}
 \author{Markus Baumann\\\small Ludwig-Maximilians-Universit\"at M\"unchen, Munich, Germany}
-\date{\small 9 September 2026}
+\date{\small 21 September 2026}
 \begin{document}
+\pagenumbering{roman}
+\begin{titlepage}
 \maketitle
 \thispagestyle{plain}
-\vspace{-1.1em}
+\input{abstract}
+\end{titlepage}
+\pagenumbering{arabic}
 \input{main_body}
 \clearpage
-\input{references}
-\clearpage
-\section*{Supplementary Information}
+\section*{Proof appendices}
+\appendix
 \setcounter{section}{0}
 \setcounter{theorem}{0}
 \setcounter{equation}{0}
-\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesection}{\Alph{section}}
 \renewcommand{\thetheorem}{S\arabic{theorem}}
 \renewcommand{\theequation}{S\arabic{equation}}
 \renewcommand{\theHsection}{supp.\arabic{section}}
@@ -23,4 +26,6 @@
 \renewcommand{\theHequation}{supp.\arabic{equation}}
 \input{supplement_proofs}
 \input{supplement_lean}
+\input{disclosures}
+\input{references}
 \end{document}

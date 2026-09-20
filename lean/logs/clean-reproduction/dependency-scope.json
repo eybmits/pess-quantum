@@ -1,0 +1,81 @@
+{
+  "dependency_reuse": "Existing pinned dependency source checkouts and downloaded compiled .olean cache, shared via .lake/packages symlink. No clean mathlib rebuild.",
+  "manifest_sha256": "1b8b5d03e6df780cb6c60175943500de90afa71e7f2a11b6d58568ffd5181fb0",
+  "packages": [
+    {
+      "package": "mathlib",
+      "expected_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "resolved_path": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/repo/lean/.lake/packages/mathlib",
+      "actual_HEAD": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "git_exit_code": 0,
+      "revision_matches": true
+    },
+    {
+      "package": "plausible",
+      "expected_revision": "77e08eddc486491d7b9e470926b3dbe50319451a",
+      "resolved_path": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/repo/lean/.lake/packages/plausible",
+      "actual_HEAD": "77e08eddc486491d7b9e470926b3dbe50319451a",
+      "git_exit_code": 0,
+      "revision_matches": true
+    },
+    {
+      "package": "LeanSearchClient",
+      "expected_revision": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+      "resolved_path": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/repo/lean/.lake/packages/LeanSearchClient",
+      "actual_HEAD": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+      "git_exit_code": 0,
+      "revision_matches": true
+    },
+    {
+      "package": "importGraph",
+      "expected_revision": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+      "resolved_path": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/repo/lean/.lake/packages/importGraph",
+      "actual_HEAD": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+      "git_exit_code": 0,
+      "revision_matches": true
+    },
+    {
+      "package": "proofwidgets",
+      "expected_revision": "c4919189477c3221e6a204008998b0d724f49904",
+      "resolved_path": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/repo/lean/.lake/packages/proofwidgets",
+      "actual_HEAD": "c4919189477c3221e6a204008998b0d724f49904",
+      "git_exit_code": 0,
+      "revision_matches": true
+    },
+    {
+      "package": "aesop",
+      "expected_revision": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+      "resolved_path": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/repo/lean/.lake/packages/aesop",
+      "actual_HEAD": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+      "git_exit_code": 0,
+      "revision_matches": true
+    },
+    {
+      "package": "Qq",
+      "expected_revision": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+      "resolved_path": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/repo/lean/.lake/packages/Qq",
+      "actual_HEAD": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+      "git_exit_code": 0,
+      "revision_matches": true
+    },
+    {
+      "package": "batteries",
+      "expected_revision": "f5d04a9c4973d401c8c92500711518f7c656f034",
+      "resolved_path": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/repo/lean/.lake/packages/batteries",
+      "actual_HEAD": "f5d04a9c4973d401c8c92500711518f7c656f034",
+      "git_exit_code": 0,
+      "revision_matches": true
+    },
+    {
+      "package": "Cli",
+      "expected_revision": "02dbd02bc00ec4916e99b04b2245b30200e200d0",
+      "resolved_path": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/repo/lean/.lake/packages/Cli",
+      "actual_HEAD": "02dbd02bc00ec4916e99b04b2245b30200e200d0",
+      "git_exit_code": 0,
+      "revision_matches": true
+    }
+  ],
+  "lean_executable": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/work/lean-end-to-end/toolchain/lean-4.19.0-darwin_aarch64/bin/lean",
+  "lean_executable_sha256": "5c1fe58db7d10b1cd0ddff1a1cbc49db2396fff9c6c983cc3b49f1c5c1ae241b",
+  "independent_proof_checker_run": false
+}

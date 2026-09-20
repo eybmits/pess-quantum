@@ -1,37 +1,23 @@
-\section{Results}
 \subsection{Main guarantees}
 We write $w(A)=\sum_{i\in A}w_i$. In all results, $O^*$ suppresses
 factors polynomial in the input bit length. Time counts gates and
 coherent memory accesses in the quantum random-access quantum-memory
 (QRAQM) model. Space counts all stored bits and qubits, including loaded
-classical tables. The memory primitive is defined in Section~\ref{sec:prelim}; the
-implementation lemma appears in Section~\ref{sec:implementation}.
+classical tables. The memory primitive is defined in Section~\ref{sec:prelim};
+Section~\ref{sec:implementation} specifies capped coherent calls.
 
 \begin{theorem}[PESS]\label{thm:main}
 For every positive-integer input of length $n$ satisfying
-$w([n])<2^n-1$, a quantum algorithm returns distinct equal-sum subsets
-with probability at least $2/3$ in time and space $O^*(2^{2n/7})$.
+$w([n])<2^n-1$, a quantum algorithm in the QRAQM model returns distinct equal-sum subsets
+with probability at least $2/3$ in time and space $O^*(2^{3n/11})$.
 \end{theorem}
 
 The comparison is with the classical $O^*(2^{n/3})$ algorithm
-of Jin, Williams and Zhang~\cite{jwz}. The decrease in the exponent is
-$1/21$. This is an improvement in an algorithmic upper bound, not a
-lower bound against unrestricted classical algorithms.
-
-\begin{theorem}[Refinement using worst-case 7-SUM]\label{thm:strong}
-Using Theorem~1.2 of Chukhin et al., arXiv:2608.07309v1~\cite{chukhin},
-PESS has a bounded-error QRAQM algorithm with time and space
-$O^*(2^{cn})$, where
-\[
- c=\frac{2\log_2 3}{7+3\log_2 3}=0.269668680\ldots<0.269669.
-\]
-\end{theorem}
-
-The additional ingredient is a worst-case, indexed-list 7-SUM search
-algorithm. Section~\ref{sec:refinement} and Supplementary Section~\ref{app:seven}
-state its exact interface and give the signed-integer reduction,
-including word sizes, repeated entries and input loading.
-Theorem~\ref{thm:main} is independent of this additional ingredient.
+of Jin, Williams and Zhang~\cite{jwz}. Since
+$2^{3n/11}=(2^{n/3})^{9/11}$, the exponent decreases by $2/11\approx18.2\%$
+relative to that benchmark. The ratio of exponential terms is
+$2^{2n/33}$; polynomial factors are suppressed. This compares
+algorithmic upper bounds, without a classical lower-bound claim.
 
 For $m$ arbitrary integers, put
 \[
@@ -42,10 +28,10 @@ We call $F$ the \emph{collision excess}. It counts representations beyond
 the first, rather than unordered colliding pairs.
 
 \begin{theorem}[Uniform quantum excess bound]\label{thm:ess}
-Given $m\ge1$ integer weights and an integer $1\le\Delta<N$, an
-algorithm uses a fixed time and space budget
+Given $m\ge1$ integer weights and an integer $1\le\Delta<N$, a
+QRAQM algorithm uses a fixed time and space budget
 \begin{equation}\label{eq:ess}
- O^*\!\left(\max\left\{(N^2/\Delta)^{1/4},\ (N/\Delta)^{2/3}\right\}\right).
+ O^*\!\left(\max\left\{(N^2/\Delta)^{1/4},\ (N^4/\Delta^3)^{1/7}\right\}\right).
 \end{equation}
 If $F\ge\Delta$, it returns a collision with probability at least $2/3$.
 For every input it respects the budget and returns only exactly verified
@@ -55,4 +41,17 @@ The false-promise guarantee is essential: the PESS algorithm runs this
 subroutine on several candidate lists and excess guesses.
 Their success promises need not all hold.
 
+\begin{theorem}[Refinement using worst-case 7-SUM]\label{thm:strong}
+Using the worst-case 7-SUM theorem~\cite[Theorem~1.2]{chukhin},
+PESS has a bounded-error QRAQM algorithm with time and space
+$O^*(2^{cn})$, where
+\[
+ c=\frac{3\log_2 3}{7(1+\log_2 3)}=0.262777368\ldots<0.262778.
+\]
+\end{theorem}
 
+The additional ingredient is a worst-case, indexed-list 7-SUM search
+algorithm. Section~\ref{sec:refinement} and Appendix~\ref{app:seven}
+state its interface and give the signed-integer reduction,
+including word sizes, repeated entries and input loading.
+Theorem~\ref{thm:main} is independent of this additional ingredient.

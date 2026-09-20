@@ -1,0 +1,23 @@
+✔ [1345/1370] Built PESS.Existence
+✔ [1352/1370] Built PESS.ModularDP
+✔ [1353/1370] Built PESS.WitnessVerification
+✔ [1354/1370] Built PESS.RankSelect
+✔ [1355/1370] Built PESS.MemoryGate
+✔ [1356/1370] Built PESS.CanonicalMemory
+✔ [1357/1370] Built PESS.Collision
+✔ [1358/1370] Built PESS.Exponents
+✔ [1359/1370] Built PESS.TabulatedDP
+✔ [1360/1370] Built PESS.MomentBounds
+✔ [1361/1370] Built PESS.Hashing
+✔ [1362/1370] Built PESS.UniformSetup
+✔ [1363/1370] Built PESS.UniformReflection
+✔ [1364/1370] Built PESS.Overlap
+✔ [1365/1370] Built PESS.ExponentTransfer
+ℹ [1366/1370] Built PESS.Parameters
+info: ././././PESS/Parameters.lean:157:0: 'PESS.Parameters.inclusion2_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PESS/Parameters.lean:158:0: 'PESS.Parameters.optimized_radius_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PESS/Parameters.lean:159:0: 'PESS.Parameters.collision_mean_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1367/1370] Built PESS.CollisionBound
+✔ [1368/1370] Built PESS.CollisionSuccess
+✔ [1369/1370] Built PESS
+Build completed successfully.

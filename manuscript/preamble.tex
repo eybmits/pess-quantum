@@ -1,10 +1,12 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=24mm,headheight=14pt]{geometry}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
 \usepackage{graphicx,booktabs,array,tabularx,enumitem,fancyhdr}
 \usepackage{xr-hyper}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
 \graphicspath{{figures/}}
 \setlength{\parindent}{1em}
 \setlength{\parskip}{3pt}
@@ -33,8 +35,8 @@
 \newcommand{\id}{\operatorname{id}}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
-\usepackage{needspace}
+\usepackage{needspace,placeins,float}
 \emergencystretch=2em
 \setcounter{tocdepth}{2}
 
-\hypersetup{pdftitle={Quantum Pigeonhole Equal Subset Sum in O-star 2-to-2n-over-7 Time},pdfauthor={Markus Baumann},pdfsubject={Quantum algorithms and a scoped Lean proof companion},pdfkeywords={Pigeonhole Equal Subset Sum, quantum walks, collision excess, QRAQM, Lean}}
+\hypersetup{pdftitle={Faster Quantum Algorithms for Pigeonhole Equal Subset Sum},pdfauthor={Markus Baumann},pdfsubject={Uniform collision-excess algorithms and fixed-table residue amplification},pdfkeywords={Pigeonhole Equal Subset Sum, claw finding, collision excess, amplitude amplification, QRAQM}}

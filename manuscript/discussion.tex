@@ -1,64 +1,17 @@
-\section{Discussion}
-The main result is an exponential improvement over the stated classical
-PESS bound in a coherent random-access model. The change from exponent
-$1/3$ to $2/7$ comes from accelerating the collision-rich branch of a
-structural reduction while keeping every preprocessing and search call
-within the same budget. It therefore addresses the promised worst case,
-rather than relying on a distribution of input weights. The guarantee
-concerns construction of a verifiable witness, which is the nontrivial
-task in this total-search problem. Its comparison point is an existing
-algorithmic upper bound; a lower bound against arbitrary classical
-algorithms would require a separate argument.
+\subsection{Resource scope and extensions}
+The resource bounds use coherent random access and allow exponential
+storage. A natural next question is how much of the gain survives with
+less writable memory or restricted access to the counting table.
+Such tradeoffs would have to charge both the new access cost and its
+repeated use during amplification. The present theorem supplies the
+bound when the full table and the published claw-search workspace are
+available in QRAQM.
 
-Collision excess is useful because it measures redundancy without fixing
-how that redundancy is distributed among sums. A concentration of
-representations at one value supplies quadratically many pairs, although
-only linearly many pairs can be chosen disjointly. The second-moment
-calculation quantifies this effect while accounting for overlap between
-pairs. Modular filtering then exposes a useful portion of that structure
-through an access table whose construction is charged. Balancing the
-table against the walk produces the fourth-root term. Restricting the
-modulus to a scale at which enough sum values survive produces the other
-term. The maximum of these terms describes both regimes and is the
-reason the bound remains useful at small excess.
 
-The reusable contribution is this uniform theorem for structured implicit
-lists. Signed weights and cardinality-constrained subsets fit the same
-counting and unranking interface, as the stated corollaries illustrate.
-The result does not require the algorithm to know which values have high
-multiplicity. It needs a supplied excess estimate and tries a polynomial
-number of scales, with a fixed cap even on unsuccessful guesses. This
-separation between runtime and success promises is particularly useful
-when the theorem is composed with reductions that produce many candidate
-instances. Further applications would need to provide equally efficient
-access and an appropriate excess guarantee.
-
-QRAQM is a substantive computational assumption in these bounds. It
-allows memory addresses and writable data to participate coherently in
-the computation. Sparse simulation controls the amount of stored memory
-and the logical cost of accessing a large virtual address space; it does
-not supply a physical architecture with those costs. The algorithms also
-permit exponential storage. Accordingly, the analysis establishes neither
-a polynomial-space implementation nor a hardware-level performance
-prediction. Time--space tradeoffs and implementations in more restrictive
-memory models are natural questions, but they are separate from the
-running-time theorem proved here.
-
-The 7-SUM refinement improves the exponent through a modular composition
-of algorithmic ingredients. Its proof isolates the signed-ESS interface,
-including indexed witnesses, wide input integers and exact verification,
-before optimizing the PESS schedule. This organization makes the
-dependence on a specific external theorem visible and leaves the basic
-$2/7$ result independent of that theorem. It also gives a transfer formula
-for subsequent improvements to the generic signed-ESS subroutine within
-the stated range of exponents.
-
-Formal verification supports selected parts of this analysis. The Lean
-companion checks finite combinatorial statements, exponent identities,+data-structure semantics and selected quantum-state identities. It does
-not certify the full quantum program or its total success and resource
-bounds. In particular, correctness of a table or an ideal state identity
-is distinct from the cost of an integrated reversible implementation.
-The conventional proofs therefore carry the complete algorithmic claims,
-and the artifact records exactly which intermediate statements have an
-additional machine-checked proof. This explicit division lets readers
-inspect both kinds of evidence without conflating their scope.
+\paragraph{Proof development and checks.}
+AI assistance was used in developing the finite sampling arguments,
+assembling resource bounds and inspecting source interfaces. The
+resulting claims are supported by the displayed conventional proofs;
+selected component identities were additionally checked in Lean.
+Appendix~\ref{app:artifact} records the precise scope, and the closing
+AI methodologies statement identifies the affected parts.

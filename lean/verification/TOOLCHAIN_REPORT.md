@@ -1,5 +1,13 @@
 # Authoring-container Lean reproduction
 
+## Update: native success on 20 September 2026
+
+The previous application-path/dependency-setup problem was resolved by using the official native macOS ARM Lean 4.19.0 distribution. `lake update`, `lake exe cache get`, and `bash verify.sh` succeeded. All 236 historical statements were freshly checked with the standard Lake route; their mathematical source hashes are unchanged. `python3 verification/check_current.py` also passed for the 104 new statements. Both runs include axiom audits and positive/expected-rejection controls. The pinned mathlib binary cache was used; a complete fresh mathlib source build is not claimed. See `logs/native-2026-09-20/verification.json`, `logs/current/verification.json`, and the clean project-source reproduction in `logs/clean-reproduction/reproduction.json`.
+
+The remainder is preserved historical evidence about the earlier Linux authoring environment. Its failed normal-Lake attempts do not describe the current native result.
+
+## Historical Linux checks
+
 The original 97 statements were freshly rebuilt and audited on 9 September 2026 with the unmodified distributed Lean 4.19.0 frontend and kernel, invoked through the packaged explicit-search-path embedding driver at trust level zero. All ten original modules, the root module, the axiom audit and the positive control succeeded. The false-statement rejection control failed as required. The preserved baseline result is `logs/baseline97_recheck.json` and the corresponding axiom output is `logs/baseline97_Audit.log`. Later aggregate rebuilds may update `logs/recheck.json` and `logs/Audit.log`.
 
 The actual successful command, executed in this package directory, was:

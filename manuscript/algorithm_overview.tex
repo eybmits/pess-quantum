@@ -1,0 +1,36 @@
+\subsection{Execution order}
+The algorithm knows the supplied parameters, not the repeated values
+used in the analysis. The following outline highlights when a table
+is constructed and when it is reused. Appendix~\ref{subsec:excess}
+gives the exact rounded parameters, caps and repetition counts.
+
+\begin{center}
+\begin{minipage}{.97\linewidth}\hrule\medskip
+\textbf{Algorithm 1: uniform excess search (overview)}
+\begin{enumerate}
+\item Set $N=2^m$ and $d=\max\{1,\Delta/(2m)\}$. For every
+$h\in\{2,4,\ldots,N\}$, set $L=\lceil d/h\rceil$ and skip $Lh>N$.
+Choose the dense or sparse modulus budget from~\eqref{h3:modulus-choice}.
+Use the specified whole-list fallback when that choice requires it.
+\item In the dense branch, make a capped prime/residue attempt,
+construct the counting table, reject an oversized or infeasible bin,
+and run capped multiplicity search in the remaining bin.
+\item In the sparse branch, sample a prime with a fixed timeout and
+\emph{build its counting table once}. With this prime and table fixed,
+amplify the following trial with supplied bound $\rho_0=L/(16P)$:
+prepare a residue and all varying seeds, reject oversized or infeasible
+bins, run the common padded multiplicity search, and compute an exact
+witness-success flag. Both the trial and its inverse preserve the table.
+\item Verify returned subset masks and sums exactly. Return the first
+valid collision. Repeat only up to the prescribed counts, processing
+scales and prime attempts sequentially and reusing space; otherwise
+return failure.
+\end{enumerate}
+\medskip\hrule
+\end{minipage}
+\end{center}
+
+All budgets are functions of the input and supplied guesses. The excess
+promise is used only to prove success of one scale, never to terminate
+a call or bound its running time. The proof below establishes the
+sampling and bin estimates used in this schedule.

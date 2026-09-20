@@ -1,59 +1,97 @@
 \subsection{Proof of the uniform excess bound}\label{sec:excess}
-For $h\in\{2,4,\ldots,N\}$ let $L_h$ count the sums with
-$h\le f_t<2h$. Since $F\le2\sum_h L_hh$, some scale satisfies
-$L_hh\ge d:=\Delta/(2m)$ whenever $F\ge\Delta$.
-The algorithm tries every scale without computing $L_h$.
-
-For each scale set
+For $h\in\{2,4,\ldots,N\}$ let $L_h$ count values with
+$h\le f_t<2h$. Since $F\le2\sum_hL_hh$, the promise $F\ge\Delta$
+implies that some nonempty class satisfies
 \[
- P=\begin{cases}
- \left\lfloor\min\{(N^2/(dh))^{1/4},d/h\}\right\rfloor,&h\le d,\\
- 1,&h>d,
- \end{cases}
-\]\[
- K_0=\max\{1,\lfloor d/(4hP)\rfloor\}.
+ L_hh\ge d:=\max\{1,\Delta/(2m)\}.
 \]
-When $h\le d$, both expressions before flooring are at least one.
-For $P\ge2$, sample a capped prime and residue, build the modular
-table, and read its bin size $B$. Reject if $B>32AN/P$ or $K_0h>B$.
-For $P=1$, take $B=N$ and the full list. Run the capped multiplicity
-walk with parameters $(B,K_0,h)$, then reject invalid rank encodings, unrank valid outputs, and verify
-the distinct masks and exact signed sums.
-Repeat each scale $1024A$ times with independent randomness.
-Use the fixed-budget walk with implemented success at least $1/2$
-on a true promise, using Lemma~\ref{lem:implementation}.
+For $d=1$, any repeated value suffices. The algorithm tries every
+scale and sets $L=\lceil d/h\rceil$, without computing $L_h$ or
+the value identities. A scale with $Lh>N$ is skipped. At a correct
+scale, choose $L$ values from the class for analysis only.
 
 \begin{proof}[Proof of Theorem~\ref{thm:ess}]
-On a correct scale with $P\ge2$, $P\le d/h\le L_h$.
-G good bin retains an integer number of groups at least
-$L_h/(4P)\ge d/(4hP)$, hence at least $K_0$.
-It is not rejected by the size or feasibility caps. Its probability
-is at least $9/(512A)$ under the actual sampler. For $P=1$,
-all groups survive deterministically and the same group lower bound
-holds. G successful walk returns an exact subset collision.
-
-For every guess, $K_0\ge d/(8hP)$.
-Every nonrejected trial, whether or not its group promise holds, costs
-\begin{equation}\label{eq:trial}
- O^*\!\left(P+\left(\frac{N^2}{Pdh}\right)^{1/3}\right).
+\emph{Dense regime.} We first obtain, for every $d$, the intermediate
+bound
+\begin{equation}\label{eq:dense-bound}
+ \Os\!\left(\max\{(N^2/d)^{1/4},(N/d)^{2/3}\}\right).
 \end{equation}
-Lemma~\ref{lem:implementation} includes table setup, sparse-memory
-simulation and extraction in this budget. The bound uses the bin cap
-and supplied $K_0$, not an assumption about actual collisions. If $h\le d$, write
-$P_* =\min\{(N^2/(dh))^{1/4},d/h\}$, so $P\ge P_*/2$.
-When the first term attains the minimum, setup and search are
-$O^*((N^2/(dh))^{1/4})$. Otherwise search is
-$O^*((N/d)^{2/3})$ and setup is no greater than the fourth-root term.
-If $h>d$, then $P=K_0=1$ and cost is
-$O^*((N/h)^{2/3})\le O^*((N/d)^{2/3})$.
-These estimates also cover $d<1$ and modulus one.
-Substitute $d=\Delta/(2m)$ to obtain~\eqref{eq:ess}.
+For $h\le d$, put
+\[
+ P_* =\min\{(N^2/(dh))^{1/4},d/h\},\quad
+ P=\lfloor P_*\rfloor\ge1,\quad
+ K_0=\max\{1,\lfloor d/(4hP)\rfloor\}.
+\]
+For $P\ge2$, sample a prime and residue with prescribed caps,
+build the table, and reject bins with $B>32GN/P$ or $K_0h>B$.
+Lemma~\ref{lem:goodbin} and the capped-sampler bounds in
+Appendix~\ref{app:hashing} give a good bin with
+probability at least $9/(512G)$. Such a bin contains at least
+$K_0$ disjoint $h$-groups. For $P=1$, use the whole list.
+Lemma~\ref{lem:walk} searches every nonrejected bin within
+\begin{equation}\label{eq:trial}
+ \Os\!\left(P+\left(\frac{N^2}{Pdh}\right)^{1/3}\right),
+\end{equation}
+since $K_0\ge d/(8hP)$. The cap bounds the cost even on an
+incorrect scale. If the first expression defines $P_*$, setup and
+search cost $\Os((N^2/(dh))^{1/4})$. Otherwise the search costs
+$\Os((N/d)^{2/3})$ and setup is bounded by the first term
+of~\eqref{eq:dense-bound}. When $h>d$, a whole-list search with
+$K_0=1$ costs $\Os((N/h)^{2/3})\le\Os((N/d)^{2/3})$.
+Polynomially many repetitions give constant success and prove
+\eqref{eq:dense-bound}. If $d\ge N^{2/5}$ its fourth-root term
+dominates, giving the claimed dense-regime bound.
 
-At one correct scale, each implemented trial succeeds with probability
-at least $1/(128A)$. The displayed repetition count makes the probability
-of no success at most $e^{-8}<1/12$. Exact verification prevents false
-positive outputs, and total success exceeds $2/3$. Repetitions reuse memory.
-All loops, arithmetic operations, rejection samplers and walks are
-capped; false excess promises cannot increase the budget.
-Supplementary Section~\ref{app:hashing} gives the full integer and precision details.
+\emph{Sparse regime.} Suppose $d<N^{2/5}$. First assume
+$4\Gamma L\le P\le N/h$. By Lemma~\ref{lem:sparse-bins}, a
+constant fraction of primes have at least $L/4$ distinct bins,
+each containing an $h$-group and having size at most
+$4(\Gamma+2)N/P$. For one fixed prime, build its counting table
+once. A coherent residue trial rejects bins outside this cap or
+smaller than $h$, and uses Lemma~\ref{lem:walk} with $K=1$ in
+all remaining bins. Pad the bins with distinct dummy records and
+pad the circuits to a common bound. The trial cost is
+\[
+ T_h=\Os\bigl((N/(Ph))^{2/3}\bigr).
+\]
+Its success flag requires distinct valid subset masks of exactly
+equal sums. For a good prime its success probability is
+$\Omega(L/P)$, including all internal random seeds. Apply
+Lemma~\ref{lem:implementation} with a fixed sufficiently small
+constant times $L/P$ as the supplied lower bound. The cost is
+\begin{equation}\label{eq:sparse-trial}
+ \Os\!\left(P+\sqrt{P/L}\left(\frac{N}{Ph}\right)^{2/3}\right)
+ =\Os\!\left(P+\frac{N^{2/3}}{L^{1/2}h^{2/3}P^{1/6}}\right).
+\end{equation}
+The table is unchanged by both the forward and inverse trials.
+Repeating with a constant number of capped prime samples gives
+constant success. The amplification budget remains valid on a bad
+prime or an incorrect scale.
+
+For every non-skipped scale define
+\[
+ Q=\left(\frac{N^4}{L^3h^4}\right)^{1/7},\qquad
+ P=\left\lceil4\Gamma\max\{L,\lceil Q\rceil\}\right\rceil.
+\]
+The condition $Lh\le N$ gives $Q\ge1$. Moreover $L\le2Q$:
+if $h>d$ then $L=1$; otherwise $L\le2d/h$ and
+\[
+ (Q/L)^7=\frac{N^4}{L^{10}h^4}
+ \ge\frac{N^4h^6}{2^{10}d^{10}}>\frac1{16},
+\]
+using $h\ge2$ and $d^{10}<N^4$. Hence $P=\Os(Q)$.
+If $P>N/h$, use whole-list single-group search, whose cost is
+$(N/h)^{2/3}<P^{2/3}=\Os(Q)$. Otherwise
+Lemma~\ref{lem:sparse-bins} applies, and~\eqref{eq:sparse-trial}
+is $\Os(Q)$ by the definition of $Q$. In either case,
+\[
+ Q\le\left(\frac{N^4}{d^3h}\right)^{1/7}
+ \le\left(\frac{N^4}{d^3}\right)^{1/7}.
+\]
+For $d<N^{2/5}$ this seventh-root term dominates the fourth-root
+term. All $m$ frequency guesses are processed sequentially and
+have these caps independently of any success promise. Since
+$\Delta/(2m)\le d\le\Delta$, replacing $d$ by $\Delta$ changes
+only polynomial factors. Capped repetition raises success to
+$2/3$, proving~\eqref{eq:ess}.
 \end{proof}

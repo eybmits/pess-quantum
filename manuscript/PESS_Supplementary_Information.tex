@@ -1,25 +1,25 @@
 \input{preamble}
 \externaldocument[][nocite]{../build/PESS_Quantum_Paper}[PESS_Quantum_Paper.pdf]
-\title{Supplementary Information\\\large Quantum Pigeonhole Equal Subset Sum in $O^*(2^{2n/7})$ Time}
+\title{Proof Appendices\\\large Faster Quantum Algorithms for Pigeonhole Equal Subset Sum}
 \author{Markus Baumann}
-\date{9 September 2026}
+\date{21 September 2026}
 \begin{document}
 \maketitle
 \thispagestyle{plain}
-\vspace{-1.1em}
+
+\appendix
 \setcounter{section}{0}
 \setcounter{theorem}{0}
 \setcounter{equation}{0}
-\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesection}{\Alph{section}}
 \renewcommand{\thetheorem}{S\arabic{theorem}}
 \renewcommand{\theequation}{S\arabic{equation}}
 \renewcommand{\theHsection}{supp.\arabic{section}}
 \renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}
 \renewcommand{\theHtheorem}{supp.\arabic{theorem}}
 \renewcommand{\theHequation}{supp.\arabic{equation}}
-\noindent This supplement gives the complete implementation, hashing, reduction and artifact details supporting the main article. Theorems 1--3 and Lemmas 4--6 refer to the main article. Supplementary results have an S prefix.
+\noindent This supplement gives the complete implementation, hashing, reduction and artifact details supporting the main article. Unprefixed theorem and lemma references refer to the main article. Appendices are lettered A--E; their theorem and equation numbers retain an S prefix.
 \input{supplement_proofs}
 \input{supplement_lean}
-\clearpage
 \input{references}
 \end{document}

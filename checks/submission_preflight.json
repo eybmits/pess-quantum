@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "scope": "Mechanical review-manuscript checks only; no scientific clearance, arXiv submission, receipt or conference acceptance.",
+  "pdf": "build/PESS_Complete_Paper.pdf",
+  "pdf_sha256": "5635578b802983c961db603625527e9516355774d4836a27c090984517601ed8",
+  "pages": 29,
+  "release_placeholder_guard": true,
+  "arxiv_pdf_comparison_performed": false,
+  "checks": {
+    "letter_paper": {
+      "passed": true,
+      "detail": "Every page must be 612 x 792 PDF points."
+    },
+    "review_layout_source": {
+      "passed": true,
+      "detail": "Source uses 11pt article, letterpaper, single column and one-inch body margins."
+    },
+    "dedicated_title_abstract_page": {
+      "passed": true,
+      "detail": "Named title/abstract page precedes the first content page."
+    },
+    "title_metadata": {
+      "passed": true,
+      "detail": "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum"
+    },
+    "no_unresolved_references": {
+      "passed": true,
+      "detail": "No unresolved-reference markers in extracted PDF text."
+    },
+    "no_blank_pages": {
+      "passed": true,
+      "detail": "Every page has substantive extracted text; visual inspection is separate."
+    },
+    "first_twelve_content_pages": {
+      "passed": true,
+      "detail": {
+        "Technical overview": true,
+        "Internal comparison": true,
+        "FOCS 2026": true,
+        "Algorithm 1": true,
+        "Proof of Theorem 1": true,
+        "Proof of Theorem 3": true
+      }
+    },
+    "early_explanatory_figure": {
+      "passed": true,
+      "detail": "The exponent comparison appears in the opening six content pages."
+    },
+    "artifact_scope": {
+      "passed": true,
+      "detail": "Current and historical counts and an explicit algorithm-coverage boundary appear."
+    },
+    "ai_disclosure_and_references_last": {
+      "passed": true,
+      "detail": "The closing AI statement follows appendices and precedes the final references."
+    },
+    "abstract_editorial_target": {
+      "passed": true,
+      "detail": {
+        "words_with_each_formula_counted_as_one": 213,
+        "target_is_editorial_not_a_conference_rule": true
+      }
+    },
+    "no_visible_drafting_placeholders": {
+      "passed": true,
+      "detail": []
+    },
+    "latex_log_clean": {
+      "passed": true,
+      "detail": []
+    },
+    "fonts_embedded": {
+      "passed": true,
+      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBENUJI+LMRoman17-Regular             Type 1            Custom           yes yes yes    148  0\nVRCTKR+LMRoman12-Regular             Type 1            Custom           yes yes yes    149  0\nOVEXWX+LMRoman10-Regular             Type 1            Custom           yes yes yes    150  0\nZUHCTQ+LMRoman10-Bold                Type 1            Custom           yes yes yes    151  0\nOVEXWX+LMRoman10-Regular             Type 1            Custom           yes yes yes    152  0\nFBGYPB+LMMathItalic7-Regular         Type 1            Custom           yes yes yes    153  0\nZGNJCS+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes    154  0\nCSESQB+LMMathItalic10-Regular        Type 1            Custom           yes yes yes    155  0\nKBRVEV+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes    156  0\nWHRCQJ+LMRoman7-Regular              Type 1            Custom           yes yes yes    157  0\nJYBJNC+LMRoman12-Bold                Type 1            Custom           yes yes yes    173  0\nHBTZSB+LMRoman8-Regular              Type 1            Custom           yes yes yes    174  0\nMICJNF+LMMathItalic8-Regular         Type 1            Custom           yes yes yes    175  0\nFZEERU+LMMathExtension10-Regular     Type 1            Custom           yes yes yes    176  0\nSQWGBQ+LMMathSymbols8-Regular        Type 1            Custom           yes yes yes    177  0\nVFOIEZ+LMRoman10-Italic              Type 1            Custom           yes yes yes    180  0\nHBTZSB+LMRoman8-Regular              Type 1            Custom           yes yes yes    257  0\nIADUJI+MSBM10                        Type 1            Builtin          yes yes yes    274  0\nGERFSW+DejaVuSans-Oblique            Type 3            Custom           yes yes yes    292  0\nERYDWI+DejaVuSans-Oblique            Type 3            Custom           yes yes yes    293  0\nBRADQZ+DejaVuSans                    Type 3            Custom           yes yes yes    294  0\nNNVMVV+DejaVuSans                    Type 3            Custom           yes yes yes    295  0\nHMPCUB+LMRoman6-Regular              Type 1            Custom           yes yes yes    383  0\nVXXAJP+LMMathItalic6-Regular         Type 1            Custom           yes yes yes    409  0\nZUHCTQ+LMRoman10-Bold                Type 1            Custom           yes yes yes    410  0\nMYISCZ+LMMono10-Regular              Type 1            Custom           yes yes yes    590  0"
+    }
+  }
+}

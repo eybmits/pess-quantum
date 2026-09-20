@@ -1,26 +1,56 @@
-# Final revision notes
+## 21 September 2026 — private repository cleanup
 
-The technical audits under audits/ record a bounded review and suggested
-repairs. The following recommendations have been incorporated in the delivered
-LaTeX sources and PDFs:
+Reused the existing private `eybmits/pess-quantum` repository under the author's normal account. Shortened the README and consolidated handoff/upload guidance in `docs/REPOSITORY.md` and the submission worksheets. Removed unused TeX and raster assets; retained all mathematical sources and check provenance. Added Make targets, portable local archive paths, a repository integrity/link/current-proof-input check, and lightweight push/PR CI with manual PDF/Lean options. No public release, license change or conference submission is part of this push.
 
-- The outgoing reflection includes the edge label and every sampler work
-  register in its zero projector (Supplementary Section S1).
-- The memory-compression interface cites BLPS Theorem 9, rounds sparsity and
-  pads the virtual address space, and uses its additional-failure guarantee.
-- Output rank encodings are range-checked before unranking and exact validation.
-- The prime-loss constant is G throughout the main hashing/excess proofs and
-  supplement; executable precision can be given by a dyadic exponent.
-- The signed-ESS wrapper explicitly credits Chukhin et al. Theorem 4.2 for
-  ternary blocks and excluding the zero assignment.
-- Related work credits Montanaro's overlapping collision-indicator analysis;
-  the precision distinction is specifically about the second frequency moment.
-- The artifact section and package use the checked 236 statements/18 modules
-  and preserve the explicit end-to-end formalization boundary.
-- All 236 statements have retained manuscript-label destinations.
-- The final complete official-frontend run, axiom audit and controls passed.
-- The paper and supplement compile without LaTeX warnings; the source archive
-  was extracted into a separate directory and its document build reproduced.
+## 21 September 2026 — significance framing
 
-These checks do not claim an exhaustive novelty search, independent human
-expert review, or a complete Lean theorem for the quantum algorithm.
+The introduction, abstract and overview now explain the causal contribution: the joint sparse-bin guarantee enables one fixed modular table, changes the setup/search balance and reaches the sparse lower-bound regime determining the independent 3/11 PESS result. The comparison quantifies the 18.2% exponent reduction from the named 1/3 benchmark. Related work credits AHJKS's earlier recognition of the useful-bin/size obstruction and its Shifted-Sums variable-time treatment. README and video narration are aligned. No new theorem or extension is asserted; concurrent-work, human-review and Lean-scope limits remain explicit. See [the framing audit](audits/significance_framing.md).
+
+# 21 September 2026: proof-oriented STOC revision
+
+The neutral title, strongest-result-first abstract, early sparse-excess comparison and figure, main-text algorithm outline, alphabetic appendices, current Lean scope, full BibTeX and submission preparation are recorded in [the improvement response](audits/submission_improvements.md). Validation is in [checks/submission_revision.json](checks/submission_revision.json). Full concurrent-work theorem comparison and human expert sign-off remain open; no posting or submission occurred.
+
+# Revision notes
+
+## 20 September 2026: STOC positioning and presentation
+
+- Center the paper on the uniform excess theorem and the joint sparse-bin/access analysis. Add the derived internal comparison 2/7 → 3/11 → 0.262777368..., keeping the imported 7-SUM step separate.
+- Cite the concurrent FOCS 2026 work and the public NTU talk separately. State the comparison limits while no full manuscript was located in the dated search.
+- Remove Lean from the abstract and discussion; keep a compact accurate artifact scope and preserve historical kernel evidence.
+- Use the STOC 2027 submission layout, a separate named title page, alphanumeric citations and references at the end of the complete PDF. The key ideas and main/refinement proofs appear within the first twelve body pages.
+- See [revision audit](audits/stoc_revision.md), [current validation](checks/stoc_revision.json) and [STOC preparation](docs/STOC_2027.md).
+
+## 20 September 2026: claw search and sparse residues
+
+- Replace the custom Johnson-walk implementation in the main proof with a
+  coloring and four-wise-independent restriction followed by published claw
+  search. Use one shared output hash, chosen independently of other randomness.
+- Strengthen the uniform excess budget to
+  $O^*(\max\{(N^2/\Delta)^{1/4},(N^4/\Delta^3)^{1/7}\})$
+  by building a modular counting table once per prime and reusing it across
+  coherently amplified, size-capped residue trials.
+- Balance the small-excess and reduced-instance branches at $k=6n/11$ to
+  obtain the main $O^*(2^{3n/11})$ bound. The separate published 7-SUM input
+  gives exponent $3\log_2 3/[7(1+\log_2 3)]=0.262777368328\ldots$.
+- Preserve all 236 checked Lean statements and historical logs. Revise the
+  crosswalk to distinguish reused finite components from the earlier custom
+  walk and exponent identities. The new restriction, residue search and
+  exponent formulas are conventionally proved and not Lean-checked.
+- Identify the earlier manuscript by Git commit
+  `f76d19d136a8a6606cfd22b29ea687c9bd6790e6`, so historical labels and audit
+  conclusions remain identifiable. The current build/check reports
+  provide the evidence for this revision; old successful-build statements
+  do not establish the status of changed documents.
+
+## Prior revision
+
+The earlier revision corrected the outgoing-reflection zero projector,
+BLPS memory-compression interface, output-rank validation and prime-loss
+constants, and documented the signed-ESS wrapper and the formalization
+boundaries. Those custom-walk details and their check evidence remain
+historical material. The witness-verification and modular-table component
+statements retain their stated finite mathematical meaning.
+
+Technical audits are bounded AI-assisted reviews. They do not certify
+exhaustive priority, independent human expert review or a complete Lean
+theorem for the quantum algorithm.

@@ -1,5 +1,7 @@
 # End-to-end Lean scope audit
 
+> Historical audit of baseline commit `f76d19d136a8a6606cfd22b29ea687c9bd6790e6`. Retained as provenance; it does not audit the revised three-elevenths proof. See [the revision audit](three_elevenths_revision.md) for the current scope.
+
 Date: 2026-09-09. This is a technical audit of the manuscript and the baseline
 97-declaration Lean companion. It is not independent human peer review.
 

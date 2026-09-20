@@ -1,56 +1,48 @@
 \section{Introduction}
-Quantum computation can accelerate search even when a solution is guaranteed
-to exist. Pigeonhole Equal Subset Sum (PESS) offers a precise test of this
-possibility: given positive integers $w_1,\ldots,w_n$ with
-$\sum_iw_i<2^n-1$, find two distinct subsets with the same sum.
-The $2^n$ subsets attain at most $1+\sum_iw_i$ integer sums, so the
-pigeonhole principle guarantees a witness. The computational task is to
-construct that witness; the promised existence question is trivial.
+Pigeonhole Equal Subset Sum (PESS) asks for two distinct equal-sum
+subsets of positive integers $w_1,\ldots,w_n$ satisfying
+$\sum_iw_i<2^n-1$. The $2^n$ subsets attain at most
+$1+\sum_iw_i$ integer sums, so a witness always exists. The task is
+to construct it. We give an $O^*(2^{3n/11})$-time and -space quantum
+algorithm using quantum random-access quantum memory (QRAQM),
+improving the classical $O^*(2^{n/3})$ bound of Jin, Williams and
+Zhang~\cite{jwz}. A separate composition with published worst-case
+7-SUM gives our strongest exponent, $0.262777368\ldots$.
+Section~\ref{sec:related} distinguishes the named benchmark from
+concurrent PESS announcements whose full comparison remains open.
 
-We obtain a quantum running-time exponent of $2/7$ in a model with coherent
-writable random-access memory. This improves the exponent $1/3$ in the
-classical algorithm of Jin, Williams and Zhang~\cite{jwz}. The difference
-is a fixed exponential factor, with decrease $1/21$ in the exponent.
-Our theorem is a worst-case algorithmic upper bound for every promised
-input. It does not establish a lower bound on unrestricted classical
-algorithms.
+\paragraph{Significance and technical novelty.}
+The central contribution is a uniform collision-excess theorem that
+makes sparse collisions algorithmically useful while charging for the
+construction of coherent access. For $N=2^m$ implicit subset sums,
+excess is $N$ minus the number of distinct sums. Given an excess lower
+bound, our algorithm exploits collisions without knowing the repeated
+values or their multiplicities. Its prescribed resource budget holds
+even on false promises, so reductions may invoke it on candidate lists
+without first certifying their excess.
 
-The main difficulty is to use collisions without first materializing the
-exponentially large list of subset sums. A sum with $h$ representations
-contributes $h-1$ to the collision excess but $\binom h2$ equal-value pairs.
-Consequently, two instances with the same excess can have very different
-pair structure. Our algorithm separates multiplicity scales and searches
-an implicitly represented modular bin with a quantum walk. Its analysis
-retains the pairs that share endpoints and pays for the data needed to
-access the bin coherently.
+The obstruction is that a useful collision need not lie in a cheaply
+searchable bin. Separate collision-survival and average-size estimates
+can leave every useful bin oversized when useful bins are rare.
+Lemma~\ref{lem:sparse-bins} supplies the needed joint guarantee:
+at a multiplicity scale, a constant fraction of suitable primes yield
+many distinct bins that both
+contain repeated values and have controlled size. One modular counting
+table then supports the whole amplified residue search, with setup
+paid once. The new guarantee makes this schedule productive in the
+sparse regime and yields the seventh-root term in
+Theorem~\ref{thm:ess}. Modular access, claw search and amplification
+are established ingredients~\cite{allcock}; our contribution is the
+sampling and joint-bin analysis that gives the uniform excess bound.
 
-This approach builds directly on existing work. Jin and Wu~\cite{jinwu}
-introduced the excess parameter, dyadic frequency decomposition,
-prime-modular filtering and multiplicity-sensitive birthday analysis in
-their classical $O^*(2^{2n/5})$ algorithm. Allcock et al.~\cite{allcock}
-developed modular counting and coherent unranking and obtained a quantum
-$O^*(2^{2n/5})$ PESS algorithm. Jin, Williams and Zhang~\cite{jwz} supplied
-the structural reduction and small-excess algorithm used here.
-Our quantum search uses the MNRS framework~\cite{mnrs}; writable-memory
-costs are justified using the sparse simulation theorem of Buhrman,
-Loff, Patro and Speelman~\cite{compression}.
-
-The technical contribution is a uniform, costed acceleration of the
-multiplicity framework for implicit subset sums. A supplied lower bound
-$\Delta$ on collision excess gives time and space
-$O^*(\max\{(N^2/\Delta)^{1/4},(N/\Delta)^{2/3}\})$ for $N$ subsets.
-The guarantee includes small excess, and the same operation cap holds
-when the supplied lower bound is false. These two properties make the
-subroutine compatible with the structural PESS reduction. The additive
-access structure is essential: this is not a guarantee for an arbitrary
-black-box collision oracle.
-
-The basic PESS result and the stronger refinement have separate
-dependencies. The $2/7$ theorem uses the excess subroutine and the
-published structural reduction. A second theorem combines the same
-subroutine with the worst-case 7-SUM algorithm in
-Chukhin et al., arXiv:2608.07309v1~\cite{chukhin}, and yields exponent
-$0.269668680\ldots$. We state the exact input and memory interface for
-that additional ingredient. The core proofs remain in the article;
-the Supplementary Information gives the complete reversible construction,
-finite hashing estimates, reduction schedules and formal-artifact scope.
+This regime determines the improved worst-case PESS bound. At the
+basic crossover, the structural reduction supplies an excess lower bound
+$\Delta\approx(N')^{1/6}$ among $N'$ reduced subset representations, up to
+polynomial factors. This lies below the $\sqrt{N'}$ hypothesis of the
+earlier classical excess theorem~\cite[Section~3.2]{jinwu}.
+Keeping our multiplicity-search ingredient and the structural
+reduction, an intermediate single-bin route gives exponent $2/7$;
+fixed-table residue amplification gives $3/11$.
+Section~\ref{sec:overview} isolates this causal gain. The resulting
+worst-case improvement follows from making sparse excess usable at
+the crossover, independently of the additional 7-SUM refinement.

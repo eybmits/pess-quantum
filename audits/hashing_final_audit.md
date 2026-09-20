@@ -1,5 +1,7 @@
 # Final bounded audit: Theorem 3 hashing, integer choices and budgets
 
+> Historical audit of baseline commit `f76d19d136a8a6606cfd22b29ea687c9bd6790e6`. Retained as provenance; it does not audit the revised three-elevenths proof. See [the revision audit](three_elevenths_revision.md) for the current scope.
+
 Audit target: `output/pdf/PESS_Quantum_Paper.tex`, main modular-filtering and uniform-excess sections and Appendix B. This is a conventional mathematical audit of the specified interface. It is not a new Lean run, a proof of the quantum-memory lemma, or an independent novelty certification.
 
 ## Conclusion

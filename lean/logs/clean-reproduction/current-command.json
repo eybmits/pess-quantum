@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "verification/check_current.py",
+    "--log-dir",
+    "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/work/lean-end-to-end/clean-reproduction/evidence/current"
+  ],
+  "cwd": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/work/lean-end-to-end/clean-reproduction",
+  "PATH_prefix": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/work/lean-end-to-end/toolchain/lean-4.19.0-darwin_aarch64/bin",
+  "exit_code": 0,
+  "elapsed_seconds": 19.272254458162934,
+  "log": "evidence/current-verifier.log"
+}

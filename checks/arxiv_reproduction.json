@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "source_archive": "dist/PESS_arXiv_sources.zip",
+  "archive_sha256": "4eaff7dcb16b068d2ed1c6cc4957619a8d1ccb2631071a9863a916c4eaaeebd7",
+  "review_pdf_sha256": "5635578b802983c961db603625527e9516355774d4836a27c090984517601ed8",
+  "rebuilt_pdf_sha256": "5c228e09915c751893521ac6a3f99395708b036f81876144365101db21858459",
+  "clean_extraction_build": "PASS",
+  "pages": 29,
+  "latex_warnings": [],
+  "page_by_page_extracted_text_identical": true,
+  "arxiv_server_processing_performed": false,
+  "arxiv_submitted": false,
+  "comparison_scope": "Local fresh-directory source build with equal pagination and extracted text; not byte identity with an arXiv-processed file."
+}

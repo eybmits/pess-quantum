@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "status": "END_TO_END_OPEN",
+  "end_to_end_algorithm_verified": false,
+  "closed_main_algorithm_theorem": null,
+  "count_is_not_completion_percentage": true,
+  "module_references_are_logical_components_not_dependency_closure": true,
+  "obligations": [
+    {
+      "id": "execution_model",
+      "status": "OPEN",
+      "available_components": [],
+      "requires": [],
+      "closure_criterion": "A finite costed QRAQM instruction language, normalized execution semantics, approximation/error rules, and composed pathwise time and peak-space accounting."
+    },
+    {
+      "id": "table_oracle",
+      "status": "PARTIAL_COMPONENTS",
+      "available_components": [
+        "PESS.ModularDP",
+        "PESS.TabulatedDP",
+        "PESS.MemoryGate",
+        "PESS.WitnessVerification"
+      ],
+      "requires": [
+        "execution_model"
+      ],
+      "closure_criterion": "Actual binary arithmetic and reversible table-reading/unranking program, correct on all encodings, with initialization, cleanup and full space charged."
+    },
+    {
+      "id": "prime_sampling",
+      "status": "PARTIAL_COMPONENTS",
+      "available_components": [
+        "PESS.CappedSampling"
+      ],
+      "requires": [
+        "execution_model"
+      ],
+      "closure_criterion": "Instantiate the recursive sampler with binary randomness, a prime interval and a proved primality test; establish density/divisor estimates, a cap yielding bounded failure, and polynomial bit cost."
+    },
+    {
+      "id": "multiplicity_restriction",
+      "status": "PARTIAL_COMPONENTS",
+      "available_components": [
+        "PESS.CurrentColoring"
+      ],
+      "requires": [
+        "prime_sampling"
+      ],
+      "closure_criterion": "Construct/cost the pairwise coloring and four-wise cubic sampler; prove repeated-slot moment bounds, collision success, index distinctness, padding and shared-output-hash behavior."
+    },
+    {
+      "id": "single_claw",
+      "status": "OPEN",
+      "available_components": [],
+      "requires": [
+        "execution_model"
+      ],
+      "closure_criterion": "Define and prove a witness-producing equal-list claw routine with O*(t^(2/3)) cost, including recovery/error accounting and unconditional cap on no-claw inputs."
+    },
+    {
+      "id": "fixed_table_amplification",
+      "status": "OPEN",
+      "available_components": [],
+      "requires": [
+        "execution_model",
+        "table_oracle",
+        "single_claw"
+      ],
+      "closure_criterion": "Instantiate coherent trial, inverse and success reflection, prove fixed-table preservation and unknown-success amplification with one setup cost plus amplified trial cost on all inputs."
+    },
+    {
+      "id": "bin_instantiation",
+      "status": "PARTIAL_COMPONENTS",
+      "available_components": [
+        "PESS.Hashing",
+        "PESS.SparseBinControl"
+      ],
+      "requires": [
+        "prime_sampling",
+        "multiplicity_restriction",
+        "table_oracle"
+      ],
+      "closure_criterion": "Derive collision and bin-size hypotheses for the actual subset-sum experiment; implement dense/sparse bins, tagged padding, success flags and residue sampling."
+    },
+    {
+      "id": "uniform_excess",
+      "status": "PARTIAL_COMPONENTS",
+      "available_components": [
+        "PESS.CurrentExponents",
+        "PESS.VerifiedComposition"
+      ],
+      "requires": [
+        "bin_instantiation",
+        "fixed_table_amplification"
+      ],
+      "closure_criterion": "One specified excess program with dyadic-scale extraction, exact integer parameters, all fallbacks, success on promised inputs and the fourth/seventh-root resource cap on every guess."
+    },
+    {
+      "id": "jwz_reduction_solver",
+      "status": "OPEN",
+      "available_components": [],
+      "requires": [
+        "execution_model"
+      ],
+      "closure_criterion": "Costed prefix normalization, bounded structural enumeration, excess lower bound, witness lifting, and the actual capped JWZ small-excess solver."
+    },
+    {
+      "id": "main_pess",
+      "status": "PARTIAL_COMPONENTS",
+      "available_components": [
+        "PESS.CurrentExponents",
+        "PESS.VerifiedComposition"
+      ],
+      "requires": [
+        "uniform_excess",
+        "jwz_reduction_solver"
+      ],
+      "closure_criterion": "One uniform algorithm with success >=2/3 and branchwise time and peak space <=C*(1+input_bits)^d*2^(3*n/11), with fixed C,d and no assumed algorithmic specifications."
+    },
+    {
+      "id": "seven_sum_refinement",
+      "status": "PARTIAL_COMPONENTS",
+      "available_components": [
+        "PESS.CurrentExponents"
+      ],
+      "requires": [
+        "uniform_excess",
+        "main_pess"
+      ],
+      "closure_criterion": "Costed verified 7-SUM implementation, signed-ESS wrapper and logarithmic instantiation of the symbolic exponent transfer, yielding a separate closed stronger endpoint."
+    }
+  ]
+}

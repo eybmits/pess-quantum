@@ -18,28 +18,31 @@ has length $m\in\{k,k+1\}$ and satisfies
  F(W_{X,Y})\ge2^{2k-n}/(200n^5).
 \end{equation}
 Here $X,Y$ are disjoint subsets of $\{k+1,\ldots,n\}$.
-Supplementary Section~\ref{app:structural} gives the enumeration template and proves
+Appendix~\ref{app:structural} gives the enumeration template and proves
 its polynomial runtime on \emph{every} guess. Coverage and the excess
 lower bound are needed only on the correct guess.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Treat $n<32$ by exhaustive search and try $k=0,\ldots,n-1$.
-For $k\le4n/7$, run the small-excess algorithm with
+Treat $n<64$ by exhaustive search and try $k=0,\ldots,n-1$.
+For $k\le6n/11$, run the small-excess algorithm with
 $D=2^{k+1}$ and its prescribed $O^*(\sqrt D)$ time cutoff.
-For $n\ge32$, $6n^2\le2^{3n/7}$, so $D\le2^n/(3n^2)$.
-A correct guess in this branch succeeds within $O^*(2^{2n/7})$.
+For $n\ge64$, $6n^2\le2^{5n/11}$: the inequality holds at $64$
+and the right-to-left ratio increases thereafter. Thus
+$D\le2^n/(3n^2)$.
+A correct guess in this branch succeeds within $O^*(2^{3n/11})$.
 A wrong guess is simply stopped at the same cutoff.
 
-For $k>4n/7$, enumerate the reduced lists and use
+For $k>6n/11$, enumerate the reduced lists and use
 $\Delta_k=\lceil2^{2k-n}/(200n^5)\rceil$.
 Skip $m=0$ and $\Delta_k>2^m-1$; the successful candidate cannot
 be skipped because its integer excess is at least $\Delta_k$.
 For every remaining call, $N'=2^m\le2^{k+1}$ and
 \[
  ((N')^2/\Delta_k)^{1/4}\le(800n^5)^{1/4}2^{n/4},\qquad
- (N'/\Delta_k)^{2/3}\le(400n^5)^{2/3}2^{2(n-k)/3}.
+ ((N')^4/\Delta_k^3)^{1/7}\le(16(200n^5)^3)^{1/7}2^{(3n-2k)/7}.
 \]
-Thus all calls fit $O^*(2^{2n/7})$, including false guesses.
+Since $k>6n/11$, we have $(3n-2k)/7<3n/11$, and
+$n/4<3n/11$. Thus all calls fit $O^*(2^{3n/11})$, including false guesses.
 The number of candidates and guesses is polynomial.
 
 To lift a reduced collision, cancel its common indices.
@@ -56,5 +59,5 @@ Every reduced weight has $O(n)$ bits. Success on one correct candidate
 is sufficient; an aggregate error budget of $1/12$ for all implemented
 calls preserves final success at least $2/3$ after constant amplification.
 Sequential execution reuses space. The time and space are both
-$O^*(2^{2n/7})$ in the original input length as well.
+$O^*(2^{3n/11})$ in the original input length as well.
 \end{proof}

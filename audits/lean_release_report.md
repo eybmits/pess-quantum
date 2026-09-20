@@ -1,5 +1,7 @@
 # Final Lean companion release report
 
+> Historical audit of baseline commit `f76d19d136a8a6606cfd22b29ea687c9bd6790e6`. Retained as provenance; it does not audit the revised three-elevenths proof. See [the revision audit](three_elevenths_revision.md) for the current scope.
+
 **Release result: 236 named component statements in 18 modules checked; no end-to-end algorithm certificate.**
 
 The final full run completed at 2026-09-09T15:03:04.492402+00:00. All 18 source modules, the root module, the full 236-statement axiom audit and the positive control succeeded. The intentionally false equation was rejected by the theorem elaborator as expected. Only `propext`, `Classical.choice` and `Quot.sound` occur in the inventoried axiom dependencies. No mathematical source module was modified by this release work.

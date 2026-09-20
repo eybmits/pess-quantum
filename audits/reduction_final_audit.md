@@ -1,5 +1,7 @@
 # Final structural-transfer and 7-SUM interface audit
 
+> Historical audit of baseline commit `f76d19d136a8a6606cfd22b29ea687c9bd6790e6`. Retained as provenance; it does not audit the revised three-elevenths proof. See [the revision audit](three_elevenths_revision.md) for the current scope.
+
 Date: 9 September 2026. Scope: Sections 7–8 and Appendices C–D of the current `PESS_Quantum_Paper.tex`. This audit checks the interfaces and composition; it does not certify the separate collision-excess theorem, the internals of the imported quantum algorithm, or a complete Lean model.
 
 **Conclusion.** No exponent-breaking defect was found in this scope. The current structural and signed-ESS wrapper proofs can be retained. Their consequences remain dependent on the correctness of the separately proved collision-excess algorithm. The stronger exponent additionally uses the explicitly pinned 7-SUM theorem.

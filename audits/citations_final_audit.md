@@ -1,5 +1,7 @@
 # Final bounded collision-reference audit
 
+> Historical audit of baseline commit `f76d19d136a8a6606cfd22b29ea687c9bd6790e6`. Retained as provenance; it does not audit the revised three-elevenths proof. See [the revision audit](three_elevenths_revision.md) for the current scope.
+
 Checked 9 September 2026 against primary sources. Scope: the collision-related entries and distinctions in `references.tex` and `related.tex`. This is a targeted citation audit, not an exhaustive priority survey or an independent proof of Theorem 3. No manuscript source was edited.
 
 ## Required/strongly recommended precision change

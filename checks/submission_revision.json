@@ -1,0 +1,128 @@
+{
+  "recorded_at_utc": "2026-09-20T22:32:05.063550+00:00",
+  "revision_date_local": "2026-09-21",
+  "status": "LOCAL_REVISION_VALIDATED_SCIENTIFIC_GATES_OPEN",
+  "title": "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
+  "document_build": {
+    "PESS_Quantum_Paper": {
+      "pdf": "build/PESS_Quantum_Paper.pdf",
+      "latex_warnings": [],
+      "compiled": true
+    },
+    "PESS_Supplementary_Information": {
+      "pdf": "build/PESS_Supplementary_Information.pdf",
+      "latex_warnings": [],
+      "compiled": true
+    },
+    "PESS_Complete_Paper": {
+      "pdf": "build/PESS_Complete_Paper.pdf",
+      "latex_warnings": [],
+      "compiled": true
+    }
+  },
+  "document_checks": "checks/document_checks.json",
+  "pages": {
+    "complete": 29,
+    "main_reading_copy": 16,
+    "standalone_supplement": 14
+  },
+  "abstract_words_formula_as_one": 213,
+  "bibtex_records": 14,
+  "pdf_sha256": {
+    "PESS_Complete_Paper.pdf": "5635578b802983c961db603625527e9516355774d4836a27c090984517601ed8",
+    "PESS_Quantum_Paper.pdf": "60a534c8f114a4b1d43ba2b01f7edb5f9613a34b8fc8900377b2b8d413a0560c",
+    "PESS_Supplementary_Information.pdf": "fabaef131a8eedf9857fdabea85baf42ae3561d710e9199bb1d8fd9aa92d95f7"
+  },
+  "rendered_visual_review": {
+    "status": "PASS",
+    "record": "audits/submission_visual_review.md",
+    "scope": "Rendered layout, not mathematical validation."
+  },
+  "mechanical_preflight": {
+    "status": "PASS",
+    "record": "checks/submission_preflight.json",
+    "pdf_identity_guard_controls": {
+      "status": "PASS",
+      "cases": [
+        {
+          "case": "same",
+          "expected_exit": 0,
+          "actual_exit": 0
+        },
+        {
+          "case": "different",
+          "expected_exit": 1,
+          "actual_exit": 1
+        }
+      ],
+      "scope": "Guard behavior on local files, not an actual arXiv comparison."
+    }
+  },
+  "example_and_exponent_checks": {
+    "status": "PASS",
+    "record": "checks/example_results.json",
+    "scope": "Exact illustrations and scalar arithmetic, not quantum simulation."
+  },
+  "historical_lean_evidence_consistency": {
+    "status": "PASS",
+    "record": "lean/logs/release_check.json",
+    "named_theorems": 236,
+    "new_kernel_run_this_revision": false
+  },
+  "current_lean_proof_input_consistency": {
+    "status": "PASS",
+    "matched_inputs": 35,
+    "evidence": "lean/verification_current.json",
+    "historical_theorems": 236,
+    "new_theorems": 104,
+    "total_component_theorems": 340,
+    "new_kernel_run_this_revision": false,
+    "scope": "Input hashes match the recorded native Lean and clean-project checks from the preceding formalization round; this manuscript revision does not change mathematical proof sources.",
+    "end_to_end_algorithm_verified": false
+  },
+  "arxiv_source_reproduction": {
+    "status": "PASS",
+    "source_archive": "dist/PESS_arXiv_sources.zip",
+    "archive_sha256": "4eaff7dcb16b068d2ed1c6cc4957619a8d1ccb2631071a9863a916c4eaaeebd7",
+    "review_pdf_sha256": "5635578b802983c961db603625527e9516355774d4836a27c090984517601ed8",
+    "rebuilt_pdf_sha256": "5c228e09915c751893521ac6a3f99395708b036f81876144365101db21858459",
+    "clean_extraction_build": "PASS",
+    "pages": 29,
+    "latex_warnings": [],
+    "page_by_page_extracted_text_identical": true,
+    "arxiv_server_processing_performed": false,
+    "arxiv_submitted": false,
+    "comparison_scope": "Local fresh-directory source build with equal pagination and extracted text; not byte identity with an arXiv-processed file."
+  },
+  "open_scientific_gates": [
+    "Full theorem-level comparison with Bhati–Dutta–Joux–Rajasree–Węgrzycki: full manuscript not located.",
+    "Independent human review of the complete mathematical argument has not been recorded."
+  ],
+  "formalization_limit": "No closed costed quantum/QRAQM implementation verifies the entire headline success/time/space theorem in Lean.",
+  "administrative_state": {
+    "arxiv_posted": false,
+    "conference_submitted": false,
+    "video_recorded": false,
+    "external_messages_sent": false,
+    "git_pushed": false,
+    "hosted_ci_verified": false,
+    "author_metadata_complete": false
+  },
+  "scope": "Local editorial, proof-interface audit, documentation and packaging work. Successful checks do not certify novelty or acceptance.",
+  "revision_kind": "SIGNIFICANCE_FRAMING",
+  "framing_review": {
+    "status": "PASS",
+    "record": "audits/significance_framing.md",
+    "separate_ai_assisted_claim_review": true,
+    "independent_human_review": false,
+    "new_mathematical_result_claimed": false,
+    "exact_exponent_comparison": {
+      "absolute_gap": "2/33",
+      "relative_exponent_decrease": "2/11",
+      "new_over_old_exponent": "9/11"
+    },
+    "standalone_supplement_text_and_pagination_unchanged": true,
+    "first_14_physical_main_pages_text_identical_to_complete": true
+  },
+  "artifact_paths_refreshed_for_private_repository": true
+}

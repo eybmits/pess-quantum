@@ -1,0 +1,35 @@
+{
+  "exit_code": 0,
+  "modules": {
+    "CurrentExponents": {
+      "sha256": "c88d983218294a3bbd1cb3bba5aa04267fcc1f719ff84b41481786ea804bd120",
+      "theorems": 45
+    },
+    "CurrentColoring": {
+      "sha256": "c6eaf591a20c17f06144225f80e3a6e52411eb1766dac65b3626567041ba295f",
+      "theorems": 8
+    },
+    "SparseBinControl": {
+      "sha256": "7f880fb301e7c68a9b1ef684f79fea6aa34dc913baa4d98a6cfcdcb01a88b4ad",
+      "theorems": 15
+    },
+    "VerifiedComposition": {
+      "sha256": "2a8798c9b59d6c8242f4bc440fd6c350f3ec09098d55e72f01da93e4201d0514",
+      "theorems": 23
+    },
+    "CappedSampling": {
+      "sha256": "94d3b5614213c7f4b0053b85914a84dedfc0c3349a70f877444a5380d6c88056",
+      "theorems": 13
+    }
+  },
+  "theorems": 104,
+  "axiom_reports": 103,
+  "axiom_free_reports": 1,
+  "all_statement_reports": 104,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "verification_method": "Independent invocation of official Lean 4.19.0 via lake env lean --stdin; concatenated current module sources after merging imports, followed by #print axioms for every theorem. Uses the ordinary Lean frontend/kernel, not an independently implemented checker; not a replacement for per-module clean Lake build."
+}

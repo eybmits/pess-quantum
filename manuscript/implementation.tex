@@ -1,63 +1,66 @@
-\subsection{Efficient implementation of the collision walk}\label{sec:implementation}
-The following lemma separates the implementation from the marked-mass
-calculation. Its first five guarantees concern the ideal circuit;
-the last gives the cost of the complete QRAQM computation.
+\subsection{Capped coherent search interfaces}\label{sec:implementation}
+The published claw algorithm supplies the quantum search machinery.
+We specify the interfaces needed to apply it to wide signed values and
+to reuse a modular table during amplification.
 
-\begin{lemma}[Efficient implementation in QRAQM]\label{lem:implementation}
-Let $2\le r<B/2$. Suppose $f:[B]\to\{0,1\}^v$ has a clean reversible
-value circuit of polynomial cost, using a specified auxiliary table of
-$O^*(P)$ bits constructible in $O^*(P)$ time, where $P\ge1$.
-Address and word lengths are polynomial in the input length $\ell$.
-There is an injective canonical representation $D(S)$ with the following
-guarantees on valid records.
-\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
-\item The record and intermediate dictionary operations use $O^*(r)$
-nonzero virtual bits for $|S|\le r+1$, excluding the charged table.
-\item The clean state
-$\binom Br^{-1/2}\sum_{|S|=r}|D(S)\rangle$
-and its inverse preparation cost $O^*(r)$.
-\item Reversible edge reversal, both local diffusion reflections, and
-their controls and inverses cost $O^*(1)$ per operation.
-\item The exact collision phase test costs $O^*(1)$.
-\item A verified colliding pair, or failure, can be extracted cleanly
-in $O^*(r)$ time and ancillary space.
-\item For the capped MNRS schedule with
-$\varepsilon_0=1/(56r)$ and $\delta_0=1/(2r)$, including table setup,
-retained ancillas and extraction, the ideal time and support sparsity
-are $O^*(P+r)$. For any $0<\eta\le1/4$, it has a QRAQM implementation
-with additional failure probability at most $\eta$ and time and
-space $(P+r)\operatorname{poly}(\ell,\log(1/\eta))$.
-\end{enumerate}
-The execution budget holds without a collision promise. Search success
-additionally requires marked mass at least $\varepsilon_0$.
+\paragraph{A shared output hash.}
+Constant list sizes can be checked directly. For two length-$t$
+oracle lists with $t\ge2$, encode every valid value and each
+side's dummy record injectively as a polynomial-length bit string.
+Choose one pairwise-independent hash, independently of all preceding
+randomness, and apply it to both lists. Its range has size
+$R=2^{\lceil\log_2(100(2t)^2)\rceil}=\Theta(t^2)$.
+Among at most $2t$ distinct records, a union bound bounds the
+probability of any false equality by
+$\binom{2t}{2}/R<1/100$. True equalities are preserved for every
+seed. Thus the single-claw case of~\cite[Theorem~2.8]{allcock}
+applies with a polynomial output range. The same hash on both sides
+is essential. Exact comparison of the original records rejects
+false hashed matches. The seed and each evaluation have polynomial
+cost; the records need not be enumerated.
+
+The theorem's fixed list-size search schedule is run with a prescribed
+clock, including on lists with no claw. For the walk search, use the
+bounded iteration schedule in~\cite[Section~3.3, Theorem~7]{mnrs};
+its extra logarithmic factor is absorbed in $O^*$, and the same schedule
+terminates when no claw exists. Random choices and measurements
+can be retained coherently, providing a unitary search trial and its
+inverse. Its workspace is at most its charged time up to polynomial
+word factors. This also applies to the coloring and sample generation
+in Lemma~\ref{lem:walk}; all their seeds and sampler failure flags are
+part of the trial when it is amplified.
+
+\begin{lemma}[A fixed table and a capped trial]\label{lem:implementation}
+Suppose a table of size $\Os(P)$ has been built and loaded in
+$\Os(P)$ time. Let $A$ be a unitary trial using that table read-only,
+with its inverse available, common prescribed cost $T$, and a
+success flag computed by exact witness verification. For any supplied
+$0<\rho_0\le1$, there is a capped search with time and space
+\[
+ \Os\bigl(P+T/\sqrt{\rho_0}\bigr).
+\]
+It succeeds with constant probability if the trial's actual success
+probability $\rho$ is at least $\rho_0$, without knowing $\rho$.
+The budget holds also when $\rho<\rho_0$. Table construction is
+outside the amplification and is paid once for this fixed table.
 \end{lemma}
-
 \begin{proof}
-We give the construction in the order of the six guarantees;
-Supplementary Section~\ref{app:memory} supplies the complete reversible circuits
-and theorem interfaces.
-\emph{(i)} Store index-prefix counts, directly addressed value frequencies,
-and $e(S)=|S|-|f(S)|$. There are $O(r\log B)$ occupied counter words,
-each of polynomial bit length. Contents depend only on $S$.
-\emph{(ii)} Insert a uniformly selected complement member. Every new
-$(k+1)$-set has exactly $k+1$ predecessors; inverse uniform-member
-preparation erases the inserted-index register. Iterate $r$ times.
-\emph{(iii)} Prefix rank/select and clean value evaluation update one
-index path and two frequencies. Deletion, insertion and label swap
-implement $|D(S),i,j\rangle\mapsto|D(S-\{i\}+\{j\}),j,i\rangle$.
-Outgoing preparation and this involution give both reflections.
-\emph{(iv)} Apply a phase conditioned on $e(S)>0$ and uncompute its control.
-\emph{(v)} Two rank/select scans find a repeated value and its second
-index. Copy the answer and reverse the computation transcript.
-\emph{(vi)} The specified MNRS schedule retains only $O^*(r)$ ancillary
-bits. Including the table gives support-wise Hamming sparsity
-$s=O^*(P+r)$ at every ideal elementary step and time $T=O^*(P+r)$.
-After power-of-two rounding and padding unused virtual addresses, 
-BLPS~\cite[Theorem~9]{compression} gives time
-$O(T\log(T/\zeta)\log M)$ and space $O(s\log M)$ for additional
-failure probability $\zeta=\eta/2$, with $\log M=\operatorname{poly}(\ell)$.
-Apply it to the exactly sparse ideal circuit \emph{before} gate synthesis.
-For $G$ compressed gates, operator error at most $\eta/(4G)$ per gate
-adds at most $\eta/2$ to output-probability error. The total is at most
-$\eta$, and synthesis contributes only the stated polynomial factors.
+Reflect about the verified-success flag and about the trial's
+initial state, using $A$ and $A^{-1}$. A bounded schedule of
+amplitude amplification with a randomized iteration count
+$O(1/\sqrt{\rho_0})$, together with an unamplified attempt, has
+constant success uniformly for $\rho\ge\rho_0$.
+Appendix~\ref{app:memory} gives the elementary
+rotation calculation and finite-precision implementation.
+All operations leave the table unchanged; only work registers are
+prepared and reversed inside the schedule. The specified count
+bounds the runtime regardless of actual success probability.
 \end{proof}
+
+In the sparse-excess application, a trial coherently prepares a uniform
+residue, reads its bin size, rejects oversized or infeasible bins,
+runs a capped collision search on the remaining bins, and verifies
+the returned subset masks. All branches are padded to the same
+cost. The residue and every seed varying between branches lie inside
+$A$; the prime and its counting table remain fixed throughout.
+This distinction is what permits setup to be charged only once.

@@ -1,95 +1,58 @@
-\section{Scope and reproduction of the proof artifact}\label{app:artifact}
-The proof companion supplies machine-checked component theorems. The
-algorithmic claims of Theorems~\ref{thm:main}--\ref{thm:ess} and the
-complete implementation claim of Lemma~\ref{lem:implementation} are
-established by the conventional proofs, rather than by a closed Lean
-theorem about an executable quantum algorithm.
+\section{Optional proof artifact: scope and reproduction}\label{app:artifact}
+The Lean companion provides checked components of the conventional
+proof; it does not establish the complete quantum algorithm or its
+success, time and space guarantees. The current inventory contains
+104 new statements in five modules and 236 unchanged historical
+statements in 18 modules. These counts measure inventory size, not
+how much of the algorithm is verified.
 
-\subsection{Verified statements and their interpretation}
-The release contains 236 named statements in 18 modules. The original
-97 statements cover finite collision and probability arguments and
-exponent calculations; 139 additional statements cover selected
-implementation semantics. A count is an inventory of checked declarations,
-not a measure of the fraction of the algorithm that has been formalized.
-The full statement-level map is supplied as \texttt{manuscript\_map.json}
-and \texttt{MANUSCRIPT\_MAP.md} in the source package.
+\subsection{Current checked scope}
+The new modules prove the fourth/seventh-root exponent algebra and
+$3/11$ envelope; coloring probabilities from an explicit pairwise law;
+finite sparse-bin consequences from explicit collision and bin-mass
+bounds; correctness and inspected-slot bounds of a recursive candidate
+selector; and capped rejection-sampling laws with an unconditional draw
+bound. The coloring and bin hypotheses still need to be instantiated
+by the actual random constructions. Draws and inspected slots are not
+quantum gate costs. The symbolic 7-SUM transfer does not certify the
+imported 7-SUM algorithm or its numerical logarithmic instantiation.
 
-\begin{center}\small
-\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}X@{}}
-\toprule
-Checked components & Scope in the mathematical argument\\
-\midrule
-Collision moments and probability & Finite counting identities and
-probability bounds underlying Lemma~\ref{lem:walk}; inequalities use
-their explicitly stated hypotheses.\\[3pt]
-Frequency and prefix records & Canonical representation, insertion and
-deletion identities, collision counter, support bounds and arc involution.\\[3pt]
-Modular DP and tabulation & Signed subset-mask semantics, counting
-recurrence, inverse ranking identities and correctness and dimensions
-of materialized finite arrays.\\[3pt]
-Rank/select reference procedures & Correct selection and inverse ranks
-with excluded padding leaves; charged accesses in the stated reference
-model.\\[3pt]
-Memory gates and state identities & Addressed-swap properties, ideal
-reflection identities, normalized setup factorization and conditional
-inverse-sampler cleanup.\\[3pt]
-Witnesses and exponent transfer & Exact witness predicates, removal of
-common elements, and algebraic identities used in the exponent bounds.\\
-\bottomrule
-\end{tabularx}
-\end{center}
+The historical modules include modular-counting semantics, memoized
+table entries, witness cancellation and finite probability identities.
+Earlier walk/state and exponent components retain their original scope.
+In particular, conditional inverse-sampler identities and table-cell
+counts are not complete reversible implementations or total memory
+bounds. The costed claw routine, fixed-table amplitude amplification,
+prime-generation implementation, JWZ reduction and small-excess solver,
+and the final algorithmic compositions remain outside Lean.
 
-Several scope distinctions are essential. The rank/select tree used in
-the formal reference model is dense; the proved charged-access count
-does not constitute a compiled sparse-memory running-time theorem.
-The tabulated-DP statements prove entries and dimensions, not reversible
-bit or gate costs. The addressed-swap support statement counts the data
-bits of that operation, not every register of a complete computation.
-The cleanup lemmas take a supplied linear equivalence and its preparation
-equation as assumptions; they neither construct nor cost an efficient
-unitary sampler. These distinctions are also recorded in the
-machine-readable certificate.
+The source package records these distinctions in
+\texttt{lean/CURRENT\_STATUS.md}, the two declaration inventories, and
+\texttt{lean/verification\_current.json}. Every inventoried theorem has
+an axiom audit permitting only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}; no project axiom or
+admitted proof supplies a missing algorithm. A clean axiom report alone
+would not discharge a theorem's explicit hypotheses.
 
-\subsection{Boundaries of the formalization}
-The formalization does not include the Johnson spectral-gap theorem,
-the complete capped MNRS search procedure, the BLPS compression
-construction, or their complexity guarantees. It also does not prove
-support sparsity at every elementary step of the whole assembled
-computation, finite-gate synthesis and aggregate error, actual capped
-prime sampling, or the complete integration of reversible data access.
-The structural PESS reduction, the imported 7-SUM algorithm and the
-end-to-end composition are outside its scope. The finite probability
-lemmas must therefore not be interpreted as formal proofs of the
-number-theoretic sampling interface.
+\subsection{Reproduction and checks}
+The package pins Lean 4.19.0 and mathlib commit
+\texttt{c44e0c8ee63ca166450922a373c7409c5d26b00b}.
+Standard native Lean/Lake builds now pass for both inventories,
+including all 340 axiom reports, a positive control and rejection of
+an intentionally false statement. A clean project-source rebuild
+reproduced these checks without copying project binaries. Both routes
+reuse the official pinned dependency cache; the complete mathlib source
+was not rebuilt. Separate source re-elaboration and statement review
+use the same official checker, not an independently implemented verifier
+or independent human review.
 
-The certificate explicitly records the following status:
-\begin{center}\small
-\texttt{whole\_quantum\_algorithm\_formalized = false}\\
-\texttt{closed\_main\_algorithm\_theorem = null}.
-\end{center}
-No project-specific axiom or admitted statement is used to bridge these
-boundaries. The only logical axioms reported by the declaration audit
-are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+From the package's \texttt{lean} directory, run
+\texttt{lake exe cache get}, \texttt{bash verify.sh}, and
+\texttt{python3 verification/check\_current.py}.
+The source hashes, dependency lockfile, commands, outputs and controls
+are included. Historical explicit-path checks remain preserved, but
+the earlier unsuccessful ordinary-Lake attempt is superseded by these
+native results. The accompanying finite-example and exponent scripts
+reproduce illustrations; they do not simulate the quantum algorithm.
 
-\subsection{Versioning and reproduction}
-The package pins Lean 4.19.0 and mathlib revision
-\begin{center}\small\texttt{c44e0c8ee63ca166450922a373c7409c5d26b00b}\end{center}
-It includes the complete source inventory, source hashes, the declaration
-and axiom audit, positive and deliberately failing controls, and recorded
-checker logs. A fresh complete check used a driver rebuilt from the bundled source,
-linked to the unmodified official Lean frontend and kernel with explicit
-paths and trust level zero. All 18 modules, the root import, the full
-236-statement axiom audit and the positive control passed; the deliberately
-false control was rejected. The release also checks that the source hashes
-and the statement map match the recorded evidence.
-The normal Lake invocation encountered application-path discovery errors
-in the authoring environment; the release documents the successful route
-separately from the standard portable build instructions. A listed command
-is not represented as a successful run unless a corresponding check is
-recorded.
-
-The manuscript proofs, finite examples, and source inventory can be
-inspected independently of this environment-specific invocation. The
-artifact's role is to make the verified components reproducible and their
-mathematical assumptions visible. It supplies no certificate of novelty,
-an unrestricted classical lower bound, or publication acceptance.
+\input{example}

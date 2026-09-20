@@ -1,0 +1,65 @@
+# Lean verification attempt — 20 September 2026
+
+**The PESS algorithm is not verified end to end.** This attempt adds 104 checked component theorems in five modules and reproduces the unchanged 236 earlier component theorems with standard native Lean/Lake. There is still no closed theorem about a specified quantum program achieving the paper's success probability and worst-case time/space bounds. Counts are inventories, not a completion percentage.
+
+## What this attempt establishes
+
+| New module | Theorems | Proved result | Boundary |
+|---|---:|---|---|
+| `PESS/CurrentExponents.lean` | 45 | Fourth/seventh-root leading-exponent envelope, sparse balance and minimization, the `3/11` PESS envelope, and symbolic generic/7-SUM exponent transfer. | Algebra of real expressions. No costed algorithm, integer rounding, polynomial overhead, or logarithmic/numerical instantiation of the 7-SUM decimal. |
+| `PESS/CurrentColoring.lean` | 8 | Actual cross-color edge count, expectation, and probability at least `1/3` of retaining at least `Kh²/16` edges. | Requires a stated pairwise sampling law. Does not construct the efficient hash family, four-wise restriction, or claw search. |
+| `PESS/SparseBinControl.lean` | 15 | Finite isolation and size-control bounds, double counting, and probability at least `1/3` of keeping at least one quarter of selected values good. Includes nonempty sample-space conditions and an injective residue-image bound. | Requires explicit pair-collision and mean-bin-size estimates. Their instantiation by actual primes and subset-sum bins is open. |
+| `PESS/VerifiedComposition.lean` | 23 | Recursive first-valid-candidate selector, soundness/completeness, exact prefix traversal, unconditional inspected-slot bound, and finite weighted success propagation. Includes exact PESS witness soundness. | Counts inspected list slots, not candidate-generation or verification cost. Quantum production of candidates and sequential memory reuse are open. |
+| `PESS/CappedSampling.lean` | 13 | Recursive PMF rejection sampler: failure `q^r`, accepted-output masses, conditional source distribution, and a draw counter projecting to the same sampler and bounded by `r` without a success premise. | Probabilistic semantics and draw accounting. Concrete random-bit generation, prime density, primality testing, an adequate cap, and bit/gate costs remain open. |
+
+All 104 statements were compiled and their transitive axiom reports checked. Only `propext`, `Classical.choice`, and `Quot.sound` are permitted; one theorem needs none. No project axiom, `sorry`, or `native_decide` is used in these sources. This is not sufficient for algorithm closure: an ordinary hypothesis can still contain an essential unproved input law, as the table makes explicit.
+
+The older 18 mathematical modules are byte-for-byte unchanged. Their 236 statements remain useful finite semantics, probability, state-identity, and historical-exponent components. In particular, an earlier linear-equivalence cleanup identity is not a costed unitary implementation, a table-cell count is not total memory, and a rank/select field-access count is not gate complexity.
+
+## Exact end-to-end target
+
+The target is one uniform, explicitly defined QRAQM program `A`, with fixed constants `C,d` independent of its input. For every promised input `w` of length `n` and binary encoding length `ell(w)`, it must return an exact valid collision with probability at least `2/3`. Every execution branch must take at most `C*(1+ell(w))^d*2^(3*n/11)` charged steps and use at most that much peak space in the specified model. Registers, addresses, work space, tables and initialization must all be accounted for. The program cannot be chosen anew for each input using an existence theorem.
+
+The excess procedure needs a separate uniform endpoint: success is conditional on the excess promise, while its time and space caps hold for every supplied guess, including false guesses. Neither endpoint has been proved here. The optional 7-SUM endpoint has additional dependencies and is tracked separately.
+
+## What prevents closure
+
+The [obligation register](obligations_current.json) and [dependency audit](../audits/lean_end_to_end_attempt.md) identify the remaining implementation/proof connections:
+
+1. A costed quantum/QRAQM execution model, including finite precision and accumulated error.
+2. Binary arithmetic, reversible table loading and read-only unranking, with clean work registers and charged time/space.
+3. Actual prime/hash sampling: density, divisibility, primality-test correctness and cost, and four-wise restriction moments.
+4. The published `O*(t^(2/3))` claw-finding algorithm, including witness recovery and unconditional finite budgets.
+5. Fixed-table amplitude amplification, instantiated with the actual table-preserving trial and an unknown-success schedule.
+6. Instantiated modular-bin distributions, rounded parameters, all guesses/fallbacks, and the complete excess procedure.
+7. The JWZ structural reduction, witness lifting, and small-excess solver, followed by the complete PESS composition.
+8. A verified 7-SUM solver and signed-ESS wrapper for the optional stronger exponent.
+
+A bounded search found relevant external amplitude-amplification and prime-density developments, but no directly reusable closed costed claw implementation. Those external sources use newer Lean versions. They were inspected, not imported or successfully built as part of this package. Details and pinned links are in the dependency audit. This is a report of the search, not a claim that no suitable formalization exists anywhere.
+
+## Reproduce and inspect
+
+With Lean 4.19.0 installed, from this directory:
+
+```sh
+lake exe cache get
+bash verify.sh
+python3 verification/check_current.py
+python3 verification/check_release.py
+```
+
+`lake-manifest.json` locks mathlib to `c44e0c8ee63ca166450922a373c7409c5d26b00b` and pins its dependencies. `verify.sh` audits the historical 236-statement inventory. `check_current.py` compiles `PESS.Current`, checks every theorem in `coverage_current.json`, and runs both a positive control and an intentionally false `0 = 1` rejection control. `check_release.py` checks consistency of the historical evidence; it is not another proof checker. The legacy inventory-regeneration scripts are for the frozen historical package and should not be used to merge these inventories.
+
+The native run used the official unmodified macOS ARM Lean 4.19.0 distribution and downloaded pinned mathlib cache. The project sources were checked afresh; the complete mathlib dependency source was not rebuilt. A second project-source build uses a clean project directory with the same cached dependencies. Separate source/statement review and re-elaboration use the same official checker, not an independently implemented proof checker or independent human peer review.
+
+Evidence:
+
+- [Current machine-readable status](verification_current.json).
+- [Current build and axiom results](logs/current/verification.json), [axiom output](logs/current/axioms.log), and [complete source/declaration inventory](coverage_current.json).
+- [Fresh historical native result](logs/native-2026-09-20/verification.json).
+- [Clean project reproduction](logs/clean-reproduction/reproduction.json).
+- [Statement-scope review](../audits/lean_current_statement_scope.md).
+
+The original `coverage.json`, `manuscript_map.json`, `verification_certificate.json`, and earlier logs refer to the historical 236-statement snapshot. Their earlier negative flags about new exponent algebra are scoped to that snapshot; this supplemental inventory records the new algebra. The paper PDFs were subsequently refreshed on 21 September 2026 to include this scope in Appendix E. Earlier dated source archives remain immutable snapshots. Use this report for the current proof-companion status.
+
+Accurate description: **Lean-checked components of the revised argument, with explicit probability hypotheses, verified candidate selection, and capped rejection-sampling semantics. The main quantum algorithm and its complexity guarantees remain unverified in Lean.**

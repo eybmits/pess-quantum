@@ -1,0 +1,43 @@
+[
+  {
+    "label": "toolchain",
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "--version"
+    ],
+    "cwd": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/work/lean-end-to-end/clean-reproduction",
+    "PATH_prefix": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/work/lean-end-to-end/toolchain/lean-4.19.0-darwin_aarch64/bin",
+    "exit_code": 0,
+    "elapsed_seconds": 2.2093657089862972,
+    "log": "evidence/toolchain.log"
+  },
+  {
+    "label": "historical-build",
+    "argv": [
+      "lake",
+      "build",
+      "PESS"
+    ],
+    "cwd": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/work/lean-end-to-end/clean-reproduction",
+    "PATH_prefix": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/work/lean-end-to-end/toolchain/lean-4.19.0-darwin_aarch64/bin",
+    "exit_code": 0,
+    "elapsed_seconds": 13.239119041943923,
+    "log": "evidence/historical-build.log"
+  },
+  {
+    "label": "historical-axioms",
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "Audit.lean"
+    ],
+    "cwd": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/work/lean-end-to-end/clean-reproduction",
+    "PATH_prefix": "/Users/superposition/Documents/Codex/2026-09-10/https-github-com-eybmits-pess-quantum/work/lean-end-to-end/toolchain/lean-4.19.0-darwin_aarch64/bin",
+    "exit_code": 0,
+    "elapsed_seconds": 10.928636624943465,
+    "log": "evidence/historical-axioms.log"
+  }
+]

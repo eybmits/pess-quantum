@@ -1,0 +1,105 @@
+{
+  "revision": "2026-09-20-stoc-positioning",
+  "baseline_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+  "scope": "Local STOC-focused manuscript revision, arithmetic and artifact validation; not a submission, exhaustive priority review, independent human review or fresh Lean kernel run.",
+  "paper_build": "PASS",
+  "document_checks": "PASS",
+  "exact_examples_and_exponents": "PASS",
+  "recorded_lean_evidence_consistency": "PASS",
+  "visual_review": {
+    "status": "PASS",
+    "coverage": "All main and standalone supplement pages; combined supplement pages and corresponding first thirteen pages checked. Equation split and figure interruption repaired and rechecked."
+  },
+  "fresh_source_reproduction": {
+    "fresh_source_build": "PASS",
+    "pdf_comparison": {
+      "PESS_Quantum_Paper": {
+        "pages": 15,
+        "extracted_text_identical_per_page": true
+      },
+      "PESS_Supplementary_Information": {
+        "pages": 14,
+        "extracted_text_identical_per_page": true
+      },
+      "PESS_Complete_Paper": {
+        "pages": 28,
+        "extracted_text_identical_per_page": true
+      }
+    },
+    "main_and_complete_first_thirteen_physical_pages_text_identical": true,
+    "comparison_scope": "Page-by-page extracted text; PDF bytes may differ due to build timestamps."
+  },
+  "fresh_lean_kernel_run": false,
+  "new_results_formalized": false,
+  "hosted_ci_executed": false,
+  "pushed": false,
+  "submitted": false,
+  "arxiv_posted": false,
+  "concurrent_work_comparison": "Public announcements verified; full manuscript not located in 20 September 2026 search; detailed comparison remains unresolved.",
+  "versions": {
+    "python": "3.12.14",
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "pypdf": "6.10.0"
+  },
+  "documents": {
+    "PESS_Quantum_Paper": {
+      "pages": 15,
+      "unresolved_references": false,
+      "blank_pages": false,
+      "paper_size": "US Letter",
+      "first_twelve_body_pages_checked": true,
+      "lean_scope_present": true,
+      "scoped_lean_count": null
+    },
+    "PESS_Supplementary_Information": {
+      "pages": 14,
+      "unresolved_references": false,
+      "blank_pages": false,
+      "paper_size": "US Letter",
+      "first_twelve_body_pages_checked": false,
+      "lean_scope_present": true,
+      "scoped_lean_count": 236
+    },
+    "PESS_Complete_Paper": {
+      "pages": 28,
+      "unresolved_references": false,
+      "blank_pages": false,
+      "paper_size": "US Letter",
+      "first_twelve_body_pages_checked": true,
+      "lean_scope_present": true,
+      "scoped_lean_count": 236
+    }
+  },
+  "abstract_words_formula_as_one": 129,
+  "discussion_words_formula_as_one": 244,
+  "source_and_pdf_sha256": {
+    "manuscript/PESS_Complete_Paper.tex": "66cfc43828eae8e6c668c3823d950ac7fd31b69a81186cc8fe2e5fbaa6eff931",
+    "manuscript/PESS_Quantum_Paper.tex": "182338692b596ee1afd23fff5a68e37898048deb746d0caa7ab4922ce7c81618",
+    "manuscript/PESS_Supplementary_Information.tex": "bc97d9b360f48ef24a630ae58cd30191e502154361a45879f971c4bf337a3e11",
+    "manuscript/abstract.tex": "98737abf991a1d64283f35fa454130875ce4f4ff57d24444b697e2994e7114eb",
+    "manuscript/consequences.tex": "e21ccac05709da80a052b78eaaa8b6cf22ad57adbc3ac890844249f95054813f",
+    "manuscript/disclosures.tex": "553f769bbd6373586e43a8bc4ae5d94304bfd20e8d6223f88bad423c7eb9723c",
+    "manuscript/discussion.tex": "85c0dc5fb593924eee21d127476b4090e8eb3e892444ced76ff2f02860fc9117",
+    "manuscript/example.tex": "9cd0cf7429ab24a0697ac3623dd98831bfc647429b51cedcd1a82f3229e3dd15",
+    "manuscript/excess.tex": "255e93fba6e4f4640bff67c9b5ede239cc648e892bcbf017994cd31ea7ee5cee",
+    "manuscript/hashing.tex": "456475bbf8a515171aeacd12de92f352d4216f719786621d5d279f71a3e3d57f",
+    "manuscript/implementation.tex": "0d34ca39eb484beac18a825d34c572d3af370ec5d671dc179c771ed0d9ee0b80",
+    "manuscript/introduction.tex": "fc2090d727893b9bd3c594804acd29da3cb76a497f6f0089cfbafc86016943a6",
+    "manuscript/main_body.tex": "32001b18d65beaa2ad498ee9f7c16ac9b4adf76909e8ef7a317830b5f93a4dd5",
+    "manuscript/main_results.tex": "1a144daa266b06ceb46c52ca2fe2738e7219273279d45af3af2efe958e15f83e",
+    "manuscript/methods.tex": "31082c887133b0070976b278fefab3d8e408d41cf6f80a2048b458a971c9d2b9",
+    "manuscript/overview.tex": "e40127a833ef42adca70d9c22df2dfada1d2c46564ed141d86c5a36a710917d7",
+    "manuscript/pess.tex": "afc8e5f39be0df6f21a7b58a2f0e2980d3fe2a8762bbd96c6eeecd17fb2b9dfe",
+    "manuscript/preamble.tex": "3d27f6720c148f869a2c9fd46884bd3656d726005e3136e9b9cd84993f0fe335",
+    "manuscript/references.tex": "3d070e1e5dd35be4e1e0fc5600fea8945408ff4660d894161a8e6d15febb841d",
+    "manuscript/refinement.tex": "67ff5db26dad7c7f196e63592b5dbfedc57087e8e50ada833ab6180b15690864",
+    "manuscript/related.tex": "725deb6b6312fc5e141a0a29af03407c79336bde4f6e932a5d8abead7ebd6bd5",
+    "manuscript/supplement_lean.tex": "97c74f1319e3a9bbf8806c01e3e03f249761c6aa416320b80dda90a25b34cc08",
+    "manuscript/supplement_proofs.tex": "ce7bd6b59bc12bcdcdaacf7c6c87dc72faa63104e1cf29fa44cd2c7ce6101f28",
+    "manuscript/walk.tex": "cc2ac0f1ee22514cd0b08d430f93ee5f75063e3d81122bee1e3b3227c794e933",
+    "build/PESS_Complete_Paper.pdf": "5167c90e088514870d4b570b930f070e3457cae42e79e42eeb04348411249b7d",
+    "build/PESS_Quantum_Paper.pdf": "dd49c6eb08a82b19e8f1bfee0be2a354b13034f7ddd4430184f2cb5922c81a88",
+    "build/PESS_Supplementary_Information.pdf": "08946c91e8db30ce01aa5dd744c09f6f22f2a65b48b73131250f5049eb6bec71"
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "metadata": {
+    "scope": "236 unchanged checked statements from the previous argument. Current roles distinguish reused finite components from historical or alternative components. New claw, sparse-residue and exponent arguments are not formalized.",
+    "manuscript_labels_stable_between_main_and_supplement": true,
+    "closed_main_algorithm_theorem": null,
+    "schema_version": 2,
+    "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+    "historical_manuscript_url": "https://github.com/eybmits/pess-quantum/tree/f76d19d136a8a6606cfd22b29ea687c9bd6790e6/manuscript",
+    "current_manuscript_revision": "2026-09-20-three-elevenths",
+    "current_claw_restriction_formalized": false,
+    "current_sparse_residue_search_formalized": false,
+    "current_exponent_formulas_formalized": false
+  },
+  "modules": [
+    {
+      "module": "PESS.CanonicalMemory",
+      "source": "PESS/CanonicalMemory.lean",
+      "theorem_count": 28,
+      "related_manuscript_labels": [],
+      "supported_component": "Finite frequency and collision-counter updates, canonical representation, prefix support, and reversible arc semantics.",
+      "formalization_boundary": "No integrated reversible implementation, full workspace sparsity, or gate-cost theorem.",
+      "historical_manuscript_labels": [
+        "lem:implementation",
+        "app:memory"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_role": "historical_alternative_component",
+      "current_manuscript_scope": "Retained from the previous custom-walk argument; this statement does not formalize the replacement claw or sparse-residue proof."
+    },
+    {
+      "module": "PESS.Collision",
+      "source": "PESS/Collision.lean",
+      "theorem_count": 23,
+      "related_manuscript_labels": [],
+      "supported_component": "Finite event second-moment inequality and exact fixed-size collision counts.",
+      "formalization_boundary": "No quantum walk construction or time bound.",
+      "historical_manuscript_labels": [
+        "lem:walk",
+        "eq:moment",
+        "eq:epsilon"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_role": "historical_alternative_component",
+      "current_manuscript_scope": "Retained from the previous custom-walk argument; this statement does not formalize the replacement claw or sparse-residue proof."
+    },
+    {
+      "module": "PESS.CollisionBound",
+      "source": "PESS/CollisionBound.lean",
+      "theorem_count": 4,
+      "related_manuscript_labels": [],
+      "supported_component": "Second-moment upper bound for embedded repeated-value groups.",
+      "formalization_boundary": "Quantum search and its resource costs are outside the statement.",
+      "historical_manuscript_labels": [
+        "lem:walk",
+        "eq:moment"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_role": "historical_alternative_component",
+      "current_manuscript_scope": "Retained from the previous custom-walk argument; this statement does not formalize the replacement claw or sparse-residue proof."
+    },
+    {
+      "module": "PESS.CollisionSuccess",
+      "source": "PESS/CollisionSuccess.lean",
+      "theorem_count": 4,
+      "related_manuscript_labels": [],
+      "supported_component": "Actual finite marked-sample fraction at least 1/(56R) under displayed rounded-radius conditions.",
+      "formalization_boundary": "The cardinality ratio is formalized; Johnson/MNRS search and a uniform rounding implementation are not.",
+      "historical_manuscript_labels": [
+        "lem:walk",
+        "eq:epsilon"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_role": "historical_alternative_component",
+      "current_manuscript_scope": "Retained from the previous custom-walk argument; this statement does not formalize the replacement claw or sparse-residue proof."
+    },
+    {
+      "module": "PESS.Existence",
+      "source": "PESS/Existence.lean",
+      "theorem_count": 2,
+      "related_manuscript_labels": [
+        "thm:main"
+      ],
+      "supported_component": "Existence of two distinct equal-sum subsets under the pigeonhole promise.",
+      "formalization_boundary": "Existence does not formalize the algorithm or its complexity.",
+      "historical_manuscript_labels": [
+        "thm:main"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_scope": "Existence component reused; the 3/11 algorithm and its resource bounds are not formalized.",
+      "current_manuscript_role": "reused_component"
+    },
+    {
+      "module": "PESS.ExponentTransfer",
+      "source": "PESS/ExponentTransfer.lean",
+      "theorem_count": 18,
+      "related_manuscript_labels": [],
+      "supported_component": "Algebraic transfer envelope and parameterized excess-exponent identities.",
+      "formalization_boundary": "The input runtime bounds and the algorithms realizing them are not proved here; the actual 7-SUM reduction is outside coverage.",
+      "historical_manuscript_labels": [
+        "prop:transfer",
+        "cor:regimes",
+        "thm:strong"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_role": "historical_alternative_component",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas."
+    },
+    {
+      "module": "PESS.Exponents",
+      "source": "PESS/Exponents.lean",
+      "theorem_count": 6,
+      "related_manuscript_labels": [],
+      "supported_component": "Real-variable optimization identities for the modular cost envelope and the 2/7 composition.",
+      "formalization_boundary": "No formal assertion that an algorithm has the optimized costs.",
+      "historical_manuscript_labels": [
+        "thm:ess",
+        "thm:main",
+        "sec:excess",
+        "sec:pess"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_role": "historical_alternative_component",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas."
+    },
+    {
+      "module": "PESS.Hashing",
+      "source": "PESS/Hashing.lean",
+      "theorem_count": 8,
+      "related_manuscript_labels": [
+        "lem:goodbin",
+        "app:hashing"
+      ],
+      "supported_component": "Finite first/second moments and good-small-bin probability/count bounds from explicit numerical hypotheses.",
+      "formalization_boundary": "Prime density, divisibility, the actual modular sampler, and deriving those hypotheses from it remain conventional proofs.",
+      "historical_manuscript_labels": [
+        "lem:goodbin",
+        "h3:good-bin",
+        "h3:joint",
+        "app:hashing"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_scope": "Finite good-bin inequalities remain relevant to the dense branch; sparse-prime isolation, amplified residue trials and number-theoretic sampling are not formalized.",
+      "current_manuscript_role": "reused_component"
+    },
+    {
+      "module": "PESS.MemoryGate",
+      "source": "PESS/MemoryGate.lean",
+      "theorem_count": 7,
+      "related_manuscript_labels": [],
+      "supported_component": "Addressed-swap involution, finite complex-state transport, norm and data-bit support preservation.",
+      "formalization_boundary": "Support counts data bits only; no BLPS theorem or whole-computation intermediate sparsity is formalized.",
+      "historical_manuscript_labels": [
+        "lem:implementation",
+        "app:memory"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_role": "historical_alternative_component",
+      "current_manuscript_scope": "Retained from the previous custom-walk argument; this statement does not formalize the replacement claw or sparse-residue proof."
+    },
+    {
+      "module": "PESS.ModularDP",
+      "source": "PESS/ModularDP.lean",
+      "theorem_count": 18,
+      "related_manuscript_labels": [
+        "eq:dp"
+      ],
+      "supported_component": "Signed modular-count semantics and exact rank/unrank inverse and witness properties.",
+      "formalization_boundary": "The recursive count is a mathematical specification; its definition alone has no efficient execution guarantee.",
+      "historical_manuscript_labels": [
+        "eq:dp",
+        "h3:access"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_scope": "Signed counting and rank/unrank semantics reused; coherent implementation costs and fixed-prime reuse across amplitude amplification are not formalized.",
+      "current_manuscript_role": "reused_component"
+    },
+    {
+      "module": "PESS.MomentBounds",
+      "source": "PESS/MomentBounds.lean",
+      "theorem_count": 18,
+      "related_manuscript_labels": [],
+      "supported_component": "Falling-factorial inclusion inequalities and finite-support moment-to-success implications.",
+      "formalization_boundary": "Abstract numerical hypotheses remain explicit; their finite collision instantiation is provided separately in CollisionSuccess.",
+      "historical_manuscript_labels": [
+        "lem:walk",
+        "eq:moment",
+        "eq:epsilon"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_role": "historical_alternative_component",
+      "current_manuscript_scope": "Retained from the previous custom-walk argument; this statement does not formalize the replacement claw or sparse-residue proof."
+    },
+    {
+      "module": "PESS.Overlap",
+      "source": "PESS/Overlap.lean",
+      "theorem_count": 11,
+      "related_manuscript_labels": [],
+      "supported_component": "Exact diagonal, overlapping-pair and disjoint-pair counts for repeated-value fibers.",
+      "formalization_boundary": "Combinatorial counts only; no walk implementation.",
+      "historical_manuscript_labels": [
+        "lem:walk",
+        "eq:moment"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_role": "historical_alternative_component",
+      "current_manuscript_scope": "Retained from the previous custom-walk argument; this statement does not formalize the replacement claw or sparse-residue proof."
+    },
+    {
+      "module": "PESS.Parameters",
+      "source": "PESS/Parameters.lean",
+      "theorem_count": 3,
+      "related_manuscript_labels": [],
+      "supported_component": "Collision-mean and density estimates from the cubic-radius equation and explicit inequalities.",
+      "formalization_boundary": "A ceiling operation or parameter-selection program is not constructed.",
+      "historical_manuscript_labels": [
+        "lem:walk",
+        "eq:epsilon"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_role": "historical_alternative_component",
+      "current_manuscript_scope": "Retained from the previous custom-walk argument; this statement does not formalize the replacement claw or sparse-residue proof."
+    },
+    {
+      "module": "PESS.RankSelect",
+      "source": "PESS/RankSelect.lean",
+      "theorem_count": 18,
+      "related_manuscript_labels": [],
+      "supported_component": "Member/complement rank/select semantics for consistent cached trees, invalid-padding exclusion, and an explicit 2d field-access instrumentation.",
+      "formalization_boundary": "The reference tree is dense. Instrumented field accesses are not compiled machine costs or a sparse setup bound.",
+      "historical_manuscript_labels": [
+        "lem:implementation",
+        "app:memory"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_role": "historical_alternative_component",
+      "current_manuscript_scope": "Retained from the previous custom-walk argument; this statement does not formalize the replacement claw or sparse-residue proof."
+    },
+    {
+      "module": "PESS.TabulatedDP",
+      "source": "PESS/TabulatedDP.lean",
+      "theorem_count": 17,
+      "related_manuscript_labels": [
+        "eq:dp"
+      ],
+      "supported_component": "Memoized modular array rows, suffix lookup correctness, and (m+1)p retained logical cells.",
+      "formalization_boundary": "Reversible compilation and bit/gate costs of table construction and access are not formalized.",
+      "historical_manuscript_labels": [
+        "eq:dp",
+        "h3:access"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_scope": "Finite table entries and dimensions reused; bit/gate costs and coherent residue amplification are not formalized.",
+      "current_manuscript_role": "reused_component"
+    },
+    {
+      "module": "PESS.UniformReflection",
+      "source": "PESS/UniformReflection.lean",
+      "theorem_count": 8,
+      "related_manuscript_labels": [],
+      "supported_component": "Ideal finite complex uniform reflection: linearity, involution and inner-product preservation.",
+      "formalization_boundary": "No efficient finite-gate synthesis theorem.",
+      "historical_manuscript_labels": [
+        "lem:implementation",
+        "app:memory"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_role": "historical_alternative_component",
+      "current_manuscript_scope": "Retained from the previous custom-walk argument; this statement does not formalize the replacement claw or sparse-residue proof."
+    },
+    {
+      "module": "PESS.UniformSetup",
+      "source": "PESS/UniformSetup.lean",
+      "theorem_count": 33,
+      "related_manuscript_labels": [],
+      "supported_component": "Insertion incidence bijection, ambient permutation, normalized amplitude factorization, and conditional inverse-sampler cleanup.",
+      "formalization_boundary": "Cleanup requires a supplied linear equivalence and preparation equation; efficient unitary sampler existence and gate synthesis are not proved.",
+      "historical_manuscript_labels": [
+        "lem:implementation",
+        "app:memory"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_role": "historical_alternative_component",
+      "current_manuscript_scope": "Retained from the previous custom-walk argument; this statement does not formalize the replacement claw or sparse-residue proof."
+    },
+    {
+      "module": "PESS.WitnessVerification",
+      "source": "PESS/WitnessVerification.lean",
+      "theorem_count": 10,
+      "related_manuscript_labels": [
+        "thm:main",
+        "thm:ess"
+      ],
+      "supported_component": "Exact witness acceptance and cancellation of common elements; positive weights imply nonempty disjoint witnesses.",
+      "formalization_boundary": "Correct verification does not establish the probability or runtime of finding a witness.",
+      "historical_manuscript_labels": [
+        "lem:implementation",
+        "thm:ess",
+        "thm:main",
+        "app:structural"
+      ],
+      "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
+      "current_manuscript_scope": "Witness verification and cancellation reused; no search-success, resource or new-exponent theorem.",
+      "current_manuscript_role": "reused_component"
+    }
+  ],
+  "markdown_intro": "# Manuscript-to-Lean crosswalk\n\n**Scope:** all 236 statements are retained unchanged from the previous argument. The new claw restriction, sparse-residue amplification and exponent formulas are not Lean-checked.\n\nThe JSON companion inventories source paths, hashes, declaration locations, current roles and historical manuscript labels. The historical destinations refer to [manuscript commit `f76d19d`](https://github.com/eybmits/pess-quantum/tree/f76d19d136a8a6606cfd22b29ea687c9bd6790e6/manuscript), not to changed statements that reuse a label.\n\nCurrent related labels identify reused finite components; they do not assert that a complete labeled algorithm theorem is formalized. Historical or alternative components have no current label assignment.\n\n",
+  "markdown_footer": "\n## Representative statements for readers\n\n- `PESS.TabulatedDP.suffix_lookup_correct`: reused finite lookup semantics; no amplified-search implementation theorem.\n- `PESS.WitnessVerification.verified_positive_witness`: accepted witnesses yield nonempty disjoint equal-sum subsets.\n- `PESS.equal_value_collision_probability`: historical fixed-size marked-fraction bound; not the new four-wise restriction.\n- `PESS.CanonicalMemory.occupied_word_bound`: historical selected-data support bound.\n- `PESS.UniformSetup.controlled_member_cleanup`: historical cleanup conditional on the supplied sampler interface.\n- `PESS.ExponentTransfer.transferEnvelope_bound`: historical transfer identity under its displayed assumptions, not the revised exponent formula.\n\nPublished claw search, prime isolation and bin control, coherent capped residue trials, amplitude amplification, integrated circuit costs and the revised exponent composition are conventionally proved in the current manuscript.\n"
+}

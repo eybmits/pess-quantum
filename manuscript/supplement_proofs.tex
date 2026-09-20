@@ -1,314 +1,135 @@
-\section{Proof of the implementation lemma}\label{app:memory}
-\begin{proof}[Proof of Lemma~\ref{lem:implementation}]
-We establish the six guarantees in their stated order. The semantic
-claims concern canonical valid records; the elementary reversible
-circuits are unitary on their full register space. The ideal computation
-preserves the valid-record and valid-arc subspaces at the corresponding
-operation boundaries. After building that
-computation, we apply sparse-memory compression before finite-gate
-approximation.
+\section{Coherent search and fixed-table amplification}\label{app:memory}
+This section proves the interfaces used by
+Lemma~\ref{lem:implementation}. The collision-search engine itself
+is the published single-claw algorithm
+of~\cite[Theorem~2.8]{allcock}; its internal walk and data structures
+are not additional constructions of this paper.
 
-\paragraph{Interface and costs.}
-The universe is $[B]_0=\{0,\ldots,B-1\}$.  A value $f(i)$ has a fixed
-$v$-bit injective binary encoding, including a sign when necessary.
-The value routine is a clean reversible map
+\paragraph{Value oracles and output range.}
+A list oracle has the clean form
 \[
- |i,z,0\rangle\longmapsto |i,z\mathbin\oplus f(i),0\rangle
+ |i,z,0\rangle\longmapsto|i,z\mathbin\oplus f(i),0\rangle.
 \]
-of polynomial cost in the input bit length.  Any classical preprocessing
-and any coherently accessed table used by this routine are separately
-specified and charged.  In our application, this is the modular counting
-table of size $\Os(P)$, built in time $\Os(P)$.
-For $2\le r<B/2$, the walk has setup cost $\Os(r)$ and update and
-checking costs $\Os(1)$ after that table has been built.  All the
-polynomial factors below depend on $v$, $\lceil\log_2(B+1)\rceil$,
-the input bit length, and precision; they do not hide a power of $B$.
+Any auxiliary table is constructed, stored and loaded at its stated
+cost before this oracle is used. Its values, indices and workspace
+have polynomial bit length. The two colored sampled lists in
+Lemma~\ref{lem:walk} use a common record for a valid value and
+distinct left and right dummy tags for invalid samples. If a bin
+is padded to a common length, its padding records are additionally
+tagged by their position and cannot agree with any genuine value.
+Their later left/right invalid-color tags are likewise distinct.
 
-\paragraph{(i) Canonical representation and sparsity.}
-Put $u=\lceil\log_2 B\rceil$ and
-$q=\lceil\log_2(r+2)\rceil$.  Represent a set $S$ by the following
-directly addressed, initially zero arrays and one counter:
-\begin{enumerate}
-\item For every binary prefix $p$ of length at most $u$, store the
-$q$-bit count $c_p(S)=|\{i\in S:p\text{ is a prefix of }i\}|$.
-Leaves outside $[B]_0$ always have count zero.
-\item For every $v$-bit value $z$, store the $q$-bit frequency
-$a_z(S)=|\{i\in S:f(i)=z\}|$.
-\item Store $e(S)=|S|-|f(S)|$ in a $q$-bit counter.
-\end{enumerate}
-Use disjoint address tags for the two arrays.  Denote the resulting
-computational-basis string by $D(S)$.  Leaf counts recover $S$, so
-$S\mapsto D(S)$ is injective.  Moreover, its contents depend only on
-$S$, and not on the order in which indices were inserted.
-For $|S|\le r+1$, there are at most $(r+1)(u+1)$ nonzero prefix
-words and at most $r+1$ nonzero frequency words.  The resulting
-Hamming-weight bound is $O((r+1)(u+2)q)$, despite the much larger
-virtual address space.  The union of occupied addresses across a
-superposition need not be small; BLPS requires this bound separately
-for every basis vector in its support.
+One explicit shared pairwise-independent output hash is
+$H_{M,c}(x)=Mx+c$ over $\mathbb F_2$, where $x$ is the fixed-width
+record encoding, $M$ is a uniformly random binary matrix with
+$r=\lceil\log_2(100(2t)^2)\rceil$ rows, and $c$ is an independent
+uniform $r$-bit vector. For distinct records their hash outputs
+are independent and uniform. The seed length and evaluation cost
+are polynomial in the input length, and its range has size
+$2^r=\Theta(t^2)$, as required by the cited theorem. The union bound
+in Section~\ref{sec:implementation} is over at most $2t$ distinct
+records after the other seeds are fixed. It therefore remains valid
+when these other seeds are included coherently in an outer trial.
+A true equality is never removed. Hash collisions can reduce
+success, because the search might find an invalid match, but exact
+verification rejects that output; on the constant-probability event
+of injectivity every found claw is valid.
 
-\paragraph{(ii) Clean uniform setup: rank and select.}
-For a prefix $p$, the number $b_p$ of valid universe indices below it
-is computed from $p$ and $B$.  Member selection descends the prefix
-tree using $c_{p0}$ as the size of the left child.  Complement
-selection uses $b_{p0}-c_{p0}$ instead.  At each descent, compare the
-current rank to this number and subtract it if the right child is
-taken.  Rank is computed by the inverse traversal, adding left-child
-sizes whenever the index takes a right branch.  Each procedure
-requires $O(u)$ addressed words and polynomial reversible arithmetic.
+The published algorithm with list lengths $t,t$ and its disjoint-pair
+parameter set to one has a prescribed $\Os(t^{2/3})$ schedule.
+We use this schedule on all inputs, including those without a claw,
+and include exact witness verification and constant repetition.
+For promised groups, fix the resulting multiplicity routine's
+success probability to at least $1/2$. The field prime in its
+sampling proof is obtained by Lemma~\ref{h3:prime}, with constant
+failure tolerance. All color, cubic-polynomial and shared-hash
+seeds use polynomially many bits. Arithmetic, seed preparation,
+primality tests and sampler exhaustion flags are charged.
 
-For $d=|S|$, or $d=B-|S|$, prepare a uniform rank in $[d]_0$,
-compute its selected index into a second register, and erase the
-rank using the rank of that index.  This gives clean unitaries
-$V_S$ and $V_{\overline S}$ satisfying
+\begin{proof}[Detailed proof of Lemma~\ref{lem:implementation}]
+Retain every measurement outcome and random seed in a register.
+This turns the complete clocked trial into a unitary $A$, and
+reversing its elementary operations gives $A^{-1}$ at the same
+order of cost. Work and transcript registers may occupy as much
+as the charged trial time; this fits the stated space bound.
+Reflections about their all-zero initial state and the exact
+success flag have polynomial overhead per register bit.
+The fixed table is a computational-basis input to these circuits,
+is accessed read-only and is never reconstructed inside them.
+
+Write $\rho=\sin^2\theta$ for the trial success probability.
+A Grover iteration using $A$, $A^{-1}$ and these reflections gives
+success $\sin^2((2j+1)\theta)$ after $j$ iterations. For
+$M=\lceil2/\sqrt{\rho_0}\rceil$ and uniform
+$j\in\{0,\ldots,M-1\}$, its average is
 \[
- V_S|0\rangle=\frac1{\sqrt{|S|}}\sum_{i\in S}|i\rangle,
- \qquad
- V_{\overline S}|0\rangle=
- \frac1{\sqrt{B-|S|}}\sum_{j\notin S}|j\rangle.
+ \frac12-\frac{\sin(4M\theta)}{4M\sin(2\theta)}.
 \]
-Their ancillas finish at zero.  Here the set record is retained as
-a control, and the cardinalities during setup and the walk are
-known classical integers.  Uniform interval preparation has a
-polynomial-size exact circuit in the ideal gate model allowing
-arbitrary one-qubit rotations: successive binary prefixes are
-weighted by their numbers of completions.  At each bit depth only
-the prefix meeting the interval boundary needs a non-Hadamard
-rotation.  Its angle is efficiently computable to any requested
-precision.  Finite-gate approximation is addressed below.
+If $\rho_0\le\rho\le3/4$, then
+$\sin(2\theta)=2\sqrt{\rho(1-\rho)}\ge\sqrt{\rho_0}$,
+so this average is at least $3/8$.
+If $\rho>3/4$, an unamplified attempt succeeds with probability
+at least $3/4$. Choosing fairly between these two attempts gives
+success at least $3/16$ in all cases $\rho\ge\rho_0$.
+The cases $\rho=0,1$ are handled directly by the same circuits;
+no lower bound on success is asserted at $\rho=0$.
+One attempt has at most $O(M)$ uses of $A$ and $A^{-1}$,
+even when the success promise is false. Controlled iteration and
+padding give the same cap when this construction is used coherently.
+Constant repetition gives the claimed success guarantee.
 
-\paragraph{Zero-garbage stationary setup.}
-Let
-$|\Psi_k\rangle=\binom Bk^{-1/2}\sum_{|S|=k}|D(S)\rangle$.
-Starting with $|\Psi_k\rangle|0\rangle$, apply
-$V_{\overline S}$ and insert its output $j$, retaining $j$.
-Regrouping by $T=S\cup\{j\}$ gives
-\[
- \frac{1}{\sqrt{\binom Bk(B-k)}}
- \sum_{|T|=k+1}\sum_{j\in T}|D(T)\rangle|j\rangle
- =\frac{1}{\sqrt{\binom B{k+1}}}
- \sum_{|T|=k+1}|D(T)\rangle V_T|0\rangle.
-\]
-Apply $V_T^{-1}$ to erase the index register.  Repeating for
-$k=0,\ldots,r-1$ constructs $|\Psi_r\rangle$ in $\Os(r)$ time.
-No insertion-order history remains entangled with the set.  The
-inverse of the same circuit is available at the same cost.
+Uniform preparation over an arbitrary integer interval can be
+implemented with polynomially many arithmetic operations and
+computable rotations, using the counts of completions of each
+binary prefix. It therefore applies to the residue, field elements
+and iteration counts without materializing their domains. Exact
+rotations describe the ideal circuit. For a complete predetermined
+circuit of at most $H$ elementary operations, approximate each
+nonexact gate, its controls and its inverses to operator error at
+most $\eta/(4H)$. The hybrid inequality then bounds the change in
+any output probability by at most $\eta/2$. The required precision
+has $O(\log(H/\eta))$ bits; synthesis and arithmetic overheads
+are polynomial in the explicit input length and $\log(1/\eta)$.
+The same allocation covers all amplified calls, including reflection
+and preparation errors. Inverse access uses the actual adjoint
+circuit, so errors are charged across the full schedule.
 
-\paragraph{(iii) Reversible updates and walk diffusion.}
-On the valid input subspace $i\notin S$, insertion computes $z=f(i)$,
-increments $e$ if the old $a_z$ is positive, increments $a_z$, and
-increments the $u+1$ prefix counts on the path to $i$.  It then
-uncomputes all work registers, including $z$.
-For example, an old-frequency register can be erased using
-$a_z^{\rm new}-1$; the old-positive bit can be erased from the same
-quantity.  Thus changing the queried cell does not leave a stale
-query response in the work space.  These operations use reversible
-word arithmetic and $O(u+1)$ addressed word accesses.  Deletion is
-the literal inverse circuit.  It decrements $e$ precisely when the
-frequency before deletion is at least two.
-Word reads, writes, and swaps decompose into polynomially many
-bit-level random-access swap gates and gates on the work registers,
-as required by the BLPS model.  The circuits are unitaries on the
-whole register space; their set interpretation is asserted on the
-specified valid subspaces.  We do not use a nonunitary ``insert if
-absent'' operation.
-
-\paragraph{Walk diffusion in a directed-edge encoding.}
-Use the lazy Johnson chain
-\[
- P(S,S)=\tfrac12,\qquad
- P(S,S-\{i\}+\{j\})=\frac1{2r(B-r)}
- \quad(i\in S,\ j\notin S).
-\]
-It is finite, irreducible, symmetric, and aperiodic, with uniform
-stationary distribution and gap
-$\delta=B/(2r(B-r))\ge1/(2r)$.
-An edge label is either the stay symbol $\bot$ or an ordered pair
-$(i,j)$.  From a zero edge register, the clean outgoing preparation
-$A$ creates, controlled by $D(S)$,
-\[
- |p_S\rangle=
- \frac{|\bot\rangle}{\sqrt2}+
- \frac1{\sqrt{2r(B-r)}}
- \sum_{i\in S,\,j\notin S}|i,j\rangle.
-\]
-This uses one fair branch and the two rank/select samplers.
-Let $E$ denote the complete edge-label register and $W$ all temporary
-registers used by outgoing preparation.  Write $A$ for the full unitary
-circuit, including its work registers, so that on canonical records
-\[
- A|D(S)\rangle|0\rangle_E|0\rangle_W
-   =|D(S)\rangle|p_S\rangle_E|0\rangle_W.
-\]
-The outgoing reflection is
-\[
- \mathcal R_{\rm out}
- =A\left[I_D\otimes
-       \left(2|0_E0_W\rangle\langle0_E0_W|-I_{EW}\right)\right]A^{-1}.
-\]
-The zero test includes the sampler workspace as well as the edge label.
-This is essential: clean preparation is specified on the all-zero input,
-and no claim is needed that the sampler clears its workspace on every
-ambient input.  For each canonical $D(S)$, the displayed operator is
-the rank-one reflection about $|p_S\rangle_E|0\rangle_W$.
-Consequently it preserves the span of valid outgoing labels with clean
-workspace, and its restriction there is the required local diffusion.
-The zero test and both sampler circuits have polynomial cost.
-Conjugating this operator by the guarded edge reversal gives the incoming
-reflection, with the same clean-workspace convention.
-
-Define the edge reversal $J$ on valid edges by
-\[
- J|D(S),i,j\rangle
-   =|D(S-\{i\}+\{j\}),j,i\rangle,
- \qquad J|D(S),\bot\rangle=|D(S),\bot\rangle.
-\]
-It consists of deletion, insertion, and an index swap.  It is an
-involution.  A membership guard can fix invalid arcs; the guard is
-unchanged by reversing a valid arc and can consequently be
-uncomputed after the update.  In the exact circuit, completed setup and each
-completed walk operation preserve the subspace of valid arcs.
-
-For a valid edge, the map
-$(D(S),i,j)\mapsto(S,S-\{i\}+\{j\})$, with
-$(D(S),\bot)\mapsto(S,S)$, is an isometry to the usual directed-edge
-space.  Under it, $J$ swaps the endpoints.  Conjugating the outgoing
-reflection by $J$ gives the incoming reflection.  Their product is
-the Szegedy walk used by MNRS~\cite{mnrs}.  Thus one stored record
-suffices; two explicitly materialized copies of adjacent sets are
-unnecessary.  Controlled versions and inverses have the same
-polynomial cost, by controlling the elementary circuits (including
-random-access gates; see BLPS Lemma~3).
-
-\paragraph{(iv) Exact collision checking.}
-These updates imply the exact checking operation
-\[
- |D(S)\rangle\longmapsto (-1)^{\mathbf1[e(S)>0]}|D(S)\rangle.
-\]
-A reversible comparison computes its control bit, applies a phase
-flip, and uncomputes the comparison.  Its cost is $\Os(1)$.
-
-\paragraph{(v) Clean witness extraction.}
-Replace the final observation of the set by a coherent witness
-computation.  Scan its $r$ indices using member select.  Choose the
-first index $i$ for which $a_{f(i)}\ge2$, then scan for the first
-$j\ne i$ with $f(j)=f(i)$.  Use a fixed-length scan and return a
-failure symbol on unmarked records.  This deterministic computation
-costs $\Os(r)$; retaining its computation transcript makes it
-reversible in $\Os(r)$ additional space.  Copy its short answer
-to the output register and reverse the scan to clear the transcript.
-This replaces a measurement followed by classical postprocessing
-with the same output distribution.  Measure only the output
-register. Reject the failure symbol and any encoding outside $[B]_0$;
-then verify $i\ne j$ and equality of the exact values.
-At no point is measurement of a physical compressed-memory state
-assumed to expose the underlying set.
-
-\paragraph{(vi) Complete QRAQM implementation: the capped schedule.}
-We may use the explicit quantum-search procedure in
-MNRS~\cite[Theorem~7]{mnrs}, rather than requiring the sharper
-logarithm-free summary bound.  Given lower bounds
-$\varepsilon_0$ on the marked stationary measure and $\delta_0$
-on the spectral gap, its cost is
-\[
- O\!\left(\mathsf S+
- \varepsilon_0^{-1/2}
- \left[\delta_0^{-1/2}
-       \log(2/\varepsilon_0)\,\mathsf U+\mathsf C\right]\right).
-\]
-Its hypotheses are reversibility and ergodicity, clean stationary
-setup, forward and inverse local diffusion, and a coherent marked
-reflection.  The constructions above provide each of these.
-Use $\varepsilon_0=1/(56r)$ and $\delta_0=1/(2r)$ specified in
-Lemma~\ref{lem:implementation}.  The resulting time is $\Os(r)$.
-
-The sampled number of amplification iterations has a predetermined
-maximum $O(\varepsilon_0^{-1/2})$; phase-estimation lengths and all
-repetitions are capped functions of the two supplied bounds.
-The circuit consequently respects the same budget when the
-collision promise is false.  In that case no success guarantee is
-asserted, and a rejected candidate is simply a failed trial.
-MNRS uses fresh ancillary phase-estimation blocks for its approximate
-reflections.  Their total length is
-$O(\varepsilon_0^{-1/2}\,\operatorname{polylog}(1/(\varepsilon_0\delta_0)))$
-at constant search error, hence $\Os(r)$ here.  They are included
-in the memory budget; we do not assume they can all be erased and
-reused exactly.
-
-\paragraph{Sparsity at every elementary step.}
-During insertion or deletion, only one value word and the words
-on one index path change.  Carries, temporary reads, and partially
-updated counts occupy at most the same word lengths and polynomial
-scratch space.  Outgoing preparation and its inverse alter only
-work registers and temporary query registers.  Edge reversal passes
-through sets of size at most $r+1$.  Stationary setup uses sizes at
-most $r$.  Phase-estimation ancillas and the extraction transcript
-add $\Os(r)$ possibly occupied bits.  Every computational-basis
-vector in the support of the ideal computation therefore has
-memory Hamming weight at most $s=\Os(r)$.
-
-In the subset-sum application, include the already charged
-$\Os(P)$-bit modular table in the \emph{same} support accounting.
-The full trial then has $s=\Os(P+r)$ and ideal execution length
-$T=\Os(P+r)$.  The table's construction and coherent reads are
-ordinary instructions of this circuit, not uncharged oracle calls.
-If the memory model has only $O(\log M)$ local work qubits, spill
-long ancillary blocks into addressed memory.  Polynomial local
-work can also be accommodated by padding the unused virtual address
-space so that $\log M$ is sufficiently large but remains polynomial
-in the input bit length.  No padded cells are initialized individually.
-
-\paragraph{Compression and total implementation error.}
-Apply the formal sparse-simulation result of
-BLPS~\cite[Theorem~9]{compression}, whose asymptotic summary is their
-Theorem~1, to the complete ideal circuit.  Round the support bound $s$
-up to a power of two.  Choose the virtual memory size $M$ to be a power
-of two exceeding the capped time $T$, the rounded sparsity, and the
-number of local work qubits; also enlarge it enough to make the local
-workspace $O(\log M)$.  Only unused addresses are added.  Thus
-$\log M$ remains polynomial in the original input length, and there is
-no loop initializing the padded addresses.
-
-The theorem applies to the algorithm's output relation and increases
-its failure probability by at most $\eta_{\rm mem}$, with time
-\[
- O\!\left(T\log(T/\eta_{\rm mem})\log M\right)
- \quad\text{and memory}\quad O(s\log M).
-\]
-On promised inputs the relation requires a valid collision; on other
-inputs it allows either a valid collision or the failure symbol.
-Verification enforces validity independently of the search promise.
-The theorem's hypotheses concern the exactly sparse circuit described
-above.  Finite-gate approximation is applied to its compressed
-implementation afterwards.  This use needs only preservation of the
-success guarantee for the output relation, not a stronger assertion
-about the total variation distance of every possible output
-distribution.
-
-Only now approximate the gates of the compressed circuit.  If its
-predetermined gate count is $G$, synthesize each nonexact gate to
-operator-norm error at most $\eta_{\rm gate}/(2G)$, including the
-controlled gates and inverses used by phase estimation.  The hybrid
-inequality bounds the composed operator error by
-$\eta_{\rm gate}/2$ and hence the change in output probabilities
-by at most $\eta_{\rm gate}$.  Equivalently, each unitary channel
-has diamond error at most twice its operator-norm error, giving the
-same total-channel bound.  Gate synthesis adds only polynomial
-factors in $\log(G/\eta_{\rm gate})$.
-
-The BLPS contribution is used as its stated additional failure-probability
-guarantee; no stronger diamond-norm claim about that theorem is needed.  After constant repetition makes the ideal search fail with
-probability at most $1/12$, taking
-$\eta_{\rm mem},\eta_{\rm gate}\le1/48$ leaves success probability
-at least $7/8$ on a valid promise.  For a predetermined collection
-of $J$ trials, one may instead allocate each of these two errors
-at most $1/(48J)$ per trial; this changes only polynomial factors.
-All candidates are verified exactly, so implementation errors can
-reduce success but cannot cause an incorrect witness to be accepted.
-
+Thus the total time and space are
+$\Os(P+T/\sqrt{\rho_0})$, with only polynomial precision factors.
+The table is paid once, and every other varying preparation lies
+inside the amplification cost. Exact verification of the measured
+candidate against the original integers prevents false outputs.
 \end{proof}
 
-\section{Uniform hashing and fixed budgets}\label{app:hashing}
+\subsection{Resource accounting and verification}\label{app:resources}
+The algorithm uses prescribed budgets for preprocessing, value-oracle
+calls and amplification. A modular table is constructed for a fixed
+prime before residue amplification begins. Both forward and inverse
+trials use that unchanged table; internal sampling seeds and all
+trial-specific preparation are charged inside the trial.
+The principal time bounds are summarized below; total space is at most
+total time and includes the stored table. In the sparse branch,
+$T_h=O^*((N/(Ph))^{2/3})$ denotes the common padded trial budget.
+\begin{center}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}X@{}}
+\toprule
+Operation & Time & Guarantee\\
+\midrule
+Modular DP and loading & $O^*(P)$ & Exact counts, signed sums\\
+Clean unranking & $O^*(1)$ & No residual work register\\
+Multiplicity search & $O^*((B^2/(Kh^2))^{1/3})$ & Implicit sampled claw lists\\
+Sparse residue trial & $T_h$ & Capped bins, verified success flag\\
+Fixed-prime amplification & $O^*(P+\sqrt{P/L}\,T_h)$ & Table setup paid once\\
+Guesses and repetitions & Polynomial factor & Prescribed caps; space reused\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The shared hash, clean oracles and precision budget are specified in
+Section~\ref{sec:implementation}; exact range checks and witness
+verification are included in each successful call.
+
+
+\section{Modular counting, prime sampling and full schedules}\label{app:hashing}
 % Replacement for the old hashing and fixed-budget excess subsections.
 % Requires the main manuscript's theorem environments and macros.
 % New bibliography keys: rosserschoenfeld and aks.
@@ -473,156 +294,115 @@ different subsets can have the same sum. Ordinary reversible
 simulation with a polynomial-size history suffices here; no
 exponential list is stored. Unused binary encodings of ranks are
 assigned a fixed dummy output, giving a total unitary oracle.
-This is the modular-DP and unranking approach of
-Allcock et al.~\cite[Lemma~3.2 and Theorem~3.5]{allcock}.
+This is the modular-DP and unranking approach of~\cite[Lemma~3.2 and Theorem~3.5]{allcock}.
 When $P=1$, we instead take the whole list, use the binary encoding
 of a subset as its rank, and evaluate its exact sum directly.
 
 \subsection{The uniform excess algorithm}\label{subsec:excess}
-For an executable precision parameter, supply an integer $q_\eta\ge1$
-and set $\eta=2^{-q_\eta}$. Rounding a requested rational tolerance
-down to this form changes $\log_2(1/\eta)$ by at most one.
-
-We now specify all guesses and stopping rules without knowing the
-frequency profile. Partition repeated sums by
-$h\le f_t<2h$, for $h\in\{2,4,\ldots,N\}$, and write $L_h$ for the
-number of distinct values in a class. Since
-\[
- F=\sum_h\sum_{t:h\le f_t<2h}(f_t-1)
- <2\sum_hL_hh,
-\]
-the promise $F\ge\Delta$ implies that some class satisfies
-$L_hh\ge d$, where $d=\Delta/(2m)$. In particular that class is
-nonempty. Neither $L_h$ nor its constituent values are computed.
-
-For each dyadic $h$, set
+For a requested failure tolerance $0<\eta\le1/2$, choose an
+integer $q\ge1$ with $2^{-q}\le\eta/4$. This contributes only a
+factor polynomial in $\log(1/\eta)$.
+Set $N=2^m$ and $d=\max\{1,\Delta/(2m)\}$. The scales are
+$h=2,4,\ldots,N$, with $L=\lceil d/h\rceil$; skip $Lh>N$.
+Their modulus choices, already analysed in
+Section~\ref{sec:excess}, are
 \begin{equation}\label{h3:modulus-choice}
- P=\begin{cases}
- \left\lfloor\min\{(N^2/(dh))^{1/4},\,d/h\}\right\rfloor,&h\le d,\\
- 1,&h>d.
- \end{cases}
- \qquad
- K_0=\max\{1,\lfloor d/(4hP)\rfloor\}.
+ \begin{aligned}
+ P_{\rm dense}&=\left\lfloor\min\{(N^2/(dh))^{1/4},d/h\}\right\rfloor
+       &&(h\le d),\\
+ P_{\rm sparse}&=\left\lceil4\Gamma\max\{L,
+       \lceil(N^4/(L^3h^4))^{1/7}\rceil\}\right\rceil.
+ \end{aligned}
 \end{equation}
-For $h\le d$ both entries in the minimum are at least one:
-$d/h\ge1$, and $dh<N^2$ because $d<N/(2m)$ and $h\le N$.
-There is no floating-point computation in this choice. Binary search
-finds the largest positive integer $P$ such that
-$2mPh\le\Delta$ and $P^4\Delta h\le2mN^2$; also
-$K_0=\max\{1,\lfloor\Delta/(8mhP)\rfloor\}$.
+All comparisons, floors and ceilings can be computed by exact integer
+arithmetic. In particular $d$ is rational, fourth and seventh roots
+are rounded by binary search using fourth and seventh powers, and
+the sampling length in Lemma~\ref{lem:walk} is the least integer
+$t$ with $t^2h^2K\ge16Q^2$. Thus numerical optimization or
+floating-point decisions are not required.
 
 \begin{center}
-\begin{minipage}{.97\linewidth}\small
-\hrule\vspace{4pt}
-\textbf{Algorithm 1: $\proc{ExcessESS}(w_1,\ldots,w_m,\Delta;\eta)$}
+\begin{minipage}{.97\linewidth}\hrule\vspace{4pt}
+\textbf{Algorithm 2: $\proc{ExcessESS}(w_1,\ldots,w_m,\Delta;\eta)$}
 \begin{enumerate}
-\item Require $m\ge1$, integer $1\le\Delta<2^m$, and $0<\eta\le1/2$.
-Set $N=2^m$, $d=\Delta/(2m)$ and $G=1+20(b+1)$.
-\item For each $h=2,4,\ldots,N$, choose $P,K_0$ by
-\eqref{h3:modulus-choice}. Perform
-$J=128G\lceil\log_2(1/\eta)\rceil$ trials.
-\item If $P\ge2$, use the two capped samplers above. On sampler
-failure, end this trial. Otherwise construct \eqref{eq:dp} and read
-$B=C_{m,a}$. If $P=1$, take the full list and set $B=N$.
-\item End the trial if $PB>32GN$ or $K_0h>B$.
-Otherwise invoke the fixed-budget multiplicity walk with parameters
-$(B,K_0,h)$ and the clean unranking oracle.
-\item Reject the failure flag or reported ranks outside
-$\{0,\ldots,B-1\}$. Unrank valid ranks, check that the two subset masks
-are distinct, and recompute their signed sums from the original weights
-with exact arithmetic. Return only a pair with equal sums. This check
-also applies to outputs outside the ideal circuit's valid subspace.
-If every trial ends without such a pair, return failure.
+\item Require $m\ge1$ and integer $1\le\Delta<N=2^m$.
+If all weights vanish, return the empty set and a singleton.
+Compute $b,\Gamma,G,d,q$ as above.
+\item For each dyadic $h$, set $L=\lceil d/h\rceil$ and skip
+$Lh>N$. Use the following dense or sparse branch according to
+whether $d\ge N^{2/5}$ or $d<N^{2/5}$.
+\item Dense branch: if $h>d$, use whole-list multiplicity search
+with $(N,1,h)$ for $1024Gq$ attempts and continue to the next scale.
+Otherwise set $P=P_{\rm dense}$ and
+$K_0=\max\{1,\lfloor d/(4hP)\rfloor\}$.
+For $P=1$, use the whole list. For $P\ge2$, sample a prime
+with timeout probability at most $1/4$, sample a residue with the
+two-attempt cap above, build the modular table, and read its bin
+size $B$. Reject if either sampler fails, $PB>32GN$, or $B<K_0h$.
+On any remaining bin use multiplicity search with $(B,K_0,h)$.
+Use $1024Gq$ independent attempts, reusing storage.
+\item Sparse branch: set $P=P_{\rm sparse}$. If $P>N/h$,
+use whole-list multiplicity search with $(N,1,h)$ for $128q$
+attempts. Otherwise, for each of $128q$ attempts, sample a prime
+with timeout probability at most $1/4$ and build its table once.
+For this fixed prime apply the amplification below with
+$\rho_0=L/(16P)$.
+\item In every branch, accept only distinct valid subset masks with
+exactly equal integer sums. Return the first such witness; return
+failure if all capped attempts finish without one.
 \end{enumerate}
 \vspace{4pt}\hrule
 \end{minipage}
 \end{center}
 
-Lemma~\ref{lem:implementation} provides the complete implementation
-used here. We normalize the ideal multiplicity walk to success probability at
-least $3/4$ by a fixed constant number of repetitions. Allocate an
-additional failure probability of at most $1/8$ to the sparse
-memory simulation. After this simulation, let $T_0$ be a known bound
-on the number of elementary operations in the compressed circuit.
-Compile each operation requiring approximation to channel error at
-most $1/(8T_0)$. The hybrid argument bounds the resulting change in
-output probability by $1/8$. Thus each complete implemented call
-succeeds with probability at least $1/2$. Only the memory simulator's
-stated additional-failure guarantee is used. These are complete-call
-budgets; the necessary gate precision has $O(\log T_0)$ bits.
-The walk's time bound continues to hold when its promise is false.
-It is called only after $K_0h\le B$ has been checked, so its numerical
-parameters are always feasible. Each trial starts with fresh
-workspace, and final witness verification is classical and exact.
+\paragraph{The fixed-prime unitary.}
+For the sparse branch let
+$B_{\max}=\min\{N,\lfloor4(\Gamma+2)N/P\rfloor\}$.
+Prepare a uniform residue $a\in[0,p-1]$ coherently and read
+$B=C_{m,a}$. Set a rejection flag if $B<h$ or $B>B_{\max}$.
+In every other branch use the same length-$B_{\max}$ list oracle:
+ranks below $B$ are cleanly unranked by the fixed table, and higher
+ranks have distinct dummy values. Run the capped multiplicity
+routine with $(B_{\max},1,h)$, including coherent preparations of
+all color, sampling and shared-hash seeds. It has common cost
+$\Os((N/(Ph))^{2/3})$. Pad rejected branches to that cost.
+Map reported ranks back to masks only after checking their ranges,
+and compute the exact-success bit; retained transcripts provide
+the inverse of the entire trial.
 
-\begin{proof}[Detailed proof of Theorem~\ref{thm:ess}]
-\emph{Success on a correct frequency scale.}
-Fix a class with $Lh\ge d$. If $P\ge2$, then
-$P\le d/h\le L$, so Lemma~\ref{h3:good-bin} applies. On its event,
-the integer number of retained heavy values is at least
-$L/(4P)\ge d/(4hP)$ and is positive, hence is at least $K_0$.
-Each contributes $h$ different positions to a disjoint equal-value
-group. The bin cap is satisfied, and $K_0h\le B$ follows from the
-existence of those groups. By \eqref{h3:capped-joint} and the walk's
-success probability, this trial returns a valid pair with probability
-at least $9/(1024G)>1/(128G)$.
+A good prime from Lemma~\ref{lem:sparse-bins} has at least $L/4$
+valid bins. In each, the multiplicity routine succeeds with
+probability at least $1/2$. Since $p\le2P$, the trial success is at
+least $L/(16P)=\rho_0$. Lemma~\ref{lem:implementation} therefore
+applies without knowing its actual success. Forward and inverse
+trials use the same unmodified table; only a new prime attempt
+constructs a new table. Prime sampling and table loading are
+outside this amplification, and their costs are still included in
+\eqref{eq:sparse-trial}.
 
-If $P=1$, the conclusion holds deterministically before the walk:
-the full list contains all $L$ heavy values, $B=N$, the bin cap holds,
-and $K_0\le L$ follows from $L\ge1$ and $d/(4h)\le L/4$.
-Thus the same lower bound on trial success applies. This separately
-covers modulus one when $h\le d$, as well as every $h>d$.
-Fresh trials, or equivalently the same success bound conditional on
-the previous history, give failure probability at most
-$(1-1/(128G))^J\le\eta$ on the correct scale. Other scales cannot
-produce a false accepted witness because verification is exact.
-Thus repeated implemented calls themselves have the stated failure
-bound; no assertion that their aggregate trace-distance error is
-at most $\eta$ is needed.
+\paragraph{Success and caps on incorrect guesses.}
+The frequency-class argument and both regime cost bounds are
+proved in Section~\ref{sec:excess}. For the correct dense class,
+one attempt has success at least
+$(9/(512G))(1/2)\ge1/(128G)$, including both capped samplers.
+For the correct sparse class, prime sampling succeeds with
+probability at least $3/4$, and a conditional fraction at least
+$1/3$ of primes is good. The single amplification attempt analysed
+in Appendix~\ref{app:memory} succeeds with probability
+at least $3/16$, so a complete attempt succeeds with probability
+at least $3/64>1/32$. Whole-list cases succeed with probability
+at least $1/2$. The specified repetition counts make ideal failure
+on the correct class at most $e^{-4q}\le\eta/4$.
+Allocate total gate-approximation error at most $\eta/4$ across
+the predetermined complete computation as described above.
+These conservative allocations give failure at most $\eta$.
 
-\emph{A budget valid on every scale and every input.}
-The elementary inequality $\max\{1,\lfloor x\rfloor\}\ge x/2$ for
-$x\ge0$ gives
-\begin{equation}\label{h3:K-lower}
- K_0\ge\frac{d}{8hP}.
-\end{equation}
-On any trial passing the numerical cap, irrespective of whether
-its guessed groups exist, the supplied walk parameter satisfies
-\[
- R^3=\frac{B^2}{K_0h^2}
- \le 8(32G)^2\frac{N^2}{Pdh}.
-\]
-The table, walk setup, updates, checking, extraction and exact
-verification therefore fit within
-\begin{equation}\label{h3:trial-cost}
- \Os\left(P+\left(\frac{N^2}{Pdh}\right)^{1/3}\right).
-\end{equation}
-Primality and residue sampling have fixed polynomial budgets, and
-a rejected large bin costs only the already charged table setup.
-
-For $h\le d$, put $A=(N^2/(dh))^{1/4}$ and
-$P_*=\min\{A,d/h\}$. As $P_*\ge1$, flooring yields
-$P_*/2\le P\le P_*$. If $P_*=A$, then \eqref{h3:trial-cost} is
-$\Os(A)$. If $P_*=d/h$, its walk term is at most
-$\Os((N/d)^{2/3})$, while its setup satisfies $P\le A$.
-In either case $A\le(N^2/d)^{1/4}$ because $h\ge2$.
-For $h>d$, use the actual parameters $P=1$, $K_0=1$, $B=N$ rather
-than the looser bound \eqref{h3:K-lower}: the cost is
-$\Os((N/h)^{2/3})\le\Os((N/d)^{2/3})$.
-This last case includes all guesses when $d<1$.
-
-There are exactly $m$ scales and $J=\poly(b,\log(1/\eta))$ trials
-per scale. They execute sequentially and reuse their memory.
-Substituting $d=\Delta/(2m)$ proves time and space
-\[
- \poly(m,b,\log(1/\eta))
- \max\left\{(N^2/\Delta)^{1/4},(N/\Delta)^{2/3}\right\}.
-\]
-Taking a constant $\eta$ gives the stated $\Os$ bound. Every loop
-count, sampler cap, numerical rejection and walk stopping rule is
-fixed from the supplied input parameters. Thus the same resource
-bound holds when $F<\Delta$, including $F=0$.
-\end{proof}
+All loop counts, oracle lengths, moduli and gate precisions depend on
+supplied integers. Exact table counts determine the rejection tests;
+their explicit caps bound every branch. Neither the frequency-class
+promise nor $F\ge\Delta$ controls termination. Incorrect guesses may
+lower success but cannot enlarge the budget. Sequential scales and
+repetitions reuse storage.
 
 \section{Structural reduction and PESS schedules}\label{app:structural}
 % Replacement for the structural-interface/application subsection.
@@ -806,28 +586,28 @@ at most $2^m-1$. These rules include $k=0$: the empty diagonal
 list is discarded, whereas a nonempty good list is retained.
 
 \begin{proof}[Detailed proof of Theorem~\ref{thm:main}]
-Solve $n<32$ by exhaustive search, which changes only a constant in
-the asymptotic bound. For $n\ge32$, try all $0\le k<n$ with the
+Solve $n<64$ by exhaustive search, which changes only a constant in
+the asymptotic bound. For $n\ge64$, try all $0\le k<n$ with the
 following fixed budgets.
 
-If $k\le4n/7$, run the small-excess algorithm with $D=2^{k+1}$.
+If $k\le6n/11$, run the small-excess algorithm with $D=2^{k+1}$.
 This satisfies its allowed parameter range, since
 \[
- 6n^2\le2^{3n/7}
+ 6n^2\le2^{5n/11}
  \quad\Longrightarrow\quad
  2^{k+1}\le\frac{2^n}{3n^2}.
 \]
-The first inequality holds at $n=32$ and remains true thereafter:
-the ratio $2^{3n/7}/n^2$ increases for real $n\ge32$.
+The first inequality holds at $n=64$ and remains true thereafter:
+the ratio $2^{5n/11}/n^2$ increases for real $n\ge64$.
 Choose once and for all a polynomial upper bound on the runtime
 of the machine implementing the cited lemma, and stop it after
 that polynomial times $\lceil\sqrt D\rceil$ steps. If the guess is
 correct, the lemma guarantees success before this cutoff; otherwise
 the cutoff still enforces time and space $\Os(2^{k/2})$. Accept only
 an exactly checked witness. Each such call costs at most
-$\Os(2^{2n/7})$.
+$\Os(2^{3n/11})$.
 
-If $k>4n/7$, use Lemma~\ref{lem:bounded-structural-interface} and
+If $k>6n/11$, use Lemma~\ref{lem:bounded-structural-interface} and
 run \proc{ExcessESS} with~\eqref{eq:delta-k-exact} on each retained
 list. Its fixed-budget guarantee is used whether or not that list
 satisfies the excess promise. Since $2^m\le2^{k+1}$ and
@@ -835,10 +615,10 @@ $\Delta_k\ge2^{2k-n}/(200n^5)$,
 \begin{align*}
  \left(\frac{2^{2m}}{\Delta_k}\right)^{1/4}
  &\le(800n^5)^{1/4}2^{n/4},\\
- \left(\frac{2^m}{\Delta_k}\right)^{2/3}
- &\le(400n^5)^{2/3}2^{2(n-k)/3}.
+ \left(\frac{2^{4m}}{\Delta_k^3}\right)^{1/7}
+ &\le(16(200n^5)^3)^{1/7}2^{(3n-2k)/7}.
 \end{align*}
-Both terms are $\Os(2^{2n/7})$ throughout this branch. There are
+Both terms are $\Os(2^{3n/11})$ throughout this branch. There are
 fewer than $200n^6$ reduction candidates over all guesses. Their
 polynomial overhead, including bit operations and witness checks,
 is absorbed in $\Os$; work memory is reused between calls.
@@ -851,7 +631,7 @@ quantum calls, as in the preceding implementation analysis. False
 guesses cannot invalidate a previously found witness or return an
 unchecked one. Thus the full algorithm has success probability at
 least $2/3$, with time and space
-$\Os(2^{2n/7})\le\Os(2^{2n_0/7})$.
+$\Os(2^{3n/11})\le\Os(2^{3n_0/11})$.
 \end{proof}
 
 \paragraph{Transfer to a faster generic ESS subroutine.}
@@ -876,11 +656,11 @@ estimating the actual excess.
 
 For a reduced list with $m\le k+1$, the resulting bound is
 \[
- \Os\left(2^{\min\{ak,\,\max\{n/4,\,2(n-k)/3\}\}}\right).
+ \Os\left(2^{\min\{ak,\,\max\{n/4,\,(3n-2k)/7\}\}}\right).
 \]
-Set $k_*=2n/(2+3a)$ and $c(a)=2a/(2+3a)$. If $k\le k_*$,
+Set $k_*=3n/(2+7a)$ and $c(a)=3a/(2+7a)$. If $k\le k_*$,
 then $ak\le c(a)n$. If $k\ge k_*$, then
-$2(n-k)/3\le c(a)n$, and $n/4\le c(a)n$ because $a\ge2/5$.
+$(3n-2k)/7\le c(a)n$, and $n/4\le c(a)n$ because $a\ge2/5$.
 Hence every call has time and space $\Os(2^{c(a)n})$, without
 rounding assumptions on $k_*$. The good list of the correct guess
 has a collision and satisfies the supplied excess lower bound, so
@@ -891,20 +671,19 @@ other exceptional small-$k$ case is needed.
 \end{proof}
 
 \subsection{Complete outer algorithm}
-For the basic schedule set the low-branch cutoff to $4n/7$.
+For the basic schedule set the low-branch cutoff to $6n/11$.
 For the refinement, compare the known generic-ESS and excess budgets
 using a common polynomial prefactor as in the transfer proof.
 All calls include their own prescribed sampling and gate-precision caps.
 \begin{center}
-\begin{minipage}{.98\linewidth}\small
-\hrule\vspace{4pt}
-\textbf{Algorithm 2: PESS with the basic or refined schedule}
+\begin{minipage}{.98\linewidth}\hrule\vspace{4pt}
+\textbf{Algorithm 3: PESS with the basic or refined schedule}
 \begin{enumerate}
 \item Sort with original indices; return equal singleton weights if present.
 Retain the shortest promised prefix and call its length $n$.
-For $n<32$, solve directly by exhaustive enumeration.
+For $n<64$, solve directly by exhaustive enumeration.
 \item For each $k=0,\ldots,n-1$, execute the following prescribed branch.
-\item If the mode is basic and $7k\le4n$, run the clocked small-excess
+\item If the mode is basic and $11k\le6n$, run the clocked small-excess
 routine with $D=2^{k+1}$. Return its output only after exact verification,
 and otherwise continue with the next guess.
 \item Enumerate the template from
@@ -923,7 +702,7 @@ If all guesses and candidates finish without a witness, return failure.
 \end{minipage}
 \end{center}
 
-\section{Compatibility of the 7-SUM refinement}\label{app:seven}
+\section{Signed-integer compatibility of the 7-SUM ingredient}\label{app:seven}
 \subsection{The external 7-SUM interface}
 \label{app:seven-interface}
 

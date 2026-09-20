@@ -1,0 +1,24 @@
+# Technical review records
+
+These are scoped AI-assisted reviews and provenance records, not independent human expert sign-off. Start with the current records below; older reports preserve the reasoning and evidence of earlier revisions.
+
+## Current entry points
+
+| Record | Question answered |
+| --- | --- |
+| [Interface reconstruction](interface_reconstruction.md) | Claw/multiplicity, coherent trial, false-guess reduction and signed 7-SUM interfaces |
+| [Concurrent work](concurrent_work_2026.md) | What primary sources establish and what full-text comparison remains open |
+| [Significance framing](significance_framing.md) | Why the joint sparse-bin guarantee changes the cost and how prior work is credited |
+| [Submission improvements](submission_improvements.md) | Requested revisions, implementation and remaining author work |
+| [Visual review](submission_visual_review.md) | Inspected PDF layout and artifact hashes |
+| [Current Lean statement scope](lean_current_statement_scope.md) | Explicit hypotheses and limits of the new checked components |
+| [Lean end-to-end attempt](lean_end_to_end_attempt.md) | Work completed and missing algorithmic bridges |
+| [Current validation](../checks/submission_revision.json) | Dated local PDF, arithmetic, source and packaging checks |
+
+The authoritative formal scope is [lean/CURRENT_STATUS.md](../lean/CURRENT_STATUS.md). The manuscript's bibliography/interface worksheet is [CITATION_AUDIT.md](../docs/CITATION_AUDIT.md).
+
+## Earlier revision evidence
+
+`three_elevenths_revision.md` and `stoc_revision.md` explain earlier mathematical and presentation revisions. The `*_final_audit.md`, `memory_audit.md`, `end_to_end_scope.md` and `lean_release_report.md` files were retained from earlier review stages; “final” in those historical filenames does not mean they supersede the current status. Their accompanying earlier JSON reports identify their snapshot or baseline commit.
+
+Keep these records when modifying the argument, so a reviewer can distinguish changed proofs from preserved evidence. Fresh local consistency checks and GitHub Actions do not turn these reviews into a mathematical certificate or a completed submission.

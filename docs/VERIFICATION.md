@@ -1,31 +1,46 @@
 # Verification and reproducibility
 
-**The release contains 236 kernel-checked component statements in 18 Lean modules. It contains no closed theorem formalizing the full PESS quantum algorithm or either headline resource bound.**
+**The current attempt checks 104 new component statements plus 236 unchanged historical statements. The quantum algorithm is not verified end to end.**
 
-The authoritative machine-readable status is [`verification_certificate.json`](../verification_certificate.json). The [manuscript crosswalk](../lean/MANUSCRIPT_MAP.md) explains each module's scope; [`lean/manuscript_map.json`](../lean/manuscript_map.json) inventories every named statement, source location, source hash and associated manuscript labels.
+[Current scope and obligations](../lean/CURRENT_STATUS.md) describe exactly what was added: current exponent algebra, finite coloring/bin consequences under explicit laws, candidate selection, and capped sampling semantics. A standard native Lake build now succeeds. The complete claw routine, table-preserving amplification, prime implementation, JWZ reduction/solver, and final success/resource theorems remain open.
 
-## What Lean checks
+The current machine-readable status is [lean/verification_current.json](../lean/verification_current.json). The new inventory is [lean/coverage_current.json](../lean/coverage_current.json). The refreshed paper PDFs describe the current scope in Appendix E. Earlier dated STOC/Lean archives remain historical snapshots.
+
+The source bytes and historical check evidence are preserved. The crosswalk distinguishes reused finite components from historical custom-walk and exponent components; an old manuscript label is not evidence for a revised formula.
+
+The preserved historical 236-statement certificate is [`verification_certificate.json`](../verification_certificate.json). Its flags describe that earlier snapshot, not the supplemental results. The [manuscript crosswalk](../lean/MANUSCRIPT_MAP.md) explains each module's scope; [`lean/manuscript_map.json`](../lean/manuscript_map.json) inventories every named statement, source location, source hash and associated manuscript labels.
+
+## Historical components retained unchanged
 
 | Component | Checked statements | Remaining boundary |
 | --- | --- | --- |
-| Collision combinatorics | Exact pair counts, finite moments and marked-sample estimates | No MNRS walk or complete search cost |
-| Canonical data | Frequency/collision-counter updates, prefix support and arc reversal | No integrated costed reversible implementation |
+| Historical collision combinatorics | Exact pair counts, finite moments and marked-sample estimates for the previous fixed-size sampling argument | No new coloring/four-wise restriction or claw-search composition |
+| Historical canonical data | Frequency/collision-counter updates, prefix support and arc reversal | No integrated costed reversible implementation |
 | Modular tables | Count semantics, memoized entries, suffix indexing and logical cell count | No bit/gate cost or reversible compiler theorem |
-| Rank/select | Member/complement indexing, padding exclusion and instrumented field accesses | Dense reference tree; no sparse setup or compiled instruction bound |
-| Quantum-state identities | Addressed-swap transport, ideal uniform reflection and normalized insertion | No complete finite-precision circuit or accumulated-error theorem |
-| Sampler cleanup | Two identities under explicit sampler assumptions | Supplied linear equivalence and preparation equation are hypotheses |
+| Historical rank/select | Member/complement indexing, padding exclusion and instrumented field accesses | Dense reference tree; no sparse setup or compiled instruction bound |
+| Historical quantum-state identities | Addressed-swap transport, ideal uniform reflection and normalized insertion | No complete finite-precision circuit or accumulated-error theorem |
+| Historical sampler cleanup | Two identities under explicit sampler assumptions | Supplied linear equivalence and preparation equation are hypotheses |
 | Witness verification | Exact acceptance, cancellation and positive-weight witness properties | No search success or runtime theorem |
-| Exponent arithmetic | Algebraic optimization and transfer identities | No full algorithms realizing the input costs |
+| Historical exponent arithmetic | Previous modular cost envelope, $2/7$ optimization and exponent-transfer identities | No revised $(N^4/\Delta^3)^{1/7}$ term, $3/11$ or $0.262777368\ldots$ identity |
 
-Full-program uniformity, MNRS search and the Johnson spectral gap, sparse-memory compression, all-intermediate-state workspace sparsity, number-theoretic sampling, integrated QRAQM costs, the structural reduction and complete 7-SUM refinement remain outside Lean. They are addressed by conventional proofs and cited theorems in the manuscript.
+The current proof additionally relies on conventionally proved coloring and limited-independence sampling, the published claw theorem, prime-bin isolation and size control, coherent capped residue trials and amplitude amplification. Their complete implementations/instantiations, number-theoretic sampling, integrated QRAQM costs, the structural reduction and complete 7-SUM refinement remain outside Lean. Finite coloring/bin consequences and generic capped rejection-sampling laws are now checked in the separate current modules. The prior Johnson/MNRS and sparse-memory components are preserved for provenance; they do not certify the replacement proof.
 
-## Recorded proof check
+## Current native proof check
 
-The recorded complete run checked all 18 modules, the aggregate import, the 236-statement axiom audit and a positive control. An intentionally false statement was rejected by Lean for the expected theorem-elaboration reason. The inventoried statements depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`; no project axiom or admitted proof is used in the mathematical source modules.
+On 20 September 2026, the ordinary Lean 4.19.0/Lake route passed for both inventories, with all theorem axiom reports accounted for and both positive and expected-failure controls. This used the official pinned mathlib cache, without rebuilding the entire dependency source. A clean project-source reproduction and a separate statement/source review supplement the main run. Neither is an independently implemented proof checker.
+
+- [New 104-statement result](../lean/logs/current/verification.json) and [axiom log](../lean/logs/current/axioms.log).
+- [Fresh historical 236-statement result](../lean/logs/native-2026-09-20/verification.json).
+- [Clean project reproduction](../lean/logs/clean-reproduction/reproduction.json).
+- [Statement-scope review](../audits/lean_current_statement_scope.md).
+
+## Historical explicit-path proof check
+
+The recorded complete run for the previous argument checked all 18 modules, the aggregate import, the 236-statement axiom audit and a positive control. An intentionally false statement was rejected by Lean for the expected theorem-elaboration reason. The inventoried statements depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`; no project axiom or admitted proof is used in the mathematical source modules.
 
 The successful run used the **unmodified official Lean 4.19.0 frontend and kernel at trust level zero**, invoked through the bundled explicit-path embedding driver. This invokes the official checker; it is not an alternative proof system.
 
-The ordinary Lake build did not complete in the authoring environment. Executable-path discovery and dependency setup issues are documented in the [toolchain report](../lean/verification/TOOLCHAIN_REPORT.md). A standard Lake success is not claimed by the recorded release.
+The ordinary Lake build did not complete in that earlier authoring environment. Executable-path discovery and dependency setup issues are documented in the [toolchain report](../lean/verification/TOOLCHAIN_REPORT.md). That historical release claimed no standard Lake success; the later native result above is recorded separately.
 
 Evidence files:
 
@@ -46,6 +61,7 @@ cd lean
 lake update
 lake exe cache get
 bash verify.sh
+python3 verification/check_current.py
 ```
 
 The project pins Lean **4.19.0** and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. Dependencies and their binary artifacts are not bundled. The script builds modules, checks the full axiom inventory and runs positive and expected-rejection controls.
