@@ -1,6 +1,6 @@
 # Claims and assumptions
 
-This page describes results stated and conventionally proved in the manuscript. It does not upgrade the scope of the accompanying Lean checks. The [complete paper](../build/PESS_Complete_Paper.pdf) is the reference for definitions, proofs and theorem numbering.
+The uniform collision-excess theorem is the main algorithmic contribution; its principal application gives the sole PESS headline bound, `O*(2^(3n/11))`. This page describes results stated and conventionally proved in the manuscript. It does not upgrade the scope of the accompanying Lean checks. The [complete paper](../build/PESS_Complete_Paper.pdf) is the reference for definitions, proofs and theorem numbering.
 
 ## Problem and computational model
 

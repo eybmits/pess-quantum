@@ -1,3 +1,7 @@
+# Exclusive 3/11 PESS framing — 21 September 2026
+
+Made the hierarchy explicit: the uniform excess theorem is the main algorithmic contribution, and `O*(2^(3n/11))` is its principal consequence and sole PESS headline bound. Removed the secondary signed/fixed-cardinality consequences from the abstract's closing pitch; they remain proved consequences in the body. No refinement is reintroduced. The paper remains 22 pages with a 221-word abstract. All theorem statements and proof blocks are unchanged from `5c9bbd4`. See the follow-up in [the method-significance audit](audits/method_significance_revision.md).
+
 # Method significance — 21 September 2026
 
 Strengthened the abstract, introduction and technical overview around the concrete useful-bin/size obstruction, the uniform excess guarantee at the reduction's supplied `N^(1/6)` threshold, and the resulting worst-case `3/11` bound. Explicitly credit ordinary amplitude amplification, modular counting/unranking and claw search as established ingredients. The internal `2/7` comparison identifies the method's contribution without claiming a barrier or optimality. Aligned the repository explanation and video narration; consolidated duplicate AI-development prose into the unchanged closing disclosure. All theorem statements and proofs are unchanged. The paper remains 22 pages with a 225-word abstract. See [the revision audit](audits/method_significance_revision.md).

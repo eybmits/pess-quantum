@@ -57,3 +57,21 @@ page, standard submission typography and absence of graphics are retained.
 Current build, source-reproduction and preservation results are in
 [submission_revision.json](../checks/submission_revision.json); rendered-page
 inspection is in [the visual review](submission_visual_review.md).
+
+## Follow-up: exclusive 3/11 PESS focus
+
+Baseline `5c9bbd4be9abe8cda7d921571e63ce7b45ab3187`. The abstract,
+introduction and transition between the main theorems now explicitly name
+the uniform excess theorem as the main algorithmic contribution and the
+3/11 PESS bound as its principal consequence. The abstract's closing pitch
+focuses on the required sparse regime and the resulting worst-case bound;
+secondary signed/fixed-cardinality consequences remain in the body.
+README, citation metadata and current claim/submission documentation follow
+this hierarchy. The 0.262777 refinement and its 7-SUM dependency remain
+absent from the active paper. Historical Lean/audit provenance is retained.
+
+This follow-up preserves all ten statement blocks, all eleven explicit
+proof blocks, all other manuscript sources and the 35 Lean proof inputs.
+The paper remains 22 pages and the abstract now has 221 words. Fresh layout,
+source-build and repository-check records are in the current validation
+files linked above. No new theorem, proof-checker run or novelty claim is added.

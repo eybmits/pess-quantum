@@ -1,10 +1,10 @@
 {
-  "recorded_at_utc": "2026-09-21T10:33:46.330046+00:00",
+  "recorded_at_utc": "2026-09-21T10:40:02.406325+00:00",
   "revision_date_local": "2026-09-21",
-  "revision_kind": "METHOD_SIGNIFICANCE_FRAMING",
+  "revision_kind": "EXCLUSIVE_3_11_PESS_FRAMING",
   "status": "LOCAL_REVISION_VALIDATED_SCIENTIFIC_GATES_OPEN",
   "title": "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
-  "baseline_commit": "d393d93453e54273c588257426faba31b66c3556",
+  "baseline_commit": "5c9bbd4be9abe8cda7d921571e63ce7b45ab3187",
   "document_build": {
     "PESS_Quantum_Paper": {
       "pdf": "build/PESS_Quantum_Paper.pdf",
@@ -28,12 +28,12 @@
     "main_reading_copy": 13,
     "standalone_supplement": 10
   },
-  "abstract_words_formula_as_one": 225,
+  "abstract_words_formula_as_one": 221,
   "bibtex_records": 13,
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "ea2e3e799b1c559fbbf8ddb924d462dbb822fe8cdd8ce5462efd354d4809b4cd",
-    "PESS_Quantum_Paper.pdf": "a8e0255ac5c588b21b362916fc0b309eec73c99e9228f7829577e25a796ad328",
-    "PESS_Supplementary_Information.pdf": "36cbfc1fa531bcae61061f3c520d04589cc7c3b5607651e7a925d3eebab99df4"
+    "PESS_Complete_Paper.pdf": "93dd84a5df305cd631382016655ebd622974e3c6921f5c4f3fd1bdc9c4d3d675",
+    "PESS_Quantum_Paper.pdf": "0179e78e1d1883e5def48553c03fba9584719d65ee111a90050020c7f0ad5d21",
+    "PESS_Supplementary_Information.pdf": "28de1d0efe0376cf85be77163118a8b25e86e41b83cd33adccc84ad80def4da6"
   },
   "rendered_visual_review": {
     "status": "PASS",
@@ -76,9 +76,9 @@
   "arxiv_source_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_arXiv_sources.zip",
-    "archive_sha256": "c1689b7ead9107b0b66c2348185dad613d025b9aa8016623054ad21496e7a9ce",
-    "review_pdf_sha256": "ea2e3e799b1c559fbbf8ddb924d462dbb822fe8cdd8ce5462efd354d4809b4cd",
-    "rebuilt_pdf_sha256": "6de379fc7898e0213c9d7619d39325514f946dfd065f5569206ff542daff4b3a",
+    "archive_sha256": "53e3ac2d72ae125edf5bbf9a9e59a2590a8f48209a17b08e69ac20db2067aa01",
+    "review_pdf_sha256": "93dd84a5df305cd631382016655ebd622974e3c6921f5c4f3fd1bdc9c4d3d675",
+    "rebuilt_pdf_sha256": "a8ebea142afb82c4ac6a373f205e44c9c821f1257c90d97c15b5f356c38e8e94",
     "clean_extraction_build": "PASS",
     "pages": 22,
     "latex_warnings": [],
@@ -100,7 +100,7 @@
     "author_metadata_complete": false
   },
   "repository_state_scope": "Local validation record before commit; actual private push and hosted CI are tracked by GitHub for the resulting commit, not inferred from these local checks.",
-  "scope": "Presentation-only revision: explain the concrete useful-bin/size obstruction, the uniform supplied-excess regime needed by the reduction, and the consequential worst-case improvement. Attribute established amplification/unranking/claw-search ingredients; preserve all statements, proofs and Lean sources. Consolidate duplicate AI-development prose into the unchanged closing disclosure.",
+  "scope": "Presentation-only follow-up: uniform excess theorem explicitly identified as the main algorithmic contribution and the 3/11 bound as its principal and sole PESS headline consequence. Focus the abstract on that method/application. All mathematical statements, proofs and Lean inputs are preserved.",
   "preceding_length_revision": {
     "status": "PASS",
     "record": "checks/length_revision.json",
@@ -303,5 +303,26 @@
     "proof_input_hashes_unchanged": 35,
     "new_lean_kernel_run": false,
     "closing_ai_disclosure_unchanged": true
+  },
+  "exclusive_focus_followup": {
+    "record": "audits/method_significance_revision.md",
+    "baseline_commit": "5c9bbd4be9abe8cda7d921571e63ce7b45ab3187",
+    "changed_manuscript_files": [
+      "abstract.tex",
+      "introduction.tex",
+      "main_results.tex"
+    ],
+    "all_statement_blocks_unchanged": true,
+    "statement_count": 10,
+    "all_proof_blocks_unchanged": true,
+    "proof_block_count": 11,
+    "all_other_manuscript_sources_unchanged": true,
+    "proof_input_hashes_unchanged": 35,
+    "no_active_0_262_or_seven_sum_claim_in_any_pdf": true,
+    "complete_pages": 22,
+    "abstract_words_formula_as_one": 221,
+    "separate_ai_assisted_framing_and_layout_review": "PASS",
+    "new_lean_kernel_run": false,
+    "independent_human_review": false
   }
 }

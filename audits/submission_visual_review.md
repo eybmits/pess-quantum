@@ -1,39 +1,35 @@
-# Rendered-page review — method significance, 21 September 2026
+# Rendered-page review — exclusive 3/11 focus, 21 September 2026
 
-All three final PDFs were rendered with Poppler. Root inspected final complete
-contact sheets 1–2 (physical pages 1–12), full-size title and introduction
-pages, and main reading-copy sheet 2 (physical pages 7–12). A separate
-AI-assisted reviewer inspected final complete sheets 3–4 (physical pages
-13–22) and main sheet 3 (physical page 13), and both supplement sheets
-(all ten pages). The ten supplement page images were confirmed byte-identical
-between the first reviewed render and the final render.
+All three final PDFs were rendered with Poppler. Root inspected complete
+sheet 1 (physical pages 1–6), full-size title and introduction pages, and
+main sheet 2 (physical pages 7–12). A separate AI-assisted reviewer inspected
+complete sheets 2–4 (physical pages 7–22) and main sheet 3 (physical page 13).
+All ten supplement page images are byte-identical to the previously reviewed
+method-significance revision, so that all-page layout review remains applicable.
 
-No clipping, overlap, accidental blank pages, missing glyphs, overflowing
-formulas or headers, or table-column defects were found. The revised abstract
-fits on its dedicated title page, the first body page contains the complete
-significance argument, and the internal comparison table remains legible.
-Algorithm boxes, appendices A–E and references are intact. An ordinary
-bibliography continuation at the main copy's last page is not clipping.
+No clipping, overlap, unintended blank pages, missing glyphs, broken formulas
+or overflowing headers were found. The abstract fits on its separate title
+page. The main-contribution/application hierarchy is explicit before the
+theorem statements. Tables, algorithms, appendices A–E and references remain
+legible and intact. The final main bibliography continuation is ordinary
+pagination, not clipping.
 
-Page counts remain complete 22, main 13 and supplement 10. The complete
-paper has one title page, ten main-text pages and eleven pages of appendices,
-disclosures and references. The abstract contains 225 words with formulas
-counted as one. The main copy's first 11 physical pages match the complete
-paper in extracted text; closing matter has different pagination.
+The complete paper remains 22 pages: one title page, ten main-text pages and
+eleven pages of appendices, disclosures and references. Main and supplement
+reading copies remain 13 and 10 pages. The abstract has 221 words with formulas
+counted as one. The first 11 main-copy pages have extracted text identical
+to the complete version. Nominal 11 pt text, US Letter dimensions, one-inch
+margins and the no-graphics layout are unchanged.
 
-Nominal 11 pt text, US Letter, one-inch margins, and the no-graphics layout
-are unchanged. The repeated AI-development paragraph was consolidated into
-the unchanged closing disclosure, avoiding a largely empty extra body page.
-All ten statement blocks, every proof block and all other proof sources are
-unchanged; see [the scope audit](method_significance_revision.md).
-
-All LaTeX logs are clean. The freshly extracted source archive compiles to
-22 pages with page-by-page text identical to the reviewed complete PDF.
-These are layout and consistency checks, not mathematical certification or
-arXiv-server processing results.
+All ten statement blocks, all eleven explicit proof blocks and every other
+manuscript source are preserved from the preceding commit; only abstract,
+introduction and theorem-transition prose changed. LaTeX logs are clean.
+A fresh archive extraction/build reproduces all 22 pages and identical
+page-by-page text. These checks do not assert a new mathematical certificate
+or arXiv-server processing result.
 
 ## Reviewed PDF SHA-256 hashes
 
-- `PESS_Complete_Paper.pdf`: `ea2e3e799b1c559fbbf8ddb924d462dbb822fe8cdd8ce5462efd354d4809b4cd`
-- `PESS_Quantum_Paper.pdf`: `a8e0255ac5c588b21b362916fc0b309eec73c99e9228f7829577e25a796ad328`
-- `PESS_Supplementary_Information.pdf`: `36cbfc1fa531bcae61061f3c520d04589cc7c3b5607651e7a925d3eebab99df4`
+- `PESS_Complete_Paper.pdf`: `93dd84a5df305cd631382016655ebd622974e3c6921f5c4f3fd1bdc9c4d3d675`
+- `PESS_Quantum_Paper.pdf`: `0179e78e1d1883e5def48553c03fba9584719d65ee111a90050020c7f0ad5d21`
+- `PESS_Supplementary_Information.pdf`: `28de1d0efe0376cf85be77163118a8b25e86e41b83cd33adccc84ad80def4da6`

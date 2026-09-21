@@ -30,8 +30,7 @@ search with the counting table held fixed outside amplification.
 A cheap whole-list call handles very high multiplicities; all
 remaining scales reuse that table and fit one global budget.
 The resulting Theorem~\ref{thm:ess} charges coherent-access construction
-and bounds every call, even on a false excess promise. The contribution
-is the joint guarantee and the uniform algorithm it enables.
+and bounds every call, even on a false excess promise.
 Amplitude amplification, modular counting/unranking and the
 single-claw primitive are established ingredients~\cite{allcock}.
 
@@ -44,6 +43,6 @@ Our bound covers this regime, and its false-promise budget permits
 the reduction to try uncertified candidate lists and guesses.
 Keeping the structural reduction and small-excess routine of~\cite{jwz},
 we obtain the crossover $k=6n/11$ and the worst-case exponent $3/11$.
-Thus the binning guarantee yields a smaller worst-case exponent over
-the full PESS promise, while the uniform excess theorem also applies
-to signed inputs independently of PESS.
+The uniform excess theorem is the main algorithmic contribution;
+its $3/11$ PESS consequence establishes a smaller worst-case bound
+over the full promise, with preprocessing fully charged.

@@ -4,16 +4,16 @@
 
 Private research repository of Markus Baumann, LMU Munich: manuscript, reproducible checks and Lean proof companion. The complete paper has 22 pages and presents its argument through text, equations and tables, without graphics, in the [required STOC 2027 submission format](docs/STOC_2027.md).
 
-## Central result
+## Main contribution and its PESS consequence
 
 The method overcomes a concrete obstruction: repeated values may concentrate in bins that are too large to search cheaply. A joint load and concentration bound guarantees enough bins that are both small and collision-rich. This permits residue search while retaining one paid counting table, using established amplitude amplification, modular unranking and claw search.
 
-The resulting uniform excess theorem reaches the supplied lower-bound regime **Δ ≈ N^(1/6)** needed by the structural reduction, and respects its budget even on false promises. Combined with the existing reduction and small-excess routine, it gives worst-case PESS time and space **O*(2^(3n/11))** in QRAQM. Compared with the named classical **O*(2^(n/3))** bound, this is an **18.2% decrease in the exponent**. Holding the reduction and multiplicity primitive fixed, our internal single-bin comparison gives **2/7**, identifying the gain from the joint guarantee and fixed-table composition.
+The **uniform excess theorem is the main algorithmic contribution**. It reaches the supplied lower-bound regime **Δ ≈ N^(1/6)** needed by the structural reduction, and respects its budget even on false promises. Its principal consequence is worst-case PESS time and space **O*(2^(3n/11))** in QRAQM, using the existing reduction and small-excess routine. This is the paper's sole PESS headline bound. Compared with the named classical **O*(2^(n/3))** bound, it gives an **18.2% decrease in the exponent**. Holding the reduction and multiplicity primitive fixed, the internal single-bin comparison gives **2/7**, identifying the gain from the joint guarantee and fixed-table composition.
 
 | Result | Time and space |
 | --- | --- |
-| PESS theorem | O*(2^(3n/11)) |
-| Uniform excess theorem, N = 2^m | O*(max{(N²/Δ)^(1/4), (N⁴/Δ³)^(1/7)}) |
+| Main contribution: uniform excess theorem, N = 2^m | O*(max{(N²/Δ)^(1/4), (N⁴/Δ³)^(1/7)}) |
+| Principal consequence: worst-case PESS | O*(2^(3n/11)) |
 
 QRAQM is the standard quantum random-access model used by the cited subset-sum and claw-search algorithms; [Allcock et al., §2.2](https://arxiv.org/pdf/2111.07059v2#page=9) specifies coherent memory access with polylogarithmic overhead. Gates, accesses, stored bits and qubits, loading and initialization are counted. The excess theorem includes coherent-access construction and respects its budget on false excess promises. [Claims, assumptions and dependencies](docs/CLAIMS.md) specify the scope.
 
