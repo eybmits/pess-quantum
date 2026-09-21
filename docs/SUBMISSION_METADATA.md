@@ -4,7 +4,7 @@ Prepared 21 September 2026. Values marked **author to provide** are unresolved f
 
 | Field | Supported value or status |
 |---|---|
-| Title | Faster Quantum Algorithms for Pigeonhole Equal Subset Sum |
+| Title | A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum |
 | Current manuscript author | Markus Baumann |
 | Current affiliation | Ludwig-Maximilians-Universität München (LMU), Munich, Germany |
 | Author order / any additional authors | Author to confirm; only Markus is established in the current manuscript |

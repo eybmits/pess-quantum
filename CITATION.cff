@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the manuscript when referring to its algorithmic claims, and identify the artifact commit when referring to the Lean companion."
 type: software
-title: "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum: manuscript and Lean proof companion"
+title: "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum: manuscript and Lean proof companion"
 authors:
   - family-names: Baumann
     given-names: Markus

@@ -22,7 +22,7 @@ for name in ['PESS_Quantum_Paper','PESS_Supplementary_Information','PESS_Complet
     assert 'Lean' in text,name
     if name != 'PESS_Quantum_Paper':
         assert all(c in text for c in ['104','236','340']),name
-    assert reader.metadata.title=='Faster Quantum Algorithms for Pigeonhole Equal Subset Sum',name
+    assert reader.metadata.title=='A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum',name
     for forbidden in ['TODO','FIXME']:
         assert forbidden not in text,(name,forbidden)
     assert all(len(x.strip())>150 for x in texts),name

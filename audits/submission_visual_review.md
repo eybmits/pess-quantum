@@ -1,35 +1,28 @@
-# Rendered-page review — immediate novelty comparison, 21 September 2026
+# Rendered-page review — selected title, 21 September 2026
 
-All three final PDFs were rendered with Poppler. Compared with the previously
-reviewed exclusive-3/11 revision, only physical pages 2–6 change in the main
-and complete PDFs. Root inspected those pages in complete contact sheet 1,
-including full-size introduction and comparison-table pages, and main contact
-sheet 2. The changed main-page images are byte-identical to the corresponding
-complete pages. All other page images, including every supplement page, are
-byte-identical to the previously reviewed render; its all-page QA remains
-applicable.
+The selected title is **A Faster Quantum Algorithm for Pigeonhole Equal
+Subset Sum**. All three PDFs were rebuilt and rendered. Root inspected the
+complete title page, first body page with its revised running header, and
+supplement title page. All fit without overflow, overlap or unexpected wraps.
+The unchanged two-line main title and one-line supplement subtitle preserve
+the prior vertical layout. Running headers remain clear of the body text.
 
-The first body page contains the immediate novelty comparison and the sparse
-crossover. The three-column prior-work table is legible on the second body
-page, with clear attribution and no overflow. No clipping, overlap, missing
-glyphs, unintended blank pages or broken formulas were found. The dedicated
-abstract page, typography, margins and no-graphics layout are unchanged.
+Pixel comparison with the preceding reviewed render found every body region
+identical on all 45 pages across the three PDFs: below y=90 pixels on ordinary
+pages and below y=280 pixels on first pages, at 1400-pixel page height.
+These exclusions isolate the visually inspected changed title/header regions.
+Page-by-page text is also identical after removing the old/new titles and
+running headers. Thus the preceding all-page scientific-layout review applies.
 
-The complete paper remains 22 pages: one title page, ten main-text pages and
-eleven pages of appendices, disclosures and references. Main and supplement
-reading copies remain 13 and 10 pages. The unchanged abstract has 221 words
-with formulas counted as one. The first 11 main-copy pages have extracted
-text identical to the complete version.
-
-All ten statement blocks, all eleven explicit proof blocks and every other
-manuscript source are preserved; only introduction and related-work prose
-and the existing comparison table changed. A fresh source-archive extraction
-compiles without warnings and reproduces all 22 pages and identical
-page-by-page text. These checks do not assert a new mathematical certificate
-or arXiv-server processing result.
+Complete/main/supplement page counts remain 22/13/10. The abstract remains
+221 words. All scientific text and proofs are unchanged. The PDF title
+metadata matches the selected title in every document. LaTeX logs are clean;
+a fresh source-archive extraction reproduces the complete PDF's pagination
+and page-by-page extracted text. These checks concern artifact consistency,
+not a new mathematical certificate or arXiv processing result.
 
 ## Reviewed PDF SHA-256 hashes
 
-- `PESS_Complete_Paper.pdf`: `daf7346aed7629c3f7445486f9a635bc3f4eabc49533c98118dba5977ad94cf8`
-- `PESS_Quantum_Paper.pdf`: `bff10ec386eac06cd3deb04ea42b4cee814d02deb5461bfcb8c9412929fd5d86`
-- `PESS_Supplementary_Information.pdf`: `f0f3ddd6e084373f8f6fe5d8c7e9a89cc00580a5ce228ae0289ba29d9864ee72`
+- `PESS_Complete_Paper.pdf`: `b29b4dabc2600f33aeff60a1fdda36ca8e358876de4504d2035531e4dd705067`
+- `PESS_Quantum_Paper.pdf`: `976cf17d6051dc38dc4b4eabed55f3827c04f6472df695e9f73ffefa47193f41`
+- `PESS_Supplementary_Information.pdf`: `20448a87c1afc46300a2ca564a8c7ec3f74ca002420de4193e80e2be89a0a419`

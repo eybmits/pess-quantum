@@ -1,4 +1,4 @@
-# Faster Quantum Algorithms for Pigeonhole Equal Subset Sum
+# A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum
 
 **[Read the complete paper](build/PESS_Complete_Paper.pdf)** · [Main article](build/PESS_Quantum_Paper.pdf) · [Supplement](build/PESS_Supplementary_Information.pdf)
 

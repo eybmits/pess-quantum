@@ -48,7 +48,7 @@ check('complete_paper_editorial_target', len(reader.pages) <= 25,
       {'pages': len(reader.pages), 'maximum_pages': 25,
        'target_is_editorial_not_a_conference_rule': True})
 check('title_metadata', reader.metadata.title ==
-      'Faster Quantum Algorithms for Pigeonhole Equal Subset Sum', reader.metadata.title)
+      'A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum', reader.metadata.title)
 check('no_unresolved_references', '??' not in all_text,
       'No unresolved-reference markers in extracted PDF text.')
 check('no_blank_pages', all(len(t.strip())>100 for t in texts),

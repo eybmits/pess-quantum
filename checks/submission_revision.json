@@ -1,10 +1,10 @@
 {
-  "recorded_at_utc": "2026-09-21T10:49:01.523202+00:00",
+  "recorded_at_utc": "2026-09-21T11:02:07.712653+00:00",
   "revision_date_local": "2026-09-21",
-  "revision_kind": "IMMEDIATE_NOVELTY_COMPARISON",
+  "revision_kind": "AUTHOR_SELECTED_TITLE",
   "status": "LOCAL_REVISION_VALIDATED_SCIENTIFIC_GATES_OPEN",
-  "title": "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
-  "baseline_commit": "bf0bb6d691c4394e2d4e98ef4a4032e322f56353",
+  "title": "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum",
+  "baseline_commit": "ee977ea5788a95a24d544c788105ee10320f70a2",
   "document_build": {
     "PESS_Quantum_Paper": {
       "pdf": "build/PESS_Quantum_Paper.pdf",
@@ -31,9 +31,9 @@
   "abstract_words_formula_as_one": 221,
   "bibtex_records": 13,
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "daf7346aed7629c3f7445486f9a635bc3f4eabc49533c98118dba5977ad94cf8",
-    "PESS_Quantum_Paper.pdf": "bff10ec386eac06cd3deb04ea42b4cee814d02deb5461bfcb8c9412929fd5d86",
-    "PESS_Supplementary_Information.pdf": "f0f3ddd6e084373f8f6fe5d8c7e9a89cc00580a5ce228ae0289ba29d9864ee72"
+    "PESS_Complete_Paper.pdf": "b29b4dabc2600f33aeff60a1fdda36ca8e358876de4504d2035531e4dd705067",
+    "PESS_Quantum_Paper.pdf": "976cf17d6051dc38dc4b4eabed55f3827c04f6472df695e9f73ffefa47193f41",
+    "PESS_Supplementary_Information.pdf": "20448a87c1afc46300a2ca564a8c7ec3f74ca002420de4193e80e2be89a0a419"
   },
   "rendered_visual_review": {
     "status": "PASS",
@@ -76,9 +76,9 @@
   "arxiv_source_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_arXiv_sources.zip",
-    "archive_sha256": "52c343fa0e52f7b62512b5ecde1f6c9e8aeb25f43d2c12dade012f08ee3f186f",
-    "review_pdf_sha256": "daf7346aed7629c3f7445486f9a635bc3f4eabc49533c98118dba5977ad94cf8",
-    "rebuilt_pdf_sha256": "35f99973899fa90ecfc5acf3fd3aa4c0d91af983ab0818bb8755b91e4a830e7e",
+    "archive_sha256": "eaf843ab983bec6d1c12a860aef12a8c31ce3bc38f43d389e18a95ea3c42624c",
+    "review_pdf_sha256": "b29b4dabc2600f33aeff60a1fdda36ca8e358876de4504d2035531e4dd705067",
+    "rebuilt_pdf_sha256": "1233e1c61e69337c7c563c8308df0112b2caf58f2147fe09a91e41d7cf5a18f0",
     "clean_extraction_build": "PASS",
     "pages": 22,
     "latex_warnings": [],
@@ -100,7 +100,7 @@
     "author_metadata_complete": false
   },
   "repository_state_scope": "Local validation record before commit; actual private push and hosted CI are tracked by GitHub for the resulting commit, not inferred from these local checks.",
-  "scope": "Presentation-only revision: make the exact modulus-range difference and its role at the sparse PESS crossover visible on the first body page; replace the prior-work inventory table with a direct established-guarantee/new-contribution comparison. Preserve all mathematical statements, proofs and Lean evidence.",
+  "scope": "Title-only revision: apply the author-selected singular title to title pages, running headers, PDF metadata, citation metadata, current documentation and existing title checks. Scientific text, proofs, abstract and page counts are unchanged.",
   "preceding_length_revision": {
     "status": "PASS",
     "record": "checks/length_revision.json",
@@ -367,5 +367,21 @@
     },
     "new_lean_kernel_run": false,
     "independent_human_review": false
+  },
+  "selected_title_revision": {
+    "baseline_commit": "ee977ea5788a95a24d544c788105ee10320f70a2",
+    "selected_title": "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum",
+    "changed_manuscript_files": [
+      "PESS_Complete_Paper.tex",
+      "PESS_Quantum_Paper.tex",
+      "PESS_Supplementary_Information.tex",
+      "preamble.tex"
+    ],
+    "all_non_title_manuscript_text_unchanged": true,
+    "all_page_text_unchanged_after_title_and_header_removal": true,
+    "body_render_regions_identical_pages": 45,
+    "body_render_region_scope": "Every page below y=90 pixels; first pages below y=280 pixels at 1400-pixel render height. Excluded title/header regions visually inspected.",
+    "proof_input_hashes_unchanged": 35,
+    "new_lean_kernel_run": false
   }
 }

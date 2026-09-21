@@ -1,6 +1,6 @@
 # 25-minute author video outline
 
-Prepared 21 September 2026 for **Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. This is a timed speaking plan with draft narration and board cues, not a recording. A listed author should adapt the language to their own explanation and rehearse against the final submitted PDF.
+Prepared 21 September 2026 for **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum**. This is a timed speaking plan with draft narration and board cues, not a recording. A listed author should adapt the language to their own explanation and rehearse against the final submitted PDF.
 
 The [STOC call](https://acm-stoc.org/stoc2027/stoc2027-cfp.html) supplies the binding video instructions; the exact upload channel and deadline remain pending. The outline targets 25 minutes, leaving room within the announced range. It follows claims already in the paper. If a rehearsal exposes a missing argument, repair the paper before its freeze; do not use the video as a correction or substitute proof.
 

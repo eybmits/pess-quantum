@@ -1,3 +1,7 @@
+# Selected title — 21 September 2026
+
+Adopted **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum** throughout the title pages, running headers, PDF metadata, citation metadata and current documentation. Updated the existing document-title checks and rebuilt the PDFs/source package. All scientific text, theorem statements and proofs are unchanged; the full paper remains 22 pages with the same 221-word abstract.
+
 # Immediate novelty comparison — 21 September 2026
 
 Replaced the opening obstruction/method repetition with a direct prior-work comparison. The introduction now identifies the decisive modulus regime `P≫L` and shows its use at the sparse crossover. Recast the existing prior-work table as “source / established guarantee / contribution here,” and placed the closest methodological comparison before concurrent work. Explicitly credit the prior variable-time treatment of useful-bin/size dependence. All theorem statements and proofs, the 221-word abstract and 22-page length are unchanged. See [the method-significance audit](audits/method_significance_revision.md).
