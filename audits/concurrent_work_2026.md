@@ -1,7 +1,6 @@
 # Concurrent PESS work: source and comparison audit
 
-Fresh public-source check completed 21 September 2026, Europe/Berlin
-(20 September 2026, approximately 22:00 UTC). No authors were contacted.
+Public-source check refreshed 21 September 2026, Europe/Berlin. No authors were contacted.
 The attached review was treated as material to verify, not as evidence
 for mathematical claims.
 
@@ -28,6 +27,20 @@ mention birthday sampling, Karmarkar–Karp differencing, block merging and
 modular pruning, but they do not supply the proofs needed to compare these
 techniques with fixed-table residue amplification.
 
+## Classical and quantum scope
+
+The refreshed NTU and IIT Delhi announcements explicitly describe the dense
+algorithm as deterministic. This and the described block-merging/pruning
+methods support its conventional classical-algorithm interpretation. The
+average-case runtime is stated without a formal computational model. Neither
+announcement states a quantum algorithm. These sources therefore support a
+clear contrast between the announced dense/average-case guarantees and our
+quantum worst-case theorem. They do not prove that the complete FOCS paper has
+no quantum result or technical overlap: a full manuscript is still not located.
+Classical work on the same problem remains relevant prior and concurrent work.
+The active paper now contains only the 3/11 PESS endpoint; the earlier 7-SUM
+comparison row has been retired with that optional extension.
+
 ## Comparison at the level presently supported
 
 Here M means an upper bound on **one positive input weight**, not the
@@ -39,7 +52,6 @@ announcements from the actual statements of our manuscript.
 | Announced dense algorithm | Ordinary positive-weight PESS, with the additional asymptotic restriction M=2^{o(n)}; described as deterministic | poly(n) M^{o(1)} time. Formal bit/RAM/access model and space bound not specified by the abstracts | The announced time is stronger than our fixed exponential-in-n PESS bound on this regime. The restriction excludes some ordinary PESS inputs, so the announcement alone does not imply our unrestricted theorem |
 | Announced average-case algorithm | Positive-weight PESS context; distribution, dependence between weights, conditioning on the PESS promise, and success quantifiers unspecified | poly(n) M^{1/4} time. Worst-case versus expected running time and memory/access assumptions unspecified | A guarantee on random inputs alone cannot establish our per-input success and budget guarantees. No reduction from arbitrary promised inputs is given in the checked sources |
 | Our basic PESS theorem (`thm:main`) | Every positive input with sum <2^n−1; success probability at least 2/3 | O*(2^{3n/11}) time **and space**, with gates and coherent memory accesses counted in QRAQM | Covers the entire stated promise; no claim that this is the best bound on the concurrent dense or average-case regimes |
-| Our 7-SUM composition (`thm:strong`) | Same worst-case PESS promise, using the additional worst-case indexed 7-SUM ingredient and signed-integer wrapper | O*(2^{cn}) time and space in QRAQM, c=3 log₂3/[7(1+log₂3)]≈0.262777368 | Separate dependency; the checked announcements do not supply or rule out a competing quantum theorem |
 | Our uniform excess theorem (`thm:ess`) | Arbitrary signed m-weight lists, N=2^m; success at least 2/3 when collision excess F≥Δ; fixed budget and only verified output/failure even when the guess is false | O*(max{(N²/Δ)^{1/4}, (N⁴/Δ³)^{1/7}}) time and space, including construction and use of implicit-list access | The checked announcements state no corresponding excess-parameter or false-promise interface. Whether the full paper implies one is unassessed |
 
 The strict promise distinction is elementary, not a hardness argument:

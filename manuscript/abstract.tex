@@ -1,29 +1,29 @@
 \begin{abstract}
 Pigeonhole Equal Subset Sum asks for two distinct equal-sum subsets of
 $n$ positive integers whose total is less than $2^n-1$.
-We give a bounded-error quantum algorithm using $O^*(2^{3n/11})$
-time and space in the quantum random-access quantum-memory (QRAQM)
-model, improving the classical $O^*(2^{n/3})$ bound of Jin, Williams
-and Zhang.
+We prove that PESS admits a bounded-error quantum algorithm with $O^*(2^{3n/11})$
+time and space in the standard quantum random-access quantum-memory
+(QRAQM) model. This improves the classical $O^*(2^{n/3})$ bound of
+Jin, Williams and Zhang and holds for every input satisfying the
+PESS promise.
 
-Our main technical result is a uniform collision-excess bound for
+The main technical result is a uniform collision-excess bound for
 $N=2^m$ implicit subset sums, where excess counts representations
-beyond the number of distinct sums. Given an integer lower bound $1\le\Delta<N$ on
-this excess, a collision can be found in
+beyond the number of distinct sums. Given an integer lower bound
+$1\le\Delta<N$ on this excess, we find a collision in
 $O^*(\max\{(N^2/\Delta)^{1/4},(N^4/\Delta^3)^{1/7}\})$
 time and space, including the construction of coherent access.
-The key is to control both the load encountered by repeated values
+The proof jointly controls the load encountered by repeated values
 and their concentration across modular bins. This guarantees enough
-small, collision-containing bins at every excess scale. A single
-counting table supports the amplified residue search, so its
-construction is paid once. The resulting guarantee reaches the
-sparse-excess regime that determines the PESS bound. Every call
-respects its prescribed budget even on a false excess promise,
-and all returned witnesses are verified exactly.
+small, collision-containing bins, allowing each prime's counting
+table to serve all relevant multiplicity scales. One global budget
+and two inequalities bound the entire search. Every call respects
+its prescribed budget even on a false excess promise, and every
+returned witness is verified exactly.
 
-A separate composition with the worst-case 7-SUM theorem in the
-preprint of Chukhin, Kulikov, Levitskii and Mihajlin improves the
-PESS exponent to $3\log_2(3)/(7(1+\log_2(3)))=0.262777368\ldots$.
-The bounds allow exponential QRAQM storage; $O^*$ suppresses
-factors polynomial in the input bit length.
+The uniform guarantee reaches the sparse-excess regime that determines
+the $3/11$ exponent. We also obtain excess-dependent bounds for signed
+inputs and fixed-cardinality collisions. Memory accesses, table
+construction and stored space are charged; $O^*$ suppresses factors
+polynomial in the input bit length.
 \end{abstract}

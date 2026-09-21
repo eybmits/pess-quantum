@@ -120,7 +120,11 @@
         "jwz_reduction_solver"
       ],
       "closure_criterion": "One uniform algorithm with success >=2/3 and branchwise time and peak space <=C*(1+input_bits)^d*2^(3*n/11), with fixed C,d and no assumed algorithmic specifications."
-    },
+    }
+  ],
+  "manuscript_revision": "2026-09-21-single-3-11-result",
+  "scope_note": "The replacement C_p/M_p binning proof and global dyadic-budget schedule are open. Existing exponent and execution-component facts retain their original checked scope; superseded isolation and single-bin comparison facts are not coverage of the new main argument. The 7-SUM extension has been removed from the active paper; its previous obligation is preserved separately as historical metadata, not an active target.",
+  "historical_removed_extension_obligations": [
     {
       "id": "seven_sum_refinement",
       "status": "PARTIAL_COMPONENTS",
@@ -133,7 +137,5 @@
       ],
       "closure_criterion": "Costed verified 7-SUM implementation, signed-ESS wrapper and logarithmic instantiation of the symbolic exponent transfer, yielding a separate closed stronger endpoint."
     }
-  ],
-  "manuscript_revision": "2026-09-21-fixed-global-budget",
-  "scope_note": "The replacement C_p/M_p binning proof and global dyadic-budget schedule are open. Existing exponent and execution-component facts retain their original checked scope; superseded isolation and single-bin comparison facts are not coverage of the new main argument."
+  ]
 }

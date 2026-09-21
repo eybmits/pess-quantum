@@ -1,6 +1,6 @@
 {
   "PESS_Quantum_Paper": {
-    "pages": 14,
+    "pages": 13,
     "unresolved_references": false,
     "blank_pages": false,
     "paper_size": "US Letter",
@@ -9,7 +9,7 @@
     "scoped_lean_count": null
   },
   "PESS_Supplementary_Information": {
-    "pages": 12,
+    "pages": 10,
     "unresolved_references": false,
     "blank_pages": false,
     "paper_size": "US Letter",
@@ -18,7 +18,7 @@
     "scoped_lean_count": 340
   },
   "PESS_Complete_Paper": {
-    "pages": 25,
+    "pages": 22,
     "unresolved_references": false,
     "blank_pages": false,
     "paper_size": "US Letter",
@@ -26,17 +26,14 @@
     "lean_scope_present": true,
     "scoped_lean_count": 340
   },
-  "abstract_words_formula_as_one": 211,
-  "discussion_words_formula_as_one": 72,
+  "abstract_words_formula_as_one": 214,
+  "discussion_words_formula_as_one": 90,
   "manuscript_labels": [
     "app:artifact",
     "app:example",
     "app:hashing",
     "app:memory",
     "app:resources",
-    "app:seven",
-    "app:seven-interface",
-    "app:seven-reduction",
     "app:single-bin",
     "app:structural",
     "cor:cardinality",
@@ -53,7 +50,6 @@
     "eq:prefix-normalized",
     "eq:prime",
     "eq:reduced-list-definition",
-    "eq:seven-fingerprint",
     "eq:single-bin-trial",
     "eq:structural-geometric",
     "eq:template-filters",
@@ -71,10 +67,8 @@
     "lem:bounded-structural-interface",
     "lem:goodbin",
     "lem:implementation",
-    "lem:seven-signed",
     "lem:useful-bins",
     "lem:walk",
-    "prop:transfer",
     "sec:ai",
     "sec:application",
     "sec:consequences",
@@ -84,7 +78,6 @@
     "sec:overview",
     "sec:pess",
     "sec:prelim",
-    "sec:refinement",
     "sec:related",
     "sec:scope",
     "sec:uniform-algorithm",
@@ -95,7 +88,6 @@
     "tab:mechanism",
     "tab:prior",
     "thm:ess",
-    "thm:main",
-    "thm:strong"
+    "thm:main"
   ]
 }

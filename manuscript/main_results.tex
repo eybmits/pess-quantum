@@ -39,18 +39,3 @@ collisions or failure.
 The false-promise guarantee is essential: the PESS algorithm runs this
 subroutine on several candidate lists and excess guesses.
 Their success promises need not all hold.
-
-\begin{theorem}[Refinement using worst-case 7-SUM]\label{thm:strong}
-Using the worst-case 7-SUM theorem~\cite[Theorem~1.2]{chukhin},
-PESS has a bounded-error QRAQM algorithm with time and space
-$O^*(2^{cn})$, where
-\[
- c=\frac{3\log_2 3}{7(1+\log_2 3)}=0.262777368\ldots<0.262778.
-\]
-\end{theorem}
-
-The additional ingredient is a worst-case, indexed-list 7-SUM search
-algorithm. Section~\ref{sec:refinement} and Appendix~\ref{app:seven}
-state its interface and give the signed-integer reduction,
-including word sizes, repeated entries and input loading.
-Theorem~\ref{thm:main} is independent of this additional ingredient.

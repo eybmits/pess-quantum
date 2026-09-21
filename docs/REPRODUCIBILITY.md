@@ -88,8 +88,11 @@ See `verification/TOOLCHAIN_REPORT.md` for the exact assumptions and the
 provenance of the recorded checks. All 236 component statements in 18 modules,
 the root import and the axiom/positive/expected-rejection checks passed in that
 recorded run for the previous argument. The source proofs are unchanged.
-The current supplemental modules separately prove revised exponent algebra
-and finite probability/selection/sampling components. Complete claw search,
+The supplemental modules separately prove revised exponent algebra
+and finite probability/selection/sampling components. Their unchanged inventory
+also retains generic and 7-SUM transfer algebra from earlier manuscript scope;
+these historical components are not additional results of the current paper,
+whose main theorems are the 3/11 PESS and uniform excess bounds. Complete claw search,
 the replacement binning lemma, global-budget schedule and fixed-table residue amplification remain open; see `lean/CURRENT_STATUS.md`.
 
 ## Repository integrity and recorded-evidence consistency

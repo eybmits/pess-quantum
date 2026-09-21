@@ -1,3 +1,7 @@
+## 21 September 2026 — one PESS result, 3/11
+
+Focused the paper on the independent `O*(2^(3n/11))` PESS theorem and uniform excess bound. Removed the imported 7-SUM refinement, generic transfer and compatibility appendix, simplifying the outer algorithm and excess-spectrum corollary accordingly. The two central theorem statements and core proofs are unchanged. The presentation identifies QRAQM as standard in the cited algorithm literature while charging its resources, and distinguishes the publicly announced deterministic dense/average-case FOCS results from the quantum worst-case theorem. The paper is now 22 pages with a 214-word abstract. See [the revision audit](audits/single_result_revision.md).
+
 ## 21 September 2026 — submission typography correction
 
 Raised the default 10 pt abstract to the nominal 11 pt body size and aligned title-page affiliation/date and running headers with it. Retained the separate title/abstract page, all wording and proofs, and the 25-page layout. Rebuilt all three PDFs, checked actual text sizes and rendered pages, and reproduced the refreshed source archive in a clean directory. See [current validation](checks/submission_revision.json) and [visual review](audits/submission_visual_review.md).

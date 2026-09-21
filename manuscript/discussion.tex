@@ -1,11 +1,13 @@
 \subsection{Resource scope and extensions}
-The bounds require coherent random access and allow exponential storage.
-Memory tradeoffs must charge both table access and its repeated use during
-amplification; the present bounds assume the full table and published
-claw-search workspace are available.
+The algorithm uses the established QRAQM access model and charges the
+full counting table and published claw-search workspace. A natural
+further direction is a time--space tradeoff: a smaller retained table
+would need an access procedure whose repeated amplification cost
+preserves the gain from the useful-bin guarantee.
 
 \paragraph{Proof development and checks.}
 AI assistance supported the sampling arguments, resource analysis and
-source-interface review. The claims rest on the conventional proofs;
-Lean checks only the components specified in Appendix~\ref{app:artifact}.
+source-interface review. The main text and appendices give the proofs, including the resource
+and error accounting. The Lean companion checks the components
+specified in Appendix~\ref{app:artifact}.
 The closing AI methodologies statement gives the scope of assistance.

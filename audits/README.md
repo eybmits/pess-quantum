@@ -6,12 +6,13 @@ These are scoped AI-assisted reviews and provenance records, not independent hum
 
 | Record | Question answered |
 | --- | --- |
+| [Single-result revision](single_result_revision.md) | Current 3/11 focus, removal of the optional refinement, and source-backed model/concurrent-work framing |
 | [One global budget](fixed_budget_revision.md) | Current parameter-selection simplification, high-multiplicity call and table reuse across scales |
 | [Selective simplification](selective_revision.md) | Checked proof simplification, revised abstract and 25-page layout |
 | [No-graphics revision](no_graphics_revision.md) | Preceding graphics removal and official submission-format distinction |
 | [Compact paper revision](length_revision.md) | Preceding 26-page revision, proof-preserving cuts and twelve-page reading path |
 | [Unified binning revision](unified_binning_revision.md) | Retained replacement lemma and historical scale-dependent parameter selection |
-| [Interface reconstruction](interface_reconstruction.md) | Earlier interface audit; claw, structural and 7-SUM parts retained, isolation section superseded |
+| [Interface reconstruction](interface_reconstruction.md) | Earlier interface audit; claw and structural parts retained, isolation superseded and 7-SUM extension retired |
 | [Concurrent work](concurrent_work_2026.md) | What primary sources establish and what full-text comparison remains open |
 | [Significance framing](significance_framing.md) | Earlier significance framing and prior-work credit; isolation mechanism superseded |
 | [Submission improvements](submission_improvements.md) | Earlier preparation response; current proof revision is recorded above |

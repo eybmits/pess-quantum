@@ -5,7 +5,7 @@
   "schema_version": 2,
   "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
   "historical_manuscript_url": "https://github.com/eybmits/pess-quantum/tree/f76d19d136a8a6606cfd22b29ea687c9bd6790e6/manuscript",
-  "current_manuscript_revision": "2026-09-21-fixed-global-budget",
+  "current_manuscript_revision": "2026-09-21-single-3-11-result",
   "current_claw_restriction_formalized": false,
   "current_sparse_residue_search_formalized": false,
   "current_exponent_formulas_formalized": false,
@@ -110,7 +110,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas."
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed."
     },
     {
       "module": "PESS.Exponents",
@@ -127,7 +127,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas."
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed."
     },
     {
       "module": "PESS.Hashing",
@@ -1386,7 +1386,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.excessExponent_low",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 15
@@ -1404,7 +1404,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.excessExponent_high",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 21
@@ -1422,7 +1422,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.excessExponent_breakpoint",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 27
@@ -1440,7 +1440,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.excessExponent_scaled",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 31
@@ -1458,7 +1458,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.excessExponent_below_baseline_iff",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 38
@@ -1476,7 +1476,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.transferRate_denominator_positive",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 55
@@ -1494,7 +1494,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.transferSwitch_low_identity",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 58
@@ -1512,7 +1512,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.transferSwitch_high_identity",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 63
@@ -1530,7 +1530,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.transferRate_ge_quarter",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 70
@@ -1548,7 +1548,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.transferRate_le_two_sevenths",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 78
@@ -1566,7 +1566,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.transferEnvelope_bound",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 86
@@ -1584,7 +1584,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.transferEnvelope_attained",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 104
@@ -1602,7 +1602,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.transferSwitch_feasible",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 115
@@ -1620,7 +1620,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.transferRate_half",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 124
@@ -1638,7 +1638,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.transferRate_strict_improvement",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 128
@@ -1656,7 +1656,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.sevenSum_transfer_identity",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 135
@@ -1674,7 +1674,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.sevenSum_transfer_bound",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 149
@@ -1692,7 +1692,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.sevenSum_transfer_strict",
       "source_sha256": "451700b0e9b642ac0103168e24b07cfa9ecaa7408d8bad410373d7034b1b6026",
       "declaration_line": 155
@@ -1711,7 +1711,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.modularExponent_bound",
       "source_sha256": "66c0ca9cfc9b06b5f22a7e93607d51f3f2511850121b87662c5b41c47086dae7",
       "declaration_line": 14
@@ -1730,7 +1730,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.reduced_exponent_identity",
       "source_sha256": "66c0ca9cfc9b06b5f22a7e93607d51f3f2511850121b87662c5b41c47086dae7",
       "declaration_line": 44
@@ -1749,7 +1749,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.combinedExponent_bound",
       "source_sha256": "66c0ca9cfc9b06b5f22a7e93607d51f3f2511850121b87662c5b41c47086dae7",
       "declaration_line": 51
@@ -1768,7 +1768,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.combinedExponent_attained",
       "source_sha256": "66c0ca9cfc9b06b5f22a7e93607d51f3f2511850121b87662c5b41c47086dae7",
       "declaration_line": 59
@@ -1787,7 +1787,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.exponent_improvement",
       "source_sha256": "66c0ca9cfc9b06b5f22a7e93607d51f3f2511850121b87662c5b41c47086dae7",
       "declaration_line": 66
@@ -1806,7 +1806,7 @@
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
       "current_manuscript_role": "historical_alternative_component",
-      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the revised excess term, 3/11 or 0.262777368328 formulas.",
+      "current_manuscript_scope": "Historical identities for the previous cost envelope and exponent composition; not a check of the current excess algorithm or its 3/11 endpoint. The optional generic/7-SUM manuscript extension has been removed.",
       "theorem": "PESS.exponent_strict_improvement",
       "source_sha256": "66c0ca9cfc9b06b5f22a7e93607d51f3f2511850121b87662c5b41c47086dae7",
       "declaration_line": 67

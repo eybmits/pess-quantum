@@ -457,7 +457,7 @@ lists and lists with $\Delta_k>2^m-1$. A list satisfying
 at most $2^m-1$. These rules include $k=0$: the empty diagonal
 list is discarded, whereas a nonempty good list is retained.
 
-\paragraph{Clocks, error and transfer.}
+\paragraph{Clocks and error.}
 The proof of Theorem~\ref{thm:main} in Section~\ref{sec:pess} gives
 all branch bounds, including $n<64$ and false guesses. Implement its
 small-excess cutoff as a fixed polynomial upper bound for the cited
@@ -467,39 +467,26 @@ $1/12$ across all quantum calls. There are fewer than $200n^6$
 reduction candidates; exact verification and reused memory preserve
 the stated time, space and success bounds.
 
-For Proposition~\ref{prop:transfer}, use one polynomial in the original
-input length that upper-bounds both routines' prefactors, then select
-the smaller known budget. A prescribed clock enforces the generic
-solver's bound also on collision-free inputs. The main-text proof
-covers every $k$, with the real crossover $k_*=3n/(2+7a)$ requiring
-no rounding assumption. The same amplification, error allocation and
-lifting apply; only empty lists and impossible excess domains are
-skipped.
-
 \subsection{Complete outer algorithm}
-For the basic schedule set the low-branch cutoff to $6n/11$.
-For the refinement, compare the known generic-ESS and excess budgets
-using a common polynomial prefactor as in the transfer proof.
+Set the low-branch cutoff to $6n/11$.
 All calls include their own prescribed sampling and gate-precision caps.
 \begin{center}
 \begin{minipage}{.98\linewidth}\hrule\vspace{4pt}
-\textbf{Algorithm 3: PESS with the basic or refined schedule}
+\textbf{Algorithm 3: PESS in $O^*(2^{3n/11})$ time and space}
 \begin{enumerate}
 \item Sort with original indices; return equal singleton weights if present.
 Retain the shortest promised prefix and call its length $n$.
 For $n<64$, solve directly by exhaustive enumeration.
 \item For each $k=0,\ldots,n-1$, execute the following prescribed branch.
-\item If the mode is basic and $11k\le6n$, run the clocked small-excess
+\item If $11k\le6n$, run the clocked small-excess
 routine with $D=2^{k+1}$. Return its output only after exact verification,
 and otherwise continue with the next guess.
 \item Enumerate the template from
 Lemma~\ref{lem:bounded-structural-interface} and set
 $\Delta_k=\lceil2^{2k-n}/(200n^5)\rceil$.
 \item For each candidate $W_{X,Y}$ of length $m$, skip it if
-$m=0$ or $\Delta_k>2^m-1$. Use ExcessESS in basic mode;
-in refined mode use the smaller known budget of ExcessESS and
-generic signed ESS. Run the selected capped routine with
-constant error amplification.
+$m=0$ or $\Delta_k>2^m-1$. Run the capped ExcessESS routine
+with constant error amplification.
 \item Cancel and lift a returned reduced witness using $(X,Y)$.
 Return it only after exact original-instance verification.
 If all guesses and candidates finish without a witness, return failure.
@@ -507,144 +494,3 @@ If all guesses and candidates finish without a witness, return failure.
 \vspace{4pt}\hrule
 \end{minipage}
 \end{center}
-
-\section{Signed-integer compatibility of the 7-SUM ingredient}\label{app:seven}
-\subsection{The external 7-SUM interface}
-\label{app:seven-interface}
-
-We use Chukhin, Kulikov, Levitskii, and Mihajlin,
-arXiv:2608.07309v1 (7 August 2026)~\cite{chukhin}.
-Definition~2.2 specifies indexed-list witness search, allowing repeated
-values; its integer convention requires magnitudes
-$\widetilde O(M^7)$ for list length $M$.
-Section~2.3 charges gates and polylogarithmic-time coherent read--write
-QRAQM access, as our model permits. Theorem~1.2 at $k=7$ gives the time bound in
-\[
- \proc{SevenSum}(A_1,\ldots,A_7,t):\qquad
- T=\widetilde O(M^2),\quad S=\widetilde O(M^2).
-\]
-The space bound follows from the construction: Section~3.4 and Table~1
-choose $(k_1,k_2,k_3,k_4)=(1,2,2,2)$ and $r=2$.
-The two outer dictionaries hold $O(M^2)$ tuples with $O(\log M)$-bit
-keys and values; input lists hold $O(M)$ entries and inner workspace
-is $\widetilde O(M^2)$. Dictionary construction is charged setup;
-no $M^7$-tuple list is stored or loaded.
-
-All walk and search counts depend only on $M$.
-Cap Section~2.2's prime-generation loop by Lemma~\ref{h3:prime},
-counting timeout as failure; polylogarithmic sampling cost and
-constant repetition preserve the bound and constant success.
-Implement the polynomially many coherent calls to inverse-polynomial
-error in $M$ of sufficiently large fixed degree. The hybrid bound then
-limits aggregate error to a constant with polylogarithmic overhead.
-Exact integer addition verifies returned indices. Thus the same budget
-holds on yes- and no-instances and unsuccessful random choices.
-
-\subsection{A fully specified signed-ESS reduction}
-\label{app:seven-reduction}
-
-\begin{lemma}[Signed ESS from the pinned 7-SUM algorithm]
-\label{lem:seven-signed}
-Let $w_1,\ldots,w_m$ be signed integers of bit length at most $b$.
-Using the preceding 7-SUM interface, one can find a nonzero vector
-$z\in\{-1,0,1\}^m$ with $\sum_i z_iw_i=0$, when one exists, with
-probability at least $2/3$, in fixed time and space
-\[
- \operatorname{poly}(m,b)\,3^{2m/7}.
-\]
-Every reported vector is verified exactly. The budget also holds when
-no such vector exists.
-\end{lemma}
-
-\begin{proof}
-For $m\le1$, inspect the input directly. Otherwise try every pivot
-$j\in[m]$, fixing $z_j=1$. A nonzero signed relation has a coefficient
-$1$ after possibly negating the entire vector, so at least one pivot
-preserves a solution. This restriction excludes the all-zero vector
-without any promise on the remaining coordinates.
-
-Partition $[m]\setminus\{j\}$ into seven blocks $B_1,\ldots,B_7$
-of sizes differing by at most one. The indexed list $A_i$ contains,
-for every $u\in\{-1,0,1\}^{B_i}$, the value
-$\sum_{a\in B_i}u_aw_a$ and the label $u$. An empty block contributes
-the single labelled value zero. An upper bound on every list length is
-\[
- L=3^{\lceil(m-1)/7\rceil}.
-\]
-Pad shorter lists to length $L$ by repetitions of an existing
-labelled entry. Padding introduces no new assignment. It may introduce
-additional indices for the same assignment, which the indexed-list
-interface permits. The target is $t=-w_j$.
-
-Here is the complete reduction of wide integers. Let
-\[
- W=\sum_{i=1}^m |w_i|,\qquad
- d=\max\{1,\lceil\log_2(W+1)\rceil\},\qquad
- \Gamma=20(d+1),\qquad H=96\Gamma L^7.
-\]
-Use the fixed-budget sampler of Lemma~\ref{h3:prime} to draw a uniform
-prime $q\in[H,2H]$, with timeout probability at most $1/96$.
-For every tuple of original block assignments, its discrepancy
-\[
- D=w_j+\sum_{i\ne j} z_iw_i
-\]
-satisfies $|D|\le W<2^d$. There are at most $L^7$ distinct indexed
-tuples before subsequent padding. For each nonzero discrepancy,
-Lemma~\ref{h3:prime} gives
-$\Prb[q\mid D]\le\Gamma/H$. A union bound therefore gives
-\begin{equation}\label{eq:seven-fingerprint}
- \Prb[\text{some nonzero discrepancy is zero modulo }q
-       \mid\text{sampling succeeds}]
- \le L^7\Gamma/H=1/96.
-\end{equation}
-This bound does not enumerate the discrepancies. Exact zero
-discrepancies remain zero for every prime. Subsequent padding only
-repeats existing discrepancies, so it does not enlarge the union.
-
-Replace each value by its least nonnegative residue modulo $q$ and
-write $\bar t=t\bmod q$. A sum of seven such residues lies in
-$[0,7(q-1)]$. Therefore its congruence to $\bar t$ is equivalent to
-one of the seven exact integer equations with targets
-\[
- t_\ell=\bar t+\ell q,\qquad \ell=0,\ldots,6.
-\]
-For each target, subtract $t_\ell$ from every entry of the first list,
-so that the 7-SUM target is zero. Every resulting integer has absolute
-value at most $7q\le14H$.
-
-Define the deterministic padded length
-\[
- M=\max\{2,L,\lceil(16H)^{1/7}\rceil\}.
-\]
-The integer seventh root can be computed by binary search in time
-polynomial in $\log H$. Pad all lists to this length, retaining labels.
-Now every searched integer has magnitude strictly below $M^7$.
-Thus the input satisfies the pinned theorem's word convention, with
-at most $7\log_2 M+O(1)$ bits per integer. Moreover,
-\[
- M=O\bigl(L(d+1)^{1/7}\bigr),\qquad
- \log M=O(m+\log(d+1)).
-\]
-The labels use $O(m)=O(\log M)$ bits and can be stored alongside the
-residues, or reconstructed from an index and the fixed padding map.
-
-Run the fixed-budget 7-SUM interface for each of the seven targets,
-amplifying a successful search to failure at most $1/96$. Convert its
-seven returned indices to block labels, append $z_j=1$, and check
-$\sum_i z_iw_i=0$ over the original integers. Reject a candidate that
-fails this check. For a pivot that preserves a solution, successful
-prime sampling, absence of false modular zeros, and successful search
-for its target together have probability at least $1-3/96$.
-Under these events every returned modular witness is an exact signed
-relation. Testing all pivots therefore gives success greater than
-$2/3$ without a union bound over irrelevant pivots. No-instance
-behavior is simply the completion of all fixed-budget calls.
-
-Building and loading the seven labelled lists costs
-$\operatorname{poly}(m,b)M$. The $7m$ searches cost
-$\operatorname{poly}(m,b)M^2$ in total; their storage is reused.
-Prime generation, residue arithmetic, and final exact verification
-cost polynomial time per processed word. Since
-$d=O(b+\log m)$ and $L^2=O(3^{2m/7})$, both time and peak space have
-the claimed bound.
-\end{proof}

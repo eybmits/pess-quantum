@@ -35,7 +35,7 @@ for name in ['PESS_Quantum_Paper','PESS_Supplementary_Information','PESS_Complet
         # The conceptual comparison, concurrent work and main proof must all
         # occur in the first twelve body pages, after the separate title page.
         for required in ['Internal comparison', 'FOCS 2026',
-                         'Proof of Theorem 1', 'Proof of Theorem 3']:
+                         'Proof of Theorem 1', 'Proof of Theorem 2']:
             assert required in early,(name,required)
     if name != 'PESS_Supplementary_Information':
         assert 'Bhati' in text and 'Dutta' in text,name

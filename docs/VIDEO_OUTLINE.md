@@ -8,7 +8,7 @@ Use twelve slides or board frames. Keep the exponent formulas readable, give equ
 
 | Time | Frame | Purpose |
 |---|---|---|
-| 00:00–01:30 | 1. Problem and result | State the promise, witness and two guarantees |
+| 00:00–01:30 | 1. Problem and result | State the promise, witness and 3/11 guarantee |
 | 01:30–03:00 | 2. Prior work and scope | Name comparisons and imported ingredients |
 | 03:00–05:00 | 3. The uniform theorem | Define excess and explain the false-promise guarantee |
 | 05:00–07:00 | 4. Multiplicity search | Explain the reduction to published claw finding |
@@ -17,23 +17,23 @@ Use twelve slides or board frames. Keep the exponent formulas readable, give equ
 | 13:00–15:00 | 7. One global budget | Choose dyadic `P`; handle very high multiplicities |
 | 15:00–17:00 | 8. One search across all scales | Explain the bound's envelope and reduced beta = 1/6 |
 | 17:00–20:00 | 9. PESS composition | Derive 3/11; locate the single-bin comparison in its appendix |
-| 20:00–22:00 | 10. Optional 7-SUM branch | Explain the refined exponent and dependency |
+| 20:00–22:00 | 10. Excess spectrum | Explain the direct consequences of the uniform theorem |
 | 22:00–24:00 | 11. Contracts and verification | Explain caps, memory and proof-artifact scope |
 | 24:00–25:00 | 12. Takeaway | Restate the methodological contribution and limits |
 
 ## 1. Problem and result — 00:00–01:30
 
-**Show:** Positive integers `w_1,...,w_n`, total `< 2^n−1`; distinct subsets `A,B` with `w(A)=w(B)`. Beside it, two result boxes: independent `3/11`, then `0.262777368…` using the pinned 7-SUM preprint.
+**Show:** Positive integers `w_1,...,w_n`, total `< 2^n−1`; distinct subsets `A,B` with `w(A)=w(B)`. Beside it, one result box: `O*(2^(3n/11))` time and space, with success at least `2/3` on every promised input.
 
 **Draft narration:**
 
 “Pigeonhole Equal Subset Sum asks us to find two different subsets with exactly the same sum. The input is a list of positive integers whose total is less than two to the n minus one. There are two to the n subsets but too few possible sum values, so a collision exists. The challenge is to find one without listing all subsets.
 
-“We give an algorithm with exponent three elevenths, approximately 0.272727, in both time and space, in the quantum random-access quantum-memory model. A separate composition with the worst-case 7-SUM theorem in the pinned preprint improves the exponent to approximately 0.262777368. The three-elevenths result is independent of that ingredient.
+“We give an algorithm with exponent three elevenths, approximately 0.272727, in both time and space. It uses the quantum random-access quantum-memory model, the standard access model of the cited subset-sum and claw-search algorithms. Gates, coherent accesses, loading and storage are included in our resource bounds.
 
 “The contribution is a uniform resource guarantee that reaches the sparse-excess regime determining the worst-case PESS improvement. We prove that a constant fraction of primes give many small, useful bins, then search those bins with one counting table. Constructing coherent access is included in the bound.”
 
-**Pause:** Point to the separate dependency labels. State that `O*` hides polynomial factors in input bit length, and that exponential memory is allowed.
+**Pause:** Point to the time, space and success guarantees. State that `O*` hides polynomial factors in input bit length, and that exponential memory is allowed.
 
 ## 2. Prior work and scope — 01:30–03:00
 
@@ -41,11 +41,11 @@ Use twelve slides or board frames. Keep the exponent formulas readable, give equ
 
 **Draft narration:**
 
-“The named classical comparison is the two-to-the-n-over-three algorithm of Jin, Williams and Zhang. Three elevenths reduces that exponent by about eighteen percent; this is not an eighteen-percent runtime saving. Their structural reduction and small-excess routine remain ingredients. Allcock, Hamoudi, Joux, Klingelhöfer and Santha already combine modular dynamic programming, collision search and amplitude amplification. The optional refinement uses the pinned 7-SUM preprint of Chukhin, Kulikov, Levitskii and Mihajlin.
+“The named classical comparison is the two-to-the-n-over-three algorithm of Jin, Williams and Zhang. Three elevenths reduces that exponent by about eighteen percent; this is not an eighteen-percent runtime saving. Their structural reduction and small-excess routine remain ingredients. Allcock, Hamoudi, Joux, Klingelhöfer and Santha already combine modular dynamic programming, collision search and amplitude amplification.
 
 “The advance is a smaller worst-case upper bound in QRAQM, with preprocessing charged; it is not a classical lower-bound separation. One binning estimate controls both the sizes of useful bins and how many are available. It supports the same search schedule at every excess scale, with a fixed budget even for false promises.
 
-“The manuscript also discusses the accepted concurrent FOCS work of Bhati, Dutta, Joux, Rajasree and Węgrzycki. The comparison is limited to the primary statements actually available at our dated literature check.”
+“The manuscript also discusses the accepted concurrent FOCS work of Bhati, Dutta, Joux, Rajasree and Węgrzycki. The inspected announcements describe a deterministic classical dense-regime algorithm and an average-case algorithm; they state no quantum result. Our quantum theorem covers every input satisfying the PESS promise. The complete theorem and technique comparison awaits a full manuscript, which was not located in our dated public-source check.”
 
 **Before recording:** Update that last sentence and the comparison slide if a full concurrent manuscript becomes available; do not recite an obsolete availability qualification.
 
@@ -220,13 +220,13 @@ Since `Lh≥d` and `h≥1`,
 
 “The whole parameter calculation is now these two inequalities. L times h is at least d; any remaining factor h only helps. The last inequality in each chain is precisely how we chose P. Every scale therefore fits order P time and space. There are at most m scales, run sequentially, so the extra factor is polynomial.
 
-“The smallest dyadic budget is within a factor of two of the maximum of the fourth and seventh roots. Replacing d by Delta changes only a polynomial factor. This gives the same uniform excess theorem and the same PESS exponents.
+“The smallest dyadic budget is within a factor of two of the maximum of the fourth and seventh roots. Replacing d by Delta changes only a polynomial factor. This gives the uniform excess theorem and the three-elevenths PESS exponent.
 
 “Write Delta as N to the beta. The exponent per reduced coordinate is the maximum of the quantities two minus beta over four and four minus three beta over seven. They cross at beta two fifths. A change in the dominant term does not require a different algorithm.
 
 “The earlier single-bin bound is proved only in the comparison appendix. It agrees with the uniform bound at larger excess and is weaker at smaller excess. The fixed-table method improves the corresponding internal PESS result from two sevenths to three elevenths.
 
-“Basic PESS supplies a guaranteed reduced excess parameter beta one sixth; actual excess may be larger. Jin and Wu's stated fast-excess theorem assumes a square-root lower bound, but their preceding analysis retains an N-over-Delta term. That threshold is not a hardness barrier. Our uniform quantum budget improves the parameter range that determines the PESS bound.”
+“PESS supplies a guaranteed reduced excess parameter beta one sixth; actual excess may be larger. Jin and Wu's stated fast-excess theorem assumes a square-root lower bound, but their preceding analysis retains an N-over-Delta term. That threshold is not a hardness barrier. Our uniform quantum budget improves the parameter range that determines the PESS bound.”
 
 **Check:** The endpoint beta one denotes a limiting rate, not the impossible literal promise `F ≥ N`. Do not compare an exponent measured per reduced m directly to `3/11` without converting to original n.
 
@@ -250,7 +250,7 @@ O^*\!\left(\max\{2^{n/4},2^{(3n-2k)/7}\}\right).
 
 “For the correct guess, Jin, Williams and Zhang's reduction gives a reduced list of at most k plus one coordinates with the displayed excess lower bound. Substituting those parameters into our theorem yields the maximum of two to the n over four and two to the three n minus two k over seven. The complementary small-excess routine costs two to the k over two.
 
-“Equating the increasing term with the decreasing term gives k equal to six n over eleven, and hence exponent three elevenths. The n-over-four floor lies below that crossing. The basic outer algorithm therefore uses the small-excess routine for smaller k and the reduction followed by our uniform excess routine for larger k. These two complementary outer routines remain; only the inner excess algorithm now has one schedule.
+“Equating the increasing term with the decreasing term gives k equal to six n over eleven, and hence exponent three elevenths. The n-over-four floor lies below that crossing. The outer algorithm therefore uses the small-excess routine for smaller k and the reduction followed by our uniform excess routine for larger k. These two complementary outer routines remain; the inner excess algorithm has one schedule.
 
 “The formal proof checks the parameter range of the small-excess routine, handles integer rounding and small inputs, and puts a prescribed clock on every guess. The structural enumeration has a polynomial cap even for an incorrect guess. A returned reduced witness is lifted using the stored reduction data, then checked against the original weights. In particular, the diagonal reduction list does not receive an artificial zero coordinate.
 
@@ -260,21 +260,28 @@ O^*\!\left(\max\{2^{n/4},2^{(3n-2k)/7}\}\right).
 
 **Board derivation:** Reserve one minute for the displayed crossing and `[(2k−n)/k]=1/6`. Point to the appendix reference for the `2/7` comparison; do not reconstruct its different search schedule here.
 
-## 10. Optional 7-SUM branch — 20:00–22:00
+## 10. Excess spectrum — 20:00–22:00
 
-**Show:** A separate branch, `signed ESS exponent a → c(a)=3a/(2+7a)`, with `a=2 log₂(3)/7`.
+**Write:** For `0≤β<1` and a supplied `1≤Δ≤F` with `Δ≥2^(βm)`,
+
+\[
+T=O^*(2^{m g(\beta)}),\qquad
+g(\beta)=\max\{(2-\beta)/4,(4-3\beta)/7\}.
+\]
 
 **Draft narration:**
 
-“The final refinement replaces the small-excess branch by a generic signed equal-subset-sum algorithm on the reduced lists. Any fixed-budget algorithm of exponent a in the stated interval gives the transfer formula three a over two plus seven a.
+“The uniform theorem has direct uses beyond the PESS composition. Suppose we are given a lower bound on collision excess for any signed integer input. Write that lower bound as two to the beta m. Substitution gives the maximum of these two affine exponents.
 
-“To instantiate it, fix a nonzero ternary coefficient as a pivot and divide the remaining coordinates into seven blocks. Enumerate the labeled ternary sums in each block. The pivot rules out the all-zero relation. The indexed-list 7-SUM theorem in the pinned preprint searches for one entry from each list meeting the target, in time nearly quadratic in list length. This yields signed ESS time three to the two m over seven.
+“They meet at beta two fifths, with exponent two fifths. Below that point the seventh-root term controls the bound; above it the fourth-root term controls the bound. This change is in the cost analysis. It does not require a different search procedure.
 
-“The wrapper matters: list entries carry reconstruction labels, repetitions and padding preserve valid choices, and all construction and loading costs are charged. Wide signed inputs are reduced to the imported theorem’s bounded-word interface with an explicitly budgeted random-prime step and exact final verification.
+“For example, a supplied square-root excess lower bound gives exponent three eighths per input coordinate. A linear-in-N excess lower bound gives fourth-root time and space. Linear excess means a constant fraction of N; it does not mean the impossible promise that excess is at least N.
 
-“Substituting a equal to two log base two of three over seven into the transfer formula gives approximately 0.262777368. This is the strongest bound in the paper. Its dependence on the imported worst-case 7-SUM result is explicit; the three-elevenths theorem stands without it.”
+“These rates use m, the number of coordinates of the signed input. In the PESS application, m belongs to a reduced instance. The guaranteed excess rate there is one sixth, and converting its cost back to the original n gives three elevenths, as we just derived.
 
-**Pacing:** Show the symbolic substitution and let the audience read the resulting exponent. Do not imply that the imported 7-SUM algorithm is newly proved here.
+“Every use retains the same contract: preparation and coherent access are charged; the supplied budget is respected even when the excess guess is false; and every returned pair is checked against the original integer sums.”
+
+**Board derivation:** Substitute `β=1/2` to obtain `max{3/8,5/14}=3/8`, then substitute `Δ=cN` for a fixed positive `c` to obtain `max{O(N^(1/4)),O(N^(1/7))}=O(N^(1/4))`. Keep the `m` and `n` labels visible.
 
 ## 11. Contracts and verification — 22:00–24:00
 
@@ -284,7 +291,7 @@ O^*\!\left(\max\{2^{n/4},2^{(3n-2k)/7}\}\right).
 
 **Draft narration:**
 
-“In QRAQM, time includes gates and coherent memory accesses; space includes loaded tables, workspace and stored bits and qubits. These asymptotic guarantees permit exponential memory.
+“QRAQM is the standard random-access model used by the cited subset-sum and claw-search algorithms; Allcock and coauthors state it in Section 2.2. Time includes gates and coherent memory accesses; space includes loaded tables, workspace and stored bits and qubits. Loading and initialization are charged. These asymptotic guarantees permit exponential memory.
 
 “A capped prime sampler succeeds with probability at least three quarters; at least half the resulting primes satisfy our lemma; bounded amplification succeeds with probability at least three sixteenths on those primes. Their product exceeds one sixteenth. Prescribed repetitions and a total gate-precision allocation give the error bound.
 
@@ -298,14 +305,14 @@ O^*\!\left(\max\{2^{n/4},2^{(3n-2k)/7}\}\right).
 
 ## 12. Takeaway — 24:00–25:00
 
-**Show:** The fixed-table cost formula once more, then the two PESS exponents and their dependency labels.
+**Show:** The fixed-table cost formula once more, then `uniform excess bound → O*(2^(3n/11))` PESS time and space.
 
 **Draft narration:**
 
 “The contribution is a uniform quantum resource bound that exploits small collision excess while charging for coherent access. Choose one budget, handle very high multiplicities cheaply, then reuse each prime’s table across the remaining scales. One binning lemma and two budget inequalities give the uniform excess bound.
 
-“The essential application supplies reduced excess only at lower-bound parameter beta one sixth. The new schedule improves our internal PESS comparison from two sevenths to three elevenths, independently improving the named classical one-third upper bound. A separately attributed 7-SUM ingredient sharpens the exponent to approximately 0.262777368.
+“The essential application supplies reduced excess only at lower-bound parameter beta one sixth. The new schedule improves our internal PESS comparison from two sevenths to three elevenths, improving the named classical one-third upper bound.
 
 “The full proofs, exact imported interfaces, resource assumptions and the limited scope of the formal companion are in the submitted paper and its source package.”
 
-**End:** Leave the final formula and dependency labels visible for a few seconds. Stop near 25:00; do not add new claims after the closing frame.
+**End:** Leave the final formula and resource model visible for a few seconds. Stop near 25:00; do not add new claims after the closing frame.

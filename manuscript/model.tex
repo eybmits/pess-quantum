@@ -7,11 +7,13 @@ For positive weights both remaining subsets are nonempty.
 
 A clean value oracle maps $|i,y,0\rangle$ to
 $|i,y\mathbin\oplus f(i),0\rangle$ in polynomial time in index and
-value lengths. QRAQM permits coherent reads and writes to addressed
-qubits; its random-access gates are charged, rather than expanded
-into a linear scan over the address space. We make no bound in a
-model without this memory primitive. Stored space, input loading and
-initialization are charged throughout.
+value lengths. We use the standard quantum random-access model of
+\cite[Section~2.2]{allcock}. QRAQM permits coherent reads and writes
+to addressed qubits with polylogarithmic access overhead; we count
+these accesses together with elementary gates. Stored bits and qubits,
+input loading and initialization are charged throughout. The bounds
+allow exponential storage, including the classical counting tables
+and quantum search workspace.
 
 The single-claw theorem of~\cite[Theorem~2.8]{allcock} supplies the
 search primitive. Sections~\ref{sec:walk}--\ref{sec:implementation}

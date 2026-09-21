@@ -2,19 +2,18 @@
 
 **[Read the complete paper](build/PESS_Complete_Paper.pdf)** · [Main article](build/PESS_Quantum_Paper.pdf) · [Supplement](build/PESS_Supplementary_Information.pdf)
 
-Private research repository of Markus Baumann, LMU Munich: manuscript, reproducible checks and Lean proof companion. The paper presents its argument through text, equations and tables, without graphics. The complete PDF has 25 pages, including an eleven-page main argument, in the [officially required STOC 2027 submission format](docs/STOC_2027.md).
+Private research repository of Markus Baumann, LMU Munich: manuscript, reproducible checks and Lean proof companion. The complete paper has 22 pages and presents its argument through text, equations and tables, without graphics, in the [required STOC 2027 submission format](docs/STOC_2027.md).
 
 ## Central result
 
-One binning lemma controls both useful-bin size and abundance. The algorithm chooses one table-size budget from the excess promise, handles very high multiplicities by a capped whole-list search, and reuses each prime's counting table across all remaining scales. Two budget inequalities give a uniform collision-excess algorithm and a worst-case PESS bound of **O*(2^(3n/11))** in QRAQM. Compared with the named classical **O*(2^(n/3))** bound, this is an **18.2% decrease in the exponent**. A separately attributed 7-SUM composition improves the exponent to **0.262777368…**.
+One binning lemma controls both useful-bin size and abundance. The algorithm chooses one table-size budget from the excess promise, handles very high multiplicities by a capped whole-list search, and reuses each prime's counting table across all remaining scales. Two budget inequalities give a uniform collision-excess algorithm and a worst-case PESS bound of **O*(2^(3n/11))** in QRAQM. Compared with the named classical **O*(2^(n/3))** bound, this is an **18.2% decrease in the exponent**.
 
 | Result | Time and space |
 | --- | --- |
-| Independent PESS theorem | O*(2^(3n/11)) |
+| PESS theorem | O*(2^(3n/11)) |
 | Uniform excess theorem, N = 2^m | O*(max{(N²/Δ)^(1/4), (N⁴/Δ³)^(1/7)}) |
-| PESS with imported 7-SUM | O*(2^(0.262777368… n)) |
 
-The excess theorem includes coherent-access construction and respects its budget on false excess promises. [Claims, assumptions and dependencies](docs/CLAIMS.md) specify the scope.
+QRAQM is the standard quantum random-access model used by the cited subset-sum and claw-search algorithms; [Allcock et al., §2.2](https://arxiv.org/pdf/2111.07059v2#page=9) specifies coherent memory access with polylogarithmic overhead. Gates, accesses, stored bits and qubits, loading and initialization are counted. The excess theorem includes coherent-access construction and respects its budget on false excess promises. [Claims, assumptions and dependencies](docs/CLAIMS.md) specify the scope.
 
 ## Installation and reproduction
 
@@ -47,6 +46,6 @@ Fresh Lean checks use pinned **Lean 4.19.0** and mathlib **c44e0c8**. Follow [th
 
 The Lean companion checks **340 component statements: 104 new and 236 historical**. The replacement binning lemma and global-budget schedule are **not** covered by those proofs. The companion also does **not** verify the complete quantum algorithm or its end-to-end success/time/space theorem. The method permits exponential QRAQM storage. The numerical comparisons concern upper bounds, not classical lower bounds or measured hardware speedups.
 
-The full theorem-level comparison with concurrent FOCS work remains incomplete, and independent human expert review has not been recorded. No arXiv or conference submission is implied by this private repository. See [current proof status](lean/CURRENT_STATUS.md) and [literature scope](audits/concurrent_work_2026.md).
+Concurrent FOCS work announces a deterministic classical algorithm for a dense regime and an average-case algorithm; the inspected announcements state no quantum result. Our PESS theorem covers every input satisfying its promise. A full concurrent manuscript was not located in the dated public-source check, so the complete theorem and technique comparison remains open. Independent human expert review has not been recorded. No arXiv or conference submission is implied by this private repository. See [current proof status](lean/CURRENT_STATUS.md) and [literature scope](audits/concurrent_work_2026.md).
 
 Lightweight GitHub checks run on pushes and pull requests; PDF and fresh Lean jobs are manual options. [Actions](https://github.com/eybmits/pess-quantum/actions) reports actual hosted status. No public reuse license has been selected. Citation metadata is in [CITATION.cff](CITATION.cff); review conventions are in [CONTRIBUTING.md](CONTRIBUTING.md).

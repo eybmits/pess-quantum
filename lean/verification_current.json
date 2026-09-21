@@ -96,7 +96,7 @@
     "No hosted CI result, novelty certificate or conference acceptance is asserted."
   ],
   "manuscript_revision_scope": {
-    "revision": "2026-09-21-fixed-global-budget",
+    "revision": "2026-09-21-single-3-11-result",
     "scope": "Manuscript-to-component mapping update only; all original check facts, flags, theorem counts and 35 proof-input digests above are preserved. This metadata does not record a new Lean kernel run.",
     "new_many_useful_bins_argument_formalized": false,
     "current_scalar_exponent_facts": "The existing PESS.CurrentExponents statements remain checked; they do not prove the C_p/M_p binning lemma, global dyadic budget, preliminary high-multiplicity call, table reuse across scales, or a costed quantum program.",
@@ -119,6 +119,11 @@
       "Common padded trial with K_0=max(1,floor(L/(8P))) and rho_0=min(1,L/P)/(64(Gamma+1)), including false guesses.",
       "Least dyadic P satisfying N^2<=dP^4 and N^4<=d^3P^7; the capped whole-list call (N,1,N/P+1); reuse of one prime table across remaining scales; the composed fixed-budget runtime and error bounds, including the capped-P fixed-cardinality extension."
     ],
-    "global_dyadic_budget_schedule_formalized": false
+    "global_dyadic_budget_schedule_formalized": false,
+    "removed_extension": {
+      "former_manuscript_claim": "generic signed-ESS transfer and 7-SUM refinement",
+      "status": "REMOVED_FROM_ACTIVE_MANUSCRIPT",
+      "retained_formal_components": "The pre-existing symbolic generic/7-SUM identities in PESS.CurrentExponents remain unchanged as historical algebra. Original check facts and open flags above describe their recorded check, not a current paper endpoint."
+    }
   }
 }

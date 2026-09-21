@@ -4,7 +4,7 @@ Working checklist, 21 September 2026. Boxes are deliberately unchecked: a prepar
 
 ## Completed local preparation
 
-The current revision has a rebuilt complete PDF, mechanical preflight, primary-source interface reconstruction, updated BibTeX, clean arXiv-source extraction/build and rendered-page review. The dated results and their limits are in [submission_revision.json](../checks/submission_revision.json) and [the fixed-budget revision](../audits/fixed_budget_revision.md). The boxes below are the final author freeze/upload checklist; leaving them unchecked does not erase those completed local checks.
+The current focused 3/11 revision has rebuilt complete/main/supplement PDFs, mechanical preflight, exact finite checks, updated BibTeX, a clean arXiv-source extraction/build and rendered-page review. The dated results and their limits are in [submission_revision.json](../checks/submission_revision.json) and [the single-result revision](../audits/single_result_revision.md). Both retained headline theorem statements and their core proofs are unchanged, and the 35 recorded Lean proof-input hashes match; this revision does not claim a new kernel run. The boxes below are the final author freeze/upload checklist; leaving them unchecked does not erase recorded local checks.
 
 ## Scientific freeze
 
@@ -14,10 +14,11 @@ The current revision has a rebuilt complete PDF, mechanical preflight, primary-s
 - [ ] The binning lemma, global dyadic budget, high-multiplicity preliminary call, common `K0`, load cap and success lower bound agree between the main proof and implementation.
 - [ ] The fixed prime/table stays outside amplification; changing residues and internal random seeds stay inside the reversible trial.
 - [ ] Exact witness verification, signed integer word sizes, dummy records, padding, repeated indices and no-instance clocks remain explicit in the source interfaces.
-- [ ] The abstract separates the imported 7-SUM refinement from the independent 3/11 route.
+- [ ] The abstract, main claims and artifact documentation consistently present the 3/11 PESS theorem and uniform excess theorem.
+- [ ] QRAQM is identified as the standard random-access model used in the cited algorithms, with coherent access, loading, initialization and storage charged explicitly.
 - [ ] The internal 2/7 comparison is described as an achieved intermediate construction, with no optimality claim.
-- [ ] Exponent comparisons distinguish reduced input size from original PESS size; the basic crossover is explained at beta = 1/6.
-- [ ] Concurrent PESS literature is rechecked at the freeze, and every unavailable-text qualification is dated and bounded.
+- [ ] Exponent comparisons distinguish reduced input size from original PESS size; the PESS crossover is explained at beta = 1/6.
+- [ ] Concurrent PESS literature is rechecked at the freeze; announced classical dense/average-case guarantees and our worst-case quantum guarantee are distinguished, and every unavailable-text qualification is dated and bounded.
 - [ ] The exact theorem/version citations agree with [CITATION_AUDIT.md](CITATION_AUDIT.md) and `manuscript/references.bib`.
 - [ ] Lean claims match the declaration inventory; the replacement binning lemma and integer schedule are excluded, and no text calls the whole quantum algorithm kernel-verified.
 

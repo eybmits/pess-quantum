@@ -6,7 +6,7 @@
 
 The machine-readable record of the component verification attempt is [lean/verification_current.json](../lean/verification_current.json). Its supplemental inventory is [lean/coverage_current.json](../lean/coverage_current.json). The manuscript's proof-artifact appendix describes the scope after the unified-proof revision. Earlier dated STOC/Lean archives remain historical snapshots; their evidence does not certify later manuscript changes.
 
-The source bytes and historical check evidence are preserved. The crosswalk distinguishes reused finite components from historical custom-walk and exponent components; an old manuscript label is not evidence for a revised formula.
+The source bytes and historical check evidence are preserved. The current manuscript has two main theorems: the 3/11 PESS bound and the uniform excess bound. Broader generic and 7-SUM exponent-transfer statements retained in the unchanged Lean inventories belong to earlier manuscript scope. They are preserved proof components, not additional claims of the current manuscript. The crosswalk distinguishes reused finite components from historical custom-walk and exponent components; an old manuscript label is not evidence for a revised formula.
 
 The preserved historical 236-statement certificate is [`verification_certificate.json`](../verification_certificate.json). Its flags describe that earlier snapshot, not the supplemental results. The [manuscript crosswalk](../lean/MANUSCRIPT_MAP.md) explains each module's scope; [`lean/manuscript_map.json`](../lean/manuscript_map.json) inventories every named statement, source location, source hash and associated manuscript labels.
 
@@ -21,12 +21,12 @@ The preserved historical 236-statement certificate is [`verification_certificate
 | Historical quantum-state identities | Addressed-swap transport, ideal uniform reflection and normalized insertion | No complete finite-precision circuit or accumulated-error theorem |
 | Historical sampler cleanup | Two identities under explicit sampler assumptions | Supplied linear equivalence and preparation equation are hypotheses |
 | Witness verification | Exact acceptance, cancellation and positive-weight witness properties | No search success or runtime theorem |
-| Historical exponent arithmetic | Previous modular cost envelope, $2/7$ optimization and exponent-transfer identities | No revised $(N^4/\Delta^3)^{1/7}$ term, $3/11$ or $0.262777368\ldots$ identity |
+| Historical exponent arithmetic | Previous modular cost envelope, $2/7$ optimization and exponent-transfer identities | No revised $(N^4/\Delta^3)^{1/7}$ term or $3/11$ identity |
 | Historical finite hashing | Finite moment and size estimates related to the single-bin comparison | No replacement many-useful-bins mass/concentration lemma |
 
 The current proof additionally relies on conventionally proved coloring and limited-independence sampling, the published claw theorem, simultaneous control of useful-bin load and concentration, coherent capped residue trials and amplitude amplification. The new bin lemma controls `C_p = sum_a Y_a B_a` and `M_p = sum_a Y_a^2`; `SparseBinControl` instead formalizes the superseded isolation proof. Neither that module nor the historical `Hashing` module proves the new lemma, its probability `1/2`, cap `16(Gamma+2)N/P`, group count `max(1,floor(L/(8P)))`, or trial-success bound `min(1,L/P)/(64(Gamma+1))`.
 
-The current exponent module remains relevant to the final real-valued fourth/seventh-root envelope and PESS transfer. It does not certify the smallest dyadic `P` satisfying `N²≤dP⁴` and `N⁴≤d³P⁷`, the preliminary whole-list call with one group of size `N/P+1`, table reuse across the remaining scales, or the procedure's costs on incorrect guesses. The complete implementations/instantiations, number-theoretic sampling, integrated QRAQM costs, structural reduction and complete 7-SUM refinement also remain outside Lean. The prior Johnson/MNRS and sparse-memory components are preserved for provenance; they do not certify the replacement proof.
+The current exponent module remains relevant to the final real-valued fourth/seventh-root envelope and the 3/11 PESS balance. It does not certify the smallest dyadic `P` satisfying `N²≤dP⁴` and `N⁴≤d³P⁷`, the preliminary whole-list call with one group of size `N/P+1`, table reuse across the remaining scales, or the procedure's costs on incorrect guesses. The complete implementations/instantiations, number-theoretic sampling, integrated QRAQM costs and structural reduction also remain outside Lean. The prior Johnson/MNRS, sparse-memory and additional exponent-transfer components are preserved for provenance; they do not certify the replacement proof.
 
 ## Current native proof check
 

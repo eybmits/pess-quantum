@@ -7,10 +7,11 @@ authors:
     given-names: Markus
 abstract: >-
   Manuscript sources, conventional proofs, and a scoped Lean companion for
-  quantum Pigeonhole Equal Subset Sum, with a uniform collision-excess theorem,
-  a basic exponent 3/11 and a separate 7-SUM refinement of exponent
-  0.262777368328. The companion checks 104 new component statements alongside
-  236 unchanged historical statements. No end-to-end algorithm certificate
+  quantum Pigeonhole Equal Subset Sum, with worst-case time and space
+  O*(2^(3n/11)) in the quantum random-access quantum-memory model and
+  a uniform collision-excess theorem. The companion checks 104 supplemental
+  component statements alongside 236 unchanged historical statements.
+  No end-to-end algorithm certificate
   or completed submission is claimed.
 keywords:
   - quantum algorithms

@@ -54,7 +54,7 @@ check('no_unresolved_references', '??' not in all_text,
 check('no_blank_pages', all(len(t.strip())>100 for t in texts),
       'Every page has substantive extracted text; visual inspection is separate.')
 required = ['Technical overview', 'Internal comparison', 'FOCS 2026',
-            'Algorithm 1', 'Proof of Theorem 1', 'Proof of Theorem 3']
+            'Algorithm 1', 'Proof of Theorem 1', 'Proof of Theorem 2']
 check('first_twelve_content_pages', all(s in early for s in required),
       {s: s in early for s in required})
 graphic_sources = []

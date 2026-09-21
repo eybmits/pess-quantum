@@ -18,23 +18,22 @@ $\Os(2^{2n/5})$. We use single-claw search and implicit-list access.\\[3pt]
 Jin--Williams--Zhang~\cite[Lemmas 5, 9--10]{jwz} &
 Classical PESS time $\Os(2^{n/3})$; small-excess algorithm and
 structural reduction to ESS lists.\\[3pt]
-7-SUM~\cite[Def.\ 2.2, Thm.\ 1.2, \S2.3]{chukhin} &
-Worst-case $\widetilde O(L^2)$ time, indexed witnesses and QRAQM;
-used only for Theorem~\ref{thm:strong}, not Theorem~\ref{thm:main}.\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Bhati, Dutta, Joux, Rajasree and W\k{e}grzycki's work is accepted at
-FOCS 2026~\cite{bhati}. Its seminar abstract~\cite{dutta-talk} announces
-deterministic PESS time $\poly(n)M^{o(1)}$ for weights bounded by
-$M=2^{o(n)}$, and average-case time $\poly(n)M^{1/4}$.
-Here $M$ bounds weights, not subset representations; ordinary PESS
-allows $M=2^{\Theta(n)}$. The dense bound is stronger on its restricted
-domain. Distribution, success, space and lower-bound assumptions
-remain unspecified. No full manuscript was located in our public-source
-check of 21 September 2026; comparison remains open, and these
-announcements alone do not imply our worst-case or excess guarantees.
+Concurrent work by Bhati, Dutta, Joux, Rajasree and W\k{e}grzycki
+is accepted at FOCS 2026~\cite{bhati}. The public seminar
+announcement~\cite{dutta-talk} describes a deterministic algorithm
+with time $\poly(n)M^{o(1)}$ for weights bounded by $M=2^{o(n)}$,
+and an average-case bound $\poly(n)M^{1/4}$.
+These announced results concern dense and average-case PESS; no
+quantum algorithm is stated in the announcement. Our theorem gives
+a quantum worst-case guarantee over the full PESS promise, which
+also permits weights of size $2^{\Theta(n)}$.
+The deterministic dense bound is stronger on its stated restricted
+regime. This comparison uses the announced guarantees; the full
+manuscript was not located in our source check of 21 September 2026.
 
 Concentration-based bin counting~\cite[Lemma~9]{jinwu} and a
 fixed-target load estimate~\cite[proof of Theorem~4.1]{allcock}

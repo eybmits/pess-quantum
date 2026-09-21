@@ -1,11 +1,9 @@
 \subsection{Further consequences}\label{sec:consequences}
 The excess theorem is useful independently of the PESS promise.
-Let $a=2\log_2(3)/7$ for the generic signed-ESS algorithm of
-Section~\ref{sec:refinement}.
 \begin{corollary}[Excess spectrum]\label{cor:regimes}
 For $0\le\beta<1$, a supplied $1\le\Delta\le F$ with
 $\Delta\ge2^{\beta m}$ gives signed ESS time and space
-$O^*(2^{m\min\{a,g(\beta)\}})$, where
+$O^*(2^{mg(\beta)})$, where
 \[
  g(\beta)=\max\{(2-\beta)/4,(4-3\beta)/7\}
  =\begin{cases}(4-3\beta)/7,&\beta\le2/5,\\
@@ -13,11 +11,8 @@ $O^*(2^{m\min\{a,g(\beta)\}})$, where
 \]
 \end{corollary}
 \begin{proof}
-Substitute $N=2^m$ into~\eqref{eq:ess} and choose the smaller
-known budget of the excess and generic routines.
+Substitute $N=2^m$ and $\Delta\ge2^{\beta m}$ into~\eqref{eq:ess}.
 \end{proof}
-The excess routine improves the generic branch for
-$\beta>(4-7a)/3=0.276691666\ldots$.
 A supplied $\Delta=\Omega(N)$ yields $O^*(N^{1/4})$.
 The impossible literal promise $F\ge N$ is not required.
 

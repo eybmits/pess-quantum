@@ -16,7 +16,9 @@ All 104 statements were compiled and their transitive axiom reports checked. Onl
 
 The older 18 mathematical modules are byte-for-byte unchanged. Their 236 statements remain useful finite semantics, probability, state-identity, and historical-exponent components. The earlier finite `Hashing` estimates relate to the retained single-bin comparison, not the replacement many-bin lemma. In particular, an earlier linear-equivalence cleanup identity is not a costed unitary implementation, a table-cell count is not total memory, and a rank/select field-access count is not gate complexity.
 
-## Scope after the fixed-budget revision
+## Scope after the single-result revision
+
+The active manuscript now has one PESS endpoint, `3/11`, and the uniform excess theorem. Generic-ESS and 7-SUM transfer statements in `CurrentExponents` are retained as historical algebra; they are not active manuscript claims. All 35 proof-input hashes, theorem inventories and recorded kernel results are unchanged.
 
 The manuscript now uses one residue-search procedure at every multiplicity scale. Its conventional “Many useful bins” proof assumes `h≤f_v<2h` for the selected values and `2≤P≤N/h`. It controls `C_p = sum_a Y_a B_a` and `M_p = sum_a Y_a^2` together, discards oversized and underpopulated bins, and counts the surviving bins. With probability at least `1/2` over a uniform prime in `[P,2P]`, it gives at least `min(L,P)/(16(Gamma+1))` bins with load at most `16(Gamma+2)N/P` and at least `K0 = max(1,floor(L/(8P)))` selected values. The resulting fixed-prime trial uses `rho0 = min(1,L/P)/(64(Gamma+1))`.
 
@@ -26,7 +28,7 @@ Neither this lemma nor the global dyadic budget `N²≤dP⁴`, `N⁴≤d³P⁷` 
 
 The target is one uniform, explicitly defined QRAQM program `A`, with fixed constants `C,d` independent of its input. For every promised input `w` of length `n` and binary encoding length `ell(w)`, it must return an exact valid collision with probability at least `2/3`. Every execution branch must take at most `C*(1+ell(w))^d*2^(3*n/11)` charged steps and use at most that much peak space in the specified model. Registers, addresses, work space, tables and initialization must all be accounted for. The program cannot be chosen anew for each input using an existence theorem.
 
-The excess procedure needs a separate uniform endpoint: success is conditional on the excess promise, while its time and space caps hold for every supplied guess, including false guesses. Neither endpoint has been proved here. The optional 7-SUM endpoint has additional dependencies and is tracked separately.
+The excess procedure needs a separate uniform endpoint: success is conditional on the excess promise, while its time and space caps hold for every supplied guess, including false guesses. Neither endpoint has been proved here. The former optional 7-SUM endpoint has been removed from the active paper; its checked symbolic identities remain historical components.
 
 ## What prevents closure
 
@@ -39,7 +41,6 @@ The [obligation register](obligations_current.json) and [dependency audit](../au
 5. Fixed-table amplitude amplification, instantiated with the actual table-preserving trial and an unknown-success schedule.
 6. The replacement many-useful-bins mass/concentration lemma, instantiated modular-bin distributions, the global budget and high-multiplicity phase, all guesses, and the complete excess procedure.
 7. The JWZ structural reduction, witness lifting, and small-excess solver, followed by the complete PESS composition.
-8. A verified 7-SUM solver and signed-ESS wrapper for the optional stronger exponent.
 
 A bounded search found relevant external amplitude-amplification and prime-density developments, but no directly reusable closed costed claw implementation. Those external sources use newer Lean versions. They were inspected, not imported or successfully built as part of this package. Details and pinned links are in the dependency audit. This is a report of the search, not a claim that no suitable formalization exists anywhere.
 

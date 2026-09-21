@@ -3,13 +3,19 @@ Pigeonhole Equal Subset Sum (PESS) asks for two distinct equal-sum
 subsets of positive integers $w_1,\ldots,w_n$ satisfying
 $\sum_iw_i<2^n-1$. The $2^n$ subsets attain at most
 $1+\sum_iw_i$ sums, so a witness exists; the task is to construct it.
-We give a bounded-error quantum algorithm with $\Os(2^{3n/11})$
-time and space, improving the classical $\Os(2^{n/3})$ bound of
-Jin, Williams and Zhang~\cite{jwz}. A separate composition with the
-worst-case 7-SUM theorem in~\cite{chukhin} improves the exponent to
-$0.262777368\ldots$. Both bounds use quantum random-access quantum
-memory (QRAQM). Section~\ref{sec:related} distinguishes these results
-from concurrent PESS announcements.
+We prove that PESS admits a bounded-error quantum algorithm with $\Os(2^{3n/11})$
+time and space for every input satisfying this promise. The exponent
+improves the classical $\Os(2^{n/3})$ bound of Jin, Williams and
+Zhang~\cite{jwz}. We use the standard quantum random-access
+quantum-memory (QRAQM) model of the cited subset-sum algorithms
+\cite[Section~2.2]{allcock}, with memory accesses, initialization
+and stored space included in the resource bounds.
+
+The result follows from a uniform quantum algorithm for collision
+excess, a quantity already central to classical PESS algorithms.
+The uniformity matters in the sparse-excess regime: it permits the
+structural reduction to balance at $k=6n/11$, giving the exponent
+$3/11$ through a single excess-search procedure.
 
 \paragraph{Technical contribution.}
 For $N=2^m$ implicit subset sums, collision excess is $N$ minus the

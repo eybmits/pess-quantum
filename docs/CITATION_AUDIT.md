@@ -4,7 +4,7 @@ Updated 21 September 2026. This is a filled worksheet for the algorithmic depend
 
 Proof-version metadata is distinct from publication metadata. Do not silently move the arXiv versions below while retaining these theorem numbers. Bibliography keys are the manuscript keys.
 
-The later unified-proof revision and global-budget simplification preserve these imported interfaces. The current local proof chooses one dyadic table-size budget, handles very high multiplicities by a capped whole-list call, and reuses each prime's table across the remaining scales. The earlier source-reconstruction report remains a dated record of its original scope; it does not formalize or independently human-audit the replacement argument.
+The current manuscript presents the 3/11 PESS theorem and the uniform excess theorem. Its imported search, modular-access and structural interfaces are recorded below. The local proof chooses one dyadic table-size budget, handles very high multiplicities by a capped whole-list call, and reuses each prime's table across the remaining scales. The earlier source-reconstruction report remains a dated record of its original, broader scope; its former 7-SUM refinement is not part of the current manuscript. That report does not formalize or independently human-audit the replacement argument.
 
 ## `allcock`: single-claw search and modular rank access
 
@@ -13,7 +13,7 @@ The later unified-proof revision and global-budget simplification preserve these
 | Primary source/version | [arXiv:2111.07059v2, 22 July 2022](https://arxiv.org/abs/2111.07059v2); published [ESA 2022, LIPIcs 244, 6:1–6:18](https://doi.org/10.4230/LIPIcs.ESA.2022.6) |
 | Pinpoint | Theorem 2.8/proof, printed pp.11–12; computational model §2.2, p.9; Definition 3.1/Lemma 3.2, p.12; Theorem 3.5, p.13 |
 | Input/output | Functions on indexed domains. For the imported case N=M=t and K=1; return a pair of indices with equal values. Duplicate values are permitted. Output range R must satisfy t≤R≤t^O(1). |
-| Model and cost | Circuit gates plus coherent random access; function-evaluation time is charged. The modular table is preprocessing, not part of a free oracle. |
+| Model and cost | The standard random-access model used in this subset-sum and claw-search literature: §2.2 assumes circuit gates plus coherent quantum-memory access with polylogarithmic overhead. Function-evaluation time is charged. The modular table is preprocessing, not part of a free oracle. |
 | Promise behavior | The theorem's success clause assumes a claw. The manuscript fixes the search clock from supplied parameters and verifies every candidate; the bounded schedule is detailed under `mnrs` below. |
 | Local adaptation | Shared output hash, colored domains, tagged padding, repeated sampling, clean signed-sum oracle, capped prime sampler and retained coherent transcripts. Only one claw is passed to the imported theorem; overlapping within-group edges are handled by the local second-moment argument. |
 | Resource check | Hash evaluation and seeds are polynomial in the explicit input length; no sampled list is materialized. Counting-table construction and loading are O*(P), unranking costs polynomial time per query. Workspace and transcripts fit the stated time bound. |
@@ -48,20 +48,6 @@ The later unified-proof revision and global-budget simplification preserve these
 | Rounding and words | Δ_k=ceil(2^(2k−n)/(200n⁵)); invalid domains are skipped without discarding a promised candidate. All reduced weights use O(n) bits. |
 | Disposition | Reconstructed; no artificial diagonal relation or wrong-guess runtime gap found. `jinwu` is credited for the structural and small-excess ingredients as restated here. |
 
-## `chukhin`: worst-case 7-SUM refinement
-
-| Field | Checked record |
-|---|---|
-| Primary source/version | [arXiv:2608.07309v1, 7 August 2026](https://arxiv.org/abs/2608.07309v1), preprint; no conference venue inferred |
-| Pinpoint | Theorem 1.2, printed pp.3 and 7; Definition 2.2 and §§2.2–2.3, p.5; Algorithm 1, p.9; §3.4/Table 1, p.10 |
-| Input/output | Seven indexed integer lists of equal length M and an integer target; search returns seven indices or reports none. Repeated entries are legal. Word convention: magnitude O~(M⁷). |
-| Model | Coherent read/write QRAQM, charged elementary gates and polylogarithmic memory access; matches the declared manuscript model. |
-| Time and space | The theorem specializes to O~(M²) time. Space is justified from the construction, not a separate space theorem: two O(M²)-tuple dictionaries, charged setup, and bounded inner workspace. |
-| Promise behavior | The local wrapper caps prime sampling, uses prescribed search schedules, controls accumulated coherent error and verifies returned indices. No-instance and unlucky-randomness calls have the same bound. |
-| Signed/wide-integer adaptation | Fix one coefficient to +1, partition other coordinates into seven labelled ternary lists, fingerprint discrepancies with a capped random prime, try seven exact residue targets, and pad to M≥ceil((16H)^(1/7)). This enforces the exact word convention. |
-| Loading and padding | Repeated labelled entries create no new assignments. Lists are built and loaded in poly(m,b)M time; all 7m searches cost poly(m,b)M² and reuse storage. Original integer verification is charged. |
-| Disposition | Reconstructed; no interface mismatch found. This theorem is an additional mathematical dependency of the strongest result, and is absent from the basic 3/11 route. |
-
 ## Prime sampling and local probability analysis
 
 | Ingredient | Evidence and scope |
@@ -75,10 +61,10 @@ The later unified-proof revision and global-budget simplification preserve these
 
 ## Contextual references and unresolved comparison
 
-The references `montanaro`, `nonuniform`, `counting`, `manycollisions` and `pengxue` are contextual comparisons rather than oracle implementations imported into these four proofs. Their earlier bounded review is retained in [the historical citation audit](../audits/citations_final_audit.md); that file's date and scope must remain visible. This worksheet does not certify a new exhaustive theorem-by-theorem priority survey of those works.
+The references `montanaro`, `nonuniform`, `counting`, `manycollisions` and `pengxue` are contextual comparisons rather than implementations imported into the current algorithm. Their earlier bounded review is retained in [the historical citation audit](../audits/citations_final_audit.md); that file's date and scope must remain visible. This worksheet does not certify a new exhaustive theorem-by-theorem priority survey of those works.
 
-The `bhati` and `dutta-talk` entries concern recent PESS work. An accepted-paper list verifies acceptance metadata; a seminar abstract supports only its public statements. Neither supplies an unavailable full theorem or settles novelty. The separate [concurrent-work audit](../audits/concurrent_work_2026.md) records what was located and what remains unresolved. This interface worksheet cannot close that literature-comparison question.
+The `bhati` and `dutta-talk` entries concern recent PESS work. An accepted-paper list verifies acceptance metadata. The inspected seminar announcements describe a deterministic classical algorithm for the dense regime and an average-case algorithm; they state no quantum result. Those restricted-input guarantees do not by themselves establish the current manuscript's worst-case quantum PESS or signed-excess guarantees. A full concurrent manuscript was not located in the dated public-source check, so its complete theorem and technique comparison remains unresolved. The separate [concurrent-work audit](../audits/concurrent_work_2026.md) records the source coverage and limits.
 
 ## Release use
 
-The four interfaces have a bounded AI reconstruction with primary-source locations. An independent **human** audit is not recorded here. Before describing the work as human-audited, record the reader, the reviewed version, their findings and any resulting changes. Keep the full source-version notes in the bibliography, keep the QRAQM qualifier in quoteable theorem statements, and do not equate successful Lean component checking with verification of these complete algorithms.
+The current imported interfaces have a bounded AI reconstruction with primary-source locations. An independent **human** audit is not recorded here. Before describing the work as human-audited, record the reader, the reviewed version, their findings and any resulting changes. Keep the full source-version notes in the bibliography, keep the QRAQM qualifier in quoteable theorem statements, and do not equate successful Lean component checking with verification of these complete algorithms.
