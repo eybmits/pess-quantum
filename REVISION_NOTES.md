@@ -1,3 +1,7 @@
+## 21 September 2026 — submission typography correction
+
+Raised the default 10 pt abstract to the nominal 11 pt body size and aligned title-page affiliation/date and running headers with it. Retained the separate title/abstract page, all wording and proofs, and the 25-page layout. Rebuilt all three PDFs, checked actual text sizes and rendered pages, and reproduced the refreshed source archive in a clean directory. See [current validation](checks/submission_revision.json) and [visual review](audits/submission_visual_review.md).
+
 ## 21 September 2026 — one fixed budget across excess scales
 
 Choose one dyadic budget from two inequalities, handle high multiplicities with a capped whole-list call, and reuse each prime's counting table across all remaining scales. This replaces scale-dependent optimization and rounding without adding a seed-freezing lemma or changing any of the 13 statement blocks. Updated both algorithms, the fixed-cardinality proof, finite arithmetic checks and formalization-scope records. The paper remains 25 pages with a 211-word abstract and no graphics; all recorded Lean proof inputs are unchanged. See [the fixed-budget audit](audits/fixed_budget_revision.md).

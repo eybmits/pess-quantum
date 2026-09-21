@@ -1,10 +1,10 @@
 {
-  "recorded_at_utc": "2026-09-20T23:53:06.524333+00:00",
+  "recorded_at_utc": "2026-09-21T09:50:14.850629+00:00",
   "revision_date_local": "2026-09-21",
-  "revision_kind": "FIXED_GLOBAL_BUDGET_REVISION",
+  "revision_kind": "SUBMISSION_TYPOGRAPHY_CORRECTION",
   "status": "LOCAL_REVISION_VALIDATED_SCIENTIFIC_GATES_OPEN",
   "title": "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
-  "baseline_commit": "6085c6195110e176e8734937298bddea97f8422e",
+  "baseline_commit": "2a7da3c712a634b5a1300aa9b98238f39aaff915",
   "document_build": {
     "PESS_Quantum_Paper": {
       "pdf": "build/PESS_Quantum_Paper.pdf",
@@ -31,9 +31,9 @@
   "abstract_words_formula_as_one": 211,
   "bibtex_records": 14,
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "2377316b3fa3780fdecb8f1b43bd7693fbdc318a042efbafdf68bf4e9774e82f",
-    "PESS_Quantum_Paper.pdf": "ef57245a96691a402bffb510d1a755456c35d59fc8c4fc1d0eae948d2764d9a2",
-    "PESS_Supplementary_Information.pdf": "ac842016888f7745654c6c0ce8329a0b587d170ad3c12e837c03a7938a1f5ffa"
+    "PESS_Complete_Paper.pdf": "b68ca5d9c2c5db55930ba04a1ec46a437592aec43cfd7b05619472de3d5f96f6",
+    "PESS_Quantum_Paper.pdf": "c0232f19ff50ac05cbd5dea3e6d7336bdc97c5070e5b110f30d3452ab8ee8135",
+    "PESS_Supplementary_Information.pdf": "70eba03c9eba6e74906a7e176b8681545abe4851f99728e21fcbca409fb43c7a"
   },
   "rendered_visual_review": {
     "status": "PASS",
@@ -76,9 +76,9 @@
   "arxiv_source_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_arXiv_sources.zip",
-    "archive_sha256": "c2a8c9a7ea45e3617b594ad0158534303689b82b5b395b35cdd6b9ee78cf7b60",
-    "review_pdf_sha256": "2377316b3fa3780fdecb8f1b43bd7693fbdc318a042efbafdf68bf4e9774e82f",
-    "rebuilt_pdf_sha256": "12ef291c69cd76c19b30275270d6345bbfafa105d77f9c9572454c6a1cd0b02e",
+    "archive_sha256": "79116575aec6f546b03606956c079bac5572cbc811c7cdfafa8172da8c8a3732",
+    "review_pdf_sha256": "b68ca5d9c2c5db55930ba04a1ec46a437592aec43cfd7b05619472de3d5f96f6",
+    "rebuilt_pdf_sha256": "eefe14306959547c8ad1002c3cdbf50e071a37787bf7c6a3e8a5143a51ab51f5",
     "clean_extraction_build": "PASS",
     "pages": 25,
     "latex_warnings": [],
@@ -100,7 +100,7 @@
     "author_metadata_complete": false
   },
   "repository_state_scope": "Local validation record before commit; actual private push and hosted CI are tracked by GitHub for the resulting commit, not inferred from these local checks.",
-  "scope": "Fixed-global-budget simplification, AI-assisted proof review, statement preservation, local builds, finite arithmetic checks and source reproduction. Successful checks do not certify mathematical completeness, novelty or acceptance.",
+  "scope": "Typography-only correction: abstract, affiliation, date and running headers use the nominal 11pt body size. Fresh PDF builds, rendered review and source reproduction; scientific claims and formalization scope are unchanged.",
   "retained_mathematical_revision": {
     "record": "audits/unified_binning_revision.md",
     "ai_assisted_derivation_and_separate_reviews": true,
@@ -165,7 +165,7 @@
     "no_graphics": true,
     "new_result_added": false
   },
-  "fixed_budget_revision": {
+  "preceding_fixed_budget_revision": {
     "record": "audits/fixed_budget_revision.md",
     "baseline_commit": "6085c6195110e176e8734937298bddea97f8422e",
     "one_global_dyadic_budget": true,
@@ -187,5 +187,46 @@
     "proof_input_hashes_unchanged": 35,
     "new_lean_kernel_run": false,
     "finite_check_record": "checks/unified_binning_results.json"
+  },
+  "typography_revision": {
+    "baseline_commit": "2a7da3c712a634b5a1300aa9b98238f39aaff915",
+    "abstract_default_10pt_removed": true,
+    "title_metadata_and_running_headers_use_normalsize": true,
+    "pdf_font_samples_bp": {
+      "affiliation": [
+        10.909
+      ],
+      "date": [
+        10.909
+      ],
+      "abstract_heading": [
+        10.909
+      ],
+      "abstract_prose": [
+        10.909
+      ],
+      "running_header": [
+        10.909,
+        10.909
+      ],
+      "body_prose": [
+        10.909
+      ],
+      "algorithm": [
+        10.909
+      ]
+    },
+    "font_size_interpretation": "The standard article[11pt] body size is 10.95 TeX pt, written as approximately 10.909 PDF bp. Samples compare ordinary text against that body size; mathematical indices are excluded.",
+    "all_non_layout_manuscript_sources_unchanged": true,
+    "all_13_statement_blocks_unchanged": true,
+    "all_body_pages_extracted_text_unchanged": {
+      "PESS_Complete_Paper": true,
+      "PESS_Quantum_Paper": true,
+      "PESS_Supplementary_Information": true
+    },
+    "abstract_words_unchanged": 211,
+    "complete_pages_unchanged": 25,
+    "proof_input_hashes_unchanged": 35,
+    "new_lean_kernel_run": false
   }
 }
