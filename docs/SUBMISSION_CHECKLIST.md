@@ -4,7 +4,7 @@ Working checklist, 21 September 2026. Boxes are deliberately unchecked: a prepar
 
 ## Completed local preparation
 
-The current focused 3/11 revision has rebuilt complete/main/supplement PDFs, mechanical preflight, exact finite checks, updated BibTeX, a clean arXiv-source extraction/build and rendered-page review. The dated results and their limits are in [submission_revision.json](../checks/submission_revision.json) and [the single-result revision](../audits/single_result_revision.md). Both retained headline theorem statements and their core proofs are unchanged, and the 35 recorded Lean proof-input hashes match; this revision does not claim a new kernel run. The boxes below are the final author freeze/upload checklist; leaving them unchecked does not erase recorded local checks.
+The current method-significance revision has rebuilt complete/main/supplement PDFs, mechanical preflight, exact finite checks, updated BibTeX, a clean arXiv-source extraction/build and rendered-page review. The dated results and their limits are in [submission_revision.json](../checks/submission_revision.json) and [the method-significance revision](../audits/method_significance_revision.md). Both retained headline theorem statements and their core proofs are unchanged, and the 35 recorded Lean proof-input hashes match; this revision does not claim a new kernel run. The boxes below are the final author freeze/upload checklist; leaving them unchecked does not erase recorded local checks.
 
 ## Scientific freeze
 

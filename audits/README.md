@@ -6,6 +6,7 @@ These are scoped AI-assisted reviews and provenance records, not independent hum
 
 | Record | Question answered |
 | --- | --- |
+| [Method significance](method_significance_revision.md) | Concrete obstruction, required uniform range and worst-case consequence; unchanged mathematics |
 | [Single-result revision](single_result_revision.md) | Current 3/11 focus, removal of the optional refinement, and source-backed model/concurrent-work framing |
 | [One global budget](fixed_budget_revision.md) | Current parameter-selection simplification, high-multiplicity call and table reuse across scales |
 | [Selective simplification](selective_revision.md) | Checked proof simplification, revised abstract and 25-page layout |

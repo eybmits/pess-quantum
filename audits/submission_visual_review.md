@@ -1,39 +1,39 @@
-# Rendered-page review — focused 3/11 revision, 21 September 2026
+# Rendered-page review — method significance, 21 September 2026
 
-All three final PDFs were rendered with Poppler. Root inspected complete-paper
-contact sheets 1–2 (physical pages 1–12), the full-size complete title page
-and related-work page, and main reading-copy sheets 2–3 (physical pages 7–13).
-A separate AI-assisted reviewer inspected complete sheets 3–4 (physical
-pages 13–22), both supplement sheets (all ten pages), and full-size complete
-page 18 and supplement pages 1 and 8.
+All three final PDFs were rendered with Poppler. Root inspected final complete
+contact sheets 1–2 (physical pages 1–12), full-size title and introduction
+pages, and main reading-copy sheet 2 (physical pages 7–12). A separate
+AI-assisted reviewer inspected final complete sheets 3–4 (physical pages
+13–22) and main sheet 3 (physical page 13), and both supplement sheets
+(all ten pages). The ten supplement page images were confirmed byte-identical
+between the first reviewed render and the final render.
 
-No clipped text, overlap, accidental blank pages, overflowing formulas or
-headers, missing glyphs, or table-column defects were found. The abstract
-fits on its dedicated title page. Algorithm boxes, proofs and references
-remain legible; some ordinary whitespace precedes the intact outer-algorithm
-box. The supplement contains appendices A–E.
+No clipping, overlap, accidental blank pages, missing glyphs, overflowing
+formulas or headers, or table-column defects were found. The revised abstract
+fits on its dedicated title page, the first body page contains the complete
+significance argument, and the internal comparison table remains legible.
+Algorithm boxes, appendices A–E and references are intact. An ordinary
+bibliography continuation at the main copy's last page is not clipping.
 
-The preceding typography correction is retained: the abstract, title-page
-affiliation/date and running headers use the nominal 11 pt body size.
-The standard article[11pt] class uses 10.95 TeX pt, approximately 10.909 PDF bp.
-Mathematical indices retain their normal smaller sizes. No typography,
-paper-size or margin settings changed in this revision. There are no graphics.
+Page counts remain complete 22, main 13 and supplement 10. The complete
+paper has one title page, ten main-text pages and eleven pages of appendices,
+disclosures and references. The abstract contains 225 words with formulas
+counted as one. The main copy's first 11 physical pages match the complete
+paper in extracted text; closing matter has different pagination.
 
-Page counts are complete 22, main reading copy 13, supplement 10. The complete
-document has one title page, ten main-body pages and eleven remaining pages.
-The main copy's first ten physical pages match the complete paper in extracted
-text; their closing material follows different pagination. The abstract has
-214 words with formulas counted as one. The optional 7-SUM refinement and its
-supporting proof are removed; both retained headline theorem statements and
-their core proofs are unchanged. See [the scope audit](single_result_revision.md).
+Nominal 11 pt text, US Letter, one-inch margins, and the no-graphics layout
+are unchanged. The repeated AI-development paragraph was consolidated into
+the unchanged closing disclosure, avoiding a largely empty extra body page.
+All ten statement blocks, every proof block and all other proof sources are
+unchanged; see [the scope audit](method_significance_revision.md).
 
-All LaTeX logs are clean. A fresh source-archive extraction/build reproduces
-the complete document's 22 pages and page-by-page extracted text. These are
-layout and consistency checks, not mathematical certification or arXiv-server
-processing results.
+All LaTeX logs are clean. The freshly extracted source archive compiles to
+22 pages with page-by-page text identical to the reviewed complete PDF.
+These are layout and consistency checks, not mathematical certification or
+arXiv-server processing results.
 
 ## Reviewed PDF SHA-256 hashes
 
-- `PESS_Complete_Paper.pdf`: `cf71c65c43d9ace5760010a425ddb5388d19a8fe64eb04058c7c8f76b094364e`
-- `PESS_Quantum_Paper.pdf`: `834248bedb231a7a8b0b129417b453eaf34d7ee98724b3a43e4fef029f99227f`
-- `PESS_Supplementary_Information.pdf`: `5fd769a0f6022c341c9d12e3bd3b9f1fbd87a072677cb59ef74f229d74be1e31`
+- `PESS_Complete_Paper.pdf`: `ea2e3e799b1c559fbbf8ddb924d462dbb822fe8cdd8ce5462efd354d4809b4cd`
+- `PESS_Quantum_Paper.pdf`: `a8e0255ac5c588b21b362916fc0b309eec73c99e9228f7829577e25a796ad328`
+- `PESS_Supplementary_Information.pdf`: `36cbfc1fa531bcae61061f3c520d04589cc7c3b5607651e7a925d3eebab99df4`

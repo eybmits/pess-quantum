@@ -17,11 +17,16 @@ Multiplicity sampling reduces bin search to the single-claw
 primitive of~\cite{allcock}. Section~\ref{sec:excess} bounds each
 scale's amplified search by the same budget $\Os(P)$ using only
 the two inequalities defining $P$.
+The joint estimate is what justifies this reuse: it certifies enough
+successful residue trials of bounded cost for one fixed table.
+Ordinary amplitude amplification then supplies its standard
+square-root saving without multiplying the table-construction cost.
 
 \subsection{Why sparse excess changes the PESS exponent}
 Table~\ref{tab:mechanism} keeps the structural reduction and small-excess
-routine of~\cite{jwz} fixed in both rows. The comparison
-proof is in Appendix~\ref{app:single-bin}.
+routine of~\cite{jwz} fixed in both rows. It isolates the effect of
+the useful-bin guarantee and fixed-table search on the final exponent.
+The comparison proof is in Appendix~\ref{app:single-bin}.
 
 \begin{table}[H]
 \caption{Internal comparison of algorithmic ingredients. The first row

@@ -1,0 +1,59 @@
+# Defending the method's significance — 21 September 2026
+
+Baseline: `d393d93453e54273c588257426faba31b66c3556`. This is a presentation
+revision of the two retained results; no new theorem or proof step is added.
+
+## Scientific argument
+
+The method addresses a concrete obstruction. Repeated values may fall in
+bins too large to search cheaply, and separate estimates of average load
+and useful mass do not provide the needed simultaneous guarantee. The
+load/concentration lemma certifies enough bins that are both small and
+collision-rich for a constant fraction of primes at a correct multiplicity
+scale. This permits residue search while retaining one paid counting table.
+
+The resulting theorem is uniform in the supplied collision excess, includes
+coherent-access construction, and respects its budget on false promises.
+These properties are needed by the structural reduction: at its crossover,
+the supplied excess lower bound is approximately `(N')^(1/6)`, up to polynomial
+factors, and not every candidate list or guess is certified in advance.
+This composition yields the full-promise worst-case PESS bound `O*(2^(3n/11))`.
+The internal single-bin comparison keeps the reduction and multiplicity
+primitive fixed and gives `2/7`, isolating the gain from the new composition.
+It is an attained upper-bound comparison, not a lower bound on other methods.
+
+## Attribution and source check
+
+Ordinary amplitude amplification, modular counting/unranking, the published
+single-claw algorithm, and the structural reduction remain explicitly credited.
+The claimed contribution is the joint quantitative guarantee and its uniform,
+resource-accounted composition. The paper makes no first/unique/optimality
+claim and promises no conference outcome.
+
+A separate AI-assisted source review checked
+[Allcock et al., Section 1.2 and Algorithm 4](https://arxiv.org/pdf/2111.07059v2):
+the useful-bin/size obstruction and modular access are established antecedents;
+the cited Shifted-Sums algorithm amplifies a branch including table construction.
+The review also checked
+[Jin–Williams–Zhang, Lemmas 6 and 10](https://drops.dagstuhl.de/storage/00lipics/lipics-vol351-esa2025/LIPIcs.ESA.2025.86/LIPIcs.ESA.2025.86.pdf):
+the stated imported fast-excess theorem assumes a square-root excess lower
+bound, while the reduction supplies approximately `2^(2k-n)`. At `k=6n/11`,
+this gives reduced excess exponent `1/6`. The earlier hypothesis is not
+presented as a hardness barrier. A worst-case exponent improvement is not
+an instancewise speedup claim.
+
+## Revision and verification scope
+
+Only the abstract, introduction, overview, related work and discussion TeX
+files change. The discussion loses a duplicate AI-development paragraph;
+the closing AI disclosure and detailed Lean scope remain unchanged.
+All ten theorem/lemma/proposition/corollary blocks and every proof source
+are preserved, as are all 35 recorded Lean proof-input hashes. No new Lean
+kernel run or independent human review is asserted.
+
+The complete paper remains 22 pages, with a 225-word abstract. The main and
+supplement reading copies remain 13 and 10 pages. The dedicated abstract
+page, standard submission typography and absence of graphics are retained.
+Current build, source-reproduction and preservation results are in
+[submission_revision.json](../checks/submission_revision.json); rendered-page
+inspection is in [the visual review](submission_visual_review.md).

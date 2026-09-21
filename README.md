@@ -6,7 +6,9 @@ Private research repository of Markus Baumann, LMU Munich: manuscript, reproduci
 
 ## Central result
 
-One binning lemma controls both useful-bin size and abundance. The algorithm chooses one table-size budget from the excess promise, handles very high multiplicities by a capped whole-list search, and reuses each prime's counting table across all remaining scales. Two budget inequalities give a uniform collision-excess algorithm and a worst-case PESS bound of **O*(2^(3n/11))** in QRAQM. Compared with the named classical **O*(2^(n/3))** bound, this is an **18.2% decrease in the exponent**.
+The method overcomes a concrete obstruction: repeated values may concentrate in bins that are too large to search cheaply. A joint load and concentration bound guarantees enough bins that are both small and collision-rich. This permits residue search while retaining one paid counting table, using established amplitude amplification, modular unranking and claw search.
+
+The resulting uniform excess theorem reaches the supplied lower-bound regime **Δ ≈ N^(1/6)** needed by the structural reduction, and respects its budget even on false promises. Combined with the existing reduction and small-excess routine, it gives worst-case PESS time and space **O*(2^(3n/11))** in QRAQM. Compared with the named classical **O*(2^(n/3))** bound, this is an **18.2% decrease in the exponent**. Holding the reduction and multiplicity primitive fixed, our internal single-bin comparison gives **2/7**, identifying the gain from the joint guarantee and fixed-table composition.
 
 | Result | Time and space |
 | --- | --- |

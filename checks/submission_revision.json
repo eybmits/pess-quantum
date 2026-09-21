@@ -1,10 +1,10 @@
 {
-  "recorded_at_utc": "2026-09-21T10:25:34.060029+00:00",
+  "recorded_at_utc": "2026-09-21T10:33:46.330046+00:00",
   "revision_date_local": "2026-09-21",
-  "revision_kind": "SINGLE_RESULT_3_11_REVISION",
+  "revision_kind": "METHOD_SIGNIFICANCE_FRAMING",
   "status": "LOCAL_REVISION_VALIDATED_SCIENTIFIC_GATES_OPEN",
   "title": "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
-  "baseline_commit": "9042af0af5f92819c794a285819c58c144dd8de7",
+  "baseline_commit": "d393d93453e54273c588257426faba31b66c3556",
   "document_build": {
     "PESS_Quantum_Paper": {
       "pdf": "build/PESS_Quantum_Paper.pdf",
@@ -28,18 +28,18 @@
     "main_reading_copy": 13,
     "standalone_supplement": 10
   },
-  "abstract_words_formula_as_one": 214,
+  "abstract_words_formula_as_one": 225,
   "bibtex_records": 13,
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "cf71c65c43d9ace5760010a425ddb5388d19a8fe64eb04058c7c8f76b094364e",
-    "PESS_Quantum_Paper.pdf": "834248bedb231a7a8b0b129417b453eaf34d7ee98724b3a43e4fef029f99227f",
-    "PESS_Supplementary_Information.pdf": "5fd769a0f6022c341c9d12e3bd3b9f1fbd87a072677cb59ef74f229d74be1e31"
+    "PESS_Complete_Paper.pdf": "ea2e3e799b1c559fbbf8ddb924d462dbb822fe8cdd8ce5462efd354d4809b4cd",
+    "PESS_Quantum_Paper.pdf": "a8e0255ac5c588b21b362916fc0b309eec73c99e9228f7829577e25a796ad328",
+    "PESS_Supplementary_Information.pdf": "36cbfc1fa531bcae61061f3c520d04589cc7c3b5607651e7a925d3eebab99df4"
   },
   "rendered_visual_review": {
     "status": "PASS",
     "record": "audits/submission_visual_review.md",
     "scope": "Rendered layout, not mathematical validation.",
-    "matching_prefix_physical_pages": 10
+    "matching_prefix_physical_pages": 11
   },
   "mechanical_preflight": {
     "status": "PASS",
@@ -76,9 +76,9 @@
   "arxiv_source_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_arXiv_sources.zip",
-    "archive_sha256": "e4c56e91813c9bdd9f2a29c74c2468add2eb23c87a96e0a2b33256a2825ea515",
-    "review_pdf_sha256": "cf71c65c43d9ace5760010a425ddb5388d19a8fe64eb04058c7c8f76b094364e",
-    "rebuilt_pdf_sha256": "6ab3d74b54fa8c088068b3a1721549a2b112a0d0caddfcd08f07921d96776dd5",
+    "archive_sha256": "c1689b7ead9107b0b66c2348185dad613d025b9aa8016623054ad21496e7a9ce",
+    "review_pdf_sha256": "ea2e3e799b1c559fbbf8ddb924d462dbb822fe8cdd8ce5462efd354d4809b4cd",
+    "rebuilt_pdf_sha256": "6de379fc7898e0213c9d7619d39325514f946dfd065f5569206ff542daff4b3a",
     "clean_extraction_build": "PASS",
     "pages": 22,
     "latex_warnings": [],
@@ -100,7 +100,7 @@
     "author_metadata_complete": false
   },
   "repository_state_scope": "Local validation record before commit; actual private push and hosted CI are tracked by GitHub for the resulting commit, not inferred from these local checks.",
-  "scope": "Focus the active manuscript on the 3/11 PESS theorem and uniform excess theorem; remove the optional 7-SUM refinement and its generic transfer/compatibility proof. Retain the core proofs and model/resource assumptions, improve evidence-bounded QRAQM and concurrent-work framing, and rebuild/review all documents and source packaging.",
+  "scope": "Presentation-only revision: explain the concrete useful-bin/size obstruction, the uniform supplied-excess regime needed by the reduction, and the consequential worst-case improvement. Attribute established amplification/unranking/claw-search ingredients; preserve all statements, proofs and Lean sources. Consolidate duplicate AI-development prose into the unchanged closing disclosure.",
   "preceding_length_revision": {
     "status": "PASS",
     "record": "checks/length_revision.json",
@@ -229,7 +229,7 @@
     "unified_integer_schedule_lean_formalized": false,
     "scope": "The useful-bin lemma is retained; the scale-dependent integer schedule in this historical audit is superseded by the fixed-budget revision."
   },
-  "single_result_revision": {
+  "preceding_single_result_revision": {
     "record": "audits/single_result_revision.md",
     "baseline_commit": "9042af0af5f92819c794a285819c58c144dd8de7",
     "statement_blocks_before": 13,
@@ -277,5 +277,31 @@
     "independent_human_review": false,
     "proof_input_hashes_unchanged": 35,
     "new_lean_kernel_run": false
+  },
+  "method_significance_revision": {
+    "record": "audits/method_significance_revision.md",
+    "baseline_commit": "d393d93453e54273c588257426faba31b66c3556",
+    "all_statement_blocks_unchanged": true,
+    "statement_count": 10,
+    "all_proof_blocks_unchanged": true,
+    "proof_block_count": 11,
+    "changed_manuscript_files": [
+      "abstract.tex",
+      "discussion.tex",
+      "introduction.tex",
+      "overview.tex",
+      "related.tex"
+    ],
+    "all_other_manuscript_sources_unchanged": true,
+    "complete_pages": 22,
+    "main_body_pages": 10,
+    "abstract_words_formula_as_one": 225,
+    "no_graphics": true,
+    "new_result_added": false,
+    "separate_ai_assisted_source_and_framing_review": "PASS",
+    "independent_human_review": false,
+    "proof_input_hashes_unchanged": 35,
+    "new_lean_kernel_run": false,
+    "closing_ai_disclosure_unchanged": true
   }
 }

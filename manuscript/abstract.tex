@@ -13,16 +13,17 @@ beyond the number of distinct sums. Given an integer lower bound
 $1\le\Delta<N$ on this excess, we find a collision in
 $O^*(\max\{(N^2/\Delta)^{1/4},(N^4/\Delta^3)^{1/7}\})$
 time and space, including the construction of coherent access.
-The proof jointly controls the load encountered by repeated values
-and their concentration across modular bins. This guarantees enough
-small, collision-containing bins, allowing each prime's counting
-table to serve all relevant multiplicity scales. One global budget
-and two inequalities bound the entire search. Every call respects
-its prescribed budget even on a false excess promise, and every
-returned witness is verified exactly.
+The obstacle is that collision-rich modular bins can be too large
+to search cheaply. A joint load and concentration bound guarantees
+enough small, useful bins, enabling residue search with table
+construction outside amplitude amplification. Each prime's table
+serves all relevant multiplicity scales under one global budget.
+Every call respects its prescribed budget even on a false excess
+promise, and every returned witness is verified exactly.
 
-The uniform guarantee reaches the sparse-excess regime that determines
-the $3/11$ exponent. We also obtain excess-dependent bounds for signed
+The reduction needs excess as small as $N^{1/6}$, up to polynomial
+factors; covering this regime yields the $3/11$ exponent.
+We also obtain excess-dependent bounds for signed
 inputs and fixed-cardinality collisions. Memory accesses, table
 construction and stored space are charged; $O^*$ suppresses factors
 polynomial in the input bit length.

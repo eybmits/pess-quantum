@@ -31,7 +31,7 @@ Use twelve slides or board frames. Keep the exponent formulas readable, give equ
 
 “We give an algorithm with exponent three elevenths, approximately 0.272727, in both time and space. It uses the quantum random-access quantum-memory model, the standard access model of the cited subset-sum and claw-search algorithms. Gates, coherent accesses, loading and storage are included in our resource bounds.
 
-“The contribution is a uniform resource guarantee that reaches the sparse-excess regime determining the worst-case PESS improvement. We prove that a constant fraction of primes give many small, useful bins, then search those bins with one counting table. Constructing coherent access is included in the bound.”
+“There is a concrete obstacle: the bins that contain collisions can be too large to search cheaply. We prove a joint guarantee giving enough bins that are both useful and small, then search them while retaining one counting table. This yields a uniform theorem reaching the sparse regime needed by the reduction and a smaller worst-case PESS exponent. Constructing coherent access is included in the bound.”
 
 **Pause:** Point to the time, space and success guarantees. State that `O*` hides polynomial factors in input bit length, and that exponential memory is allowed.
 
@@ -309,9 +309,9 @@ g(\beta)=\max\{(2-\beta)/4,(4-3\beta)/7\}.
 
 **Draft narration:**
 
-“The contribution is a uniform quantum resource bound that exploits small collision excess while charging for coherent access. Choose one budget, handle very high multiplicities cheaply, then reuse each prime’s table across the remaining scales. One binning lemma and two budget inequalities give the uniform excess bound.
+“The method resolves the joint requirement of finding collision-rich bins that remain small enough to search. Its guarantee lets us retain a paid counting table during residue search. Ordinary amplitude amplification and modular unranking are established ingredients; the contribution is the joint guarantee and the uniform, fully costed algorithm it enables.
 
-“The essential application supplies reduced excess only at lower-bound parameter beta one sixth. The new schedule improves our internal PESS comparison from two sevenths to three elevenths, improving the named classical one-third upper bound.
+“The uniform theorem reaches the reduced excess lower-bound parameter beta one sixth and respects its clock even on false promises. Those are the properties the structural reduction needs. Keeping that reduction fixed, our internal comparison improves from two sevenths to three elevenths; the final worst-case guarantee also improves the named classical one-third upper bound.
 
 “The full proofs, exact imported interfaces, resource assumptions and the limited scope of the formal companion are in the submitted paper and its source package.”
 

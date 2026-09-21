@@ -11,26 +11,39 @@ quantum-memory (QRAQM) model of the cited subset-sum algorithms
 \cite[Section~2.2]{allcock}, with memory accesses, initialization
 and stored space included in the resource bounds.
 
-The result follows from a uniform quantum algorithm for collision
-excess, a quantity already central to classical PESS algorithms.
-The uniformity matters in the sparse-excess regime: it permits the
-structural reduction to balance at $k=6n/11$, giving the exponent
-$3/11$ through a single excess-search procedure.
-
-\paragraph{Technical contribution.}
+\paragraph{The obstruction.}
 For $N=2^m$ implicit subset sums, collision excess is $N$ minus the
-number of distinct sums. We give a uniform excess-dependent search
-budget that includes coherent-access construction and holds even
-on false supplied promises. This permits reductions to invoke the
-algorithm on uncertified candidate lists.
+number of distinct sums. Turning this excess into a fast search
+requires bins that are simultaneously small and rich in collisions.
+Repeated values can concentrate in large bins: a bound on average
+bin size alone does not locate cheap collisions. Moreover, constructing
+modular access has a cost; rebuilding it within amplification can
+erase the intended search gain. The useful-bin/size obstruction
+already appears in~\cite[Section~1.2]{allcock}.
 
-The obstacle is that bins containing repeated values may be too large
-to search cheaply. Lemma~\ref{lem:useful-bins} jointly controls the
-load encountered by selected values and their concentration, ensuring
-many small, useful bins. This guarantee permits one counting table
-to support residue search across all remaining multiplicity scales,
-after a cheap whole-list call handles very high multiplicities.
-One global budget gives both terms of Theorem~\ref{thm:ess}. Modular access, birthday
-sampling and quantum search have antecedents discussed below;
-the contribution is the joint bin guarantee and its uniform, budgeted
-composition with these ingredients.
+\paragraph{The method.}
+Lemma~\ref{lem:useful-bins} jointly controls the load encountered by
+repeated values and their concentration across bins. It gives a
+quantitative guarantee on both the abundance and the size of useful
+bins, throughout the feasible modulus range. This supports residue
+search with the counting table held fixed outside amplification.
+A cheap whole-list call handles very high multiplicities; all
+remaining scales reuse that table and fit one global budget.
+The resulting Theorem~\ref{thm:ess} charges coherent-access construction
+and bounds every call, even on a false excess promise. The contribution
+is the joint guarantee and the uniform algorithm it enables.
+Amplitude amplification, modular counting/unranking and the
+single-claw primitive are established ingredients~\cite{allcock}.
+
+\paragraph{Why the uniform theorem matters.}
+At the PESS crossover, the structural reduction supplies an excess
+lower bound of only $\Delta\approx(N')^{1/6}$ on $N'$ reduced subset
+sums, up to polynomial factors. This is below the square-root
+hypothesis of the earlier fast-excess theorem~\cite{jinwu,jwz}.
+Our bound covers this regime, and its false-promise budget permits
+the reduction to try uncertified candidate lists and guesses.
+Keeping the structural reduction and small-excess routine of~\cite{jwz},
+we obtain the crossover $k=6n/11$ and the worst-case exponent $3/11$.
+Thus the binning guarantee yields a smaller worst-case exponent over
+the full PESS promise, while the uniform excess theorem also applies
+to signed inputs independently of PESS.

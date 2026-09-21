@@ -1,3 +1,7 @@
+# Method significance — 21 September 2026
+
+Strengthened the abstract, introduction and technical overview around the concrete useful-bin/size obstruction, the uniform excess guarantee at the reduction's supplied `N^(1/6)` threshold, and the resulting worst-case `3/11` bound. Explicitly credit ordinary amplitude amplification, modular counting/unranking and claw search as established ingredients. The internal `2/7` comparison identifies the method's contribution without claiming a barrier or optimality. Aligned the repository explanation and video narration; consolidated duplicate AI-development prose into the unchanged closing disclosure. All theorem statements and proofs are unchanged. The paper remains 22 pages with a 225-word abstract. See [the revision audit](audits/method_significance_revision.md).
+
 ## 21 September 2026 — one PESS result, 3/11
 
 Focused the paper on the independent `O*(2^(3n/11))` PESS theorem and uniform excess bound. Removed the imported 7-SUM refinement, generic transfer and compatibility appendix, simplifying the outer algorithm and excess-spectrum corollary accordingly. The two central theorem statements and core proofs are unchanged. The presentation identifies QRAQM as standard in the cited algorithm literature while charging its resources, and distinguishes the publicly announced deterministic dense/average-case FOCS results from the quantum worst-case theorem. The paper is now 22 pages with a 214-word abstract. See [the revision audit](audits/single_result_revision.md).

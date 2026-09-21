@@ -59,6 +59,8 @@ The two terms cross at $\beta=2/5$. The seventh-root term dominates below that p
 
 ## Method and dependencies
 
+The significance has three linked parts. First, useful bins must be small enough to search: the joint load/concentration lemma controls these properties simultaneously. Second, it yields a uniform, preprocessing-inclusive budget, including false supplied promises, at the reduced excess lower bound `Δ ≈ (N′)^(1/6)` actually needed by the PESS reduction. Third, composing with the existing reduction gives the full-promise worst-case `3/11` bound. Ordinary amplitude amplification, modular counting/unranking and the published single-claw algorithm are credited ingredients. The contribution is the joint guarantee and the uniform algorithm it makes possible.
+
 | Source | Role in the manuscript |
 | --- | --- |
 | [Jin–Wu, ICALP 2024, Section 3.2](https://doi.org/10.4230/LIPIcs.ICALP.2024.94) | Collision excess, dyadic frequency groups and prime-modular filtering |
