@@ -1,26 +1,48 @@
 \subsection{Relation to earlier and concurrent work}\label{sec:related}
-Table~\ref{tab:prior} identifies the imported results. Ordinary PESS,
-modular PESS and Subset Sum have different promises and witnesses.
+Table~\ref{tab:prior} separates prior guarantees from our additions.
+Here $L$ counts selected repeated values and $h$ is their multiplicity
+scale. Ordinary PESS, modular PESS and Subset Sum have different promises.
 \begin{table}[H]
-\caption{Prior results used in the algorithms and analysis.}
+\caption{Prior guarantees and the contribution built on them.}
 \label{tab:prior}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}X@{}}
 \toprule
-Reference & Contribution and role here\\
+Source & Established guarantee & Contribution here\\
 \midrule
-Jin--Wu~\cite[\S3.2, p.~94:8]{jinwu} &
-Excess, dyadic frequencies, prime filtering and birthday sampling.
-Their stated excess bound assumes $\Delta\ge\sqrt N$; the preceding
-analysis retains an $N/\Delta$ term.\\[3pt]
-\cite[Thms.\ 2.8, 3.5, 6.3]{allcock} &
-Claw finding, modular counting/unranking and quantum PESS time
-$\Os(2^{2n/5})$. We use single-claw search and implicit-list access.\\[3pt]
-Jin--Williams--Zhang~\cite[Lemmas 5, 9--10]{jwz} &
-Classical PESS time $\Os(2^{n/3})$; small-excess algorithm and
-structural reduction to ESS lists.\\[3pt]
+Jin--Wu~\cite[\S3.2]{jinwu} &
+Bin analysis chooses $2\le P\le2L$; stated fast-excess theorem
+assumes $\Delta\ge\sqrt N$. &
+Joint bin guarantee for $2\le P\le N/h$, including $P\gg L$;
+uniform quantum excess bound for $1\le\Delta<N$.\\[3pt]
+Allcock et al.~\cite{allcock} &
+Modular unranking and claw search; variable-time amplification
+treats useful-bin/size dependence in Shifted-Sums. &
+A joint abundance/size guarantee on one good prime, enabling
+residue amplification with table construction outside that amplification.\\[3pt]
+Jin--Williams--Zhang~\cite{jwz} &
+Classical PESS time $\Os(2^{n/3})$; structural reduction and
+small-excess routine. &
+The same reduction composed with the uniform excess theorem
+gives worst-case PESS time and space $\Os(2^{3n/11})$.\\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+The precise distinction is the joint guarantee of
+Lemma~\ref{lem:useful-bins} and its uniform composition.
+Concentration-based bin counting~\cite[Lemma~9]{jinwu},
+multiplicity-sensitive sampling~\cite{jinwu} and a fixed-target
+load estimate~\cite[proof of Theorem~4.1]{allcock} are antecedents.
+Allcock et al.~\cite[Section~1.2]{allcock} already treat the
+useful-bin/size obstruction with variable-time amplification.
+Their Shifted-Sums Algorithm~4 amplifies prime selection, table
+construction and pair search together. Here the joint estimate
+bounds enough residue trials on one good prime, so its table stays
+outside amplification. Jin--Wu's preceding analysis retains an
+$N/\Delta$ term before using $\Delta\ge\sqrt N$ to simplify it.
+Their modulus choice and theorem hypothesis are properties of that
+analysis, not lower bounds on other algorithms. The new bound charges
+construction and covers the sparse excess needed by the reduction.
 
 Concurrent work by Bhati, Dutta, Joux, Rajasree and W\k{e}grzycki
 is accepted at FOCS 2026~\cite{bhati}. The public seminar
@@ -34,20 +56,6 @@ also permits weights of size $2^{\Theta(n)}$.
 The deterministic dense bound is stronger on its stated restricted
 regime. This comparison uses the announced guarantees; the full
 manuscript was not located in our source check of 21 September 2026.
-
-Concentration-based bin counting~\cite[Lemma~9]{jinwu} and a
-fixed-target load estimate~\cite[proof of Theorem~4.1]{allcock}
-precede our analysis. The useful-bin/size obstruction is already
-identified in~\cite[\S1.2]{allcock}; its Shifted-Sums Algorithm~4
-amplifies prime selection, table construction and pair search together.
-Our joint guarantee gives enough small, populated bins throughout the
-feasible modulus range, permitting a fixed table and a uniform budget.
-The new claim is this excess-sensitive guarantee and its composition;
-amplitude amplification and modular unranking retain their established roles.
-The earlier $\Delta\ge\sqrt N$ theorem hypothesis is not a hardness
-barrier below that threshold. Multiplicity-sensitive sampling is also
-an antecedent~\cite{jinwu}; our quantum routine reduces it to
-single-claw search.
 
 Other collision results address different guarantees.
 Theorem~5.5 of~\cite{allcock} uses maximum solution support.

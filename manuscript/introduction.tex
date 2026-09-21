@@ -11,38 +11,31 @@ quantum-memory (QRAQM) model of the cited subset-sum algorithms
 \cite[Section~2.2]{allcock}, with memory accesses, initialization
 and stored space included in the resource bounds.
 
-\paragraph{The obstruction.}
+\paragraph{Novelty relative to prior work.}
 For $N=2^m$ implicit subset sums, collision excess is $N$ minus the
-number of distinct sums. Turning this excess into a fast search
-requires bins that are simultaneously small and rich in collisions.
-Repeated values can concentrate in large bins: a bound on average
-bin size alone does not locate cheap collisions. Moreover, constructing
-modular access has a cost; rebuilding it within amplification can
-erase the intended search gain. The useful-bin/size obstruction
-already appears in~\cite[Section~1.2]{allcock}.
+number of distinct sums. Jin--Wu~\cite{jinwu} provide excess-sensitive
+modular filtering; Allcock et al.~\cite{allcock} provide modular
+counting/unranking, quantum claw search and amplitude amplification.
+Our new guarantee covers a different parameter range. Writing $L$ for
+the number of selected frequent sums, Jin--Wu's bin analysis chooses
+$2\le P\le2L$. For a dyadic scale $h\le f_v<2h$,
+Lemma~\ref{lem:useful-bins} works throughout
+$2\le P\le N/h$, including $P\gg L$: for a constant fraction of primes,
+it guarantees $\Omega^*(\min\{L,P\})$ bins that are \emph{simultaneously
+small and collision-rich}. This controls both residue-search success
+and cost for one fixed table. The resulting uniform excess theorem
+charges construction once per prime and caps every call, even on a
+false excess promise.
 
-\paragraph{The method.}
-Lemma~\ref{lem:useful-bins} jointly controls the load encountered by
-repeated values and their concentration across bins. It gives a
-quantitative guarantee on both the abundance and the size of useful
-bins, throughout the feasible modulus range. This supports residue
-search with the counting table held fixed outside amplification.
-A cheap whole-list call handles very high multiplicities; all
-remaining scales reuse that table and fit one global budget.
-The resulting Theorem~\ref{thm:ess} charges coherent-access construction
-and bounds every call, even on a false excess promise.
-Amplitude amplification, modular counting/unranking and the
-single-claw primitive are established ingredients~\cite{allcock}.
-
-\paragraph{Why the uniform theorem matters.}
-At the PESS crossover, the structural reduction supplies an excess
-lower bound of only $\Delta\approx(N')^{1/6}$ on $N'$ reduced subset
-sums, up to polynomial factors. This is below the square-root
-hypothesis of the earlier fast-excess theorem~\cite{jinwu,jwz}.
-Our bound covers this regime, and its false-promise budget permits
-the reduction to try uncertified candidate lists and guesses.
-Keeping the structural reduction and small-excess routine of~\cite{jwz},
-we obtain the crossover $k=6n/11$ and the worst-case exponent $3/11$.
+\paragraph{Why the additional range is decisive.}
+The PESS reduction needs a supplied excess lower bound as small as
+$\Delta\approx N^{1/6}$ on its reduced subset sums, up to polynomial
+factors. At the lowest multiplicity scale, our choice is
+$P\approx N^{1/2}\gg L\approx N^{1/6}$: the added modulus range is
+used at the crossover that determines the final exponent.
+Our theorem gives $\Os(N^{1/2})$ time and space there, including
+access construction. Combined with the existing structural reduction
+and small-excess routine~\cite{jwz}, it yields worst-case PESS time
+$\Os(2^{3n/11})$.
 The uniform excess theorem is the main algorithmic contribution;
-its $3/11$ PESS consequence establishes a smaller worst-case bound
-over the full promise, with preprocessing fully charged.
+the $3/11$ bound demonstrates its consequence over the full PESS promise.

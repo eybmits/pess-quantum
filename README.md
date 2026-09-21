@@ -6,7 +6,7 @@ Private research repository of Markus Baumann, LMU Munich: manuscript, reproduci
 
 ## Main contribution and its PESS consequence
 
-The method overcomes a concrete obstruction: repeated values may concentrate in bins that are too large to search cheaply. A joint load and concentration bound guarantees enough bins that are both small and collision-rich. This permits residue search while retaining one paid counting table, using established amplitude amplification, modular unranking and claw search.
+The new joint bin guarantee works even when the modulus scale **P is much larger than the number L of selected repeated sums**. This is the decisive regime at the low-multiplicity PESS crossover: **P ≈ N^(1/2)** while **L ≈ N^(1/6)**. The lemma guarantees enough bins that are both small and collision-rich, permitting residue search with one paid table. The introduction and its prior-work comparison distinguish this guarantee from established amplification, modular unranking and claw search.
 
 The **uniform excess theorem is the main algorithmic contribution**. It reaches the supplied lower-bound regime **Δ ≈ N^(1/6)** needed by the structural reduction, and respects its budget even on false promises. Its principal consequence is worst-case PESS time and space **O*(2^(3n/11))** in QRAQM, using the existing reduction and small-excess routine. This is the paper's sole PESS headline bound. Compared with the named classical **O*(2^(n/3))** bound, it gives an **18.2% decrease in the exponent**. Holding the reduction and multiplicity primitive fixed, the internal single-bin comparison gives **2/7**, identifying the gain from the joint guarantee and fixed-table composition.
 

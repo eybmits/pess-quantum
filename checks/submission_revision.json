@@ -1,10 +1,10 @@
 {
-  "recorded_at_utc": "2026-09-21T10:40:02.406325+00:00",
+  "recorded_at_utc": "2026-09-21T10:49:01.523202+00:00",
   "revision_date_local": "2026-09-21",
-  "revision_kind": "EXCLUSIVE_3_11_PESS_FRAMING",
+  "revision_kind": "IMMEDIATE_NOVELTY_COMPARISON",
   "status": "LOCAL_REVISION_VALIDATED_SCIENTIFIC_GATES_OPEN",
   "title": "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
-  "baseline_commit": "5c9bbd4be9abe8cda7d921571e63ce7b45ab3187",
+  "baseline_commit": "bf0bb6d691c4394e2d4e98ef4a4032e322f56353",
   "document_build": {
     "PESS_Quantum_Paper": {
       "pdf": "build/PESS_Quantum_Paper.pdf",
@@ -31,9 +31,9 @@
   "abstract_words_formula_as_one": 221,
   "bibtex_records": 13,
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "93dd84a5df305cd631382016655ebd622974e3c6921f5c4f3fd1bdc9c4d3d675",
-    "PESS_Quantum_Paper.pdf": "0179e78e1d1883e5def48553c03fba9584719d65ee111a90050020c7f0ad5d21",
-    "PESS_Supplementary_Information.pdf": "28de1d0efe0376cf85be77163118a8b25e86e41b83cd33adccc84ad80def4da6"
+    "PESS_Complete_Paper.pdf": "daf7346aed7629c3f7445486f9a635bc3f4eabc49533c98118dba5977ad94cf8",
+    "PESS_Quantum_Paper.pdf": "bff10ec386eac06cd3deb04ea42b4cee814d02deb5461bfcb8c9412929fd5d86",
+    "PESS_Supplementary_Information.pdf": "f0f3ddd6e084373f8f6fe5d8c7e9a89cc00580a5ce228ae0289ba29d9864ee72"
   },
   "rendered_visual_review": {
     "status": "PASS",
@@ -76,9 +76,9 @@
   "arxiv_source_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_arXiv_sources.zip",
-    "archive_sha256": "53e3ac2d72ae125edf5bbf9a9e59a2590a8f48209a17b08e69ac20db2067aa01",
-    "review_pdf_sha256": "93dd84a5df305cd631382016655ebd622974e3c6921f5c4f3fd1bdc9c4d3d675",
-    "rebuilt_pdf_sha256": "a8ebea142afb82c4ac6a373f205e44c9c821f1257c90d97c15b5f356c38e8e94",
+    "archive_sha256": "52c343fa0e52f7b62512b5ecde1f6c9e8aeb25f43d2c12dade012f08ee3f186f",
+    "review_pdf_sha256": "daf7346aed7629c3f7445486f9a635bc3f4eabc49533c98118dba5977ad94cf8",
+    "rebuilt_pdf_sha256": "35f99973899fa90ecfc5acf3fd3aa4c0d91af983ab0818bb8755b91e4a830e7e",
     "clean_extraction_build": "PASS",
     "pages": 22,
     "latex_warnings": [],
@@ -100,7 +100,7 @@
     "author_metadata_complete": false
   },
   "repository_state_scope": "Local validation record before commit; actual private push and hosted CI are tracked by GitHub for the resulting commit, not inferred from these local checks.",
-  "scope": "Presentation-only follow-up: uniform excess theorem explicitly identified as the main algorithmic contribution and the 3/11 bound as its principal and sole PESS headline consequence. Focus the abstract on that method/application. All mathematical statements, proofs and Lean inputs are preserved.",
+  "scope": "Presentation-only revision: make the exact modulus-range difference and its role at the sparse PESS crossover visible on the first body page; replace the prior-work inventory table with a direct established-guarantee/new-contribution comparison. Preserve all mathematical statements, proofs and Lean evidence.",
   "preceding_length_revision": {
     "status": "PASS",
     "record": "checks/length_revision.json",
@@ -322,6 +322,49 @@
     "complete_pages": 22,
     "abstract_words_formula_as_one": 221,
     "separate_ai_assisted_framing_and_layout_review": "PASS",
+    "new_lean_kernel_run": false,
+    "independent_human_review": false
+  },
+  "novelty_comparison_revision": {
+    "record": "audits/method_significance_revision.md",
+    "baseline_commit": "bf0bb6d691c4394e2d4e98ef4a4032e322f56353",
+    "changed_manuscript_files": [
+      "introduction.tex",
+      "related.tex"
+    ],
+    "all_statement_blocks_unchanged": true,
+    "statement_count": 10,
+    "all_proof_blocks_unchanged": true,
+    "proof_block_count": 11,
+    "all_other_manuscript_sources_unchanged": true,
+    "proof_input_hashes_unchanged": 35,
+    "abstract_unchanged": true,
+    "complete_pages": 22,
+    "separate_ai_assisted_primary_source_review": "PASS",
+    "prior_jin_wu_parameter_choice": "2 <= P <= 2L; their selected-value count m is renamed L, not a limitation of every method",
+    "new_lemma_range": "2 <= P <= N/h, including P much larger than L",
+    "sparse_crossover_arithmetic": {
+      "beta": "1/6",
+      "cost_per_reduced_coordinate": "1/2",
+      "pess_exponent": "3/11"
+    },
+    "changed_rendered_pages": {
+      "PESS_Complete_Paper": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "PESS_Quantum_Paper": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "PESS_Supplementary_Information": []
+    },
     "new_lean_kernel_run": false,
     "independent_human_review": false
   }

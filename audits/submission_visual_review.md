@@ -1,35 +1,35 @@
-# Rendered-page review — exclusive 3/11 focus, 21 September 2026
+# Rendered-page review — immediate novelty comparison, 21 September 2026
 
-All three final PDFs were rendered with Poppler. Root inspected complete
-sheet 1 (physical pages 1–6), full-size title and introduction pages, and
-main sheet 2 (physical pages 7–12). A separate AI-assisted reviewer inspected
-complete sheets 2–4 (physical pages 7–22) and main sheet 3 (physical page 13).
-All ten supplement page images are byte-identical to the previously reviewed
-method-significance revision, so that all-page layout review remains applicable.
+All three final PDFs were rendered with Poppler. Compared with the previously
+reviewed exclusive-3/11 revision, only physical pages 2–6 change in the main
+and complete PDFs. Root inspected those pages in complete contact sheet 1,
+including full-size introduction and comparison-table pages, and main contact
+sheet 2. The changed main-page images are byte-identical to the corresponding
+complete pages. All other page images, including every supplement page, are
+byte-identical to the previously reviewed render; its all-page QA remains
+applicable.
 
-No clipping, overlap, unintended blank pages, missing glyphs, broken formulas
-or overflowing headers were found. The abstract fits on its separate title
-page. The main-contribution/application hierarchy is explicit before the
-theorem statements. Tables, algorithms, appendices A–E and references remain
-legible and intact. The final main bibliography continuation is ordinary
-pagination, not clipping.
+The first body page contains the immediate novelty comparison and the sparse
+crossover. The three-column prior-work table is legible on the second body
+page, with clear attribution and no overflow. No clipping, overlap, missing
+glyphs, unintended blank pages or broken formulas were found. The dedicated
+abstract page, typography, margins and no-graphics layout are unchanged.
 
 The complete paper remains 22 pages: one title page, ten main-text pages and
 eleven pages of appendices, disclosures and references. Main and supplement
-reading copies remain 13 and 10 pages. The abstract has 221 words with formulas
-counted as one. The first 11 main-copy pages have extracted text identical
-to the complete version. Nominal 11 pt text, US Letter dimensions, one-inch
-margins and the no-graphics layout are unchanged.
+reading copies remain 13 and 10 pages. The unchanged abstract has 221 words
+with formulas counted as one. The first 11 main-copy pages have extracted
+text identical to the complete version.
 
 All ten statement blocks, all eleven explicit proof blocks and every other
-manuscript source are preserved from the preceding commit; only abstract,
-introduction and theorem-transition prose changed. LaTeX logs are clean.
-A fresh archive extraction/build reproduces all 22 pages and identical
+manuscript source are preserved; only introduction and related-work prose
+and the existing comparison table changed. A fresh source-archive extraction
+compiles without warnings and reproduces all 22 pages and identical
 page-by-page text. These checks do not assert a new mathematical certificate
 or arXiv-server processing result.
 
 ## Reviewed PDF SHA-256 hashes
 
-- `PESS_Complete_Paper.pdf`: `93dd84a5df305cd631382016655ebd622974e3c6921f5c4f3fd1bdc9c4d3d675`
-- `PESS_Quantum_Paper.pdf`: `0179e78e1d1883e5def48553c03fba9584719d65ee111a90050020c7f0ad5d21`
-- `PESS_Supplementary_Information.pdf`: `28de1d0efe0376cf85be77163118a8b25e86e41b83cd33adccc84ad80def4da6`
+- `PESS_Complete_Paper.pdf`: `daf7346aed7629c3f7445486f9a635bc3f4eabc49533c98118dba5977ad94cf8`
+- `PESS_Quantum_Paper.pdf`: `bff10ec386eac06cd3deb04ea42b4cee814d02deb5461bfcb8c9412929fd5d86`
+- `PESS_Supplementary_Information.pdf`: `f0f3ddd6e084373f8f6fe5d8c7e9a89cc00580a5ce228ae0289ba29d9864ee72`

@@ -1,3 +1,7 @@
+# Immediate novelty comparison — 21 September 2026
+
+Replaced the opening obstruction/method repetition with a direct prior-work comparison. The introduction now identifies the decisive modulus regime `P≫L` and shows its use at the sparse crossover. Recast the existing prior-work table as “source / established guarantee / contribution here,” and placed the closest methodological comparison before concurrent work. Explicitly credit the prior variable-time treatment of useful-bin/size dependence. All theorem statements and proofs, the 221-word abstract and 22-page length are unchanged. See [the method-significance audit](audits/method_significance_revision.md).
+
 # Exclusive 3/11 PESS framing — 21 September 2026
 
 Made the hierarchy explicit: the uniform excess theorem is the main algorithmic contribution, and `O*(2^(3n/11))` is its principal consequence and sole PESS headline bound. Removed the secondary signed/fixed-cardinality consequences from the abstract's closing pitch; they remain proved consequences in the body. No refinement is reintroduced. The paper remains 22 pages with a 221-word abstract. All theorem statements and proof blocks are unchanged from `5c9bbd4`. See the follow-up in [the method-significance audit](audits/method_significance_revision.md).

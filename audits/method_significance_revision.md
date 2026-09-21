@@ -75,3 +75,22 @@ proof blocks, all other manuscript sources and the 35 Lean proof inputs.
 The paper remains 22 pages and the abstract now has 221 words. Fresh layout,
 source-build and repository-check records are in the current validation
 files linked above. No new theorem, proof-checker run or novelty claim is added.
+
+## Follow-up: immediate novelty comparison
+
+Baseline `bf0bb6d691c4394e2d4e98ef4a4032e322f56353`. Replaced the
+introduction's repeated significance prose with a direct method comparison
+and recast the existing prior-work table into source/established/new columns.
+The comparison identifies `P≫L` as the regime used at the low-multiplicity
+crossover, where `P≈N^(1/2)` and `L≈N^(1/6)`. The closest methodological
+comparison now precedes concurrent work.
+
+A fresh primary-source review confirmed Jin–Wu's choice `2≤P≤2L` after
+translating their selected-value count, and AHJKS's existing variable-time
+treatment of bin dependence. Their choices are not claimed as barriers;
+we do not claim to be the first to treat that obstruction. Source pins
+are recorded in [the citation worksheet](../docs/CITATION_AUDIT.md).
+Only introduction and related-work TeX change. All ten statement blocks,
+eleven proof blocks, remaining manuscript sources and 35 Lean inputs are
+preserved. The abstract remains 221 words and the complete paper 22 pages.
+The current validation and rendered-review records carry the final hashes.

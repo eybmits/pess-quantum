@@ -36,6 +36,8 @@ The current manuscript presents the 3/11 PESS theorem and the uniform excess the
 
 [ICALP 2024, §3.2, Lemmas 9–10 and p.94:8](https://drops.dagstuhl.de/storage/00lipics/lipics-vol297-icalp2024/LIPIcs.ICALP.2024.94/LIPIcs.ICALP.2024.94.pdf) already supplies concentration-based bin counting and multiplicity-sensitive birthday sampling. Its running-time calculation retains `O*((N²/(h Δ))^(1/3) + N/Δ)` before using `Δ≥√N` to simplify the bound. That stated theorem hypothesis is not a hardness barrier below the threshold. The manuscript's distinction is the uniform excess-dependent quantum resource guarantee, including charged access construction and budgets on false promises.
 
+The immediate comparison now also uses Jin–Wu's explicit modulus choice in §3.2, pp.94:6–8: `2≤P≤2m`, where their `m` counts selected frequent values (our `L`). This is a restriction of their analyzed choice, not a lower bound. Our many-useful-bins lemma covers `2≤P≤N/h`, including `P≫L`; the low-multiplicity crossover uses `P≈N^(1/2)` and `L≈N^(1/6)`. AHJKS already treats the useful-bin/size issue with variable-time amplification; the manuscript now credits that treatment explicitly.
+
 ## `jwz`: normalization, small excess and structural candidates
 
 | Field | Checked record |
