@@ -1,26 +1,28 @@
 \section{Quantum search inside a bin}
 Write $[B]_0=\{0,\ldots,B-1\}$. A clean value oracle implements $|i,y,0\rangle\mapsto|i,y\oplus f(i),0\rangle$; the preceding
 table supplies such an oracle at polynomial cost.
-\paragraph{Claw search.}
-A claw is a pair of positions, one from each of two lists, holding the same value.
-For two implicit lists of length $t$, quantum claw search finds a claw, if one exists, with constant
-probability in $\Os(t^{2/3})$ time~\cite[Theorem 2.8, equal-length single-claw case]{allcock}.
+\paragraph{Claw-search interface.}
+Let $f,g:[t]_0\to\{0,1\}^b$ have clean value oracles of cost $\tau$, including record handling.
+Our wrapper supplies a unitary $C$ and its adjoint, each costing $\Os(t^{2/3}\tau)$ time and at most
+that much workspace in QRAQM, after separately charged read-only preprocessing. From zero work,
+$C$ produces candidate indices and a flag set only by exact comparison of the original records.
+If a claw exists, the flag is one with probability at least $1/2$; the same clock applies without a claw.
+For constant $t$, compare directly.
 
-To meet that theorem's polynomial output-range condition, encode genuine values and dummy
-records as fixed-width strings and apply one shared pairwise-independent hash to the smallest
-power-of-two range $R\ge100(2t)^2$. Then $R=\Theta(t^2)$, and among at most $2t$ distinct records the
-probability of any false equality is below $1/100$. True equalities survive; exact comparison rejects
-false matches. Hashing costs polynomial time. Use the bounded schedule of~\cite[Section 3.3,
-Theorem 7]{mnrs} so a claw-free input obeys the same clock. Retain seeds and measurement outcomes
-coherently to obtain an invertible trial. Its workspace is at most its charged time, up to polynomial
-word factors.
+For larger $t$, use the equal-length, single-claw case of~\cite[Theorem 2.8]{allcock}.
+To meet its output-range condition, apply one fresh shared pairwise-independent hash to the
+smallest power-of-two range $R\ge100(2t)^2$. Among at most $2t$ distinct records, the chance of
+any false equality is below $1/100$; true equalities survive, and exact verification rejects false matches.
+Use the bounded schedule of~\cite[Section 3.3, Theorem 7]{mnrs}, with constant repetition.
+Retain seeds, outcomes and update history coherently, defer measurements, and pad stopped branches.
+Controlled clean-oracle calls use compute--controlled-copy--uncompute. Thus $C^\dagger$ reverses all
+mutable work while leaving the preprocessing table unchanged; output workspace need not be clean.
+Hash arithmetic and reversible bookkeeping add polynomial overhead. Section 5 accounts for gate precision.
 \paragraph{Why sampling helps.}
-Suppose a length-$B$ list contains $K$ disjoint groups of $h$ equal entries.
-These groups supply on the order of $Kh^2$ colliding pairs. In two random samples of length $t$, their
-expected number of cross-sample matches is of order $t^2Kh^2/B^2$. Thus $t\approx B/(h\sqrt K)$ should suffice,
-followed by a claw search costing $t^{2/3}$. The proof below controls the dependence among matches
-and generates the samples from a short seed, without storing them. A random coloring makes the
-two sides use distinct original positions.
+A length-$B$ list containing $K$ disjoint groups of $h$ equal entries supplies $\Theta(Kh^2)$
+pairs. Two samples of length $t\approx B/(h\sqrt K)$ therefore have a constant expected number
+of matches, suggesting claw cost $t^{2/3}$. The proof controls their dependence using short seeds;
+coloring ensures distinct original positions.
 
 \begin{lemma}[Collision search with multiplicity]\label{lem:collision}
 Suppose an implicit list of length $B$ contains $K\ge1$

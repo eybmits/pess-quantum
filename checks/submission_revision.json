@@ -1,8 +1,8 @@
 {
-  "revision": "2026-10-13-novelty-clarification",
+  "revision": "2026-10-13-vtaa-claw-interface",
   "date": "2026-10-13",
-  "baseline_commit": "f9f038ca7905ed6985e83ea0b98d3f0afd30e8d4",
-  "scope": "Clarify novelty and correct literature comparisons in the reconstructed accessible paper. Preserve all theorem/lemma statements, proof environments and the complete excess-algorithm section. PASS fields describe only the named checks, not scientific certification.",
+  "baseline_commit": "66c7f4332b56f2b5f8cc7c5bd830b531f5bb63d6",
+  "scope": "Replace the dense-only comparison by the stronger derived VTAA hybrid, make the bounded coherent claw interface explicit, and shorten exposition to retain twelve pages. Preserve existing theorem/lemma statements, proof environments and the complete excess-algorithm section. PASS fields describe only the named checks, not scientific certification.",
   "source_document": {
     "path": "reference/PESS_STOC_accessible.pdf",
     "sha256": "4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558",
@@ -12,7 +12,7 @@
     "latex_supplied": false
   },
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "4746f401e119a532dd847ee8b0c63a0a33e61065641ae4a5976f751621e002c5"
+    "PESS_Complete_Paper.pdf": "286a0a6beb940f3e96d9cfadac92ed5967f6073fa1f6e58cb802fe99d6670636"
   },
   "pages": {
     "PESS_Complete_Paper.pdf": 12
@@ -21,7 +21,7 @@
   "source_reconstruction": {
     "entrypoint": "manuscript/PESS_Complete_Paper.tex",
     "status": "RECONSTRUCTED_THEN_REVISED",
-    "prose_and_formula_comparison": "Original reconstruction comparison is historical at baseline commit f9f038c and audits/accessible_revision.md. The current introduction, related work and non-proof Section 6 exposition intentionally differ from the supplied PDF.",
+    "prose_and_formula_comparison": "Original reconstruction comparison is historical at commit f9f038c and audits/accessible_revision.md. Current prose intentionally differs from the supplied PDF, including the introduction, claw interface, VTAA comparison, shortened exposition and AI disclosure.",
     "byte_identity_with_supplied_pdf": false,
     "original_source_identity_claimed": false
   },
@@ -42,7 +42,7 @@
       12
     ],
     "graphics": false,
-    "scope": "Fresh renders of all twelve current pages inspected for title/abstract, equations, page boundaries, references and clipping; typography unchanged."
+    "scope": "Fresh renders of all twelve final pages inspected for title/abstract, equations, page boundaries, references and clipping; the new comparison inspected at full page size. Typography, margins and preamble unchanged."
   },
   "mechanical_preflight": {
     "status": "PASS",
@@ -63,15 +63,15 @@
       "checks/example_results.json",
       "checks/unified_binning_results.json"
     ],
-    "scope": "Exact finite examples and scalar inequalities, not proof or quantum simulation."
+    "scope": "Exact finite examples and scalar inequalities, including the two excess envelopes, 5/18 balance and 1/198 improvement; not a general proof or quantum simulation."
   },
   "arxiv_source_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_arXiv_sources.zip",
-    "archive_sha256": "39242f76911d78b52bb29d113cf37cd241a1b426c4915f757274d8ae4cc3ed8c",
+    "archive_sha256": "904f93ff42b6b1aadd8a15a530d5fea482784c14514f216234e0238cf22006dd",
     "review_pdf": "build/PESS_Complete_Paper.pdf",
-    "review_pdf_sha256": "4746f401e119a532dd847ee8b0c63a0a33e61065641ae4a5976f751621e002c5",
-    "rebuilt_pdf_sha256": "7d973b9c9a0b8738720dabc7a86eb71180aab5efdec30ac4592d74da02f39171",
+    "review_pdf_sha256": "286a0a6beb940f3e96d9cfadac92ed5967f6073fa1f6e58cb802fe99d6670636",
+    "rebuilt_pdf_sha256": "c99577e1974ca6d79d5480e9af17a35fc653ba47b1581bc8a060df9b4d5b4c66",
     "clean_extraction_build": "PASS",
     "pages": 12,
     "latex_warnings": [],
@@ -96,19 +96,22 @@
     "ai_assisted": true,
     "independent_human_review": false,
     "new_discrepancy_found": false,
-    "scope": "Focused independent AI-agent checks of new comparison claims, the dense-only internal 2/7 derivation and shortened non-proof exposition; exact source-preservation check. Not end-to-end proof certification.",
-    "audit": "audits/novelty_clarification.md"
+    "scope": "Independent AI-agent source reviews of the new VTAA derivation, truncation including the maximum-time term, dyadic rounding, failed-promise clocks, and bounded coherent claw wrapper; exact preservation of existing statement/proof blocks. Not end-to-end proof certification.",
+    "audit": "audits/vtaa_claw_revision.md"
   },
   "public_source_refresh": {
     "date": "2026-10-13",
     "cklm_full_text_checked": true,
     "concurrent_focs_full_text_located": false,
     "stoc_cfp_checked": true,
-    "audit": "audits/novelty_clarification.md",
+    "audit": "audits/vtaa_claw_revision.md",
     "ahj_pinned_full_text_checked": true,
     "jin_wu_dense_range_checked": true,
     "stoc_cfp_scope": "Rechecked during the preceding same-day reconstruction review; unchanged layout in this revision.",
-    "concurrent_work_scope": "Same-day bounded search recorded in audits/accessible_revision.md; absence of a located manuscript is not a proof of absence."
+    "concurrent_work_scope": "Same-day bounded search recorded in audits/accessible_revision.md; absence of a located manuscript is not a proof of absence.",
+    "mnrs_bounded_schedule_checked": true,
+    "ambainis_stacs_2012_truncation_checked": true,
+    "source_refresh_scope": "AHJ variable-time and claw interfaces, MNRS bounded schedule and Ambainis truncation read for this revision. CKLM, concurrent-work search, Jin-Wu and STOC CFP entries refer to the preceding same-day review."
   },
   "administrative_state": {
     "arxiv_posted": false,
@@ -119,7 +122,7 @@
   "repository_state_scope": "Local validation record before commit. Private push, remote SHA and hosted CI must be observed separately for the final commit.",
   "source_preservation": {
     "status": "PASS",
-    "baseline_commit": "f9f038ca7905ed6985e83ea0b98d3f0afd30e8d4",
+    "baseline_commit": "66c7f4332b56f2b5f8cc7c5bd830b531f5bb63d6",
     "byte_identical_environment_blocks": {
       "theorem": 2,
       "lemma": 3,
@@ -129,6 +132,6 @@
     "preamble_byte_identical": true,
     "abstract_byte_identical": true,
     "lean_proof_inputs_unchanged": 35,
-    "scope": "Source preservation only, not a new mathematical or kernel proof."
+    "scope": "Existing statements and proof environments preserved. New unnumbered claw wrapper and internal VTAA derivation receive separate source review, not a new formal certificate."
   }
 }

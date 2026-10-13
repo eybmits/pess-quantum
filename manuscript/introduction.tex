@@ -15,19 +15,18 @@ distinct equal-sum subsets with probability at least $2/3$ in time and space $\O
 random-access quantum-memory model.
 \end{theorem}
 \paragraph{Contribution and obstruction.}
-Our main contribution is a collision-search theorem uniform in the \emph{collision excess}: the number
-of representations beyond the first at each distinct sum. At our target exponent, the
-structural reduction of~\cite{jwz} yields $N$ subset representations with guaranteed excess as low as
-$N^{1/6}/\poly(\log N)$; its earlier fast-excess interface requires excess at least $\sqrt N$. Theorem~\ref{thm:ess} reaches the required threshold in
-$\Os(N^{1/2})$ time, yielding Theorem~\ref{thm:main} through the same classical reduction.
+Our main contribution is collision search uniform in the \emph{excess}: representations beyond the first
+at each sum. At our target exponent, the reduction of~\cite{jwz} yields $N$ subset representations with
+excess as low as $N^{1/6}/\poly(\log N)$; its earlier fast-excess interface requires excess at least $\sqrt N$.
+Theorem~\ref{thm:ess} reaches the required threshold in $\Os(N^{1/2})$ time, giving Theorem~\ref{thm:main} through that reduction.
 
 A bin containing repetitions need not be small. Allcock et al.~\cite[Lemmas 3.9--3.10, Algorithm 4]{allcock}
-already address this dependence and sparse useful bins through variable-time amplification. Our joint estimate (Lemma~\ref{lem:many-bins}) guarantees enough bins that are
-\emph{both} useful and small for a constant fraction of fixed primes, uniformly over multiplicity scales.
-It permits a common trial clock with table construction outside amplification. With multiplicity-sensitive sampling, it gives the uniform
-theorem for signed weights, with bounded cost even on false excess guesses. The joint estimate and its uniform consequence are our
-contribution; amplification, modular unranking and the underlying claw routine are credited
-primitives. Section~\ref{sec:related} isolates the quantitative gain.
+address this dependence through variable-time amplification. Our joint estimate (Lemma~\ref{lem:many-bins})
+guarantees enough \emph{small useful bins} for a constant fraction of fixed primes, at every multiplicity scale.
+It permits a common clock with setup outside amplification. Multiplicity-sensitive sampling then
+gives the uniform signed-weight theorem, with bounded cost even on false guesses. Our contribution
+is this joint estimate and its uniform consequence; amplification, unranking and claw search are
+credited primitives. Section~\ref{sec:related} compares the nearest variable-time alternative using the same collision routine.
 \paragraph{Resources and organization.}
 We use QRAQM~\cite[Section 2.2]{allcock}, charging gates, coherent memory accesses, table
 construction/loading, and stored bits and qubits. Memory access has polylogarithmic overhead.

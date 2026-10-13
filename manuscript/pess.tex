@@ -141,7 +141,6 @@ it. The normalization only decreased $n$, so the resource bound also holds in th
 length.
 \end{proof}
 
-The balance $k/2=(3n-2k)/7$ gives $k=6n/11$ and exponent $3/11$.
-At this point the reduced list has $N'=\Theta(2^{6n/11})$ subset representations and guaranteed excess
-$\Delta\ge(N')^{1/6}/\poly(n)$. This explains why a theorem restricted to $\Delta\ge\sqrt{N'}$ would not establish the
-claimed exponent. The term $2^{n/4}$ is smaller throughout the crossover.
+The balance $k/2=(3n-2k)/7$ yields exponent $3/11$. The reduced list has $N'=\Theta(2^{6n/11})$
+and only $\Delta\ge(N')^{1/6}/\poly(n)$ guaranteed excess, explaining why the earlier
+$\Delta\ge\sqrt{N'}$ interface is insufficient.

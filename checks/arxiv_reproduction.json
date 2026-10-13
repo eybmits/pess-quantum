@@ -1,10 +1,10 @@
 {
   "status": "PASS",
   "source_archive": "dist/PESS_arXiv_sources.zip",
-  "archive_sha256": "39242f76911d78b52bb29d113cf37cd241a1b426c4915f757274d8ae4cc3ed8c",
+  "archive_sha256": "904f93ff42b6b1aadd8a15a530d5fea482784c14514f216234e0238cf22006dd",
   "review_pdf": "build/PESS_Complete_Paper.pdf",
-  "review_pdf_sha256": "4746f401e119a532dd847ee8b0c63a0a33e61065641ae4a5976f751621e002c5",
-  "rebuilt_pdf_sha256": "7d973b9c9a0b8738720dabc7a86eb71180aab5efdec30ac4592d74da02f39171",
+  "review_pdf_sha256": "286a0a6beb940f3e96d9cfadac92ed5967f6073fa1f6e58cb802fe99d6670636",
+  "rebuilt_pdf_sha256": "c99577e1974ca6d79d5480e9af17a35fc653ba47b1581bc8a060df9b4d5b4c66",
   "clean_extraction_build": "PASS",
   "pages": 12,
   "latex_warnings": [],

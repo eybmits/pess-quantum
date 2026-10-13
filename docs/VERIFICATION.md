@@ -13,7 +13,7 @@ The [Lean status](../lean/CURRENT_STATUS.md), [machine-readable record](../lean/
 | Finite Python checks | Exact examples and bounded arithmetic; not the general theorem or a quantum simulation |
 | AI-assisted technical audits | The stated review scope, not independent human expert approval |
 
-The current paper has no Lean appendix. Its companion remains a separate repository artifact. The earlier single-bin comparison is historical; `PESS.Hashing` has no current theorem-label assignment and does not prove the replacement many-useful-bins lemma.
+The current paper has no Lean appendix. Its companion remains a separate repository artifact. The current VTAA hybrid comparison and explicit claw interface are conventionally derived, not Lean-verified. The earlier single-bin comparison is historical; `PESS.Hashing` has no current theorem-label assignment and does not prove the replacement many-useful-bins lemma.
 
 ## What remains outside Lean
 

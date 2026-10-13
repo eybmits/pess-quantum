@@ -37,31 +37,44 @@ def main():
             assert data["distinct_sums"] == 35**t
             assert data["collision_pairs"] == (moment**t - 64**t) // 2
             assert data["pess_promise"]
-    # Exact checks at the breakpoints of the piecewise-linear envelopes.
+    # Each excess envelope is affine between the listed breakpoints, so exact
+    # endpoint checks verify their ordering on the entire interval 0 <= beta <= 1.
+    # The dense-only comparison is historical; VTAA is the current closer hybrid.
     single_bin_cutoff, single_bin_exponent = Q(4,7), Q(2,7)
     assert single_bin_cutoff/2 == 2*(1-single_bin_cutoff)/3 == single_bin_exponent
+    vtaa_cutoff, vtaa_exponent = Q(5,9), Q(5,18)
+    assert vtaa_cutoff/2 == Q(1,2)-2*vtaa_cutoff/5 == vtaa_exponent
+    assert 2-1/vtaa_cutoff == Q(1,5)
     basic_cutoff, basic_exponent = Q(6,11), Q(3,11)
     assert single_bin_exponent-basic_exponent == Q(1,77)
+    assert vtaa_exponent-basic_exponent == Q(1,198)
+    assert basic_exponent < vtaa_exponent < single_bin_exponent
     assert 2-1/basic_cutoff == Q(1,6)
     assert basic_cutoff/2 == (3-2*basic_cutoff)/7 == basic_exponent
     assert Q(1,4) < basic_exponent < Q(2,7)
     assert Q(1,3)-basic_exponent == Q(2,33)
     beta_breaks = [Q(0), Q(2,5), Q(1)]
     for beta in beta_breaks:
-        old = max((2-beta)/4, 2*(1-beta)/3)
+        dense_only = max((2-beta)/4, 2*(1-beta)/3)
+        vtaa = max((2-beta)/4, Q(3,5)-beta/2)
         new = max((2-beta)/4, (4-3*beta)/7)
-        assert new <= old
+        assert new <= vtaa <= dense_only
         if beta <= Q(2,5):
-            assert old-new == (2-5*beta)/21
+            assert dense_only-new == (2-5*beta)/21
+            assert vtaa-new == (2-5*beta)/70
         else:
-            assert new == old
+            assert new == vtaa == dense_only
     # Basic branch range at n=64, and monotonicity of 2^(5n/11)/n^2.
     assert (6*64**2)**11 <= 2**(5*64)
     assert 65**22 <= 2**5 * 64**22
     output = {"u": u, "v": v, "radix_products_checked": [1, 2, 3],
               "single_bin_cutoff": str(single_bin_cutoff),
               "single_bin_exponent": str(single_bin_exponent),
-              "fixed_table_gain_in_pess_exponent": str(Q(1,77)),
+              "historical_dense_only_gain_in_pess_exponent": str(Q(1,77)),
+              "vtaa_cutoff": str(vtaa_cutoff),
+              "vtaa_exponent": str(vtaa_exponent),
+              "gain_over_vtaa_hybrid_in_pess_exponent": str(Q(1,198)),
+              "vtaa_comparison_scope": "Derived hybrid with the current collision lemma, not a published record or optimality barrier.",
               "basic_cutoff": str(basic_cutoff),
               "basic_exponent": str(basic_exponent),
               "exact_envelope_breakpoints": [str(x) for x in beta_breaks],

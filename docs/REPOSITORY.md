@@ -13,7 +13,7 @@ The canonical repository is [eybmits/pess-quantum](https://github.com/eybmits/pe
 | `docs/` | Claims, reproduction and submission preparation |
 | `dist/`, `visual_review/` | Ignored generated archives and render previews |
 
-The current version has one paper, without a separate supplement or proof-artifact appendix. Old main/supplement PDFs must remain labeled historical. The reconstruction and subsequent novelty revision have distinct provenance. The supplied PDF remains unchanged, while the current source intentionally revises its introduction, related work and non-proof exposition in Section 6. Report the actual comparison performed; do not reuse the reconstruction's text-fidelity result as a claim about the revised paper.
+The current version has one paper, without a separate supplement or proof-artifact appendix. Old main/supplement PDFs must remain labeled historical. The reconstruction and subsequent novelty revision have distinct provenance. The supplied PDF remains unchanged; the current source includes revised novelty comparisons, an explicit claw-search interface and shorter exposition. Report the actual comparison performed; do not reuse the reconstruction's text-fidelity result as a claim about the revised paper.
 
 ## Maintenance
 

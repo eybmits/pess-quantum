@@ -29,9 +29,8 @@ the same recurrence. When a search needs a common list length, padding positions
 dummy values that cannot collide with genuine values.
 
 \subsection{Enough bins are both small and useful}
-Let $P$ be a chosen size parameter and sample a prime $p\in[P,2P]$. The table costs $\Os(P)$, while the
-average bin size is $N/p$. This average alone is insufficient: the repeated values we need might lie in
-unusually large bins. The next lemma controls size and useful repetitions together.
+For a random prime $p\in[P,2P]$, setup costs $\Os(P)$ and average bin size is $N/p$. Repetitions
+might concentrate in large bins; the next lemma controls size and usefulness jointly.
 
 Two unequal sums $u,v$ share a bin exactly when $p$ divides $u-v$. Let $W=\sum_i|w_i|$ and
 $b=\max\{1,\lceil\log_2(W+1)\rceil\}$. Distinct subset sums differ by a nonzero integer of absolute value less

@@ -1,3 +1,11 @@
+# Stronger VTAA comparison and explicit claw interface — 13 October 2026
+
+Replace the dense-only `2/7` comparison in the current paper with the closer hybrid that combines prior variable-time amplification with the current multiplicity-sensitive collision routine. Its derived excess bound is `O*(max{(N²/Δ)^(1/4),N^(3/5)/sqrt(Δ)})`, yielding PESS exponent `5/18`. The difference to `3/11` is `1/198`. This is an internal derived comparison, not a published record or an optimality barrier; `3/11` remains the sole PESS headline result.
+
+Make the imported claw-search interface explicit, including domain access, output-range hashing and exact verification, a resource cap on unsuccessful inputs, and coherent use of the bounded routine. The two main theorem statements are unchanged. Keep the 12-page target and no figures; final build, layout and source-package results are in [current validation](checks/submission_revision.json). Exact arithmetic checks now cover both excess envelopes and the `5/18` reduction balance. No mathematical Lean input changed and no new end-to-end formal or independent human verification is claimed. See [the VTAA and claw-interface audit](audits/vtaa_claw_revision.md).
+
+The prior entries below describe their own revisions; their checks do not automatically establish the status of this revision.
+
 # Decisive novelty comparison — 13 October 2026
 
 Revised the introduction to state the concrete obstruction, the required sparse-excess regime and the distinction from the closest quantum method before the proof development. Credit Allcock et al.'s existing sparse-bin analysis and give its earlier quantum PESS bound `O*(2^(2n/5))`. Clarify the new joint guarantee for fixed primes and setup outside amplification. Section 7 includes a compact internal `2/7` comparison while retaining `3/11` as the sole PESS headline result.

@@ -47,7 +47,11 @@
   ],
   "single_bin_cutoff": "4/7",
   "single_bin_exponent": "2/7",
-  "fixed_table_gain_in_pess_exponent": "1/77",
+  "historical_dense_only_gain_in_pess_exponent": "1/77",
+  "vtaa_cutoff": "5/9",
+  "vtaa_exponent": "5/18",
+  "gain_over_vtaa_hybrid_in_pess_exponent": "1/198",
+  "vtaa_comparison_scope": "Derived hybrid with the current collision lemma, not a published record or optimality barrier.",
   "basic_cutoff": "6/11",
   "basic_exponent": "3/11",
   "exact_envelope_breakpoints": [
