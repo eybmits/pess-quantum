@@ -1,3 +1,11 @@
+# Decisive novelty comparison — 13 October 2026
+
+Revised the introduction to state the concrete obstruction, the required sparse-excess regime and the distinction from the closest quantum method before the proof development. Credit Allcock et al.'s existing sparse-bin analysis and give its earlier quantum PESS bound `O*(2^(2n/5))`. Clarify the new joint guarantee for fixed primes and setup outside amplification. Section 7 includes a compact internal `2/7` comparison while retaining `3/11` as the sole PESS headline result.
+
+Corrected the modular-PESS comparison: Chukhin et al.'s algorithm does apply to ordinary PESS with `q=W+1`, but its `O*(3^(2n/7))` runtime is weaker than the cited classical bound. The FOCS comparison remains limited to identified public announcements. The two main theorems, algorithm and proof claims are unchanged. The revision keeps the 12-page target without figures; final layout and preservation checks are recorded in [current validation](checks/submission_revision.json). See [the novelty audit](audits/novelty_clarification.md).
+
+The supplied PDF remains unchanged. The reconstruction entry below describes the earlier, pre-revision text comparison rather than the revised paper's fidelity to that PDF.
+
 # Accessible paper reconstructed — 13 October 2026
 
 Adopted the author-supplied 12-page PDF and reconstructed its editable LaTeX. The original is preserved unchanged in `reference/`; the current build contains one complete paper. Archived the previous detailed source and PDFs under `history/2026-09-21/`.

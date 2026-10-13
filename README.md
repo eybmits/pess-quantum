@@ -2,7 +2,7 @@
 
 **[Read the current paper](build/PESS_Complete_Paper.pdf)** · [Unchanged author-supplied PDF](reference/PESS_STOC_accessible.pdf) · [Editable LaTeX](manuscript/PESS_Complete_Paper.tex)
 
-Private research repository of Markus Baumann, LMU Munich. The current 13 October 2026 version is a concise 12-page paper, reconstructed in editable LaTeX from the supplied PDF. The original PDF is retained byte-for-byte as the comparison reference. Build and comparison results are recorded in [current validation](checks/submission_revision.json); reconstruction is not a claim of original-source or PDF byte identity.
+Private research repository of Markus Baumann, LMU Munich. The current 13 October 2026 version is an editable reconstruction of the supplied PDF, subsequently revised to clarify novelty and correct the literature comparison while retaining the 12-page target. The original PDF is retained byte-for-byte as historical input; it is not text-identical to the revised paper. Final page, build and comparison results are recorded in [current validation](checks/submission_revision.json).
 
 ## Result and method
 
@@ -12,7 +12,7 @@ The main contribution is a uniform collision-excess bound for implicit subset su
 
 time and space. It succeeds with probability at least `2/3` when the promise holds and obeys its resource budget even when it does not. Combining this with the classical structural reduction yields the worst-case PESS bound **`O*(2^(3n/11))`** in quantum random-access quantum memory (QRAQM).
 
-The joint bin estimate guarantees sufficiently many bins that are both small and rich in repeated sums, including the sparse range needed by the reduction. Each modular counting table stays fixed during its amplitude-amplification call. The current schedule uses one table-size parameter for all multiplicity scales, with separate bounded attempts per scale. Ordinary amplification, modular unranking and published claw search are credited ingredients. See [claims and assumptions](docs/CLAIMS.md).
+Prior quantum work already analyzes sparse useful bins. Our joint bin estimate guarantees sufficiently many bins that are both small and rich in repeated sums for a constant fraction of fixed primes, without an upper bound on all collision pairs, including the sparse range needed by the reduction. Each modular counting table stays fixed during its amplitude-amplification call. The current schedule uses one table-size parameter for all multiplicity scales, with separate bounded attempts per scale. Ordinary amplification, modular unranking and published claw search are credited ingredients. The introduction states this distinction directly; the [novelty audit](audits/novelty_clarification.md) records the primary-source comparison and a derived internal comparison. See [claims and assumptions](docs/CLAIMS.md).
 
 ## Reproduction
 

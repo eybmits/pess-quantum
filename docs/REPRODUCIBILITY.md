@@ -1,6 +1,6 @@
 # Reproduction
 
-The current paper was reconstructed from the author-supplied 13 October PDF. The [original](../reference/PESS_STOC_accessible.pdf) remains unchanged; the [editable source](../manuscript/PESS_Complete_Paper.tex) produces the [current reading copy](../build/PESS_Complete_Paper.pdf). Actual reconstruction and build results are in [current validation](../checks/submission_revision.json). Do not infer PDF byte identity from equal extracted text or page counts.
+The current paper was reconstructed from the author-supplied 13 October PDF and then revised to clarify novelty and correct the literature comparison. The [original](../reference/PESS_STOC_accessible.pdf) remains unchanged; the [editable source](../manuscript/PESS_Complete_Paper.tex) produces the [current reading copy](../build/PESS_Complete_Paper.pdf). The original reconstruction comparison is historical: the revised reading copy intentionally differs in text. Actual revision and build results are in [current validation](../checks/submission_revision.json), with scope described in the [novelty audit](../audits/novelty_clarification.md). Equal extracted text between a source-archive rebuild and the current PDF does not establish PDF byte identity.
 
 ## Paper and package
 

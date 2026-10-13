@@ -43,7 +43,7 @@ report = {
         'blank_pages': False, 'paper_size': 'US Letter',
         'dedicated_title_abstract_page': True, 'seven_sections_present_in_order': True,
         'headline_and_three_lemma_anchors_present': True,
-        'source_kind': 'Reconstructed editable LaTeX; not the original author source.',
+        'source_kind': 'Revised reconstructed LaTeX; not the original author source or unchanged PDF text.',
     },
     'abstract_words_formula_as_one': words,
     'manuscript_labels': labels,

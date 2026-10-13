@@ -2,7 +2,7 @@
 
 These records are scoped AI-assisted reviews and provenance, not independent human expert sign-off.
 
-The current manuscript is the reconstructed [13 October paper](../build/PESS_Complete_Paper.pdf), compared with the unchanged [supplied PDF](../reference/PESS_STOC_accessible.pdf). Start with [current validation](../checks/submission_revision.json), [claims](../docs/CLAIMS.md), [citation scope](../docs/CITATION_AUDIT.md), and [Lean status](../lean/CURRENT_STATUS.md).
+The current [13 October paper](../build/PESS_Complete_Paper.pdf) is a reconstruction followed by a novelty/comparison revision. The [supplied PDF](../reference/PESS_STOC_accessible.pdf) is unchanged historical input, not a text-identical version of the revised paper. Start with the [novelty clarification](novelty_clarification.md), [current validation](../checks/submission_revision.json), [claims](../docs/CLAIMS.md), [citation scope](../docs/CITATION_AUDIT.md), and [Lean status](../lean/CURRENT_STATUS.md). The [accessible reconstruction audit](accessible_revision.md) describes the earlier reconstruction and its checks; its favorable assessment of the modular-PESS comparison is superseded by the correction recorded in the novelty audit.
 
 The September reports below describe earlier manuscript versions. Their original findings, hashes and scope remain historical; they do not automatically certify the reconstructed paper or its changed per-scale schedule.
 

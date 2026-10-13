@@ -1,8 +1,8 @@
 {
-  "revision": "2026-10-13-accessible-reconstruction",
+  "revision": "2026-10-13-novelty-clarification",
   "date": "2026-10-13",
-  "baseline_commit": "1fba52c5f67134f5e17bc9491163b44780fb564b",
-  "scope": "Adoption and editable reconstruction of the author-supplied accessible PDF. All PASS fields describe explicitly named checks, not scientific certification.",
+  "baseline_commit": "f9f038ca7905ed6985e83ea0b98d3f0afd30e8d4",
+  "scope": "Clarify novelty and correct literature comparisons in the reconstructed accessible paper. Preserve all theorem/lemma statements, proof environments and the complete excess-algorithm section. PASS fields describe only the named checks, not scientific certification.",
   "source_document": {
     "path": "reference/PESS_STOC_accessible.pdf",
     "sha256": "4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558",
@@ -12,7 +12,7 @@
     "latex_supplied": false
   },
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "a59670f3217760fb72572cfeb0bd18e06c636e96ed7203f8d341093019a9cb54"
+    "PESS_Complete_Paper.pdf": "4746f401e119a532dd847ee8b0c63a0a33e61065641ae4a5976f751621e002c5"
   },
   "pages": {
     "PESS_Complete_Paper.pdf": 12
@@ -20,8 +20,8 @@
   "abstract_words_formula_as_one": 237,
   "source_reconstruction": {
     "entrypoint": "manuscript/PESS_Complete_Paper.tex",
-    "status": "COMPLETE",
-    "prose_and_formula_comparison": "AI-assisted extracted-text and source comparison against supplied PDF; all seven sections checked. One missing sum backslash corrected during visual QA.",
+    "status": "RECONSTRUCTED_THEN_REVISED",
+    "prose_and_formula_comparison": "Original reconstruction comparison is historical at baseline commit f9f038c and audits/accessible_revision.md. The current introduction, related work and non-proof Section 6 exposition intentionally differ from the supplied PDF.",
     "byte_identity_with_supplied_pdf": false,
     "original_source_identity_claimed": false
   },
@@ -41,12 +41,8 @@
       11,
       12
     ],
-    "changed_pages_reinspected": [
-      1,
-      9
-    ],
     "graphics": false,
-    "scope": "Rendered-page layout inspection: equations, title/abstract, page boundaries, references and clipping."
+    "scope": "Fresh renders of all twelve current pages inspected for title/abstract, equations, page boundaries, references and clipping; typography unchanged."
   },
   "mechanical_preflight": {
     "status": "PASS",
@@ -72,16 +68,16 @@
   "arxiv_source_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_arXiv_sources.zip",
-    "archive_sha256": "0777f4b94e53be543263bafeb6b633cabeafd91969fa5888d3e629ab43983041",
+    "archive_sha256": "39242f76911d78b52bb29d113cf37cd241a1b426c4915f757274d8ae4cc3ed8c",
     "review_pdf": "build/PESS_Complete_Paper.pdf",
-    "review_pdf_sha256": "a59670f3217760fb72572cfeb0bd18e06c636e96ed7203f8d341093019a9cb54",
-    "rebuilt_pdf_sha256": "7822c82dc123789f2dcc683f39daaaaaf32ba9e503efa410cc665d817bc84290",
+    "review_pdf_sha256": "4746f401e119a532dd847ee8b0c63a0a33e61065641ae4a5976f751621e002c5",
+    "rebuilt_pdf_sha256": "7d973b9c9a0b8738720dabc7a86eb71180aab5efdec30ac4592d74da02f39171",
     "clean_extraction_build": "PASS",
     "pages": 12,
     "latex_warnings": [],
     "page_by_page_extracted_text_identical": true,
-    "reconstructed_source_kind": "Editable LaTeX reconstructed from the author-supplied 13 October 2026 PDF.",
-    "comparison_scope": "Independent fresh-directory build from the packaged reconstructed sources; equal pagination and extracted text with the repository PDF. This does not assert byte identity with the preserved author PDF or arXiv output.",
+    "reconstructed_source_kind": "Revised editable LaTeX reconstruction of the author-supplied 13 October 2026 PDF.",
+    "comparison_scope": "Fresh-directory build of packaged revised sources; equal pagination and extracted text with the current repository PDF, not with the preserved original supplied PDF.",
     "arxiv_server_processing_performed": false,
     "arxiv_submitted": false,
     "supplied_pdf_byte_identity_claimed": false
@@ -100,15 +96,19 @@
     "ai_assisted": true,
     "independent_human_review": false,
     "new_discrepancy_found": false,
-    "scope": "Scheduling deltas, interfaces and reconstruction fidelity; not a complete independent proof certification.",
-    "audit": "audits/accessible_revision.md"
+    "scope": "Focused independent AI-agent checks of new comparison claims, the dense-only internal 2/7 derivation and shortened non-proof exposition; exact source-preservation check. Not end-to-end proof certification.",
+    "audit": "audits/novelty_clarification.md"
   },
   "public_source_refresh": {
     "date": "2026-10-13",
     "cklm_full_text_checked": true,
     "concurrent_focs_full_text_located": false,
     "stoc_cfp_checked": true,
-    "audit": "audits/accessible_revision.md"
+    "audit": "audits/novelty_clarification.md",
+    "ahj_pinned_full_text_checked": true,
+    "jin_wu_dense_range_checked": true,
+    "stoc_cfp_scope": "Rechecked during the preceding same-day reconstruction review; unchanged layout in this revision.",
+    "concurrent_work_scope": "Same-day bounded search recorded in audits/accessible_revision.md; absence of a located manuscript is not a proof of absence."
   },
   "administrative_state": {
     "arxiv_posted": false,
@@ -116,5 +116,19 @@
     "video_recorded": false,
     "external_messages_sent": false
   },
-  "repository_state_scope": "Local validation record before commit. Private push, remote SHA and hosted CI must be observed separately for the final commit."
+  "repository_state_scope": "Local validation record before commit. Private push, remote SHA and hosted CI must be observed separately for the final commit.",
+  "source_preservation": {
+    "status": "PASS",
+    "baseline_commit": "f9f038ca7905ed6985e83ea0b98d3f0afd30e8d4",
+    "byte_identical_environment_blocks": {
+      "theorem": 2,
+      "lemma": 3,
+      "proof": 4
+    },
+    "excess_algorithm_file_byte_identical": true,
+    "preamble_byte_identical": true,
+    "abstract_byte_identical": true,
+    "lean_proof_inputs_unchanged": 35,
+    "scope": "Source preservation only, not a new mathematical or kernel proof."
+  }
 }

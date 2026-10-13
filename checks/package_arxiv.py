@@ -59,7 +59,7 @@ report = {
     'archive_sha256': hashlib.sha256(args.output.read_bytes()).hexdigest(),
     'files': {name: hashlib.sha256(data).hexdigest() for name,data in sorted(files.items())},
     'bibliography_kind': 'BibTeX database and built main.bbl' if uses_bibtex else 'Inline thebibliography in reconstructed TeX',
-    'source_kind': 'Editable reconstruction from the author-supplied 13 October 2026 PDF.',
+    'source_kind': 'Revised editable reconstruction of the author-supplied 13 October 2026 PDF.',
     'preserved_reference_pdf_sha256': SUPPLIED_PDF_SHA256,
     'local_review_pdf_sha256': hashlib.sha256(pdf.read_bytes()).hexdigest(),
     'arxiv_submitted': False, 'arxiv_server_pdf_identity_verified': False,

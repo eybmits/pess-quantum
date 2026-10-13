@@ -4,16 +4,16 @@ The canonical repository is [eybmits/pess-quantum](https://github.com/eybmits/pe
 
 | Path | Purpose |
 | --- | --- |
-| `manuscript/PESS_Complete_Paper.tex` | Current editable paper reconstructed from the supplied 13 October PDF |
+| `manuscript/PESS_Complete_Paper.tex` | Current editable paper: reconstruction followed by a novelty/comparison revision |
 | `build/PESS_Complete_Paper.pdf` | Current rebuilt reading copy |
-| `reference/PESS_STOC_accessible.pdf` | Unchanged supplied PDF; comparison authority for the reconstruction |
+| `reference/PESS_STOC_accessible.pdf` | Unchanged supplied PDF; historical input for the reconstruction |
 | `history/2026-09-21/` | Previous detailed source/PDF version and preserved historical material |
 | `lean/` | Unchanged proof sources, inventories, controls and dated checking evidence |
 | `checks/`, `audits/` | Current validation entry points and explicitly dated prior records |
 | `docs/` | Claims, reproduction and submission preparation |
 | `dist/`, `visual_review/` | Ignored generated archives and render previews |
 
-The current version has one paper, without a separate supplement or proof-artifact appendix. Old main/supplement PDFs must remain labeled historical. A source reconstruction can reproduce content and layout without being byte-identical to the original PDF; report the actual comparison performed.
+The current version has one paper, without a separate supplement or proof-artifact appendix. Old main/supplement PDFs must remain labeled historical. The reconstruction and subsequent novelty revision have distinct provenance. The supplied PDF remains unchanged, while the current source intentionally revises its introduction, related work and non-proof exposition in Section 6. Report the actual comparison performed; do not reuse the reconstruction's text-fidelity result as a claim about the revised paper.
 
 ## Maintenance
 

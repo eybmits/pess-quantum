@@ -1,27 +1,21 @@
 \section{From collision excess to PESS}\label{sec:pess}
-PESS guarantees only $F\ge1$; stronger excess information is needed to obtain the claimed time
-bound from Theorem~\ref{thm:ess}. The classical structure and reduction below supply it. Their source
-is~\cite{jinwu,jwz}; we include the reduction proof, including its behavior on incorrect guesses.
+PESS guarantees only $F\ge1$. The classical structure and reduction of~\cite{jinwu,jwz} supply stronger
+excess guarantees. We prove the reduction, including its behavior on incorrect guesses.
 
 \subsection{Why binary weights explain the reduction}
-The weights $1,2,4,\ldots,2^{n-1}$ have all subset sums distinct: each subset is a binary expansion. Their
-total is exactly $2^n-1$, just outside the PESS promise. A structural theorem says that after
-normalizing a PESS instance, each weight differs from its corresponding binary weight by at most
-$nF$. This leads to a fast classical algorithm when excess is small.
-
-For larger excess, guess its scale, $2^k\le F<2^{k+1}$, and split the weights after index $k$. The first $k$
-weights can change a sum by only $O(n2^k)$. Thus the high-index parts $X,Y$ of a collision must have
-nearly equal sums. Cancel common indices and fix the largest remaining index and its side. Binary
-structure then forces all but $O(\log n)$ choices, leaving only polynomially many candidate pairs.
+Binary weights $1,2,4,\ldots,2^{n-1}$ have distinct subset sums and total $2^n-1$, just outside
+PESS. Normalized weights differ from their binary counterparts by at most $nF$, enabling fast
+classical search at small excess. For larger excess, guess $2^k\le F<2^{k+1}$ and split after index $k$.
+Colliding high-index parts differ by at most the low-index total $O(n2^k)$. Binary structure then
+leaves polynomially many disjoint candidate pairs; the proof below makes their enumeration explicit.
 
 For distinct $X,Y$, set $\delta=w(X)-w(Y)$. A collision with low-index parts $A_0,B_0$ satisfies
 \[
  w(A_0)+w(X)=w(B_0)+w(Y)
  \quad\Longleftrightarrow\quad w(A_0)+\delta=w(B_0).
 \]
-Appending the signed weight $\delta$ compresses the high-index choice into a list of $k+1$ weights. For
-$X=Y=\varnothing$, keep only the first $k$ weights. The proof must also show that one compressed list
-retains enough excess, so the quantum bound applies.
+Append the signed weight $\delta$, or keep only the first $k$ weights for $X=Y=\varnothing$. We must show
+that some resulting list retains enough excess for the quantum bound.
 
 \subsection{The classical ingredients and a complete reduction}
 Sort the positive weights, returning equal singleton weights if any coincide. Retain the shortest
@@ -147,11 +141,7 @@ it. The normalization only decreased $n$, so the resource bound also holds in th
 length.
 \end{proof}
 
-The exponent is therefore the balance
-\[
- \frac{k}{2}=\frac{3n-2k}{7}\quad\Longleftrightarrow\quad
- k=\frac{6n}{11},\qquad\frac{k}{2}=\frac{3n}{11}.
-\]
+The balance $k/2=(3n-2k)/7$ gives $k=6n/11$ and exponent $3/11$.
 At this point the reduced list has $N'=\Theta(2^{6n/11})$ subset representations and guaranteed excess
 $\Delta\ge(N')^{1/6}/\poly(n)$. This explains why a theorem restricted to $\Delta\ge\sqrt{N'}$ would not establish the
 claimed exponent. The term $2^{n/4}$ is smaller throughout the crossover.

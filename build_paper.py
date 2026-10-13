@@ -26,7 +26,7 @@ report = {
         'pdf': str(Path('build') / (name + '.pdf')),
         'latex_warnings': bad,
         'compiled': True,
-        'source_kind': 'Editable LaTeX reconstructed from the author-supplied PDF.',
+        'source_kind': 'Revised editable LaTeX reconstruction of the author-supplied PDF.',
         'supplied_pdf': 'reference/PESS_STOC_accessible.pdf',
         'supplied_pdf_byte_identity_claimed': False,
     }
