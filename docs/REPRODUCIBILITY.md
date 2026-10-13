@@ -1,20 +1,30 @@
 # Reproduction
 
-The current paper was reconstructed from the author-supplied 13 October PDF and then revised to clarify novelty, derive the closer VTAA comparison and expose the claw-search interface. The [original](../reference/PESS_STOC_accessible.pdf) remains unchanged; the [editable source](../manuscript/PESS_Complete_Paper.tex) produces the [current reading copy](../build/PESS_Complete_Paper.pdf). The original reconstruction comparison is historical: the revised reading copy intentionally differs in text. Actual revision and build results are in [current validation](../checks/submission_revision.json), with scope described in the [VTAA and claw-interface audit](../audits/vtaa_claw_revision.md). Equal extracted text between a source-archive rebuild and the current PDF does not establish PDF byte identity.
+The [current source](../manuscript/PESS_Complete_Paper.tex) targets an anonymous ICALP 2027 Track A review draft in the official LIPIcs class. The [current PDF](../build/PESS_Complete_Paper.pdf) is the single active paper. Its reconstruction input remains unchanged in [reference](../reference/PESS_STOC_accessible.pdf); earlier STOC formatting and package records remain in [history](../history/2026-10-13-stoc/). These historical files do not validate the new format.
 
-## Paper and package
+Actual results are in [current validation](../checks/submission_revision.json), with scope in the [ICALP revision audit](../audits/icalp_revision.md). The [VTAA/claw audit](../audits/vtaa_claw_revision.md) records the preceding scientific revision. Equal extracted text between two builds does not establish PDF byte identity.
 
-Install Python 3.10+, `latexmk`, a TeX distribution, and Poppler. Then run from the repository root:
+## Paper and source package
+
+Install Python 3.10+, `latexmk`, a TeX distribution with BibTeX, and Poppler. Run from the repository root:
 
 ```sh
 python3 -m pip install -r requirements.txt
 make paper
-make arxiv
+make package
 ```
 
-The current build targets a single paper. The source archive is a local upload candidate, not an arXiv submission or evidence of server-side PDF identity. Inspect rendered pages as well as extracted text. Previews are not paper graphics and stay out of Git.
+`make paper` builds and checks `build/PESS_Complete_Paper.pdf`. `make package` writes the local source archive `dist/PESS_ICALP_sources.zip` and its inventory in `checks/source_package.json`. It includes the anonymous manuscript, bibliography and required official template dependencies. It does not contain author worksheets, historical PDFs, Git metadata, audit records or Lean sources.
 
-The [previous source/PDF snapshot](../history/2026-09-21/) is historical. Its separate main/supplement cross-reference workflow and old source-reproduction reports do not validate the new manuscript.
+For a standalone check, extract the ZIP into a fresh directory and run:
+
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+```
+
+Inspect all rendered pages and PDF metadata, and compare against the current reading copy. The recorded reproduction result is `checks/source_reproduction.json`; its hashes identify which files were checked. Builds may differ byte-for-byte because of PDF metadata even when the page text agrees. Render previews stay out of Git and are not paper graphics.
+
+This local archive is not a conference submission, an arXiv upload or evidence of server-side processing. Check [the final Track A rules](ICALP_2027.md) before any upload. The old `make arxiv` workflow and its old reports are historical.
 
 ## Finite checks and package integrity
 
@@ -22,7 +32,7 @@ The [previous source/PDF snapshot](../history/2026-09-21/) is historical. Its se
 make check
 ```
 
-This checks package hashes, local links, recorded Lean source evidence and finite examples/arithmetic. These checks are not quantum simulations or proofs of general asymptotic claims. After intentional changes and refreshed validation records, `make manifest` updates package hashes only; it cannot replace mathematical proof checks.
+This checks package hashes, local links, recorded Lean source evidence and finite examples/arithmetic. These are not quantum simulations or proofs of general asymptotic claims. After intentional changes and refreshed validation records, `make manifest` updates package hashes only.
 
 ## Fresh Lean checking
 
@@ -38,10 +48,8 @@ python3 verification/check_current.py
 
 The toolchain is Lean 4.19.0 and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The historical and supplemental inventories contain 236 and 104 statements. Positive and expected-rejection controls distinguish an actual kernel check from environment failure. See [Lean status](../lean/CURRENT_STATUS.md) for recorded runs and their limits.
 
-`python3 lean/verification/check_release.py` checks consistency of retained source hashes, maps and logs without rerunning Lean. The unchanged proofs do not cover the many-useful-bins lemma, the current per-scale schedule or the full quantum algorithm.
-
-The earlier explicit-path frontend procedure and its provenance remain in [TOOLCHAIN_REPORT.md](../lean/verification/TOOLCHAIN_REPORT.md). Neither that record nor a new document build establishes independent human expert review.
+`python3 lean/verification/check_release.py` checks retained source hashes, maps and logs without rerunning Lean. The proofs do not cover the many-useful-bins lemma, current per-scale schedule, new VTAA comparison or full quantum algorithm. The earlier explicit-path procedure remains in [TOOLCHAIN_REPORT.md](../lean/verification/TOOLCHAIN_REPORT.md). These checks do not establish independent human expert review.
 
 ## Hosted checks
 
-[GitHub Actions](https://github.com/eybmits/pess-quantum/actions) runs lightweight checks on pushes and pull requests, with document and fresh Lean jobs available by manual dispatch. Local success does not establish hosted success; inspect the run for the actual pushed commit.
+[GitHub Actions](https://github.com/eybmits/pess-quantum/actions) runs lightweight checks on pushes and pull requests, with document and fresh Lean jobs available by manual dispatch. Inspect the run for the actual pushed commit; local success does not establish hosted success.

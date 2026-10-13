@@ -1,7 +1,6 @@
 \section{Measuring how many collisions are available}
-For the quantum part, allow signed weights $w_1,\ldots,w_m$ and possibly empty subsets, as needed
-by the reduction. The $N=2^m$ subsets form an implicit list: any position can be evaluated without
-materializing the list. Let $f_v$ count the representations of $v$ and define the collision excess
+The reduction uses signed weights $w_1,\ldots,w_m$ and possibly empty subsets. For their
+$N=2^m$ implicit subset representations, let $f_v$ count those with value $v$ and define
 \begin{equation}\label{eq:excess}
 N=2^m,\quad f_v=\abs{\{A\subseteq[m]:w(A)=v\}},\quad
 F=\sum_v(f_v-1)_+=N-\abs{\{w(A):A\subseteq[m]\}},
@@ -22,8 +21,7 @@ The algorithm takes a lower bound $\Delta$ as an input; it never computes $F$. T
 try guesses safely within the claimed running time. Linear excess, $\Delta=\Omega(N)$, gives $\Os(N^{1/4})$ time.
 Even $\Delta\ge N^{1/6}/\poly(m)$ gives $\Os(N^{1/2})$ time when the weights have polynomial bit length. This
 sparse regime will determine the PESS exponent.
-\paragraph{Organizing the repetitions.}
+\paragraph*{Organizing the repetitions.}
 Partition repeated values into the $m$ dyadic multiplicity ranges $[2,4),[4,8),\ldots,[N,2N)$.
 If $F\ge\Delta$, some range $[h,2h)$ contains $L$ distinct values with $Lh\ge\Delta/(2m)$.
-Here $L$ counts values and $Lh$ counts guaranteed representations. Trying all scales avoids
-identifying the correct range or its values. We next develop coherent bin access and collision search.
+Trying all scales avoids identifying the correct range or its values.

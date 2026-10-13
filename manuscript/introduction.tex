@@ -14,7 +14,7 @@ For every PESS instance on $n$ positive integers, a quantum algorithm returns
 distinct equal-sum subsets with probability at least $2/3$ in time and space $\Os(2^{3n/11})$ in the quantum
 random-access quantum-memory model.
 \end{theorem}
-\paragraph{Contribution and obstruction.}
+\paragraph*{Contribution and obstruction.}
 Our main contribution is collision search uniform in the \emph{excess}: representations beyond the first
 at each sum. At our target exponent, the reduction of~\cite{jwz} yields $N$ subset representations with
 excess as low as $N^{1/6}/\poly(\log N)$; its earlier fast-excess interface requires excess at least $\sqrt N$.
@@ -27,7 +27,7 @@ It permits a common clock with setup outside amplification. Multiplicity-sensiti
 gives the uniform signed-weight theorem, with bounded cost even on false guesses. Our contribution
 is this joint estimate and its uniform consequence; amplification, unranking and claw search are
 credited primitives. Section~\ref{sec:related} compares the nearest variable-time alternative using the same collision routine.
-\paragraph{Resources and organization.}
+\paragraph*{Resources and organization.}
 We use QRAQM~\cite[Section 2.2]{allcock}, charging gates, coherent memory accesses, table
 construction/loading, and stored bits and qubits. Memory access has polylogarithmic overhead.
 The comparison is between upper bounds. Sections 2--5 prove the excess theorem and Section 6

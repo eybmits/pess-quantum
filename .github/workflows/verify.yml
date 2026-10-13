@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       build_paper:
-        description: Rebuild the current reconstructed article and check document references
+        description: Rebuild the anonymous ICALP draft and check the official LIPIcs profile
         type: boolean
         default: false
       check_lean:
@@ -30,6 +30,8 @@ jobs:
         run: python3 checks/check_repository.py
       - name: Check recorded source and proof evidence
         run: python3 lean/verification/check_release.py
+      - name: Check anonymous-source packaging controls
+        run: python3 checks/test_submission_safety.py
       - name: Reproduce finite examples and unified-binning sanity checks
         run: |
           python3 checks/check_examples.py
@@ -46,9 +48,9 @@ jobs:
       - name: Install document dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended lmodern texlive-science poppler-utils
+          sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra lmodern texlive-science poppler-utils
           python3 -m pip install pypdf==6.10.0
-      - name: Rebuild the current self-contained article
+      - name: Rebuild the anonymous ICALP preparation draft
         run: python3 build_paper.py
       - name: Check rendered-document content
         run: |

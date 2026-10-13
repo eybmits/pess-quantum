@@ -1,9 +1,10 @@
 PYTHON ?= python3
 
-.PHONY: check paper lean arxiv manifest
+.PHONY: check paper lean package manifest
 
 check:
 	$(PYTHON) checks/check_repository.py
+	$(PYTHON) checks/test_submission_safety.py
 	$(PYTHON) lean/verification/check_release.py
 	$(PYTHON) checks/check_examples.py
 	$(PYTHON) checks/check_unified_binning.py
@@ -17,8 +18,8 @@ lean:
 	cd lean && bash verify.sh
 	cd lean && $(PYTHON) verification/check_current.py
 
-arxiv:
-	$(PYTHON) checks/package_arxiv.py
+package:
+	$(PYTHON) checks/package_sources.py
 
 manifest:
 	$(PYTHON) checks/check_repository.py --write-manifest

@@ -1,6 +1,6 @@
 # Verification scope
 
-**The quantum algorithm is not verified end to end in Lean.** The retained companion records 104 supplemental and 236 historical component statements, checked in September 2026. Adopting and reconstructing the 13 October paper changes neither those proof statements nor their recorded kernel evidence.
+**The quantum algorithm is not verified end to end in Lean.** The retained companion records 104 supplemental and 236 historical component statements, checked in September 2026. Adopting and reconstructing the 13 October paper, and migrating it to ICALP formatting on 14 October, change neither those proof statements nor their recorded kernel evidence.
 
 The [Lean status](../lean/CURRENT_STATUS.md), [machine-readable record](../lean/verification_current.json), and [statement crosswalk](../lean/MANUSCRIPT_MAP.md) give the exact scope. Updating a manuscript label map is a documentation change, not a new proof.
 

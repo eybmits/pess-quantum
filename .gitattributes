@@ -8,3 +8,8 @@
 *.yml text eol=lf
 *.pdf binary
 *.png binary
+
+# Preserve the exact upstream template and license bytes, including whitespace.
+manuscript/lipics-v2021.cls -text whitespace=-blank-at-eol
+manuscript/plainurl.bst -text
+manuscript/template/LICENSE.md -text whitespace=-blank-at-eol

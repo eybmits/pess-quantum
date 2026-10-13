@@ -1,17 +1,17 @@
-# Presentation outline for the current paper
+# Historical STOC presentation outline — inactive
 
-Updated for the 13 October 2026 accessible version. This is a proposed 25-minute explanation, not a recorded video or confirmation of conference requirements. Use the [current paper](../build/PESS_Complete_Paper.pdf) for theorem statements and [STOC preparation](STOC_2027.md) for dated policy guidance.
+The project now targets [ICALP 2027, Track A](ICALP_2027.md). No video obligation has been adopted for that target. This 25-minute outline is preserved as historical presentation planning, not a current submission requirement or a record of recording/upload.
 
 | Time | Topic | Essential point |
 | --- | --- | --- |
-| 0–3 min | PESS and Theorem 1 | Positive weights with total `<2^n−1`; exact example `(1,2,3)`; `O*(2^(3n/11))` in QRAQM |
-| 3–6 min | Collision excess and Theorem 2 | Excess counts extra representations; uniform bound remains useful at sparse excess |
-| 6–10 min | Modular bins and Lemma 3 | Counting table enables coherent access; bins must be both small and useful; joint load/concentration estimate |
-| 10–14 min | Multiplicity-sensitive search | Coloring and restricted short lists preserve a claw; cite the imported bounded search and amplification interfaces |
-| 14–18 min | One budget, per-scale attempts | `d=ceil(Δ/(2m))`; two inequalities choose `P`; whole-list branch for `h>N/P`, otherwise a table fixed during amplification |
-| 18–22 min | Structural reduction and `3/11` | Explain binary structure and the balance `k/2=(3n−2k)/7`; reduced excess reaches `N′^(1/6)/poly(n)` |
-| 22–25 min | Novelty, resources and scope | Credit primitives; identify `P≫L` range; distinguish restricted-input literature; state exponential memory and evidence limits |
+| 0–3 min | PESS and Theorem 1 | Exact example `(1,2,3)` and `O*(2^(3n/11))` in QRAQM |
+| 3–6 min | Collision excess and Theorem 2 | Uniform guarantee includes sparse excess |
+| 6–10 min | Modular bins and Lemma 3 | Bins must be both small and useful; joint estimate for fixed primes |
+| 10–14 min | Multiplicity-sensitive search | Coloring, short lists and the bounded coherent claw interface |
+| 14–18 min | One budget, per-scale attempts | Two inequalities choose `P`; whole-list branch or a fixed table inside amplification |
+| 18–22 min | Structural reduction and `3/11` | Balance `k/2=(3n−2k)/7` and reach the sparse reduced-instance regime |
+| 22–25 min | Novelty and scope | Credit primitives; derived `5/18` comparison; QRAQM resources and verification boundaries |
 
-The current paper has no internal `2/7` appendix or separate supplement. Do not present those older comparisons as part of this version. Separate tables per scale are allowed; fixed-table amplification does not mean a single table is shared by all scales.
+The current [paper](../build/PESS_Complete_Paper.pdf) is authoritative for technical statements. Separate tables per scale are allowed; fixed-table amplification does not mean one table must be shared by every scale. The `5/18` comparison is a derived hybrid, not a published record. The Lean companion covers components rather than the whole algorithm. No video may supply a proof missing from the paper.
 
-Use only results present in the final paper. Update the concurrent-work comparison before recording if a full manuscript becomes available. The Lean companion checks components rather than the complete quantum algorithm. No new claims or missing proof steps should be introduced by the video.
+See the [historical STOC note](STOC_2027.md) for the corrected old policy status. Any future talk preparation should follow the actual invitation or accepted-paper instructions.

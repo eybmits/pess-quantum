@@ -4,7 +4,9 @@ import json
 import re
 from pypdf import PdfReader
 from document_utils import (ROOT, TITLE, SUPPLIED_PDF_SHA256, SECTION_TITLES,
-                            abstract_word_count, current_sources, normalized)
+                            abstract_word_count, current_sources, normalized,
+                            EDITORIAL_MAX_PAGES, EDITORIAL_MAX_MAIN_PAGES,
+                            pdf_anonymity_findings, main_text_page_count)
 
 pdf = ROOT / 'build/PESS_Complete_Paper.pdf'
 reader = PdfReader(pdf)
@@ -12,14 +14,18 @@ texts = [page.extract_text() or '' for page in reader.pages]
 text = normalized('\n'.join(texts))
 words = abstract_word_count()
 assert 0 < words <= 250, ('abstract words, formulas counted as one', words)
-assert len(reader.pages) == 12, ('current editorial target', len(reader.pages))
+assert 2 < len(reader.pages) <= EDITORIAL_MAX_PAGES, ('current editorial target', len(reader.pages))
 assert reader.metadata.title == TITLE, reader.metadata.title
 assert all(len(page.strip()) > 100 for page in texts), 'Blank or nearly blank page'
 assert '??' not in text, 'Unresolved reference in PDF'
 assert not re.search(r'\b(?:TODO|FIXME|TBD|PLACEHOLDER)\b', text), 'Visible draft placeholder'
-assert all(abs(float(p.mediabox.width) - 612) < .1 and
-           abs(float(p.mediabox.height) - 792) < .1 for p in reader.pages), 'US Letter required'
-assert 'Abstract' in texts[0] and 'Markus Baumann' in normalized(texts[0])
+assert all(abs(float(p.mediabox.width) - 595.276) < .1 and
+           abs(float(p.mediabox.height) - 841.89) < .1 for p in reader.pages), 'A4 required'
+assert 'Abstract' in texts[0]
+assert not pdf_anonymity_findings(reader), pdf_anonymity_findings(reader)
+page_counts = main_text_page_count(texts)
+assert page_counts['main_text_pages'] is not None, 'Reference boundary not detected'
+assert 0 < page_counts['main_text_pages'] <= EDITORIAL_MAX_MAIN_PAGES, page_counts
 assert SECTION_TITLES[0] not in texts[0], 'Title and abstract must occupy their own page'
 assert SECTION_TITLES[0] in normalized(texts[1]), 'Main text must start on page 2'
 positions = [text.find(title) for title in SECTION_TITLES]
@@ -40,10 +46,14 @@ labels = sorted({label for source in sources.values()
 report = {
     'PESS_Complete_Paper': {
         'pages': len(reader.pages), 'unresolved_references': False,
-        'blank_pages': False, 'paper_size': 'US Letter',
+        'blank_pages': False, 'paper_size': 'A4', 'anonymous_identifier_scan': 'PASS',
+        **page_counts,
+        'editorial_max_pages': EDITORIAL_MAX_PAGES,
+        'editorial_max_main_text_pages': EDITORIAL_MAX_MAIN_PAGES,
+        'track_a_final_submission_compliance': 'PENDING_FINAL_CALL_VERIFICATION',
         'dedicated_title_abstract_page': True, 'seven_sections_present_in_order': True,
         'headline_and_three_lemma_anchors_present': True,
-        'source_kind': 'Revised reconstructed LaTeX; not the original author source or unchanged PDF text.',
+        'source_kind': 'Anonymous LIPIcs preparation draft, revised from the reconstructed author PDF.',
     },
     'abstract_words_formula_as_one': words,
     'manuscript_labels': labels,

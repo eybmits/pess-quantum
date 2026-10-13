@@ -1,3 +1,13 @@
+# ICALP Track A target and LIPIcs format — 14 October 2026
+
+Retarget the active paper and repository to ICALP 2027, Track A. Use the official, unmodified LIPIcs class, anonymous review metadata and numeric BibTeX references. Keep one active PDF, the `3/11` focus, full proofs, no graphics and a twelve-page editorial target. Actual page counts and validation results belong to [current validation](checks/submission_revision.json), not a presumed outcome of changing the template.
+
+Track A's exact deadline and detailed call remain pending. The general anonymity announcement is public; Track B's ten-page presentation window and formatting advice are used only as provisional design guidance. See [ICALP preparation](docs/ICALP_2027.md). No Track A compliance certificate, conference submission or public posting is claimed.
+
+Replace the active arXiv-named packaging command with `make package` and the generic source-package/reproduction reports. Preserve the preceding STOC version in Git history and its identified reports in [history/2026-10-13-stoc/](history/2026-10-13-stoc/); mark the old STOC guide and video plan inactive and correct their obsolete arXiv policy. Separate the anonymous source archive from private author and repository metadata. No new mathematical Lean verification is implied. See [the format audit](audits/icalp_revision.md).
+
+The entries below describe earlier revisions. Their format, page and verification findings apply only to the versions they identify.
+
 # Stronger VTAA comparison and explicit claw interface — 13 October 2026
 
 Replace the dense-only `2/7` comparison in the current paper with the closer hybrid that combines prior variable-time amplification with the current multiplicity-sensitive collision routine. Its derived excess bound is `O*(max{(N²/Δ)^(1/4),N^(3/5)/sqrt(Δ)})`, yielding PESS exponent `5/18`. The difference to `3/11` is `1/198`. This is an internal derived comparison, not a published record or an optimality barrier; `3/11` remains the sole PESS headline result.

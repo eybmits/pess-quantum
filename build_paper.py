@@ -1,4 +1,4 @@
-"""Build the current, self-contained article reconstructed from the supplied PDF.
+"""Build the current anonymous ICALP-preparation article in official LIPIcs style.
 
 The September article/supplement sources and PDFs are historical artifacts.
 They are not rebuilt by the current publication pipeline.
@@ -19,6 +19,9 @@ with (build / (name + '_console.log')).open('w') as output:
         cwd=root / 'manuscript', stdout=output, stderr=subprocess.STDOUT, check=True)
 log = (build / (name + '.log')).read_text(errors='replace')
 bad = re.findall(r'^.*(?:Warning|Overfull|undefined|multiply-defined).*$', log, re.M)
+bib_log = build / (name + '.blg')
+if bib_log.exists():
+    bad.extend(re.findall(r'^.*(?:Warning--|error message|I couldn.t open).*$', bib_log.read_text(errors='replace'), re.M))
 if bad:
     raise RuntimeError(name + ':\n' + '\n'.join(bad))
 report = {
@@ -26,7 +29,9 @@ report = {
         'pdf': str(Path('build') / (name + '.pdf')),
         'latex_warnings': bad,
         'compiled': True,
-        'source_kind': 'Revised editable LaTeX reconstruction of the author-supplied PDF.',
+        'source_kind': 'Anonymous LIPIcs preparation draft for ICALP 2027 Track A; based on the revised reconstructed manuscript.',
+        'target_venue': 'ICALP 2027 Track A',
+        'final_track_a_compliance_verified': False,
         'supplied_pdf': 'reference/PESS_STOC_accessible.pdf',
         'supplied_pdf_byte_identity_claimed': False,
     }

@@ -1,32 +1,66 @@
 {
   "status": "PASS",
   "errors": [],
-  "scope": "Mechanical reconstructed-manuscript checks only; no scientific clearance, source-text equivalence, arXiv submission, receipt or conference acceptance.",
+  "scope": "Mechanical anonymous LIPIcs preparation checks only; not scientific clearance, final ICALP Track A rules compliance, submission or acceptance.",
   "pdf": "build/PESS_Complete_Paper.pdf",
-  "pdf_sha256": "286a0a6beb940f3e96d9cfadac92ed5967f6073fa1f6e58cb802fe99d6670636",
+  "pdf_sha256": "f2322f0d4dd43f52a42adb3339d83b78ec9a44096e9b8117afdb8577b614102b",
   "pages": 12,
+  "main_text_start_pdf_page": 2,
+  "references_start_pdf_page": 12,
+  "main_text_pages": 10,
+  "target_venue": "ICALP 2027 Track A",
+  "conference_submitted": false,
+  "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
   "release_placeholder_guard": true,
   "explicit_pdf_comparison_performed": false,
   "checks": {
-    "letter_paper": {
+    "a4_paper": {
       "passed": true,
-      "detail": "Every page must be 612 x 792 PDF points."
+      "detail": "Every page must have native A4 dimensions."
     },
-    "review_layout_source": {
+    "official_lipics_layout_source": {
       "passed": true,
-      "detail": "Source uses 11pt article, letterpaper, single column and one-inch body margins."
+      "detail": []
+    },
+    "upstream_template_assets": {
+      "passed": true,
+      "detail": {
+        "lipics-v2021.cls": "ecae53dfd29c7b22d02a9065327c104760fb726a028b146d556732021a5977f0",
+        "plainurl.bst": "3fed7ca6a2db55121e4856952f5d89655500e47e8a35af18a88f63752812f183",
+        "cc-by.pdf": "91ab98989270efcbd884dff88f0cb67e48e4a7b8368895d761a070b2c43cf58a",
+        "lipics-logo-bw.pdf": "23cf408069b707ff63ca2a92565197c7aa9c93a029f210fc7197e01bb37de5e0",
+        "orcid.pdf": "503580772e93ea803050d3a9db56736517ba78592010f486ba007e03e5a439cf",
+        "template/LICENSE.md": "27597ab18210ecf1285ec984cb153df71cf17119347a3fb5ca52b15eccba53f6"
+      }
     },
     "dedicated_title_abstract_page": {
       "passed": true,
-      "detail": "Named title/abstract page precedes the first content page."
+      "detail": "Anonymous title/abstract page precedes the first content page; provisional submission profile."
+    },
+    "anonymous_pdf_text_metadata_and_links": {
+      "passed": true,
+      "detail": []
+    },
+    "anonymous_active_tex": {
+      "passed": true,
+      "detail": {}
     },
     "complete_paper_editorial_target": {
       "passed": true,
       "detail": {
         "pages": 12,
-        "target_pages": 12,
-        "target_matches_author_supplied_version": true,
-        "target_is_editorial_not_a_conference_rule": true
+        "maximum_pages": 12,
+        "target_is_editorial_not_a_confirmed_track_a_rule": true
+      }
+    },
+    "main_text_editorial_target": {
+      "passed": true,
+      "detail": {
+        "main_text_start_pdf_page": 2,
+        "references_start_pdf_page": 12,
+        "main_text_pages": 10,
+        "maximum_main_text_pages": 10,
+        "target_is_editorial_not_a_confirmed_track_a_rule": true
       }
     },
     "title_metadata": {
@@ -106,7 +140,7 @@
     },
     "fonts_embedded": {
       "passed": true,
-      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nPFMFGK+LMRoman12-Bold                Type 1            Custom           yes yes yes     56  0\nVRCTKR+LMRoman12-Regular             Type 1            Custom           yes yes yes     57  0\nENRVUB+LMRoman10-Regular             Type 1            Custom           yes yes yes     58  0\nNASKIL+LMRoman10-Bold                Type 1            Custom           yes yes yes     59  0\nWHKTBV+LMMathItalic10-Regular        Type 1            Custom           yes yes yes     60  0\nENRVUB+LMRoman10-Regular             Type 1            Custom           yes yes yes     61  0\nLKJFCE+LMMathItalic8-Regular         Type 1            Custom           yes yes yes     62  0\nAXOKEW+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes     63  0\nWOSKSE+LMMathSymbols8-Regular        Type 1            Custom           yes yes yes     64  0\nHBBTGZ+LMRoman8-Regular              Type 1            Custom           yes yes yes     65  0\nZYIJZF+LMMathExtension10-Regular     Type 1            Custom           yes yes yes     66  0\nSYRJRY+LMRoman10-Italic              Type 1            Custom           yes yes yes     82  0\nVXBNHQ+LMMathItalic6-Regular         Type 1            Custom           yes yes yes     98  0\nNASKIL+LMRoman10-Bold                Type 1            Custom           yes yes yes     99  0\nIADUJI+MSBM10                        Type 1            Builtin          yes yes yes    108  0\nKQGTVW+LMRoman6-Regular              Type 1            Custom           yes yes yes    188  0"
+      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nROZXED+LMSans10-Bold                 Type 1            Custom           yes yes yes     56  0\nHKNAUO+LMSans8-Regular               Type 1            Custom           yes yes yes     57  0\nCZZPNM+LMRoman12-Bold                Type 1            Custom           yes yes yes     58  0\nCHYEWU+LMRoman9-Regular              Type 1            Custom           yes yes yes     59  0\nXVNEHI+LMMathItalic9-Regular         Type 1            Custom           yes yes yes     60  0\nCHYEWU+LMRoman9-Regular              Type 1            Custom           yes yes yes     61  0\nRMETYX+LMMathItalic6-Regular         Type 1            Custom           yes yes yes     62  0\nTDGHOL+LMMathSymbols9-Regular        Type 1            Custom           yes yes yes     63  0\nDTFCKV+LMMathSymbols6-Regular        Type 1            Custom           yes yes yes     64  0\nEJUKLE+LMRoman6-Regular              Type 1            Custom           yes yes yes     65  0\nOQJFKH+LMMathExtension10-Regular     Type 1            Custom           yes yes yes     66  0\nTYAJHY+LMRoman10-Regular             Type 1            Custom           yes yes yes     81  0\nWHKTBV+LMMathItalic10-Regular        Type 1            Custom           yes yes yes     82  0\nVQGBQT+LMRoman7-Regular              Type 1            Custom           yes yes yes     83  0\nDXFYFR+LMMathItalic7-Regular         Type 1            Custom           yes yes yes     84  0\nTYAJHY+LMRoman10-Regular             Type 1            Custom           yes yes yes     85  0\nAXOKEW+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes     86  0\nOMOSEZ+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes     87  0\nNUGMPJ+MSAM10                        Type 1            Builtin          yes yes yes     89  0\nALURPZ+LMSans10-Regular              Type 1            Custom           yes yes yes     90  0\nVADCEM+LMRoman10-Italic              Type 1            Custom           yes yes yes     91  0\nLUBMKF+LMMathItalic5-Regular         Type 1            Custom           yes yes yes    107  0\nTDTMCA+LMRoman10-Bold                Type 1            Custom           yes yes yes    108  0\nIADUJI+MSBM10                        Type 1            Builtin          yes yes yes    117  0\nIACSPA+LMRoman5-Regular              Type 1            Custom           yes yes yes    197  0\nINEWCX+LMRoman9-Italic               Type 1            Custom           yes yes yes    235  0\nTHOLXA+LMMono9-Regular               Type 1            Custom           yes yes yes    236  0"
     }
   }
 }

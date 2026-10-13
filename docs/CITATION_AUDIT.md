@@ -1,5 +1,7 @@
 # Citation and imported-interface scope
 
+The 14 October ICALP migration uses numeric citations from BibTeX with the official `plainurl` style. The ten sources and theorem pinpoints are retained; the mnemonic labels below identify the earlier source audit, not the current rendered citation numbers. This formatting revision is not a new literature search.
+
 Updated for the 13 October VTAA-comparison and claw-interface revision of the accessible manuscript. The current paper's references and theorem pinpoints are in [its source](../manuscript/PESS_Complete_Paper.tex). This page aligns the repository with that version. Allcock et al. and Chukhin et al. were checked against the primary versions below for this comparison. Public concurrent-work sources were also checked on 13 October; the full September imported-interface audit was not repeated.
 
 The [September interface reconstruction](../audits/interface_reconstruction.md) remains a dated AI-assisted review. It includes broader historical material and does not certify every reformulated step of the new paper. Independent human expert review is not recorded.

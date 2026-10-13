@@ -3,7 +3,7 @@ We now prove Theorem~\ref{thm:ess}. The parameter $P$ trades table size against 
 shorter searches. We choose it so both setup and amplified search fit in $\Os(P)$ time. The algorithm
 tries all multiplicity scales independently; the selected repeated values in the analysis are never
 identified.
-\paragraph{Parameters and algorithm.}
+\paragraph*{Parameters and algorithm.}
 Set
 \begin{equation}\label{eq:budget}
 d=\left\lceil\frac{\Delta}{2m}\right\rceil,\qquad
@@ -27,7 +27,7 @@ success flag verifies two distinct original subset masks with equal integer sums
 Return the first verified collision, or failure. Work and tables are reused between attempts and scales.
 Since $h\mid N$ and $d\le N$, we always have $Lh\le N$. In the modular branch, $Kh\le\max\{h,Lh/(8P)\}\le
 N/P\le B_*$, so every supplied parameter is feasible, even on an incorrect multiplicity guess.
-\paragraph{Cost for every input.}
+\paragraph*{Cost for every input.}
 The whole-list branch costs
 \[
 \Os\!\left(\left(\frac{N^2}{Lh^2}\right)^{1/3}\right)\le\Os((N/h)^{2/3})\le\Os(P^{2/3}).
@@ -48,7 +48,7 @@ selected values with the number of bins. The second line uses $Lh\ge d$ and $h\g
 precisely the two inequalities in \eqref{eq:budget}. The table costs another $\Os(P)$, outside amplification. There
 are only $m$ scales, so even separate tables for each scale preserve the total $\Os(P)$ time and space
 bound.
-\paragraph{Success under the excess promise.}
+\paragraph*{Success under the excess promise.}
 Let $L_h$ count sums with multiplicity in $[h,2h)$. If $F\ge\Delta$,
 then
 \[
@@ -67,7 +67,7 @@ Finally, the least dyadic choice satisfies
 P<2\max\{(N^2/d)^{1/4},(N^4/d^3)^{1/7}\}.
 \]
 Since $\Delta/(2m)\le d\le\Delta$, replacing $d$ by $\Delta$ changes only polynomial factors. This proves \eqref{eq:excess-bound}.
-\paragraph{Coherence, precision, and unconditional budgets.}
+\paragraph*{Coherence, precision, and unconditional budgets.}
 During an amplified trial, the residue
 and all coloring, sampling, and output-hash seeds belong to the work registers; the counting table is
 read-only. Retaining outcomes gives the inverse circuit. Uniform interval states use polynomial-time

@@ -1,29 +1,43 @@
 {
-  "revision": "2026-10-13-vtaa-claw-interface",
-  "date": "2026-10-13",
-  "baseline_commit": "66c7f4332b56f2b5f8cc7c5bd830b531f5bb63d6",
-  "scope": "Replace the dense-only comparison by the stronger derived VTAA hybrid, make the bounded coherent claw interface explicit, and shorten exposition to retain twelve pages. Preserve existing theorem/lemma statements, proof environments and the complete excess-algorithm section. PASS fields describe only the named checks, not scientific certification.",
+  "revision": "2026-10-14-icalp-track-a",
+  "date": "2026-10-14",
+  "baseline_commit": "b3d8b6b4c4ade57af37350fac6b841f40984dbee",
+  "target_venue": "ICALP 2027 Track A",
+  "scope": "Anonymous official-LIPIcs format migration, BibTeX conversion, editorial shortening and repository retargeting. Named PASS statuses cover artifact consistency, not scientific certification or final Track A compliance.",
   "source_document": {
     "path": "reference/PESS_STOC_accessible.pdf",
     "sha256": "4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558",
-    "original_filename": "PESS_STOC_accessible.pdf",
     "pages": 12,
     "bytes_unchanged": true,
     "latex_supplied": false
   },
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "286a0a6beb940f3e96d9cfadac92ed5967f6073fa1f6e58cb802fe99d6670636"
+    "PESS_Complete_Paper.pdf": "f2322f0d4dd43f52a42adb3339d83b78ec9a44096e9b8117afdb8577b614102b"
   },
   "pages": {
     "PESS_Complete_Paper.pdf": 12
   },
+  "main_text_pages": 10,
   "abstract_words_formula_as_one": 237,
-  "source_reconstruction": {
-    "entrypoint": "manuscript/PESS_Complete_Paper.tex",
-    "status": "RECONSTRUCTED_THEN_REVISED",
-    "prose_and_formula_comparison": "Original reconstruction comparison is historical at commit f9f038c and audits/accessible_revision.md. Current prose intentionally differs from the supplied PDF, including the introduction, claw interface, VTAA comparison, shortened exposition and AI disclosure.",
-    "byte_identity_with_supplied_pdf": false,
-    "original_source_identity_claimed": false
+  "template": {
+    "class": "lipics-v2021",
+    "release": "v2021.1.3",
+    "class_version": "v3.1.3 (2023/05/12)",
+    "official_assets_unmodified": true,
+    "paper_size": "A4",
+    "native_typography_preserved": true,
+    "anonymous": true,
+    "bibliography": "BibTeX/plainurl",
+    "provenance": "manuscript/template/UPSTREAM.json",
+    "publisher_license_separate_from_manuscript_license": true
+  },
+  "venue_policy": {
+    "checked": "2026-10-14",
+    "track_a_deadline": "February 2027; exact date pending",
+    "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
+    "length_targets_are_editorial": true,
+    "track_b_details_not_asserted_as_track_a_rules": true,
+    "record": "docs/ICALP_2027.md"
   },
   "visual_review": {
     "status": "PASS",
@@ -42,7 +56,7 @@
       12
     ],
     "graphics": false,
-    "scope": "Fresh renders of all twelve final pages inspected for title/abstract, equations, page boundaries, references and clipping; the new comparison inspected at full page size. Typography, margins and preamble unchanged."
+    "scope": "Fresh renders of all twelve final pages inspected for title/abstract, math, line numbering, page boundaries, disclosure, bibliography and clipping. Native class colors, anonymous labels and typography retained."
   },
   "mechanical_preflight": {
     "status": "PASS",
@@ -57,81 +71,83 @@
     "record": "build/document_build.json",
     "warnings": []
   },
+  "source_package_reproduction": {
+    "status": "PASS",
+    "target_venue": "ICALP 2027 Track A",
+    "source_archive": "dist/PESS_ICALP_sources.zip",
+    "archive_sha256": "efeace16da92c6ba1c8e01d12801aa9de901c8ff1b164c92bd743989231a2004",
+    "review_pdf": "build/PESS_Complete_Paper.pdf",
+    "review_pdf_sha256": "f2322f0d4dd43f52a42adb3339d83b78ec9a44096e9b8117afdb8577b614102b",
+    "rebuilt_pdf_sha256": "bdef58ac82a9fed825e1e347bcd565313be25bcaceace13ee7ae00812c682961",
+    "clean_extraction_build": "PASS",
+    "pages": 12,
+    "latex_warnings": [],
+    "page_by_page_extracted_text_identical": true,
+    "scope": "Fresh standalone build of the anonymous source package with identical pagination and text; not a comparison with the original supplied PDF or conference-server processing.",
+    "conference_submitted": false,
+    "final_track_a_compliance_verified": false
+  },
+  "anonymity_checks": {
+    "status": "PASS",
+    "scope": "Known identifiers in PDF text, metadata and URI annotations, active TeX including comments, bibliography and built references. No claim to eliminate all indirect authorship clues.",
+    "negative_controls": 6,
+    "test_script": "checks/test_submission_safety.py",
+    "archive_scope": "Only active anonymous sources and exact approved template dependencies; private repository metadata excluded."
+  },
   "finite_checks": {
     "status": "PASS",
     "records": [
       "checks/example_results.json",
       "checks/unified_binning_results.json"
     ],
-    "scope": "Exact finite examples and scalar inequalities, including the two excess envelopes, 5/18 balance and 1/198 improvement; not a general proof or quantum simulation."
+    "scope": "Previously defined exact examples and arithmetic reproduced without modifying mathematical claims; not a quantum simulation or proof."
   },
-  "arxiv_source_reproduction": {
+  "source_preservation": {
+    "baseline_commit": "b3d8b6b4c4ade57af37350fac6b841f40984dbee",
     "status": "PASS",
-    "source_archive": "dist/PESS_arXiv_sources.zip",
-    "archive_sha256": "904f93ff42b6b1aadd8a15a530d5fea482784c14514f216234e0238cf22006dd",
-    "review_pdf": "build/PESS_Complete_Paper.pdf",
-    "review_pdf_sha256": "286a0a6beb940f3e96d9cfadac92ed5967f6073fa1f6e58cb802fe99d6670636",
-    "rebuilt_pdf_sha256": "c99577e1974ca6d79d5480e9af17a35fc653ba47b1581bc8a060df9b4d5b4c66",
-    "clean_extraction_build": "PASS",
-    "pages": 12,
-    "latex_warnings": [],
-    "page_by_page_extracted_text_identical": true,
-    "reconstructed_source_kind": "Revised editable LaTeX reconstruction of the author-supplied 13 October 2026 PDF.",
-    "comparison_scope": "Fresh-directory build of packaged revised sources; equal pagination and extracted text with the current repository PDF, not with the preserved original supplied PDF.",
-    "arxiv_server_processing_performed": false,
-    "arxiv_submitted": false,
-    "supplied_pdf_byte_identity_claimed": false
+    "byte_identical_environment_blocks": {
+      "theorem": 2,
+      "lemma": 3,
+      "proof": 4,
+      "equation": 15
+    },
+    "source_changes_outside_formatting": "Shortened repeated exposition in main_results.tex; removed the duplicate concluding balance paragraph from pess.tex; shortened responsibility wording in the disclosure. Scientific statements and proof blocks preserved.",
+    "lean_proof_inputs_unchanged": 35,
+    "citation_keys_preserved": [
+      "aks",
+      "allcock",
+      "bhati",
+      "bhmt",
+      "cklm",
+      "dutta-talk",
+      "jinwu",
+      "jwz",
+      "mnrs",
+      "rosserschoenfeld"
+    ],
+    "scope": "Source preservation and scoped editorial review, not a new mathematical proof or Lean kernel run.",
+    "all_display_math_environments_unchanged": 37
   },
   "proof_evidence_consistency": {
     "status": "PASS",
     "proof_input_hashes_unchanged": 35,
-    "historical_statements": 236,
-    "supplemental_statements": 104,
     "new_kernel_run": false,
     "end_to_end_algorithm_verified": false,
-    "current_binning_and_schedule_formalized": false,
     "record": "lean/logs/release_check.json"
   },
   "mathematical_delta_review": {
     "ai_assisted": true,
     "independent_human_review": false,
     "new_discrepancy_found": false,
-    "scope": "Independent AI-agent source reviews of the new VTAA derivation, truncation including the maximum-time term, dyadic rounding, failed-promise clocks, and bounded coherent claw wrapper; exact preservation of existing statement/proof blocks. Not end-to-end proof certification.",
-    "audit": "audits/vtaa_claw_revision.md"
+    "scope": "Source comparison of statements, proof blocks, displayed formulas and citation pinpoints; review of shortened exposition and bibliography conversion. No new theorem or full scientific audit.",
+    "audit": "audits/icalp_revision.md"
   },
-  "public_source_refresh": {
-    "date": "2026-10-13",
-    "cklm_full_text_checked": true,
-    "concurrent_focs_full_text_located": false,
-    "stoc_cfp_checked": true,
-    "audit": "audits/vtaa_claw_revision.md",
-    "ahj_pinned_full_text_checked": true,
-    "jin_wu_dense_range_checked": true,
-    "stoc_cfp_scope": "Rechecked during the preceding same-day reconstruction review; unchanged layout in this revision.",
-    "concurrent_work_scope": "Same-day bounded search recorded in audits/accessible_revision.md; absence of a located manuscript is not a proof of absence.",
-    "mnrs_bounded_schedule_checked": true,
-    "ambainis_stacs_2012_truncation_checked": true,
-    "source_refresh_scope": "AHJ variable-time and claw interfaces, MNRS bounded schedule and Ambainis truncation read for this revision. CKLM, concurrent-work search, Jin-Wu and STOC CFP entries refer to the preceding same-day review."
-  },
+  "literature_scope": "The scientific comparison retains the dated 13 October source checks. This revision refreshes venue/template policies, not the literature search.",
   "administrative_state": {
     "arxiv_posted": false,
     "conference_submitted": false,
-    "video_recorded": false,
-    "external_messages_sent": false
+    "external_messages_sent": false,
+    "new_manuscript_license_selected": false
   },
-  "repository_state_scope": "Local validation record before commit. Private push, remote SHA and hosted CI must be observed separately for the final commit.",
-  "source_preservation": {
-    "status": "PASS",
-    "baseline_commit": "66c7f4332b56f2b5f8cc7c5bd830b531f5bb63d6",
-    "byte_identical_environment_blocks": {
-      "theorem": 2,
-      "lemma": 3,
-      "proof": 4
-    },
-    "excess_algorithm_file_byte_identical": true,
-    "preamble_byte_identical": true,
-    "abstract_byte_identical": true,
-    "lean_proof_inputs_unchanged": 35,
-    "scope": "Existing statements and proof environments preserved. New unnumbered claw wrapper and internal VTAA derivation receive separate source review, not a new formal certificate."
-  }
+  "repository_state_scope": "Local validation before commit. Private remote SHA and hosted CI are observed separately for the final commit."
 }

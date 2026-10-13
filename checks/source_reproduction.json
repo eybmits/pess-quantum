@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "target_venue": "ICALP 2027 Track A",
+  "source_archive": "dist/PESS_ICALP_sources.zip",
+  "archive_sha256": "efeace16da92c6ba1c8e01d12801aa9de901c8ff1b164c92bd743989231a2004",
+  "review_pdf": "build/PESS_Complete_Paper.pdf",
+  "review_pdf_sha256": "f2322f0d4dd43f52a42adb3339d83b78ec9a44096e9b8117afdb8577b614102b",
+  "rebuilt_pdf_sha256": "bdef58ac82a9fed825e1e347bcd565313be25bcaceace13ee7ae00812c682961",
+  "clean_extraction_build": "PASS",
+  "pages": 12,
+  "latex_warnings": [],
+  "page_by_page_extracted_text_identical": true,
+  "scope": "Fresh standalone build of the anonymous source package with identical pagination and text; not a comparison with the original supplied PDF or conference-server processing.",
+  "conference_submitted": false,
+  "final_track_a_compliance_verified": false
+}

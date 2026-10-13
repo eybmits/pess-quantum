@@ -13,7 +13,10 @@ import re
 import subprocess
 from pypdf import PdfReader
 from document_utils import (ROOT, TITLE, SUPPLIED_PDF_SHA256, SECTION_TITLES,
-                            abstract_word_count, current_sources, normalized)
+                            abstract_word_count, current_sources, normalized, EDITORIAL_MAX_PAGES,
+                            EDITORIAL_MAX_MAIN_PAGES, pdf_anonymity_findings,
+                            anonymity_findings, main_text_page_count, layout_findings,
+                            template_integrity)
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--pdf', type=Path, default=ROOT/'build/PESS_Complete_Paper.pdf')
@@ -36,21 +39,33 @@ texts = [p.extract_text() or '' for p in reader.pages]
 pages = [normalized(t) for t in texts]
 all_text = '\n'.join(texts)
 text = normalized(all_text)
-check('letter_paper', all(abs(float(p.mediabox.width)-612)<.1 and
-                         abs(float(p.mediabox.height)-792)<.1 for p in reader.pages),
-      'Every page must be 612 x 792 PDF points.')
-preamble = (ROOT/'manuscript/preamble.tex').read_text()
-check('review_layout_source', r'\documentclass[11pt,letterpaper]{article}' in preamble
-      and r'\usepackage[margin=1in' in preamble and 'twocolumn' not in preamble,
-      'Source uses 11pt article, letterpaper, single column and one-inch body margins.')
+check('a4_paper', all(abs(float(p.mediabox.width)-595.276)<.1 and
+                     abs(float(p.mediabox.height)-841.89)<.1 for p in reader.pages),
+      'Every page must have native A4 dimensions.')
+sources = current_sources()
+layout_errors = layout_findings(sources)
+check('official_lipics_layout_source', not layout_errors, layout_errors)
+try:
+    verified_template = template_integrity()
+    check('upstream_template_assets', True, verified_template)
+except (OSError, ValueError, KeyError) as error:
+    check('upstream_template_assets', False, str(error))
 check('dedicated_title_abstract_page', len(pages) > 1 and 'Abstract' in pages[0] and
-      'Markus Baumann' in pages[0] and SECTION_TITLES[0] not in pages[0] and
-      SECTION_TITLES[0] in pages[1],
-      'Named title/abstract page precedes the first content page.')
-check('complete_paper_editorial_target', len(reader.pages) == 12,
-      {'pages': len(reader.pages), 'target_pages': 12,
-       'target_matches_author_supplied_version': True,
-       'target_is_editorial_not_a_conference_rule': True})
+      SECTION_TITLES[0] not in pages[0] and SECTION_TITLES[0] in pages[1],
+      'Anonymous title/abstract page precedes the first content page; provisional submission profile.')
+leaks = pdf_anonymity_findings(reader)
+check('anonymous_pdf_text_metadata_and_links', not leaks, leaks)
+source_leaks = {str(path.relative_to(ROOT/'manuscript')): anonymity_findings(path.read_text())
+                for path in sources if anonymity_findings(path.read_text())}
+check('anonymous_active_tex', not source_leaks, source_leaks)
+page_counts = main_text_page_count(texts)
+check('complete_paper_editorial_target', 2 < len(reader.pages) <= EDITORIAL_MAX_PAGES,
+      {'pages': len(reader.pages), 'maximum_pages': EDITORIAL_MAX_PAGES,
+       'target_is_editorial_not_a_confirmed_track_a_rule': True})
+check('main_text_editorial_target', page_counts['main_text_pages'] is not None and
+      0 < page_counts['main_text_pages'] <= EDITORIAL_MAX_MAIN_PAGES,
+      {**page_counts, 'maximum_main_text_pages': EDITORIAL_MAX_MAIN_PAGES,
+       'target_is_editorial_not_a_confirmed_track_a_rule': True})
 check('title_metadata', reader.metadata.title == TITLE, reader.metadata.title)
 check('no_unresolved_references', '??' not in all_text,
       'No unresolved-reference markers in extracted PDF text.')
@@ -105,10 +120,14 @@ if args.compare:
            'comparison_sha256': hashlib.sha256(args.compare.read_bytes()).hexdigest(),
            'receipt_and_version_identity_still_require_author_check': True})
 report = {'status': 'PASS' if not errors else 'FAIL', 'errors': errors,
-          'scope': 'Mechanical reconstructed-manuscript checks only; no scientific clearance, source-text equivalence, arXiv submission, receipt or conference acceptance.',
+          'scope': 'Mechanical anonymous LIPIcs preparation checks only; not scientific clearance, final ICALP Track A rules compliance, submission or acceptance.',
           'pdf': str(args.pdf.resolve().relative_to(ROOT)) if args.pdf.resolve().is_relative_to(ROOT) else str(args.pdf.resolve()),
           'pdf_sha256': hashlib.sha256(args.pdf.read_bytes()).hexdigest(),
-          'pages': len(reader.pages), 'release_placeholder_guard': args.release,
+          'pages': len(reader.pages), **page_counts,
+          'target_venue': 'ICALP 2027 Track A',
+          'conference_submitted': False,
+          'track_a_final_submission_compliance': 'PENDING_FINAL_CALL_VERIFICATION',
+          'release_placeholder_guard': args.release,
           'explicit_pdf_comparison_performed': args.compare is not None, 'checks': checks}
 args.report.parent.mkdir(parents=True, exist_ok=True)
 args.report.write_text(json.dumps(report, indent=2)+'\n')
