@@ -2,7 +2,7 @@
 
 The [current source](../manuscript/PESS_Complete_Paper.tex) targets an anonymous ICALP 2027 Track A review draft in the official LIPIcs class. The [current PDF](../build/PESS_Complete_Paper.pdf) is the single active paper. Its reconstruction input remains unchanged in [reference](../reference/PESS_STOC_accessible.pdf); earlier STOC formatting and package records remain in [history](../history/2026-10-13-stoc/). These historical files do not validate the new format.
 
-Actual results are in [current validation](../checks/submission_revision.json), with scope in the [ICALP revision audit](../audits/icalp_revision.md). The [VTAA/claw audit](../audits/vtaa_claw_revision.md) records the preceding scientific revision. Equal extracted text between two builds does not establish PDF byte identity.
+Actual results are in [current validation](../checks/submission_revision.json), with scope in the [review response](../audits/reviewer_response_2026-10-14.md). The [VTAA/claw audit](../audits/vtaa_claw_revision.md) records the preceding scientific revision. Equal extracted text between two builds does not establish PDF byte identity.
 
 ## Paper and source package
 

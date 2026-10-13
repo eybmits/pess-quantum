@@ -14,7 +14,8 @@ import subprocess
 from pypdf import PdfReader
 from document_utils import (ROOT, TITLE, SUPPLIED_PDF_SHA256, SECTION_TITLES,
                             abstract_word_count, current_sources, normalized, EDITORIAL_MAX_PAGES,
-                            EDITORIAL_MAX_MAIN_PAGES, pdf_anonymity_findings,
+                            EDITORIAL_MAX_MAIN_PAGES, EDITORIAL_MAX_REVIEW_PAGES, APPENDIX_TITLES,
+                            pdf_anonymity_findings,
                             anonymity_findings, main_text_page_count, layout_findings,
                             template_integrity)
 
@@ -66,6 +67,15 @@ check('main_text_editorial_target', page_counts['main_text_pages'] is not None a
       0 < page_counts['main_text_pages'] <= EDITORIAL_MAX_MAIN_PAGES,
       {**page_counts, 'maximum_main_text_pages': EDITORIAL_MAX_MAIN_PAGES,
        'target_is_editorial_not_a_confirmed_track_a_rule': True})
+check('review_section_editorial_target',
+      page_counts['review_pages_including_title_and_references'] is not None and
+      page_counts['review_pages_including_title_and_references'] <= EDITORIAL_MAX_REVIEW_PAGES,
+      {**page_counts, 'maximum_review_pages': EDITORIAL_MAX_REVIEW_PAGES})
+appendix_positions = [text.find(title) for title in APPENDIX_TITLES]
+check('three_technical_appendices_after_references',
+      min(appendix_positions) > text.rfind('References') and
+      appendix_positions == sorted(appendix_positions),
+      {title: title in text for title in APPENDIX_TITLES})
 check('title_metadata', reader.metadata.title == TITLE, reader.metadata.title)
 check('no_unresolved_references', '??' not in all_text,
       'No unresolved-reference markers in extracted PDF text.')
@@ -87,7 +97,7 @@ check('no_graphics', not graphic_sources,
 check('sole_headline_result', '0.262777' not in all_text and '7-SUM' not in all_text,
       'No obsolete refinement or 7-SUM headline in the current article.')
 ai_pos, references_pos = text.rfind('AI methodology'), text.rfind('References')
-check('ai_disclosure_and_references_last', ai_pos > positions[-1] and references_pos > ai_pos,
+check('ai_disclosure_before_references', ai_pos > positions[-1] and references_pos > ai_pos,
       'The closing AI methodology statement follows Section 7 and precedes the references.')
 word_count = abstract_word_count()
 check('abstract_editorial_target', 0 < word_count <= 250,

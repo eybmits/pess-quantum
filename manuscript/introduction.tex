@@ -7,28 +7,53 @@ different indices remain different items.
 Pigeonhole Equal Subset Sum (PESS) requires positive weights with total $W<2^n-1$.
 All sums lie in $\{0,\ldots,W\}$, so a collision exists; canceling common indices gives disjoint nonempty
 equal-sum subsets. We write $\Os$ for bounds suppressing factors polynomial in the input bit length.
-Jin, Williams, and Zhang~\cite{jwz} give a classical $\Os(2^{n/3})$ algorithm; the earlier quantum PESS
-algorithm of Allcock et al.~\cite[Theorem 6.3]{allcock} uses $\Os(2^{2n/5})$ time. We improve both bounds.
 \begin{theorem}[PESS]\label{thm:main}
 For every PESS instance on $n$ positive integers, a quantum algorithm returns
 distinct equal-sum subsets with probability at least $2/3$ in time and space $\Os(2^{3n/11})$ in the quantum
 random-access quantum-memory model.
 \end{theorem}
-\paragraph*{Contribution and obstruction.}
-Our main contribution is collision search uniform in the \emph{excess}: representations beyond the first
-at each sum. At our target exponent, the reduction of~\cite{jwz} yields $N$ subset representations with
-excess as low as $N^{1/6}/\poly(\log N)$; its earlier fast-excess interface requires excess at least $\sqrt N$.
-Theorem~\ref{thm:ess} reaches the required threshold in $\Os(N^{1/2})$ time, giving Theorem~\ref{thm:main} through that reduction.
+\begin{table}[ht]
+\caption{Worst-case PESS time bounds $\Os(2^{cn})$. The hybrid is derived here using our collision
+routine; it is not a published result. QRAQM permits exponential quantum memory.}
+\label{tab:exponents}
+\centering
+\begin{tabular}{lll}
+\hline
+Algorithm & Model & Exponent $c$ \\
+\hline
+Allcock et al.~\cite[Theorem 6.3]{allcock} & QRAQM & $2/5$ \\
+Jin--Williams--Zhang~\cite{jwz} & Classical & $1/3$ \\
+Variable-time hybrid (Section~\ref{sec:related}) & QRAQM & $5/18$ \\
+Theorem~\ref{thm:main} & QRAQM & $3/11$ \\
+\hline
+\end{tabular}
+\end{table}
+\paragraph*{Why the excess theorem matters.}
+Excess counts representations beyond the first at each sum. At our target exponent, the reduction
+of~\cite{jwz} produces $N$ representations with excess as low as $N^{1/6}/\poly(\log N)$.
+Its earlier fast collision algorithm needs excess at least $\sqrt N$.
+Theorem~\ref{thm:ess} handles the required sparse range in $\Os(N^{1/2})$ time.
+Section 6 states the imported structural and small-excess results with their exact hypotheses.
 
-A bin containing repetitions need not be small. Allcock et al.~\cite[Lemmas 3.9--3.10, Algorithm 4]{allcock}
-address this dependence through variable-time amplification. Our joint estimate (Lemma~\ref{lem:many-bins})
-guarantees enough \emph{small useful bins} for a constant fraction of fixed primes, at every multiplicity scale.
-It permits a common clock with setup outside amplification. Multiplicity-sensitive sampling then
-gives the uniform signed-weight theorem, with bounded cost even on false guesses. Our contribution
-is this joint estimate and its uniform consequence; amplification, unranking and claw search are
-credited primitives. Section~\ref{sec:related} compares the nearest variable-time alternative using the same collision routine.
-\paragraph*{Resources and organization.}
-We use QRAQM~\cite[Section 2.2]{allcock}, charging gates, coherent memory accesses, table
-construction/loading, and stored bits and qubits. Memory access has polylogarithmic overhead.
-The comparison is between upper bounds. Sections 2--5 prove the excess theorem and Section 6
-its PESS consequence; the final methodology statement describes AI assistance.
+\paragraph*{Intuition: many small places to search.}
+Group subset sums by their residue modulo a prime. Equal sums stay together, but a group with a
+collision may be expensive to search because it is large. Merely proving that some group is useful
+therefore does not bound the search cost. Our joint estimate (Lemma~\ref{lem:many-bins}) guarantees
+many groups that are both small and contain enough repetitions, for a constant fraction of primes.
+We cap every group search at the same prescribed number of steps, and amplify success while
+keeping the prime and its counting table fixed. The table is built outside this amplification.
+Sampling inside a group then reduces collision search to two short lists.
+
+Allcock et al.~\cite[Lemmas 3.9--3.10, Algorithm 4]{allcock} already handle sparse useful groups,
+using variable-time amplification that also repeats table construction. The new ingredient is our
+joint size-and-usefulness estimate and its consequence for every excess level, including signed
+weights and incorrect guesses. Amplification, modular unranking and claw search are credited
+primitives. Section~\ref{sec:related} and Appendix~\ref{app:vtaa} derive the closer $5/18$ hybrid comparison.
+
+\paragraph*{Resources and scope.}
+We use the same QRAQM model as~\cite[Section 2.2]{allcock}, charging gates, coherent memory accesses,
+table construction/loading, and stored bits and qubits, with polylogarithmic access overhead.
+The classical row in Table~\ref{tab:exponents} is a benchmark across models, not a lower bound.
+The space may be exponential. A smaller table raises the search terms in Section 5; we do not prove
+a polynomial-space variant with the same exponent. Sections 2--5 prove the excess theorem and
+Section 6 its PESS consequence; the appendix details the imported quantum routines and comparison.

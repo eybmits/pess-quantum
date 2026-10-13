@@ -9,15 +9,14 @@ $C$ produces candidate indices and a flag set only by exact comparison of the or
 If a claw exists, the flag is one with probability at least $1/2$; the same clock applies without a claw.
 For constant $t$, compare directly.
 
-For larger $t$, use the equal-length, single-claw case of~\cite[Theorem 2.8]{allcock}.
-To meet its output-range condition, apply one fresh shared pairwise-independent hash to the
-smallest power-of-two range $R\ge100(2t)^2$. Among at most $2t$ distinct records, the chance of
-any false equality is below $1/100$; true equalities survive, and exact verification rejects false matches.
-Use the bounded schedule of~\cite[Section 3.3, Theorem 7]{mnrs}, with constant repetition.
-Retain seeds, outcomes and update history coherently, defer measurements, and pad stopped branches.
-Controlled clean-oracle calls use compute--controlled-copy--uncompute. Thus $C^\dagger$ reverses all
-mutable work while leaving the preprocessing table unchanged; output workspace need not be clean.
-Hash arithmetic and reversible bookkeeping add polynomial overhead. Section 5 accounts for gate precision.
+For larger $t$, use the equal-length case of~\cite[Theorem 2.8]{allcock} with the
+\emph{lower bound} $K=1$: its hypothesis is at least one claw, not exactly one.
+On the product Johnson walk, any fixed claw marks a fraction $(r/t)^2$ of the pairs of
+$r$-subsets; additional claws only increase this fraction. The bounded search schedule~\cite[Theorem 7]{mnrs} uses this
+lower bound, so its running time is unchanged when the number of claws is larger or zero.
+Appendix~\ref{app:claw} specifies output hashing, exact verification, coherent control,
+workspace and reversal. In particular, temporary walk-update work is uncomputed before the next
+step; only the prescribed ancillary and deferred-measurement registers are retained.
 \paragraph*{Why sampling helps.}
 A length-$B$ list containing $K$ disjoint groups of $h$ equal entries supplies $\Theta(Kh^2)$
 pairs. Two samples of length $t\approx B/(h\sqrt K)$ therefore have a constant expected number
@@ -27,7 +26,7 @@ coloring ensures distinct original positions.
 \begin{lemma}[Collision search with multiplicity]\label{lem:collision}
 Suppose an implicit list of length $B$ contains $K\ge1$
 disjoint groups of $h\ge2$ positions, each group having a common value, with $Kh\le B$. Given $B,K,h$,
-a quantum algorithm finds distinct equal-value positions with constant probability in time and space
+a quantum algorithm finds distinct equal-value positions with probability at least $1/2$ in time and space
 \begin{equation}\label{eq:collision-cost}
 \Os\!\left(\left(\frac{B^2}{Kh^2}\right)^{1/3}\right),
 \end{equation}

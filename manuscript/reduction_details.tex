@@ -1,0 +1,59 @@
+\section{Details of the structural reduction}\label{app:reduction}
+We prove Lemma~\ref{lem:reduction}, including the construction and lifting guarantees on incorrect guesses.
+\begin{proof}
+We make the enumeration in~\cite[Lemmas 9--10]{jwz} explicit. Let $H=\{k+1,\ldots,n\}$ and
+$v(X)=\sum_{i\in X}2^{i-1}$. Call $(X,Y)$ \emph{close} if $X,Y\subseteq H$ and
+\begin{equation}\label{eq:close-pairs}
+ |w(X)-w(Y)|\le(k+1)2^{k+1}.
+\end{equation}
+First enumerate disjoint pairs using the following fixed template. Include $(\varnothing,\varnothing)$. For each possible
+largest index $i\in X\cup Y$ and each choice of its side, put all larger indices on neither side. If $i\in X$,
+force every $k<j<i$ with $2^{j-1}\ge6n^2 2^k$ into $Y$; each remaining index has three choices. Reverse
+the roles for $i\in Y$. Retain only pairs satisfying~\eqref{eq:close-pairs} and $|v(X)-v(Y)|\le6n^2 2^k$.
+
+At most $t=\lceil\log_2(6n^2)\rceil$ indices are free. Thus at most $1+2n3^t<200n^5$ pairs are examined,
+regardless of whether the guess is correct. Each has a polynomial-size description.
+
+Suppose now that $2^k\le F<2^{k+1}$. By~\eqref{eq:binary-structure}, every disjoint close pair satisfies $|v(X)-v(Y)|\le
+6n^2 2^k$. If its largest index $i$ lies in $X$, the exact identity
+\[
+ v(X)-v(Y)=2^k+\sum_{j\in X\setminus\{i\}}2^{j-1}
+ +\sum_{j\in\{k+1,\ldots,i-1\}\setminus Y}2^{j-1}
+\]
+has only nonnegative terms. Hence every lower binary weight at least $6n^2 2^k$ must belong to $Y$ and
+not $X$. The template therefore covers every disjoint close pair. Canceling intersections maps all
+close pairs to disjoint ones with at most $2^{n-k}$ preimages each. If $\mathcal C$ is the set of all close pairs, then
+\begin{equation}\label{eq:close-pair-count}
+ |\mathcal C|\le200n^5 2^{n-k}.
+\end{equation}
+For each retained pair output
+\[
+ U_{X,Y}=\begin{cases}
+ (w_1,\ldots,w_k),&X=Y=\varnothing,\\
+ (w_1,\ldots,w_k,w(X)-w(Y)),&X\ne Y.
+ \end{cases}
+\]
+Extend this definition to overlapping pairs by appending the difference exactly when $X\ne Y$. To prove
+the excess bound, fix a total sum $s$ and put $a_X(s)=|\{A\subseteq[k]:w(A)+w(X)=s\}|$. These counts
+partition the representations of $s$ by their high-index part. For $X=Y$, set $g_{X,X}(s)=(a_X(s)-1)_+$;
+otherwise set $g_{X,Y}(s)=(a_X(s)+a_Y(s)-1)_+$. Split reduced subsets by whether they use the
+appended coordinate (if present), then shift their sums by $w(Y)$. This gives $F(U_{X,Y})=\sum_s g_{X,Y}(s)$.
+
+Choose $X_s$ with $a_{X_s}(s)>0$ whenever $s$ is attainable. Every $Y$ with $a_Y(s)>0$ is close to $X_s$,
+since its low-index extension differs by at most $w([k])\le(k+1)2^{k+1}$, using~\eqref{eq:binary-structure}. The diagonal
+term for $X_s$ contributes $a_{X_s}(s)-1$, and its term with each other such $Y$ contributes at least $a_Y(s)$.
+Consequently
+\[
+ \left(\sum_X a_X(s)-1\right)_+
+ \le\sum_{(X,Y)\in\mathcal C}g_{X,Y}(s).
+\]
+Summing over $s$ gives $F\le\sum_{(X,Y)\in\mathcal C}F(U_{X,Y})$. Averaging with~\eqref{eq:close-pair-count} proves~\eqref{eq:reduced-excess}. Canceling a pair's
+intersection leaves its reduced list unchanged, so an enumerated pair attains this bound.
+
+Finally, cancel common coordinates of a reduced collision. If it uses the extra coordinate, swap
+sides if necessary so that this coordinate lies on the first side, and replace it by $X$ on the first side
+and $Y$ on the second. These high indices are disjoint from the low indices, and $X\ne Y$ ensures
+distinctness. A collision using only low indices already lifts unchanged. No zero is appended for the
+empty pair; an appended zero for distinct $X,Y$ is a genuine original collision. All reduced weights
+have $O(n)$ bits, and the lifting is valid for every guess.
+\end{proof}

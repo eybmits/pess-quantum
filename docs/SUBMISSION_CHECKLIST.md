@@ -8,7 +8,7 @@ Updated **14 October 2026**. A build or private GitHub push is not a conference 
 - [ ] Keep the uniform excess theorem and `3/11` result central; label the `5/18` VTAA hybrid as a derived comparison.
 - [ ] Check the integer budget, per-scale branches and unconditional resource caps.
 - [ ] Verify the bounded coherent claw interface, exact candidate verification, inverse work and finite precision.
-- [ ] Check fixed-table amplification, structural reduction, witness lifting and incorrect guesses.
+- [ ] Check fixed-table amplification, structural reduction, witness lifting and incorrect guesses; Section 6 now exposes JWZ Definition 3, Lemmas 4–5 and their parameter mapping, with [the source audit](../audits/jwz_source_contract.md).
 - [ ] Refresh concurrent literature from actual primary sources and retain unavailable-full-text qualifications where needed.
 - [ ] Record independent human expert review if obtained, with reviewer, version and scope.
 - [ ] Preserve the boundary between the component Lean evidence and the complete quantum algorithm.
@@ -16,7 +16,7 @@ Updated **14 October 2026**. A build or private GitHub push is not a conference 
 ## Document and source freeze
 
 - [ ] Recheck the final Track A call and portal, including exact deadline, format, anonymity and disclosure rules.
-- [ ] Check contributions within the required review window; the current twelve-page target is an editorial choice.
+- [ ] Check contributions within the required review window; the current twelve pages through references plus five appendix pages are editorial choices.
 - [ ] Inspect all rendered pages, equations, numeric references and the abstract using the unmodified official class.
 - [ ] Inspect author fields, PDF metadata, acknowledgments, self-references, paths and source comments for anonymity.
 - [ ] Build the source ZIP in a fresh directory and compare it with the exact current PDF; record hashes and comparison scope.

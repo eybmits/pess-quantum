@@ -1,3 +1,13 @@
+# Source contracts and review response — 14 October 2026
+
+Address the six reviewer concerns and the probability wording. Verify JWZ Definition 3, Eq. (1), Lemmas 4–5 and the original Jin–Wu proof; state the imported hypotheses, parameter ranges and notation in Section 6, with a short structural proof. Clarify the exponent balance and the `1/4` limit of the present estimates.
+
+Correct the ambiguous single-claw and walk-history wording. Appendix A derives the bounded coherent wrapper for at least one claw; Appendix B supplies the full `5/18` VTAA calculation, and Appendix C retains the existing reduction proof. Lemma 4 consistently promises success at least `1/2`. Add introductory intuition, an exponent table, explicit QRAQM memory scope and a calibrated classical comparison. Keep the two headline theorem statements and `3/11` focus unchanged.
+
+Cite the separate submitted Weak Pigeonhole work. Fresh inspection of the supplied author page finds non-clickable PDF placeholders, not full texts; complete overlap remains unresolved. The official LIPIcs draft has twelve pages through references plus five technical appendix pages; its abstract has 225 words under the documented convention. Final Track A requirements remain to be verified. See [review response](audits/reviewer_response_2026-10-14.md) and [current validation](checks/submission_revision.json). No new Lean proof, human sign-off, submission or public posting is claimed.
+
+Earlier entries below describe their own identified versions.
+
 # ICALP Track A target and LIPIcs format — 14 October 2026
 
 Retarget the active paper and repository to ICALP 2027, Track A. Use the official, unmodified LIPIcs class, anonymous review metadata and numeric BibTeX references. Keep one active PDF, the `3/11` focus, full proofs, no graphics and a twelve-page editorial target. Actual page counts and validation results belong to [current validation](checks/submission_revision.json), not a presumed outcome of changing the template.

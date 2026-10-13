@@ -6,6 +6,7 @@ from pypdf import PdfReader
 from document_utils import (ROOT, TITLE, SUPPLIED_PDF_SHA256, SECTION_TITLES,
                             abstract_word_count, current_sources, normalized,
                             EDITORIAL_MAX_PAGES, EDITORIAL_MAX_MAIN_PAGES,
+                            EDITORIAL_MAX_REVIEW_PAGES, APPENDIX_TITLES,
                             pdf_anonymity_findings, main_text_page_count)
 
 pdf = ROOT / 'build/PESS_Complete_Paper.pdf'
@@ -26,6 +27,11 @@ assert not pdf_anonymity_findings(reader), pdf_anonymity_findings(reader)
 page_counts = main_text_page_count(texts)
 assert page_counts['main_text_pages'] is not None, 'Reference boundary not detected'
 assert 0 < page_counts['main_text_pages'] <= EDITORIAL_MAX_MAIN_PAGES, page_counts
+assert page_counts['review_pages_including_title_and_references'] is not None, 'Appendix missing'
+assert page_counts['review_pages_including_title_and_references'] <= EDITORIAL_MAX_REVIEW_PAGES, page_counts
+appendix_positions = [text.find(title) for title in APPENDIX_TITLES]
+assert min(appendix_positions) > text.rfind('References'), 'Appendices must follow references'
+assert appendix_positions == sorted(appendix_positions), 'Appendix order'
 assert SECTION_TITLES[0] not in texts[0], 'Title and abstract must occupy their own page'
 assert SECTION_TITLES[0] in normalized(texts[1]), 'Main text must start on page 2'
 positions = [text.find(title) for title in SECTION_TITLES]
@@ -50,6 +56,8 @@ report = {
         **page_counts,
         'editorial_max_pages': EDITORIAL_MAX_PAGES,
         'editorial_max_main_text_pages': EDITORIAL_MAX_MAIN_PAGES,
+        'editorial_max_review_pages': EDITORIAL_MAX_REVIEW_PAGES,
+        'three_technical_appendices': True,
         'track_a_final_submission_compliance': 'PENDING_FINAL_CALL_VERIFICATION',
         'dedicated_title_abstract_page': True, 'seven_sections_present_in_order': True,
         'headline_and_three_lemma_anchors_present': True,

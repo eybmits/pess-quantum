@@ -24,14 +24,26 @@ prefix satisfying PESS and call its length $n$. Then
  0<w_1<\cdots<w_n,\qquad w([n])<2^n-1,\qquad
  w([i])\ge2^i-1\quad(i<n).
 \end{equation}
-This normalization preserves witnesses and does not increase $n$. We use the structural estimate
-and small-excess algorithm of Jin and Wu~\cite{jinwu}, in the form recalled by Jin, Williams, and
-Zhang~\cite[Lemmas 4--5]{jwz}. If $F$ is the excess of all $2^n$ subsets, then
+Normalization preserves witnesses and does not increase $n$. Here $F$ is the excess of this retained
+prefix, not of the original input. It is exactly $F$ in~\cite[Definition 3, p.~86:3]{jwz}:
+both count $\sum_{t\in\mathbb Z}(f_t-1)_+$ over all subsets, including the empty subset.
+The hypotheses in~\eqref{eq:normalization} are precisely the strict ordering, PESS promise, and
+prefix condition~(1) used there. The two imported conclusions, restated in our notation, are:
+\paragraph*{Structural input~\cite[Lemma 4, p.~86:4]{jwz}.}
+For every input satisfying~\eqref{eq:normalization},
 \begin{equation}\label{eq:binary-structure}
  -iF\le w_i-2^{i-1}\le F\quad(1\le i\le n).
 \end{equation}
-Moreover, given an upper bound $F\le D\le2^n/(3n^2)$, the deterministic small-excess algorithm finds
-a collision in $\Os(\sqrt D)$ time.
+For clarity, the short argument from~\cite[Appendix A]{jwz} is as follows. Exactly $F$ integers
+in $[0,2^n)$ are missing subset sums. At least $w_i-F$ integers in $[0,w_i)$ are attained, using
+only indices below $i$; hence $w_i-F\le2^{i-1}$. Also
+$w([i])\ge2^i-1-F$ for every $i$, by normalization for $i<n$ and the missing-sum count for $i=n$.
+Subtracting $w([i-1])\le2^{i-1}-1+(i-1)F$ gives the lower bound.
+\paragraph*{Small-excess input~\cite[Lemma 5, p.~86:4]{jwz}.}
+For a normalized input and a supplied parameter $1\le D\le2^n/(3n^2)$ with $F\le D$,
+a deterministic algorithm finds a collision in $\Os(\sqrt D)$ time. Their parameter $\Delta$
+is our $D$, an upper bound rather than the lower bound in Theorem~\ref{thm:ess}.
+The original statement and proof are~\cite[Lemma 4 and Section 3.1]{jinwu}, where their $d$ equals our $F$.
 
 \begin{lemma}[Reduction of Jin--Williams--Zhang]\label{lem:reduction}
 For every normalized input and every $0\le k<n$,
@@ -43,63 +55,8 @@ in an output list lifts to an original collision. If $2^k\le F<2^{k+1}$, at leas
 The construction and lifting bounds hold for every guess $k$.
 \end{lemma}
 
-\begin{proof}
-We make the enumeration in~\cite[Lemmas 9--10]{jwz} explicit. Let $H=\{k+1,\ldots,n\}$ and
-$v(X)=\sum_{i\in X}2^{i-1}$. Call $(X,Y)$ \emph{close} if $X,Y\subseteq H$ and
-\begin{equation}\label{eq:close-pairs}
- |w(X)-w(Y)|\le(k+1)2^{k+1}.
-\end{equation}
-First enumerate disjoint pairs using the following fixed template. Include $(\varnothing,\varnothing)$. For each possible
-largest index $i\in X\cup Y$ and each choice of its side, put all larger indices on neither side. If $i\in X$,
-force every $k<j<i$ with $2^{j-1}\ge6n^2 2^k$ into $Y$; each remaining index has three choices. Reverse
-the roles for $i\in Y$. Retain only pairs satisfying~\eqref{eq:close-pairs} and $|v(X)-v(Y)|\le6n^2 2^k$.
+The explicit enumeration, excess transfer and witness lifting are proved in Appendix~\ref{app:reduction}.
 
-At most $t=\lceil\log_2(6n^2)\rceil$ indices are free. Thus at most $1+2n3^t<200n^5$ pairs are examined,
-regardless of whether the guess is correct. Each has a polynomial-size description.
-
-Suppose now that $2^k\le F<2^{k+1}$. By~\eqref{eq:binary-structure}, every disjoint close pair satisfies $|v(X)-v(Y)|\le
-6n^2 2^k$. If its largest index $i$ lies in $X$, the exact identity
-\[
- v(X)-v(Y)=2^k+\sum_{j\in X\setminus\{i\}}2^{j-1}
- +\sum_{j\in\{k+1,\ldots,i-1\}\setminus Y}2^{j-1}
-\]
-has only nonnegative terms. Hence every lower binary weight at least $6n^2 2^k$ must belong to $Y$ and
-not $X$. The template therefore covers every disjoint close pair. Canceling intersections maps all
-close pairs to disjoint ones with at most $2^{n-k}$ preimages each. If $\mathcal C$ is the set of all close pairs, then
-\begin{equation}\label{eq:close-pair-count}
- |\mathcal C|\le200n^5 2^{n-k}.
-\end{equation}
-For each retained pair output
-\[
- U_{X,Y}=\begin{cases}
- (w_1,\ldots,w_k),&X=Y=\varnothing,\\
- (w_1,\ldots,w_k,w(X)-w(Y)),&X\ne Y.
- \end{cases}
-\]
-Extend this definition to overlapping pairs by appending the difference exactly when $X\ne Y$. To prove
-the excess bound, fix a total sum $s$ and put $a_X(s)=|\{A\subseteq[k]:w(A)+w(X)=s\}|$. These counts
-partition the representations of $s$ by their high-index part. For $X=Y$, set $g_{X,X}(s)=(a_X(s)-1)_+$;
-otherwise set $g_{X,Y}(s)=(a_X(s)+a_Y(s)-1)_+$. Split reduced subsets by whether they use the
-appended coordinate (if present), then shift their sums by $w(Y)$. This gives $F(U_{X,Y})=\sum_s g_{X,Y}(s)$.
-
-Choose $X_s$ with $a_{X_s}(s)>0$ whenever $s$ is attainable. Every $Y$ with $a_Y(s)>0$ is close to $X_s$,
-since its low-index extension differs by at most $w([k])\le(k+1)2^{k+1}$, using~\eqref{eq:binary-structure}. The diagonal
-term for $X_s$ contributes $a_{X_s}(s)-1$, and its term with each other such $Y$ contributes at least $a_Y(s)$.
-Consequently
-\[
- \left(\sum_X a_X(s)-1\right)_+
- \le\sum_{(X,Y)\in\mathcal C}g_{X,Y}(s).
-\]
-Summing over $s$ gives $F\le\sum_{(X,Y)\in\mathcal C}F(U_{X,Y})$. Averaging with~\eqref{eq:close-pair-count} proves~\eqref{eq:reduced-excess}. Canceling a pair's
-intersection leaves its reduced list unchanged, so an enumerated pair attains this bound.
-
-Finally, cancel common coordinates of a reduced collision. If it uses the extra coordinate, swap
-sides if necessary so that this coordinate lies on the first side, and replace it by $X$ on the first side
-and $Y$ on the second. These high indices are disjoint from the low indices, and $X\ne Y$ ensures
-distinctness. A collision using only low indices already lifts unchanged. No zero is appended for the
-empty pair; an appended zero for distinct $X,Y$ is a genuine original collision. All reduced weights
-have $O(n)$ bits, and the lifting is valid for every guess.
-\end{proof}
 
 \subsection{The complete algorithm and the exponent}
 The classical cost grows as $2^{k/2}$ when we raise the excess threshold. On the reduced lists, the excess
@@ -140,3 +97,12 @@ reduce this guarantee. Lift each candidate witness and verify its original sums 
 it. The normalization only decreased $n$, so the resource bound also holds in the original input
 length.
 \end{proof}
+
+\paragraph*{What determines the exponent?}
+The certified cost at a threshold $D\asymp2^k$ is
+$\Os(\max\{2^{k/2},2^{n/4},2^{(3n-2k)/7}\})$.
+The classical small-excess branch and the last term balance at $k=6n/11$; both attain exponent $3/11$.
+A faster small-excess routine could improve that balance, but the first term of~\eqref{eq:excess-bound}
+still gives $2^{n/4}$ after this reduction. Thus these estimates alone cannot certify an exponent
+below $1/4$, even with a faster classical branch. This is a limitation of the present analysis,
+not a lower bound for PESS or quantum collision search.
