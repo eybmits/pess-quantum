@@ -16,7 +16,7 @@ Updated **14 October 2026**. A build or private GitHub push is not a conference 
 ## Document and source freeze
 
 - [ ] Recheck the final Track A call and portal, including exact deadline, format, anonymity and disclosure rules.
-- [ ] Check contributions within the required review window; the current twelve pages through references plus five appendix pages are editorial choices.
+- [ ] Check contributions within the required review window; the current twelve pages through references plus six appendix pages are editorial choices.
 - [ ] Inspect all rendered pages, equations, numeric references and the abstract using the unmodified official class.
 - [ ] Inspect author fields, PDF metadata, acknowledgments, self-references, paths and source comments for anonymity.
 - [ ] Build the source ZIP in a fresh directory and compare it with the exact current PDF; record hashes and comparison scope.

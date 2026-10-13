@@ -1,6 +1,6 @@
 # Verification scope
 
-**The quantum algorithm is not verified end to end in Lean.** The retained companion records 104 supplemental and 236 historical component statements, checked in September 2026. Adopting and reconstructing the 13 October paper, migrating it to ICALP formatting, and adding the 14 October source-contract and quantum-interface appendices, change neither those proof statements nor their recorded kernel evidence.
+**The quantum algorithm is not verified end to end in Lean.** The retained companion records 104 supplemental and 236 historical component statements, checked in September 2026. Adopting and reconstructing the 13 October paper, migrating it to ICALP formatting, adding the 14 October source-contract and quantum-interface appendices, and simplifying the sampling and reduction proofs, change neither those proof statements nor their recorded kernel evidence.
 
 The [Lean status](../lean/CURRENT_STATUS.md), [machine-readable record](../lean/verification_current.json), and [statement crosswalk](../lean/MANUSCRIPT_MAP.md) give the exact scope. Updating a manuscript label map is a documentation change, not a new proof.
 
@@ -13,7 +13,7 @@ The [Lean status](../lean/CURRENT_STATUS.md), [machine-readable record](../lean/
 | Finite Python checks | Exact examples and bounded arithmetic; not the general theorem or a quantum simulation |
 | AI-assisted technical audits | The stated review scope, not independent human expert approval |
 
-The current paper has no Lean appendix. Its companion remains a separate repository artifact. The current VTAA hybrid comparison and explicit claw interface are conventionally derived, not Lean-verified. The earlier single-bin comparison is historical; `PESS.Hashing` has no current theorem-label assignment and does not prove the replacement many-useful-bins lemma.
+The current paper has no Lean appendix. Its companion remains a separate repository artifact. The current combinatorial sampling lemma, VTAA hybrid comparison and explicit claw interface are conventionally derived, not Lean-verified. The earlier single-bin comparison is historical; `PESS.Hashing` has no current theorem-label assignment and does not prove the replacement many-useful-bins lemma.
 
 ## What remains outside Lean
 

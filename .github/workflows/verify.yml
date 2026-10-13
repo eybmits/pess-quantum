@@ -36,6 +36,7 @@ jobs:
         run: |
           python3 checks/check_examples.py
           python3 checks/check_unified_binning.py
+          python3 checks/check_simplification.py
 
   paper:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_paper }}

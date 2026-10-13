@@ -1,3 +1,9 @@
+# Selective proof simplification — 14 October 2026
+
+Separate the sampling second moment from the quantum claw interface, use binary-linear coloring, and explain the joint bin estimate, sparse/dense regimes and fourth/seventh-root budget. Move implementation details to Appendix A while keeping precise interfaces in the main text. Rewrite the structural enumeration with signed binary digits and account for excess with one attained anchor per sum. The exact dyadic schedule, dense case, full reduction proof, `3/11` theorem, and `5/18` comparison remain.
+
+The proposed binary-field replacement was mathematically checked but not adopted: the existing capped prime sampler is simpler once field construction is counted. The new graph lemma retains the necessary degree term; it is not an unrestricted edge-count guarantee. Main presentation stays at twelve pages through references, followed by six appendix pages (eighteen total). The extra appendix page makes the separate combinatorial estimate explicit without compressing the official template. No mathematical Lean input or recorded kernel evidence changed. See the [selective audit](audits/proof_simplification_2026-10-14.md) and [current validation](checks/submission_revision.json).
+
 # Source contracts and review response — 14 October 2026
 
 Address the six reviewer concerns and the probability wording. Verify JWZ Definition 3, Eq. (1), Lemmas 4–5 and the original Jin–Wu proof; state the imported hypotheses, parameter ranges and notation in Section 6, with a short structural proof. Clarify the exponent balance and the `1/4` limit of the present estimates.

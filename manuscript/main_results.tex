@@ -22,6 +22,8 @@ try guesses safely within the claimed running time. Linear excess, $\Delta=\Omeg
 Even $\Delta\ge N^{1/6}/\poly(m)$ gives $\Os(N^{1/2})$ time when the weights have polynomial bit length. This
 sparse regime will determine the PESS exponent.
 \paragraph*{Organizing the repetitions.}
+The excess is linear in a multiplicity $r$, whereas collision pairs grow quadratically in $r$.
+Grouping comparable multiplicities connects these two counts at only a logarithmic cost.
 Partition repeated values into the $m$ dyadic multiplicity ranges $[2,4),[4,8),\ldots,[N,2N)$.
 If $F\ge\Delta$, some range $[h,2h)$ contains $L$ distinct values with $Lh\ge\Delta/(2m)$.
 Trying all scales avoids identifying the correct range or its values.

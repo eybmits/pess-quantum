@@ -2,7 +2,7 @@
 
 The [current source](../manuscript/PESS_Complete_Paper.tex) targets an anonymous ICALP 2027 Track A review draft in the official LIPIcs class. The [current PDF](../build/PESS_Complete_Paper.pdf) is the single active paper. Its reconstruction input remains unchanged in [reference](../reference/PESS_STOC_accessible.pdf); earlier STOC formatting and package records remain in [history](../history/2026-10-13-stoc/). These historical files do not validate the new format.
 
-Actual results are in [current validation](../checks/submission_revision.json), with scope in the [review response](../audits/reviewer_response_2026-10-14.md). The [VTAA/claw audit](../audits/vtaa_claw_revision.md) records the preceding scientific revision. Equal extracted text between two builds does not establish PDF byte identity.
+Actual results are in [current validation](../checks/submission_revision.json), with scope in the [selective simplification](../audits/proof_simplification_2026-10-14.md) and [review response](../audits/reviewer_response_2026-10-14.md). The [VTAA/claw audit](../audits/vtaa_claw_revision.md) records the preceding scientific revision. Equal extracted text between two builds does not establish PDF byte identity.
 
 ## Paper and source package
 
@@ -32,7 +32,7 @@ This local archive is not a conference submission, an arXiv upload or evidence o
 make check
 ```
 
-This checks package hashes, local links, recorded Lean source evidence and finite examples/arithmetic. These are not quantum simulations or proofs of general asymptotic claims. After intentional changes and refreshed validation records, `make manifest` updates package hashes only.
+This checks package hashes, local links, recorded Lean source evidence and finite examples/arithmetic. The additional `checks/check_simplification.py` exercises sampling moments, coloring, signed digits, anchor accounting and dyadic budgets, including star negative controls for arbitrary graphs. These are not quantum simulations or proofs of general asymptotic claims. After intentional changes and refreshed validation records, `make manifest` updates package hashes only.
 
 ## Fresh Lean checking
 

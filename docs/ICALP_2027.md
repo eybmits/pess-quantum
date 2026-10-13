@@ -20,7 +20,7 @@ The available detailed guidelines are explicitly for **Track B**: a separate ano
 
 - One anonymous review PDF: `build/PESS_Complete_Paper.pdf`.
 - Official, unmodified `lipics-v2021` class and `plainurl` BibTeX style; [template provenance and hashes](../manuscript/template/UPSTREAM.json). No custom margins, font compression or paper graphics.
-- Twelve pages through the references (ten main-text pages), plus five pages of technical appendices requested in the review. The full draft has seventeen pages. These are editorial choices pending the final Track A call. The actual build result is in [current validation](../checks/submission_revision.json).
+- Twelve pages through the references (ten main-text pages), plus six pages of technical appendices containing the detailed interfaces and proofs. The full draft has eighteen pages. These are editorial choices pending the final Track A call. The actual build result is in [current validation](../checks/submission_revision.json).
 - The uniform collision-excess theorem carries the method; `O*(2^(3n/11))` remains the principal PESS result. The `5/18` hybrid is a derived comparison, not a published bound.
 - No invented submission ID, DOI, volume, publication license, acceptance status or author consent.
 - The substantive AI-methodology disclosure remains. Its existence does not certify human review or end-to-end Lean verification.

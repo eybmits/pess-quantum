@@ -1,11 +1,28 @@
-\section{A bounded coherent claw-search circuit}\label{app:claw}
-We detail the interface used in Section 4. Let $f,g:[t]_0\to\{0,1\}^b$ have clean value
-oracles of cost $\tau$, including polynomial-time record arithmetic. All preprocessing is read-only
-and charged separately. The circuit below and its actual adjoint each have cost
-$\Os(t^{2/3}\tau)$ on every input. The output contains candidate indices, an exactly verified flag,
-and possibly nonzero work registers.
+\section{Implementation details for the search}\label{app:claw}
+\paragraph*{Coherent bin access.}
+A rank $z\in\{0,\ldots,B_a-1\}$ names a subset by the following omit-or-include decisions.
+Compare $z$ with $C_{m-1,a}$. If smaller, omit item $m$; otherwise include it, subtract the count,
+and replace $a$ by $(a-w_m)\bmod p$. Recurse on the first $m-1$ items. The recurrence
+\eqref{eq:dp} proves a bijection using $m$ table accesses. For the residue-zero bin in Section 3,
+ranks $0,1,2,3$ give $\emptyset,\{1,2\},\{3\},\{1,2,3\}$.
+Reversible arithmetic, followed by copying the output and uncomputing work, supplies the clean
+mask-and-sum oracle used in Section 4. Padding positions receive tagged dummy records, distinct
+from genuine records and from the other side's dummies.
 
-\paragraph*{More than one claw.}
+\paragraph*{Prime sampling and collisions.}
+The interval $[P,2P]$ contains at least $P/(10\ln(2P))$ primes~\cite[Corollary 1]{rosserschoenfeld}.
+The cited bounds imply this for $P\ge17$; for $2\le P\le16$, one prime suffices.
+A nonzero difference of absolute value less than $2^b$ has fewer than $b\ln2/\ln P$ prime
+divisors in the interval. Dividing these bounds proves \eqref{eq:prime-collision} with
+$\gamma=20(b+1)$. Uniform rejection sampling with a deterministic polynomial-time primality
+test~\cite{aks}, stopped after $O(\log P\log(1/\eta))$ trials, fails with probability at most
+$\eta$ and is uniform conditional on success. This gives a prescribed polynomial budget.
+
+\paragraph*{Claw search with any number of claws.}
+For the two length-$t$ lists in Section 4, oracle calls and record arithmetic cost $\tau$.
+We derive the claimed $\Os(t^{2/3}\tau)$ bound for the circuit and its adjoint on every input.
+Preprocessing is read-only and charged separately; the output includes an exactly verified flag.
+
 Theorem 2.8 of~\cite{allcock} requires \emph{at least} $K$ disjoint pairs. We take $K=1$.
 For sufficiently large $t$, set $r=\lfloor t^{2/3}\rfloor$ and use the lazy product Johnson
 walk on pairs of $r$-subsets of $[t]_0$. Its stationary distribution is uniform and its spectral
@@ -24,8 +41,7 @@ claws, it still stops within that schedule. Bounded $t$ is handled by direct com
 To satisfy the polynomial output-range hypothesis of~\cite[Theorem 2.8]{allcock}, use a shared
 pairwise-independent hash into the smallest power-of-two range $R\ge100(2t)^2$.
 Among at most $2t$ distinct records, a union bound gives accidental equality probability at most
-$\binom{2t}{2}/R<1/100$. Every true equality survives. Tagged dummy records on the two sides
-are distinct from each other and from genuine records. A binary affine hash uses a seed and
+$\binom{2t}{2}/R<1/100$. Every true equality survives. A binary affine hash uses a seed and
 arithmetic polynomial in $b+\log t$; it never enumerates the record domain.
 
 Use the data structure in the proof of that theorem: the setup costs $\Os(r\tau)$,
@@ -67,8 +83,20 @@ sequence to obtain the adjoint, including seed preparation, comparisons and cont
 There are no discarded measurement outcomes or overwritten work registers; the read-only
 preprocessing table is unchanged. The success flag need not be disentangled from the workspace:
 amplification uses this full circuit and its adjoint. Polynomial-bit gate precision is accounted for
-as in Section 5. These observations also apply to the coloring and short-seed sampling in
+below. These observations also apply to the coloring and short-seed sampling in
 Lemma~\ref{lem:collision}, whose fixed repetitions give its stated success of at least $1/2$.
+
+\paragraph*{Coherence, precision, and unconditional budgets.}
+In an amplified trial, the residue, coloring, sampling and output-hash seeds are work registers;
+the counting table is read-only. Uniform interval states use polynomial-time arithmetic and
+controlled rotations, without enumerating their domains. Every loop, rejection and subroutine
+has a duration determined by the supplied parameters. For at most $H$ operations and total
+error $\varepsilon$, approximate nonexact gates to operator error $O(\varepsilon/H)$ and use the
+actual adjoint circuits for inverses. The hybrid bound gives total error $O(\varepsilon)$, using
+$O(\log(H/\varepsilon))$ bits of precision and hence only polynomial overhead.
+Choose a constant error allowance after amplifying the ideal success to $9/10$; the implemented
+success remains at least $2/3$. Exact verification excludes false witnesses, and stored work is
+bounded by the charged running time, including on inputs that violate a multiplicity or excess promise.
 
 \section{Derivation of the variable-time hybrid}\label{app:vtaa}
 This appendix proves the comparison in Section~\ref{sec:related}; it is not a heuristic estimate.
@@ -156,7 +184,7 @@ Use dyadic stopping stages and retain a three-state register (running, failed, s
 controlling continuation on the running state. The table and random choices are part of this
 trial and are reversed by its adjoint. Reversible table construction retains at most polynomial
 bookkeeping per operation. The claw subroutine uses Appendix~\ref{app:claw}. Work is bounded
-by the charged truncated duration, and precision is handled as in Section 5.
+by the charged truncated duration, and precision is handled as above.
 
 The prescribed upper bounds fix an outer time cap, including the logarithmic overhead of VTAA.
 On an incorrect scale or when $Q>N^2/P$, the moment and success bounds need not hold, but that

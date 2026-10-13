@@ -36,7 +36,7 @@ assert SECTION_TITLES[0] not in texts[0], 'Title and abstract must occupy their 
 assert SECTION_TITLES[0] in normalized(texts[1]), 'Main text must start on page 2'
 positions = [text.find(title) for title in SECTION_TITLES]
 assert all(p >= 0 for p in positions) and positions == sorted(positions), 'Missing or reordered main section'
-for anchor in ('Theorem 1', 'Theorem 2', 'Lemma 3', 'Lemma 4', 'Lemma 5',
+for anchor in ('Theorem 1', 'Theorem 2', 'Lemma 3', 'Lemma 4', 'Lemma 5', 'Lemma 6',
                'Proof of Theorem 1', 'AI methodology', 'References'):
     assert anchor in text, ('missing content anchor', anchor)
 assert text.rfind('AI methodology') < text.rfind('References'), 'Final disclosure/reference order'
@@ -57,10 +57,10 @@ report = {
         'editorial_max_pages': EDITORIAL_MAX_PAGES,
         'editorial_max_main_text_pages': EDITORIAL_MAX_MAIN_PAGES,
         'editorial_max_review_pages': EDITORIAL_MAX_REVIEW_PAGES,
-        'three_technical_appendices': True,
+        'four_technical_appendices': True,
         'track_a_final_submission_compliance': 'PENDING_FINAL_CALL_VERIFICATION',
         'dedicated_title_abstract_page': True, 'seven_sections_present_in_order': True,
-        'headline_and_three_lemma_anchors_present': True,
+        'headline_and_four_lemma_anchors_present': True,
         'source_kind': 'Anonymous LIPIcs preparation draft, revised from the reconstructed author PDF.',
     },
     'abstract_words_formula_as_one': words,

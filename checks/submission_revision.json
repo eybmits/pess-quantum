@@ -1,19 +1,19 @@
 {
-  "revision": "2026-10-14-review-concerns",
+  "revision": "2026-10-14-selective-proof-simplification",
   "date": "2026-10-14",
-  "baseline_commit": "368deffa7401308f2869d11aba4c8f44fb515b0b",
+  "baseline_commit": "4a5e93a753abd00e08ed1e4fbf3aca00757994d8",
   "target_venue": "ICALP 2027 Track A",
-  "scope": "Primary-source contracts, coherent quantum-interface details, complete VTAA derivation and presentation revision. Named PASS results establish only the checks described, not scientific certification.",
+  "scope": "Selective proof simplification with the same headline bounds. Named PASS results establish only the checks described, not scientific certification.",
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "65d7fba778e7c8079b33a205ef6418b57ec05813fc75eaa081debdaa1f95e23c"
+    "PESS_Complete_Paper.pdf": "672bee838af772a5a4f48f53fffb86cabffeea0fa15c766b4ee68061286ec3bd"
   },
   "pages": {
-    "PESS_Complete_Paper.pdf": 17
+    "PESS_Complete_Paper.pdf": 18
   },
   "main_text_pages": 10,
   "review_pages_including_title_and_references": 12,
   "reference_pages": 1,
-  "appendix_pages": 5,
+  "appendix_pages": 6,
   "abstract_words_formula_as_one": 225,
   "source_document": {
     "path": "reference/PESS_STOC_accessible.pdf",
@@ -23,13 +23,13 @@
     "latex_supplied": false
   },
   "changes": {
-    "JWZ_contracts": "Definition 3, Eq. (1), Lemma 4 and Lemma 5 inspected in the published ESA 2025 version; exact hypotheses and D mapping in Section 6; short structural proof included.",
-    "claw": "At least one claw, without uniqueness; clean walk updates, deferred measurements and bounded coherent schedule in Appendix A.",
-    "VTAA": "Full moment, success, truncation and cost derivation in Appendix B, including maximum-time term and false guesses.",
-    "reduction": "Existing complete proof moved unchanged to Appendix C.",
-    "probability": "Lemma 4 statement harmonized to at least 1/2, matching existing proof.",
-    "framing": "QRAQM and exponential memory explicit; intuition, exponent table and analytical 1/4 limitation added.",
-    "literature": "Separate submitted Weak Pigeonhole work cited; supplied author-page PDF labels are not hyperlinks; complete overlap remains unresolved."
+    "sampling": "Separate degree-aware combinatorial moment lemma in Appendix D; binary-linear coloring; retained prime-Q cubic sampler and explicit common execution cap.",
+    "binning": "Weighted-load and concentration interpretation; explicit sparse/dense regimes and lower-bound wording.",
+    "budget": "Prominent fourth/seventh-root formula; exact integer and least-dyadic definitions retained.",
+    "implementation": "Bin access, prime sampling, coherent quantum wrapper and precision collected in Appendix A.",
+    "reduction": "Signed-digit enumeration, strict threshold identity, attained-anchor excess accounting and unconditional witness lifting.",
+    "preserved": "Both headline theorems, 3/11 focus, exact JWZ source contracts, full reduction and derived 5/18 comparison.",
+    "not_adopted": "Binary-field replacement adds construction machinery; dropping dense regime misses guesses; general graph sampling retains degree dependence."
   },
   "visual_review": {
     "status": "PASS",
@@ -50,13 +50,14 @@
       14,
       15,
       16,
-      17
+      17,
+      18
     ],
     "main_pages_inspected_by": "primary agent",
     "appendix_pages_inspected_by": "separate agent",
     "graphics": false,
     "text_tables": 1,
-    "scope": "Actual rendered pages checked for clipping, overfull equations, labels, headers, page boundaries, table and bibliography. Native LIPIcs layout retained."
+    "scope": "Actual final rendered pages checked for clipping, equations, labels, headers, boundaries and bibliography. Pages 1-4 pixel-identical to earlier inspected render; pages 5-18 re-inspected after final wording corrections."
   },
   "latex_build": {
     "status": "PASS",
@@ -75,16 +76,22 @@
     "status": "PASS",
     "target_venue": "ICALP 2027 Track A",
     "source_archive": "dist/PESS_ICALP_sources.zip",
-    "archive_sha256": "433b6bfcb4e14530508c90f3e1ac5f5c78707fd407511788887fdc6b5d0f9290",
+    "archive_sha256": "32dca68a1d1c3839bd7e81ec0f27ea89e50894927e449ba6f3add39c8cca6fce",
     "review_pdf": "build/PESS_Complete_Paper.pdf",
-    "review_pdf_sha256": "65d7fba778e7c8079b33a205ef6418b57ec05813fc75eaa081debdaa1f95e23c",
-    "rebuilt_pdf_sha256": "ba132336c44d53f2ef0386e09279d2b3b1494799a8229bcfbc9cb1ec00f8b527",
+    "review_pdf_sha256": "672bee838af772a5a4f48f53fffb86cabffeea0fa15c766b4ee68061286ec3bd",
+    "rebuilt_pdf_sha256": "7ec8eb4cc9308e27929a4d3ce2e59ca506099efb56c3e9f5a7134aa0b83f9646",
     "clean_extraction_build": "PASS",
-    "pages": 17,
+    "pages": 18,
+    "appendix_start_pdf_page": 13,
+    "appendix_pages": 6,
     "review_pages_including_title_and_references": 12,
-    "appendix_pages": 5,
+    "reference_pages": 1,
+    "main_text_start_pdf_page": 2,
+    "references_start_pdf_page": 12,
+    "main_text_pages": 10,
     "latex_warnings": [],
     "page_by_page_extracted_text_identical": true,
+    "anonymous_identifier_scan": "PASS",
     "scope": "Fresh standalone anonymous-source build with matching pagination and extracted text, not PDF byte identity, proof verification or conference-server processing.",
     "conference_submitted": false,
     "final_track_a_compliance_verified": false
@@ -99,20 +106,16 @@
     "status": "PASS",
     "records": [
       "checks/example_results.json",
-      "checks/unified_binning_results.json"
+      "checks/unified_binning_results.json",
+      "checks/simplification_results.json"
     ],
-    "scope": "Existing finite exact checks reproduced; no quantum simulation or general proof."
+    "scope": "All three finite suites reproduced their recorded results, including star negative controls. No quantum simulation or general proof."
   },
   "source_preservation": {
     "status": "PASS",
-    "byte_identical_original_environment_blocks": {
-      "theorem": 2,
-      "proof": 4
-    },
-    "proof_movement": "Reduction proof moved from pess.tex to reduction_details.tex without changing its contents.",
-    "headline_theorems_unchanged": true,
+    "headline_theorem_statements_byte_identical": 2,
     "lean_proof_inputs_unchanged": 35,
-    "scope": "Source comparison only; surrounding new interface derivations received separate mathematical review."
+    "scope": "Source comparison against the baseline; sampling/reduction proof prose deliberately changed."
   },
   "proof_evidence_consistency": {
     "status": "PASS",
@@ -123,19 +126,26 @@
   "mathematical_review": {
     "ai_assisted": true,
     "independent_human_review": false,
-    "new_substantive_gap_found_in_reviewed_interfaces": false,
     "separate_agent_cross_review": true,
-    "audits": [
-      "audits/jwz_source_contract.md",
-      "audits/claw_vtaa_review.md"
+    "new_blocking_gap_found_in_reviewed_changes": false,
+    "clarifications_applied": [
+      "Anchor must be attained",
+      "Dense useful-bin count is a lower bound",
+      "Prime-Q branches share an explicit parameter-dependent cap"
     ],
-    "scope": "Cited input contracts, multiple-claw applicability, coherent resource accounting, dense/sparse VTAA moments, caps and algebra; not universal scientific certification."
+    "audits": [
+      "audits/proof_simplification_2026-10-14.md",
+      "audits/sampling_simplification.md",
+      "audits/reduction_simplification.md"
+    ],
+    "scope": "Sampling moments/coloring, reduction, budget and changed interface accounting; not universal certification or a fresh audit of every cited algorithm."
   },
   "literature_review": {
     "date": "2026-10-14",
     "audit": "audits/literature_review_2026-10-14.md",
     "both_Bhati_full_manuscripts_retrieved": false,
-    "full_technique_overlap_assessed": false
+    "full_technique_overlap_assessed": false,
+    "repeated_in_this_revision": false
   },
   "venue_policy": {
     "record": "docs/ICALP_2027.md",
@@ -151,5 +161,5 @@
     "external_messages_sent": false,
     "new_manuscript_license_selected": false
   },
-  "repository_state_scope": "Local checks before commit. Final private remote SHA and hosted CI are verified separately."
+  "repository_state_scope": "Local checks before commit. Final private remote SHA and hosted CI verified separately."
 }

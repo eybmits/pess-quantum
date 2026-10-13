@@ -3,10 +3,10 @@
   "errors": [],
   "scope": "Mechanical anonymous LIPIcs preparation checks only; not scientific clearance, final ICALP Track A rules compliance, submission or acceptance.",
   "pdf": "build/PESS_Complete_Paper.pdf",
-  "pdf_sha256": "65d7fba778e7c8079b33a205ef6418b57ec05813fc75eaa081debdaa1f95e23c",
-  "pages": 17,
+  "pdf_sha256": "672bee838af772a5a4f48f53fffb86cabffeea0fa15c766b4ee68061286ec3bd",
+  "pages": 18,
   "appendix_start_pdf_page": 13,
-  "appendix_pages": 5,
+  "appendix_pages": 6,
   "review_pages_including_title_and_references": 12,
   "reference_pages": 1,
   "main_text_start_pdf_page": 2,
@@ -52,8 +52,8 @@
     "complete_paper_editorial_target": {
       "passed": true,
       "detail": {
-        "pages": 17,
-        "maximum_pages": 17,
+        "pages": 18,
+        "maximum_pages": 18,
         "target_is_editorial_not_a_confirmed_track_a_rule": true
       }
     },
@@ -61,7 +61,7 @@
       "passed": true,
       "detail": {
         "appendix_start_pdf_page": 13,
-        "appendix_pages": 5,
+        "appendix_pages": 6,
         "review_pages_including_title_and_references": 12,
         "reference_pages": 1,
         "main_text_start_pdf_page": 2,
@@ -75,7 +75,7 @@
       "passed": true,
       "detail": {
         "appendix_start_pdf_page": 13,
-        "appendix_pages": 5,
+        "appendix_pages": 6,
         "review_pages_including_title_and_references": 12,
         "reference_pages": 1,
         "main_text_start_pdf_page": 2,
@@ -84,12 +84,13 @@
         "maximum_review_pages": 12
       }
     },
-    "three_technical_appendices_after_references": {
+    "four_technical_appendices_after_references": {
       "passed": true,
       "detail": {
-        "A bounded coherent claw-search circuit": true,
+        "Implementation details for the search": true,
         "Derivation of the variable-time hybrid": true,
-        "Details of the structural reduction": true
+        "Details of the structural reduction": true,
+        "Short-seed sampling of collision pairs": true
       }
     },
     "title_metadata": {
@@ -124,6 +125,7 @@
         "Lemma 3": true,
         "Lemma 4": true,
         "Lemma 5": true,
+        "Lemma 6": true,
         "Proof of Theorem 1": true,
         "Coherence, precision, and unconditional budgets": true
       }
@@ -169,7 +171,7 @@
     },
     "fonts_embedded": {
       "passed": true,
-      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nUAYTWL+LMSans10-Bold                 Type 1            Custom           yes yes yes     68  0\nHKNAUO+LMSans8-Regular               Type 1            Custom           yes yes yes     69  0\nCZZPNM+LMRoman12-Bold                Type 1            Custom           yes yes yes     70  0\nTWSTSV+LMRoman9-Regular              Type 1            Custom           yes yes yes     71  0\nIKRSJA+LMMathItalic9-Regular         Type 1            Custom           yes yes yes     72  0\nTWSTSV+LMRoman9-Regular              Type 1            Custom           yes yes yes     73  0\nDTBXST+LMMathItalic6-Regular         Type 1            Custom           yes yes yes     74  0\nTDGHOL+LMMathSymbols9-Regular        Type 1            Custom           yes yes yes     75  0\nDTFCKV+LMMathSymbols6-Regular        Type 1            Custom           yes yes yes     76  0\nEJUKLE+LMRoman6-Regular              Type 1            Custom           yes yes yes     77  0\nOACWED+LMMathExtension10-Regular     Type 1            Custom           yes yes yes     78  0\nNORWJP+LMRoman10-Regular             Type 1            Custom           yes yes yes     96  0\nCDPHVW+LMMathItalic10-Regular        Type 1            Custom           yes yes yes     97  0\nZIQHHP+LMRoman7-Regular              Type 1            Custom           yes yes yes     98  0\nCIPOSS+LMMathItalic7-Regular         Type 1            Custom           yes yes yes     99  0\nNORWJP+LMRoman10-Regular             Type 1            Custom           yes yes yes    100  0\nAXOKEW+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes    101  0\nBALCEM+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes    102  0\nNUGMPJ+MSAM10                        Type 1            Builtin          yes yes yes    104  0\nALURPZ+LMSans10-Regular              Type 1            Custom           yes yes yes    105  0\nWOIPRX+LMRoman10-Italic              Type 1            Custom           yes yes yes    106  0\nLUBMKF+LMMathItalic5-Regular         Type 1            Custom           yes yes yes    131  0\nTDTMCA+LMRoman10-Bold                Type 1            Custom           yes yes yes    132  0\nIADUJI+MSBM10                        Type 1            Builtin          yes yes yes    134  0\nCBYSUC+MSBM7                         Type 1            Builtin          yes yes yes    201  0\nIACSPA+LMRoman5-Regular              Type 1            Custom           yes yes yes    220  0\nYFVRUO+LMRoman9-Italic               Type 1            Custom           yes yes yes    259  0\nFMOJBX+LMMono9-Regular               Type 1            Custom           yes yes yes    260  0"
+      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nUAYTWL+LMSans10-Bold                 Type 1            Custom           yes yes yes     72  0\nHKNAUO+LMSans8-Regular               Type 1            Custom           yes yes yes     73  0\nCZZPNM+LMRoman12-Bold                Type 1            Custom           yes yes yes     74  0\nTWSTSV+LMRoman9-Regular              Type 1            Custom           yes yes yes     75  0\nIKRSJA+LMMathItalic9-Regular         Type 1            Custom           yes yes yes     76  0\nTWSTSV+LMRoman9-Regular              Type 1            Custom           yes yes yes     77  0\nDTBXST+LMMathItalic6-Regular         Type 1            Custom           yes yes yes     78  0\nTDGHOL+LMMathSymbols9-Regular        Type 1            Custom           yes yes yes     79  0\nDTFCKV+LMMathSymbols6-Regular        Type 1            Custom           yes yes yes     80  0\nEJUKLE+LMRoman6-Regular              Type 1            Custom           yes yes yes     81  0\nOACWED+LMMathExtension10-Regular     Type 1            Custom           yes yes yes     82  0\nNORWJP+LMRoman10-Regular             Type 1            Custom           yes yes yes    100  0\nXVNSPT+LMMathItalic10-Regular        Type 1            Custom           yes yes yes    101  0\nCWOMUA+LMRoman7-Regular              Type 1            Custom           yes yes yes    102  0\nCIPOSS+LMMathItalic7-Regular         Type 1            Custom           yes yes yes    103  0\nNORWJP+LMRoman10-Regular             Type 1            Custom           yes yes yes    104  0\nBIFUPQ+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes    105  0\nIFZFRI+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes    106  0\nNUGMPJ+MSAM10                        Type 1            Builtin          yes yes yes    108  0\nTMWDSU+LMSans10-Regular              Type 1            Custom           yes yes yes    109  0\nSJFDNR+LMRoman10-Italic              Type 1            Custom           yes yes yes    110  0\nLUBMKF+LMMathItalic5-Regular         Type 1            Custom           yes yes yes    136  0\nTDTMCA+LMRoman10-Bold                Type 1            Custom           yes yes yes    137  0\nIADUJI+MSBM10                        Type 1            Builtin          yes yes yes    140  0\nCBYSUC+MSBM7                         Type 1            Builtin          yes yes yes    212  0\nIACSPA+LMRoman5-Regular              Type 1            Custom           yes yes yes    218  0\nYFVRUO+LMRoman9-Italic               Type 1            Custom           yes yes yes    267  0\nFMOJBX+LMMono9-Regular               Type 1            Custom           yes yes yes    268  0"
     }
   }
 }

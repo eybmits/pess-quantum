@@ -8,6 +8,7 @@ check:
 	$(PYTHON) lean/verification/check_release.py
 	$(PYTHON) checks/check_examples.py
 	$(PYTHON) checks/check_unified_binning.py
+	$(PYTHON) checks/check_simplification.py
 
 paper:
 	$(PYTHON) build_paper.py

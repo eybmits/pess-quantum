@@ -7,12 +7,13 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 TITLE = 'A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum'
 SUPPLIED_PDF_SHA256 = '4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558'
-EDITORIAL_MAX_PAGES = 17
+EDITORIAL_MAX_PAGES = 18
 EDITORIAL_MAX_REVIEW_PAGES = 12
 EDITORIAL_MAX_MAIN_PAGES = 10
-APPENDIX_TITLES = ('A bounded coherent claw-search circuit',
+APPENDIX_TITLES = ('Implementation details for the search',
                    'Derivation of the variable-time hybrid',
-                   'Details of the structural reduction')
+                   'Details of the structural reduction',
+                   'Short-seed sampling of collision pairs')
 LIPICS_RELEASE = 'v2021.1.3'
 TEMPLATE_ASSETS = ('lipics-v2021.cls', 'plainurl.bst', 'cc-by.pdf',
                    'lipics-logo-bw.pdf', 'orcid.pdf')
