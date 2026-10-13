@@ -68,7 +68,7 @@ were rechecked; no standalone official submission class is provided.
 All PDFs build without warnings. Rendered pages were inspected, and a freshly
 extracted source archive reproduces the complete PDF's pagination and pagewise
 text. Current hashes and checks are in
-[the validation record](../checks/submission_revision.json) and
+[the validation record](../history/2026-09-21/checks/submission_revision.json) and
 [visual review](submission_visual_review.md). All 35 recorded Lean proof-input
 hashes remain unchanged; no new Lean kernel run occurred. The replacement
 binning lemma and full quantum algorithm remain outside formal coverage.

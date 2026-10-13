@@ -55,7 +55,7 @@ The complete paper remains 22 pages, with a 225-word abstract. The main and
 supplement reading copies remain 13 and 10 pages. The dedicated abstract
 page, standard submission typography and absence of graphics are retained.
 Current build, source-reproduction and preservation results are in
-[submission_revision.json](../checks/submission_revision.json); rendered-page
+[submission_revision.json](../history/2026-09-21/checks/submission_revision.json); rendered-page
 inspection is in [the visual review](submission_visual_review.md).
 
 ## Follow-up: exclusive 3/11 PESS focus

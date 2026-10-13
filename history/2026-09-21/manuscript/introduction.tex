@@ -1,0 +1,41 @@
+\section{Introduction}
+Pigeonhole Equal Subset Sum (PESS) asks for two distinct equal-sum
+subsets of positive integers $w_1,\ldots,w_n$ satisfying
+$\sum_iw_i<2^n-1$. The $2^n$ subsets attain at most
+$1+\sum_iw_i$ sums, so a witness exists; the task is to construct it.
+We prove that PESS admits a bounded-error quantum algorithm with $\Os(2^{3n/11})$
+time and space for every input satisfying this promise. The exponent
+improves the classical $\Os(2^{n/3})$ bound of Jin, Williams and
+Zhang~\cite{jwz}. We use the standard quantum random-access
+quantum-memory (QRAQM) model of the cited subset-sum algorithms
+\cite[Section~2.2]{allcock}, with memory accesses, initialization
+and stored space included in the resource bounds.
+
+\paragraph{Novelty relative to prior work.}
+For $N=2^m$ implicit subset sums, collision excess is $N$ minus the
+number of distinct sums. Jin--Wu~\cite{jinwu} provide excess-sensitive
+modular filtering; Allcock et al.~\cite{allcock} provide modular
+counting/unranking, quantum claw search and amplitude amplification.
+Our new guarantee covers a different parameter range. Writing $L$ for
+the number of selected frequent sums, Jin--Wu's bin analysis chooses
+$2\le P\le2L$. For a dyadic scale $h\le f_v<2h$,
+Lemma~\ref{lem:useful-bins} works throughout
+$2\le P\le N/h$, including $P\gg L$: for a constant fraction of primes,
+it guarantees $\Omega^*(\min\{L,P\})$ bins that are \emph{simultaneously
+small and collision-rich}. This controls both residue-search success
+and cost for one fixed table. The resulting uniform excess theorem
+charges construction once per prime and caps every call, even on a
+false excess promise.
+
+\paragraph{Why the additional range is decisive.}
+The PESS reduction needs a supplied excess lower bound as small as
+$\Delta\approx N^{1/6}$ on its reduced subset sums, up to polynomial
+factors. At the lowest multiplicity scale, our choice is
+$P\approx N^{1/2}\gg L\approx N^{1/6}$: the added modulus range is
+used at the crossover that determines the final exponent.
+Our theorem gives $\Os(N^{1/2})$ time and space there, including
+access construction. Combined with the existing structural reduction
+and small-excess routine~\cite{jwz}, it yields worst-case PESS time
+$\Os(2^{3n/11})$.
+The uniform excess theorem is the main algorithmic contribution;
+the $3/11$ bound demonstrates its consequence over the full PESS promise.

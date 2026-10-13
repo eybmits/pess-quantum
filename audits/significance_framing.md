@@ -29,4 +29,4 @@ Revised abstract, introduction, technical overview, result comparison and relate
 
 The full concurrent FOCS manuscript comparison remains open. The `0.262777368...` refinement remains separately attributed to the imported 7-SUM theorem. The formal companion still checks 340 component statements and does not verify the full quantum algorithm. None of these limits is removed by the stronger significance framing.
 
-Validation is recorded in [submission_revision.json](../checks/submission_revision.json), with rendered-layout evidence in [submission_visual_review.md](submission_visual_review.md).
+Validation is recorded in [submission_revision.json](../history/2026-09-21/checks/submission_revision.json), with rendered-layout evidence in [submission_visual_review.md](submission_visual_review.md).

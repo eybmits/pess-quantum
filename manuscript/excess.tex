@@ -1,70 +1,81 @@
-\subsection{Proof of the uniform excess bound}\label{sec:excess}
-\begin{proof}[Proof of Theorem~\ref{thm:ess}]
-Put $d=\max\{1,\Delta/(2m)\}$. Choose once the smallest power of
-two $P$ satisfying
-\begin{equation}\label{eq:unified-modulus}
- \boxed{N^2\le dP^4,\qquad N^4\le d^3P^7.}
+\section{The uniform excess algorithm}
+We now prove Theorem~\ref{thm:ess}. The parameter $P$ trades table size against bin size: larger tables give
+shorter searches. We choose it so both setup and amplified search fit in $\Os(P)$ time. The algorithm
+tries all multiplicity scales independently; the selected repeated values in the analysis are never
+identified.
+\paragraph{Parameters and algorithm.}
+Set
+\begin{equation}\label{eq:budget}
+d=\left\lceil\frac{\Delta}{2m}\right\rceil,\qquad
+P=\min\{2^j:j\ge1,\ N^2\le dP^4,\ N^4\le d^3P^7\}.
 \end{equation}
-Since $d\ge1$ and $\Delta<N$, we have $2\le P\le N$ and $P\mid N$.
-First run capped whole-list multiplicity search with
-$(B,K,h)=(N,1,h_0)$, where $h_0=N/P+1$, using binary subset indices.
-Its cost is $\Os((N/h_0)^{2/3})\le\Os(P^{2/3})$ even if the promise
-is false. If a value occurs more than $N/P$ times, constant repetition
-finds a collision with probability at least $2/3$.
-
-For the remaining success analysis, suppose every multiplicity is
-at most $N/P$. Let $L_h$ count values with $h\le f_t<2h$ at dyadic
-scales $h\ge2$. Since $F\le2\sum_hL_hh$, some class has
-$L_hh\ge d$ when $F\ge\Delta$; for $d=1$, any repeated value suffices.
-Its scale satisfies $h\le N/P$. The algorithm tries all such scales
-with $L=\lceil d/h\rceil$, skipping $Lh>N$, without identifying the
-selected values. A correct scale contains $L$ values for analysis.
-
-In each prime attempt, sample $p\in[P,2P]$ and construct its counting
-table once. Reuse it across all retained scales. At each scale set
-\[
- K_0=\max\{1,\lfloor L/(8P)\rfloor\},\quad
- B_{\max}=\min\{N,\lfloor16(\Gamma+2)N/P\rfloor\},\quad
- \rho_0=\frac{\min\{1,L/P\}}{64(\Gamma+1)}.
-\]
-Reject bins with size $B<K_0h$ or $B>B_{\max}$. Otherwise pad to
-length $B_{\max}$ and run Lemma~\ref{lem:walk} with
-$(B_{\max},K_0,h)$, including exact verification.
-The common trial cost is $\Os((N^2/(P^2K_0h^2))^{1/3})$.
-On a good prime for the correct scale, Lemma~\ref{lem:useful-bins}
-gives at least $\min\{L,P\}/(16(\Gamma+1))$ useful bins, each
-succeeding with probability at least $1/2$; thus trial success is
-at least $\rho_0$.
-
-With prime and table fixed, Lemma~\ref{lem:implementation} gives
-amplified search cost
-\begin{equation}\label{eq:unified-trial}
- \Os\!\left(\max\left\{
- \left(\frac{N^2}{PLh^2}\right)^{1/3},
- \left(\frac{N^4}{PL^3h^4}\right)^{1/6}\right\}\right).
+Since $1\le d\le\Delta<N$, we have $2\le P\le N$, and $P$ divides $N$. For every $h\in\{2,4,\ldots,N\}$, put
+$L=\lceil d/h\rceil$ and run the following search with prescribed clocks.
+\begin{enumerate}
+\item If $h>N/P$, apply a constant number of independent repetitions of Lemma~\ref{lem:collision} to the whole list
+with parameters $(B,K,h)=(N,L,h)$, using binary subset indices.
+\item Otherwise, make a constant number of independent prime attempts. Sample $p\in[P,2P]$,
+construct its counting table, and set
+\begin{equation}\label{eq:trial-parameters}
+K=\max\{1,\lfloor L/(8P)\rfloor\},\quad B_*=\lceil16(\gamma+2)N/P\rceil,\quad
+\rho_0=\frac{\min\{1,L/P\}}{64(\gamma+1)}.
 \end{equation}
-Since $Lh\ge d$ and $h\ge1$, the two terms are at most
+With this table fixed, amplify a trial that chooses a uniform residue $a$, reads its size $B_a$, rejects
+unless $Kh\le B_a\le B_*$, and otherwise runs Lemma~\ref{lem:collision} on the bin padded to length $B_*$. Its
+success flag verifies two distinct original subset masks with equal integer sums.
+\end{enumerate}
+Return the first verified collision, or failure. Work and tables are reused between attempts and scales.
+Since $h\mid N$ and $d\le N$, we always have $Lh\le N$. In the modular branch, $Kh\le\max\{h,Lh/(8P)\}\le
+N/P\le B_*$, so every supplied parameter is feasible, even on an incorrect multiplicity guess.
+\paragraph{Cost for every input.}
+The whole-list branch costs
 \[
- \left(\frac{N^2}{Pd}\right)^{1/3}\le P,
- \qquad
- \left(\frac{N^4}{Pd^3}\right)^{1/6}\le P,
+\Os\!\left(\left(\frac{N^2}{Lh^2}\right)^{1/3}\right)\le\Os((N/h)^{2/3})\le\Os(P^{2/3}).
 \]
-exactly by~\eqref{eq:unified-modulus}. Table construction costs
-$\Os(P)$, and at most $m$ sequential scales reuse its storage.
-Only the correct scale needs a good prime, an event of probability
-at least $1/2$. Capped repetition gives success at least $2/3$;
-Appendix~\ref{subsec:excess} specifies the clocks and error allocation.
-If $P=N$, no modular scale remains and the preliminary call suffices.
-Every call keeps its supplied budget even on false promises.
-
-Finally, the least dyadic choice obeys
+In the modular branch, padded trials have a common cost
 \[
- P<2\max\{(N^2/d)^{1/4},(N^4/d^3)^{1/7}\}.
+T=\Os\!\left(\left(\frac{N^2}{P^2Kh^2}\right)^{1/3}\right).
 \]
-As $\Delta/(2m)\le d\le\Delta$, the total time and space $\Os(P)$
-give~\eqref{eq:ess}. Both phases return only exactly verified witnesses.
-\end{proof}
+Rejected branches are padded to the same clock. Because $K=\Theta(\max\{1,L/P\})$, amplification costs
+\begin{equation}\label{eq:amplified-cost}
+\begin{split}
+\Os(T/\sqrt{\rho_0})&=\Os\!\left(\max\left\{\left(\frac{N^2}{PLh^2}\right)^{1/3},\left(\frac{N^4}{PL^3h^4}\right)^{1/6}\right\}\right)\\
+&\le\Os\!\left(\max\left\{\left(\frac{N^2}{Pd}\right)^{1/3},\left(\frac{N^4}{Pd^3}\right)^{1/6}\right\}\right)\le\Os(P).
+\end{split}
+\end{equation}
+The two terms in the first line govern $L\ge P$ and $L<P$, respectively, comparing the number of
+selected values with the number of bins. The second line uses $Lh\ge d$ and $h\ge1$; the last uses
+precisely the two inequalities in \eqref{eq:budget}. The table costs another $\Os(P)$, outside amplification. There
+are only $m$ scales, so even separate tables for each scale preserve the total $\Os(P)$ time and space
+bound.
+\paragraph{Success under the excess promise.}
+Let $L_h$ count sums with multiplicity in $[h,2h)$. If $F\ge\Delta$,
+then
+\[
+\Delta\le F\le2\sum_{h\in\{2,4,\ldots,N\}}hL_h.
+\]
+At least one scale has $hL_h\ge\Delta/(2m)$, hence $hL_h\ge d$ by integrality. Fix this scale. It contains at
+least $L=\lceil d/h\rceil$ selected values. If $h>N/P$, the whole-list call succeeds with constant probability.
+Otherwise Lemma~\ref{lem:many-bins} makes at least half the sampled primes good. On a good prime, at least
+$\min\{L,P\}/(16(\gamma+1))$ residues pass the size test and contain the promised groups. Each succeeds
+with probability at least $1/2$, and $p\le2P$, so the trial succeeds with probability at least $\rho_0$. Bounded
+amplification therefore succeeds with constant probability. A constant number of independent
+repetitions, allowing for prime-sampling failure, makes the success probability exceed $2/3$.
 
-Appendix~\ref{app:single-bin} derives the comparison
-bound~\eqref{eq:dense-bound}; fixed-table residue amplification
-improves its PESS exponent from $2/7$ to $3/11$.
+Finally, the least dyadic choice satisfies
+\[
+P<2\max\{(N^2/d)^{1/4},(N^4/d^3)^{1/7}\}.
+\]
+Since $\Delta/(2m)\le d\le\Delta$, replacing $d$ by $\Delta$ changes only polynomial factors. This proves \eqref{eq:excess-bound}.
+\paragraph{Coherence, precision, and unconditional budgets.}
+During an amplified trial, the residue
+and all coloring, sampling, and output-hash seeds belong to the work registers; the counting table is
+read-only. Retaining outcomes gives the inverse circuit. Uniform interval states use polynomial-time
+arithmetic and controlled rotations, without enumerating their domains. All loops, rejections, and
+calls have clocks determined by the supplied parameters. To implement a circuit of at most $H$
+operations with total error $\varepsilon$, approximate nonexact gates to operator error $O(\varepsilon/H)$ and use the
+actual adjoint circuits for inverses. The hybrid bound controls total error by $O(\varepsilon)$; the required
+$O(\log(H/\varepsilon))$ bits of precision add only polynomial overhead. Choose a constant error allowance and
+amplify the ideal success to, say, $9/10$ before this approximation. The resulting success is at least
+$2/3$. Exact final verification excludes false witnesses. All stored work is bounded by the charged
+running time. Thus the claimed clock, space, and output guarantees also hold when $F<\Delta$.

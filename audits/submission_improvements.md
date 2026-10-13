@@ -20,7 +20,7 @@ Revision: 21 September 2026. The current complete paper is **Faster Quantum Algo
 
 ## Validation
 
-The dated machine record is [submission_revision.json](../checks/submission_revision.json). The document build, rendered-page review, exact example/exponent checks, historical Lean-evidence consistency, current proof-source hash checks, mechanical preflight and clean arXiv-source build are reported separately. Mechanical preflight is not a mathematical verifier.
+The dated machine record is [submission_revision.json](../history/2026-09-21/checks/submission_revision.json). The document build, rendered-page review, exact example/exponent checks, historical Lean-evidence consistency, current proof-source hash checks, mechanical preflight and clean arXiv-source build are reported separately. Mechanical preflight is not a mathematical verifier.
 
 The visual pass repaired a duplicated algorithm number and a split example/table that had created a mostly blank supplement page. A final prose tightening removes the remaining one-line section-transition widow. The overview figure is kept before the model section. No font reduction, negative vertical space or compressed bibliography was used to meet the explanatory-page target.
 

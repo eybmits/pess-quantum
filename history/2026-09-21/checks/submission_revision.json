@@ -1,0 +1,387 @@
+{
+  "recorded_at_utc": "2026-09-21T11:02:07.712653+00:00",
+  "revision_date_local": "2026-09-21",
+  "revision_kind": "AUTHOR_SELECTED_TITLE",
+  "status": "LOCAL_REVISION_VALIDATED_SCIENTIFIC_GATES_OPEN",
+  "title": "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum",
+  "baseline_commit": "ee977ea5788a95a24d544c788105ee10320f70a2",
+  "document_build": {
+    "PESS_Quantum_Paper": {
+      "pdf": "build/PESS_Quantum_Paper.pdf",
+      "latex_warnings": [],
+      "compiled": true
+    },
+    "PESS_Supplementary_Information": {
+      "pdf": "build/PESS_Supplementary_Information.pdf",
+      "latex_warnings": [],
+      "compiled": true
+    },
+    "PESS_Complete_Paper": {
+      "pdf": "build/PESS_Complete_Paper.pdf",
+      "latex_warnings": [],
+      "compiled": true
+    }
+  },
+  "document_checks": "checks/document_checks.json",
+  "pages": {
+    "complete": 22,
+    "main_reading_copy": 13,
+    "standalone_supplement": 10
+  },
+  "abstract_words_formula_as_one": 221,
+  "bibtex_records": 13,
+  "pdf_sha256": {
+    "PESS_Complete_Paper.pdf": "b29b4dabc2600f33aeff60a1fdda36ca8e358876de4504d2035531e4dd705067",
+    "PESS_Quantum_Paper.pdf": "976cf17d6051dc38dc4b4eabed55f3827c04f6472df695e9f73ffefa47193f41",
+    "PESS_Supplementary_Information.pdf": "20448a87c1afc46300a2ca564a8c7ec3f74ca002420de4193e80e2be89a0a419"
+  },
+  "rendered_visual_review": {
+    "status": "PASS",
+    "record": "audits/submission_visual_review.md",
+    "scope": "Rendered layout, not mathematical validation.",
+    "matching_prefix_physical_pages": 11
+  },
+  "mechanical_preflight": {
+    "status": "PASS",
+    "record": "checks/submission_preflight.json"
+  },
+  "example_and_exponent_checks": {
+    "status": "PASS",
+    "record": "checks/example_results.json",
+    "scope": "Exact illustrations and scalar arithmetic, not quantum simulation."
+  },
+  "unified_binning_finite_checks": {
+    "status": "PASS",
+    "script": "checks/check_unified_binning.py",
+    "record": "checks/unified_binning_results.json",
+    "scope": "Finite exact arithmetic and bucket examples; not a proof, Lean verification, or quantum simulation."
+  },
+  "historical_lean_evidence_consistency": {
+    "status": "PASS",
+    "record": "lean/logs/release_check.json",
+    "named_theorems": 236,
+    "new_kernel_run_this_revision": false
+  },
+  "current_lean_proof_input_consistency": {
+    "status": "PASS",
+    "matched_inputs": 35,
+    "evidence": "lean/verification_current.json",
+    "historical_theorems": 236,
+    "new_theorems": 104,
+    "total_component_theorems": 340,
+    "new_kernel_run_this_revision": false,
+    "scope": "All 35 recorded proof-input hashes are preserved; no mathematical Lean sources changed and no new kernel run occurred. Existing proofs do not cover the replacement binning lemma or global-budget algorithm schedule.",
+    "end_to_end_algorithm_verified": false
+  },
+  "arxiv_source_reproduction": {
+    "status": "PASS",
+    "source_archive": "dist/PESS_arXiv_sources.zip",
+    "archive_sha256": "eaf843ab983bec6d1c12a860aef12a8c31ce3bc38f43d389e18a95ea3c42624c",
+    "review_pdf_sha256": "b29b4dabc2600f33aeff60a1fdda36ca8e358876de4504d2035531e4dd705067",
+    "rebuilt_pdf_sha256": "1233e1c61e69337c7c563c8308df0112b2caf58f2147fe09a91e41d7cf5a18f0",
+    "clean_extraction_build": "PASS",
+    "pages": 22,
+    "latex_warnings": [],
+    "page_by_page_extracted_text_identical": true,
+    "arxiv_server_processing_performed": false,
+    "arxiv_submitted": false,
+    "comparison_scope": "Local fresh-directory source build with equal pagination and extracted text; not byte identity with an arXiv-processed file."
+  },
+  "open_scientific_gates": [
+    "Full theorem-level comparison with Bhati\u2013Dutta\u2013Joux\u2013Rajasree\u2013W\u0119grzycki: full manuscript not located.",
+    "Independent human review of the complete mathematical argument has not been recorded."
+  ],
+  "formalization_limit": "The replacement C_p/M_p binning lemma and global-budget schedule are not formalized. No closed costed quantum/QRAQM implementation verifies the entire headline success/time/space theorem in Lean.",
+  "administrative_state": {
+    "arxiv_posted": false,
+    "conference_submitted": false,
+    "video_recorded": false,
+    "external_messages_sent": false,
+    "author_metadata_complete": false
+  },
+  "repository_state_scope": "Local validation record before commit; actual private push and hosted CI are tracked by GitHub for the resulting commit, not inferred from these local checks.",
+  "scope": "Title-only revision: apply the author-selected singular title to title pages, running headers, PDF metadata, citation metadata, current documentation and existing title checks. Scientific text, proofs, abstract and page counts are unchanged.",
+  "preceding_length_revision": {
+    "status": "PASS",
+    "record": "checks/length_revision.json",
+    "review": "audits/length_revision.md",
+    "complete_pages_before": 30,
+    "complete_pages_after": 26,
+    "main_body_pages": 12,
+    "all_13_statement_blocks_unchanged": true,
+    "preamble_typography_unchanged": true,
+    "separate_ai_assisted_preservation_review": true,
+    "independent_human_review": false,
+    "new_result_added": false
+  },
+  "preceding_no_graphics_revision": {
+    "record": "audits/no_graphics_revision.md",
+    "scope": "Historical graphic-removal revision; no graphics remain in the current paper."
+  },
+  "preceding_selective_revision": {
+    "record": "audits/selective_revision.md",
+    "preservation": {
+      "baseline_commit": "af27ac4b84f21fb7f99c10bddcfe5b9578a077b3",
+      "source_document": "PESS_STOC_revision_pack.pdf",
+      "source_document_sha256": "38d24a71a771885560e2eeb22692e4e13a7d17b91c8129b8c33249df458411bb",
+      "complete_pages_before": 26,
+      "complete_pages_after": 25,
+      "title_pages": 1,
+      "main_body_pages": 11,
+      "remaining_appendices_disclosures_references_pages": 13,
+      "main_reading_copy_pages": 14,
+      "standalone_supplement_pages": 12,
+      "abstract_words_formula_as_one": 211,
+      "all_statement_blocks_unchanged": true,
+      "statement_count": 13,
+      "changed_proof_files": [
+        "hashing.tex"
+      ],
+      "all_other_proofs_unchanged": true,
+      "preamble_typography_unchanged": true,
+      "matching_main_complete_prefix_pages": 12,
+      "new_result_added": false,
+      "new_lean_kernel_run": false,
+      "scope": "Selective mathematical simplification, preservation and layout checks; not an independent correctness or novelty certificate."
+    },
+    "separate_ai_assisted_proof_review": "PASS",
+    "independent_human_review": false,
+    "new_lean_kernel_run": false,
+    "abstract_maximum_words": 250,
+    "complete_paper_maximum_pages": 25,
+    "layout_targets_are_editorial_not_conference_limits": true,
+    "no_graphics": true,
+    "new_result_added": false
+  },
+  "preceding_fixed_budget_revision": {
+    "record": "audits/fixed_budget_revision.md",
+    "baseline_commit": "6085c6195110e176e8734937298bddea97f8422e",
+    "one_global_dyadic_budget": true,
+    "high_multiplicity_preliminary_call": true,
+    "one_table_per_prime_reused_across_scales": true,
+    "seed_freezing_lemma_added": false,
+    "fixed_cardinality_adaptation_checked": true,
+    "all_statement_blocks_unchanged": true,
+    "statement_count": 13,
+    "preamble_typography_unchanged": true,
+    "abstract_unchanged": true,
+    "complete_pages_before": 25,
+    "complete_pages_after": 25,
+    "abstract_words_formula_as_one": 211,
+    "no_graphics": true,
+    "new_result_added": false,
+    "separate_ai_assisted_proof_review": "PASS",
+    "independent_human_review": false,
+    "proof_input_hashes_unchanged": 35,
+    "new_lean_kernel_run": false,
+    "finite_check_record": "checks/unified_binning_results.json"
+  },
+  "preceding_typography_revision": {
+    "baseline_commit": "2a7da3c712a634b5a1300aa9b98238f39aaff915",
+    "abstract_default_10pt_removed": true,
+    "title_metadata_and_running_headers_use_normalsize": true,
+    "pdf_font_samples_bp": {
+      "affiliation": [
+        10.909
+      ],
+      "date": [
+        10.909
+      ],
+      "abstract_heading": [
+        10.909
+      ],
+      "abstract_prose": [
+        10.909
+      ],
+      "running_header": [
+        10.909,
+        10.909
+      ],
+      "body_prose": [
+        10.909
+      ],
+      "algorithm": [
+        10.909
+      ]
+    },
+    "font_size_interpretation": "The standard article[11pt] body size is 10.95 TeX pt, written as approximately 10.909 PDF bp. Samples compare ordinary text against that body size; mathematical indices are excluded.",
+    "all_non_layout_manuscript_sources_unchanged": true,
+    "all_13_statement_blocks_unchanged": true,
+    "all_body_pages_extracted_text_unchanged": {
+      "PESS_Complete_Paper": true,
+      "PESS_Quantum_Paper": true,
+      "PESS_Supplementary_Information": true
+    },
+    "abstract_words_unchanged": 211,
+    "complete_pages_unchanged": 25,
+    "proof_input_hashes_unchanged": 35,
+    "new_lean_kernel_run": false
+  },
+  "preceding_unified_binning_revision": {
+    "record": "audits/unified_binning_revision.md",
+    "ai_assisted_derivation_and_separate_reviews": true,
+    "independent_human_review": false,
+    "headline_theorem_statements_unchanged": true,
+    "main_dense_sparse_split_removed": true,
+    "single_bin_comparison_retained_in_appendix": true,
+    "new_headline_bound_claimed": false,
+    "replacement_lemma_lean_formalized": false,
+    "unified_integer_schedule_lean_formalized": false,
+    "scope": "The useful-bin lemma is retained; the scale-dependent integer schedule in this historical audit is superseded by the fixed-budget revision."
+  },
+  "preceding_single_result_revision": {
+    "record": "audits/single_result_revision.md",
+    "baseline_commit": "9042af0af5f92819c794a285819c58c144dd8de7",
+    "statement_blocks_before": 13,
+    "statement_blocks_after": 10,
+    "unchanged_statement_labels": [
+      "cor:cardinality",
+      "h3:prime",
+      "lem:bounded-structural-interface",
+      "lem:goodbin",
+      "lem:implementation",
+      "lem:useful-bins",
+      "lem:walk",
+      "thm:ess",
+      "thm:main"
+    ],
+    "changed_statement_labels": [
+      "cor:regimes"
+    ],
+    "removed_statement_labels": [
+      "lem:seven-signed",
+      "prop:transfer",
+      "thm:strong"
+    ],
+    "both_headline_theorems_unchanged": true,
+    "unchanged_core_sources": [
+      "walk.tex",
+      "implementation.tex",
+      "hashing.tex",
+      "excess.tex",
+      "algorithm_overview.tex",
+      "preamble.tex"
+    ],
+    "scope_of_changed_corollary": "Remove the generic signed-ESS solver; substitute the promised excess directly into the retained uniform theorem.",
+    "complete_pages_before": 25,
+    "complete_pages_after": 22,
+    "title_pages": 1,
+    "main_body_pages": 10,
+    "remaining_appendices_disclosures_references_pages": 11,
+    "abstract_words_formula_as_one": 214,
+    "no_graphics": true,
+    "new_result_added": false,
+    "qraqm_standard_model_primary_source": "Allcock et al., arXiv:2111.07059v2, Section 2.2",
+    "concurrent_work_scope": "No quantum algorithm stated in checked announcements; no assertion about the unavailable full manuscript.",
+    "separate_ai_assisted_preservation_review": "PASS",
+    "independent_human_review": false,
+    "proof_input_hashes_unchanged": 35,
+    "new_lean_kernel_run": false
+  },
+  "method_significance_revision": {
+    "record": "audits/method_significance_revision.md",
+    "baseline_commit": "d393d93453e54273c588257426faba31b66c3556",
+    "all_statement_blocks_unchanged": true,
+    "statement_count": 10,
+    "all_proof_blocks_unchanged": true,
+    "proof_block_count": 11,
+    "changed_manuscript_files": [
+      "abstract.tex",
+      "discussion.tex",
+      "introduction.tex",
+      "overview.tex",
+      "related.tex"
+    ],
+    "all_other_manuscript_sources_unchanged": true,
+    "complete_pages": 22,
+    "main_body_pages": 10,
+    "abstract_words_formula_as_one": 225,
+    "no_graphics": true,
+    "new_result_added": false,
+    "separate_ai_assisted_source_and_framing_review": "PASS",
+    "independent_human_review": false,
+    "proof_input_hashes_unchanged": 35,
+    "new_lean_kernel_run": false,
+    "closing_ai_disclosure_unchanged": true
+  },
+  "exclusive_focus_followup": {
+    "record": "audits/method_significance_revision.md",
+    "baseline_commit": "5c9bbd4be9abe8cda7d921571e63ce7b45ab3187",
+    "changed_manuscript_files": [
+      "abstract.tex",
+      "introduction.tex",
+      "main_results.tex"
+    ],
+    "all_statement_blocks_unchanged": true,
+    "statement_count": 10,
+    "all_proof_blocks_unchanged": true,
+    "proof_block_count": 11,
+    "all_other_manuscript_sources_unchanged": true,
+    "proof_input_hashes_unchanged": 35,
+    "no_active_0_262_or_seven_sum_claim_in_any_pdf": true,
+    "complete_pages": 22,
+    "abstract_words_formula_as_one": 221,
+    "separate_ai_assisted_framing_and_layout_review": "PASS",
+    "new_lean_kernel_run": false,
+    "independent_human_review": false
+  },
+  "novelty_comparison_revision": {
+    "record": "audits/method_significance_revision.md",
+    "baseline_commit": "bf0bb6d691c4394e2d4e98ef4a4032e322f56353",
+    "changed_manuscript_files": [
+      "introduction.tex",
+      "related.tex"
+    ],
+    "all_statement_blocks_unchanged": true,
+    "statement_count": 10,
+    "all_proof_blocks_unchanged": true,
+    "proof_block_count": 11,
+    "all_other_manuscript_sources_unchanged": true,
+    "proof_input_hashes_unchanged": 35,
+    "abstract_unchanged": true,
+    "complete_pages": 22,
+    "separate_ai_assisted_primary_source_review": "PASS",
+    "prior_jin_wu_parameter_choice": "2 <= P <= 2L; their selected-value count m is renamed L, not a limitation of every method",
+    "new_lemma_range": "2 <= P <= N/h, including P much larger than L",
+    "sparse_crossover_arithmetic": {
+      "beta": "1/6",
+      "cost_per_reduced_coordinate": "1/2",
+      "pess_exponent": "3/11"
+    },
+    "changed_rendered_pages": {
+      "PESS_Complete_Paper": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "PESS_Quantum_Paper": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "PESS_Supplementary_Information": []
+    },
+    "new_lean_kernel_run": false,
+    "independent_human_review": false
+  },
+  "selected_title_revision": {
+    "baseline_commit": "ee977ea5788a95a24d544c788105ee10320f70a2",
+    "selected_title": "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum",
+    "changed_manuscript_files": [
+      "PESS_Complete_Paper.tex",
+      "PESS_Quantum_Paper.tex",
+      "PESS_Supplementary_Information.tex",
+      "preamble.tex"
+    ],
+    "all_non_title_manuscript_text_unchanged": true,
+    "all_page_text_unchanged_after_title_and_header_removal": true,
+    "body_render_regions_identical_pages": 45,
+    "body_render_region_scope": "Every page below y=90 pixels; first pages below y=280 pixels at 1400-pixel render height. Excluded title/header regions visually inspected.",
+    "proof_input_hashes_unchanged": 35,
+    "new_lean_kernel_run": false
+  }
+}

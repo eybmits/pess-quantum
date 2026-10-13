@@ -1,32 +1,16 @@
 \input{preamble}
-\title{A Faster Quantum Algorithm for\\Pigeonhole Equal Subset Sum}
-\author{Markus Baumann\\\normalsize Ludwig-Maximilians-Universit\"at M\"unchen, Munich, Germany}
-\date{\normalsize 21 September 2026}
+\title{\bfseries A Faster Quantum Algorithm for\\Pigeonhole Equal Subset Sum}
+\author{Markus Baumann\\[.5em]\normalsize Ludwig-Maximilians-Universit\"at M\"unchen\\\normalsize Munich, Germany}
+\date{\normalsize 13 October 2026}
 \begin{document}
-\pagenumbering{roman}
 \begin{titlepage}
 \maketitle
-\thispagestyle{plain}
+\thispagestyle{empty}
 \input{abstract}
 \end{titlepage}
-\pagenumbering{arabic}
+\setcounter{page}{2}
 \input{main_body}
-\clearpage
-\section*{Proof appendices}
-\appendix
-\setcounter{section}{0}
-\setcounter{theorem}{0}
-\setcounter{equation}{0}
-\renewcommand{\thesection}{\Alph{section}}
-\renewcommand{\thetheorem}{S\arabic{theorem}}
-\renewcommand{\theequation}{S\arabic{equation}}
-\renewcommand{\theHsection}{supp.\arabic{section}}
-\renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}
-\renewcommand{\theHtheorem}{supp.\arabic{theorem}}
-\renewcommand{\theHequation}{supp.\arabic{equation}}
-\input{supplement_proofs}
-\input{comparison_single_bin}
-\input{supplement_lean}
 \input{disclosures}
+\clearpage
 \input{references}
 \end{document}

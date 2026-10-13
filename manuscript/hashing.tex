@@ -1,85 +1,82 @@
-\subsection{Modular filtering}\label{sec:hashing}
-Let $b\ge1$ satisfy $0<|t-u|<2^b$ for every two distinct attainable
-subset sums. It is computed from $\sum_i|w_i|$ without enumerating
-sums. If this sum is zero, the empty subset and any singleton already
-form a collision. Put $\Gamma=20(b+1)$ and $G=1+\Gamma$.
-For a uniform prime $p\in[P,2P]$, where $P\ge2$ is an integer,
-prime-divisor counting gives
-\begin{equation}\label{eq:prime}
- \Prb[p\mid(t-u)]\le\Gamma/P\qquad(t\ne u).
-\end{equation}
-Indeed, the interval contains at least $P/(10\ln(2P))$ primes,
-and a nonzero difference has at most $b\ln2/\ln P$ prime divisors
-there. Appendix~\ref{app:hashing} proves the explicit
-small-interval bounds and gives polynomial-cost capped sampling.
+\section{Making smaller search domains accessible}
+\subsection{Residue bins and their counting table}
+Choose a prime $p$ and group subsets by the remainder of their sum modulo $p$. The bin for residue $a$
+is the list of subsets with $w(A)\equiv a\pmod p$; write $B_a$ for its size. Exact equalities always stay in
+one bin. Unequal sums can also share a bin, so the final test always compares integer sums.
 
-At a fixed multiplicity scale, consider $L$ distinct sums, each
-represented by between $h$ and $2h-1$ subsets. Reduction modulo a
-prime groups representations into bins. We need bins that contain
-repeated sums and are small enough to search efficiently. The next
-lemma guarantees both properties simultaneously. The selected sums
-are used only in the analysis; the algorithm need not identify them.
-
-\begin{lemma}[Many useful bins]\label{lem:useful-bins}
-Fix $L\ge1$ distinct attainable sums with multiplicities
-$h\le f_v<2h$, where $h\ge2$. For every integer $2\le P\le N/h$,
-a uniform prime $p\in[P,2P]$ has, with probability at least $1/2$,
-at least
+For illustration, use $p=3$ on $(1,2,3)$. The lists of exact values in the three bins are
 \[
- \frac{\min\{L,P\}}{16(\Gamma+1)}
+a=0:(0,3,3,6),\qquad a=1:(1,4),\qquad a=2:(2,5).
 \]
-distinct residue bins, each of size at most $16(\Gamma+2)N/P$ and
-containing at least $K_0=\max\{1,\lfloor L/(8P)\rfloor\}$ selected
-values. Each such bin contains $K_0$ disjoint groups of $h$ equal
-representations.
+The desired collision survives in the first bin. We cannot afford to enumerate all $N$ subsets to
+construct these lists. Instead, let $C_{i,a}$ count subsets of the first $i$ weights with residue $a$. Separating
+subsets according to whether they include item $i$ gives
+\begin{equation}\label{eq:dp}
+C_{i,a}=C_{i-1,a}+C_{i-1,(a-w_i)\bmod p},\qquad C_{0,a}=\mathbf1[a=0].
+\end{equation}
+The table has $(m+1)p$ entries of at most $m+1$ bits, and $B_a=C_{m,a}$.
+
+A rank $z\in\{0,\ldots,B_a-1\}$ names a subset in the order defined by the following omit-or-include
+decisions. Compare $z$ with $C_{m-1,a}$. If it is smaller, omit item $m$; otherwise include that item,
+subtract the count, and replace $a$ by $(a-w_m)\bmod p$. Recurse on the first $m-1$ items. This
+procedure, called unranking, gives a bijection between ranks and subsets using $m$ table accesses. In
+the example's residue-zero bin, ranks $0,1,2,3$ give $\emptyset,\{1,2\},\{3\},\{1,2,3\}$.
+
+Computing, copying, and uncomputing the subset and its exact sum produces a clean value
+oracle, including on superposed ranks and residues~\cite[Lemma 3.2 and Theorem 3.5]{allcock}. Thus a
+stored table of size $\Os(p)$ gives polynomial-time coherent access to every bin. Signed weights use
+the same recurrence. When a search needs a common list length, padding positions receive distinct
+dummy values that cannot collide with genuine values.
+
+\subsection{Enough bins are both small and useful}
+Let $P$ be a chosen size parameter and sample a prime $p\in[P,2P]$. The table costs $\Os(P)$, while the
+average bin size is $N/p$. This average alone is insufficient: the repeated values we need might lie in
+unusually large bins. The next lemma controls size and useful repetitions together.
+
+Two unequal sums $u,v$ share a bin exactly when $p$ divides $u-v$. Let $W=\sum_i|w_i|$ and
+$b=\max\{1,\lceil\log_2(W+1)\rceil\}$. Distinct subset sums differ by a nonzero integer of absolute value less
+than $2^b$. Put $\gamma=20(b+1)$; this factor is polynomial in the input bit length. For a uniformly random
+prime $p\in[P,2P]$, $P\ge2$,
+\begin{equation}\label{eq:prime-collision}
+\Prb[p\mid(u-v)]\le\frac\gamma P\qquad(u\ne v).
+\end{equation}
+To see this, $[P,2P]$ contains at least $P/(10\ln(2P))$ primes~\cite[Corollary 1]{rosserschoenfeld}, whereas a nonzero
+difference has fewer than $b\ln2/\ln P$ prime divisors there. The prime-density estimate follows directly
+from the cited bounds for $P\ge17$; for $2\le P\le16$, one prime suffices. Uniform rejection sampling
+with a deterministic polynomial-time primality test~\cite{aks}, stopped after $O(\log P\log(1/\eta))$ trials,
+fails with probability at most $\eta$ and is uniform conditional on success. Thus this sampling has a
+prescribed polynomial budget.
+
+\begin{lemma}[Many useful bins]\label{lem:many-bins}
+Fix $L$ distinct subset sums whose multiplicities lie in $[h,2h)$, where
+$h\ge2$. For every $2\le P\le N/h$, at least half the primes in $[P,2P]$ have at least
+\[
+\frac{\min\{L,P\}}{16(\gamma+1)}
+\]
+residue bins of size at most $16(\gamma+2)N/P$, each containing at least $K=\max\{1,\lfloor L/(8P)\rfloor\}$ selected
+sums. Each such bin therefore contains $K$ disjoint groups of $h$ equal representations.
 \end{lemma}
 \begin{proof}
-For a prime $p$, let $Y_a$ count selected values in residue $a$ and
-$B_a$ count all representations there. Define
+For a prime $p$, let $Y_a$ count selected sums in residue $a$, and let $B_a$ count all subset representations
+there. Consider the two quantities
 \[
- C_p=\sum_aY_aB_a,\qquad M_p=\sum_aY_a^2.
+C_p=\sum_aY_aB_a,\qquad M_p=\sum_aY_a^2.
 \]
-The first quantity measures the bin load encountered by the selected
-sums; the second measures their concentration in common bins.
-For each selected $v$, \eqref{eq:prime} and $h\le N/P$ give
-$\E B_{v\bmod p}\le2h+\Gamma N/P\le(\Gamma+2)N/P$.
-Summing over selected values, and separately over pairs of them,
-yields
+The first measures the bin load seen by the selected sums; the second measures their concentration.
+For each selected $v$, \eqref{eq:prime-collision} and $h\le N/P$ give $\E B_{v\bmod p}\le2h+\gamma N/P\le(\gamma+2)N/P$. Summing over
+selected sums, and then over pairs of selected sums, yields
 \[
- \E C_p\le(\Gamma+2)LN/P,\qquad
- \E M_p\le L+\Gamma L^2/P.
+\E C_p\le(\gamma+2)LN/P,\qquad \E M_p\le L+\gamma L^2/P.
 \]
-By two applications of Markov's inequality and a union bound, at
-least half the primes satisfy both
+Markov's inequality and a union bound show that at least half the primes satisfy
 \[
- C_p\le4(\Gamma+2)LN/P,\qquad
- M_p\le4(L+\Gamma L^2/P).
+C_p\le4(\gamma+2)LN/P,\qquad M_p\le4(L+\gamma L^2/P).
 \]
-Fix such a prime. Discard bins with $B_a>16(\Gamma+2)N/P$;
-their total selected-value mass $\sum_aY_a$ is at most $L/4$.
-Since $Y_a$ is an integer, bins with $Y_a<K_0$ carry total mass at
-most $p(K_0-1)\le pL/(8P)\le L/4$, including when $K_0=1$.
-Thus acceptable bins retain selected mass at least $L/2$.
-If $J$ is their number, Cauchy--Schwarz gives
+Fix such a prime. Bins larger than $16(\gamma+2)N/P$ contain at most $L/4$ selected sums. Bins with
+$Y_a<K$ contain at most $p(K-1)\le L/4$ selected sums; when $K=1$ they contain none. At least
+$L/2$ selected sums remain in acceptable bins. If $J$ is their number, Cauchy--Schwarz gives
 \[
- (L/2)^2\le J M_p,
- \qquad
- J\ge\frac{L^2}{16(L+\Gamma L^2/P)}
-   \ge\frac{\min\{L,P\}}{16(\Gamma+1)}.
+(L/2)^2\le JM_p,\qquad J\ge\frac{L^2}{16(L+\gamma L^2/P)}\ge\frac{\min\{L,P\}}{16(\gamma+1)}.
 \]
-Their size and group-count properties hold by construction.
+The size and multiplicity guarantees hold by construction.
 \end{proof}
-
-The counting table
-\[
- C_{i,a}=C_{i-1,a}+C_{i-1,(a-w_i)\bmod p},\qquad
- C_{0,a}=\mathbf1[a=0]
-\]
-has $(m+1)p$ entries of at most $m+1$ bits. Construction and loading
-cost $\Os(P)$. Comparing a rank with $C_{i-1,a}$ determines whether
-item $i$ is omitted or included; recurse with the adjusted rank and
-residue. Compute--copy--uncompute gives clean polynomial-time
-unranking and exact sum evaluation for any residue, including in
-superposition, using the same table. The construction applies to
-signed weights~\cite[Lemma~3.2 and Theorem~3.5]{allcock}.
-For $P=1$, use the full list and binary subset indices.

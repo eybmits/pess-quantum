@@ -1,17 +1,10 @@
 {
-  "PESS_Quantum_Paper": {
-    "pdf": "build/PESS_Quantum_Paper.pdf",
-    "latex_warnings": [],
-    "compiled": true
-  },
-  "PESS_Supplementary_Information": {
-    "pdf": "build/PESS_Supplementary_Information.pdf",
-    "latex_warnings": [],
-    "compiled": true
-  },
   "PESS_Complete_Paper": {
     "pdf": "build/PESS_Complete_Paper.pdf",
     "latex_warnings": [],
-    "compiled": true
+    "compiled": true,
+    "source_kind": "Editable LaTeX reconstructed from the author-supplied PDF.",
+    "supplied_pdf": "reference/PESS_STOC_accessible.pdf",
+    "supplied_pdf_byte_identity_claimed": false
   }
 }

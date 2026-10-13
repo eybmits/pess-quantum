@@ -61,5 +61,5 @@ are preserved. Existing generic/7-SUM algebra is explicitly historical;
 the former extension obligation is moved out of the active target list.
 No new Lean kernel run is represented by this revision. Current PDF builds,
 finite checks, source reproduction and layout evidence are recorded in
-[current validation](../checks/submission_revision.json) and the
+[current validation](../history/2026-09-21/checks/submission_revision.json) and the
 [visual review](submission_visual_review.md).

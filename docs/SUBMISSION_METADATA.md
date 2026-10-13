@@ -1,6 +1,6 @@
 # Submission metadata worksheet
 
-Prepared 21 September 2026. Values marked **author to provide** are unresolved fields, not suggested answers. This worksheet is not a completed submission form.
+Updated for the 13 October 2026 manuscript. Values marked **author to provide** are unresolved fields, not suggested answers. This worksheet is not a completed submission form.
 
 | Field | Supported value or status |
 |---|---|
@@ -11,7 +11,7 @@ Prepared 21 September 2026. Values marked **author to provide** are unresolved f
 | Contact email | Author to provide |
 | ORCID | Author to provide |
 | Corresponding / submitting author | Author to designate |
-| Abstract | Use the final abstract from `manuscript/abstract.tex`, without its environment; expand custom macros and check the metadata preview |
+| Abstract | Use the final abstract from `manuscript/abstract.tex`, without its abstract environment; expand custom macros and check the metadata preview |
 | Suggested subject terms | Quantum algorithms; equal subset sum; pigeonhole principle; collision search; exponential-time algorithms |
 | Suggested arXiv area | `cs.DS`, with `quant-ph` cross-list considered; author to choose and verify account eligibility |
 | Conference | STOC 2027 |
@@ -24,7 +24,7 @@ Prepared 21 September 2026. Values marked **author to provide** are unresolved f
 | Funding and grant identifiers | Author to provide; unknown does not mean no funding |
 | Acknowledgments | Author to provide any approved names and wording |
 | Conflicts of interest | Author to declare privately using the current call; no default no-conflict declaration |
-| AI methodologies | Substantive OpenAI ChatGPT/Codex assistance; actual description in `manuscript/disclosures.tex` |
+| AI methodologies | Substantive OpenAI ChatGPT/Codex assistance; actual description in the AI methodology paragraph in `manuscript/disclosures.tex` |
 | Review-AI consent | Author to read and decide in the submission form; not recorded here |
 | Video presenter | A listed author to select; Markus is the only presently established author |
 | Recording / video URL | Not created or uploaded by this preparation |

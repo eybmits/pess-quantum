@@ -1,67 +1,24 @@
-\subsection{Relation to earlier and concurrent work}\label{sec:related}
-Table~\ref{tab:prior} separates prior guarantees from our additions.
-Here $L$ counts selected repeated values and $h$ is their multiplicity
-scale. Ordinary PESS, modular PESS and Subset Sum have different promises.
-\begin{table}[H]
-\caption{Prior guarantees and the contribution built on them.}
-\label{tab:prior}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}X@{}}
-\toprule
-Source & Established guarantee & Contribution here\\
-\midrule
-Jin--Wu~\cite[\S3.2]{jinwu} &
-Bin analysis chooses $2\le P\le2L$; stated fast-excess theorem
-assumes $\Delta\ge\sqrt N$. &
-Joint bin guarantee for $2\le P\le N/h$, including $P\gg L$;
-uniform quantum excess bound for $1\le\Delta<N$.\\[3pt]
-Allcock et al.~\cite{allcock} &
-Modular unranking and claw search; variable-time amplification
-treats useful-bin/size dependence in Shifted-Sums. &
-A joint abundance/size guarantee on one good prime, enabling
-residue amplification with table construction outside that amplification.\\[3pt]
-Jin--Williams--Zhang~\cite{jwz} &
-Classical PESS time $\Os(2^{n/3})$; structural reduction and
-small-excess routine. &
-The same reduction composed with the uniform excess theorem
-gives worst-case PESS time and space $\Os(2^{3n/11})$.\\
-\bottomrule
-\end{tabularx}
-\end{table}
+\section{Related work and scope}\label{sec:related}
+Jin and Wu~\cite{jinwu} obtained a classical $\Os(2^{2n/5})$ PESS algorithm using low-excess structure; Jin,
+Williams, and Zhang~\cite{jwz} improved it to $\Os(2^{n/3})$. We retain these classical ingredients. Our
+counting, unranking, and quantum search primitives follow~\cite{allcock,bhmt,mnrs}.
 
-The precise distinction is the joint guarantee of
-Lemma~\ref{lem:useful-bins} and its uniform composition.
-Concentration-based bin counting~\cite[Lemma~9]{jinwu},
-multiplicity-sensitive sampling~\cite{jinwu} and a fixed-target
-load estimate~\cite[proof of Theorem~4.1]{allcock} are antecedents.
-Allcock et al.~\cite[Section~1.2]{allcock} already treat the
-useful-bin/size obstruction with variable-time amplification.
-Their Shifted-Sums Algorithm~4 amplifies prime selection, table
-construction and pair search together. Here the joint estimate
-bounds enough residue trials on one good prime, so its table stays
-outside amplification. Jin--Wu's preceding analysis retains an
-$N/\Delta$ term before using $\Delta\ge\sqrt N$ to simplify it.
-Their modulus choice and theorem hypothesis are properties of that
-analysis, not lower bounds on other algorithms. The new bound charges
-construction and covers the sparse excess needed by the reduction.
+Our contribution is the joint bin estimate and the uniform excess bound~\eqref{eq:excess-bound}. Jin and Wu's bin
+analysis uses a modulus scale at most $2L$~\cite[Section 3.2]{jinwu}; the fast-excess interface in~\cite[Lemma 6]{jwz}
+requires $\Delta\ge\sqrt N$. Lemma~\ref{lem:many-bins} allows every $2\le P\le N/h$, including $P\gg L$. At the
+PESS crossover and lowest multiplicity scale, $L$ is about $N^{1/6}$ and $P$ about $N^{1/2}$, up to polynomial
+factors. The composition needs this range. Dependence between bin size and usefulness also occurs
+in Shifted-Sums, which seeks subset sums with a prescribed difference~\cite[Section 1.2]{allcock}. That
+work uses variable-time amplification; our estimate allows a fixed table and common trial budget.
 
-Concurrent work by Bhati, Dutta, Joux, Rajasree and W\k{e}grzycki
-is accepted at FOCS 2026~\cite{bhati}. The public seminar
-announcement~\cite{dutta-talk} describes a deterministic algorithm
-with time $\poly(n)M^{o(1)}$ for weights bounded by $M=2^{o(n)}$,
-and an average-case bound $\poly(n)M^{1/4}$.
-These announced results concern dense and average-case PESS; no
-quantum algorithm is stated in the announcement. Our theorem gives
-a quantum worst-case guarantee over the full PESS promise, which
-also permits weights of size $2^{\Theta(n)}$.
-The deterministic dense bound is stronger on its stated restricted
-regime. This comparison uses the announced guarantees; the full
-manuscript was not located in our source check of 21 September 2026.
+Recent work~\cite{cklm} improves quantum algorithms for Subset Sum (finding a subset with a
+specified target sum) and modular PESS (seeking equal sums modulo an integer). Their promises
+differ from ordinary PESS. Concurrent work by Bhati, Dutta, Joux, Rajasree, and W\k{e}grzycki is listed
+for FOCS 2026~\cite{bhati}. Its public seminar abstract~\cite{dutta-talk} announces deterministic $\poly(n)M^{o(1)}$
+time for weights bounded by $M=2^{o(n)}$, and average-case guarantees. Our result covers the full
+PESS promise, including exponentially large weights. This comparison uses announcements checked
+on 13 October 2026; we did not locate the full manuscript.
 
-Other collision results address different guarantees.
-Theorem~5.5 of~\cite{allcock} uses maximum solution support.
-Montanaro~\cite[Lemma~4]{montanaro} treats overlapping collision
-indicators through frequency moments; constant-relative-error estimation of
-$F_2=\sum_t f_t^2$ does not detect small excess uniformly.
-\cite{nonuniform,pengxue} study independent nonuniform outputs,
-\cite{manycollisions} random functions, and the collision-counting
-application of~\cite{counting} assumes injective lists.
+The excess theorem also applies to signed Equal Subset Sum without the PESS promise. Our
+time bound uses exponential QRAQM storage; obtaining comparable time with substantially less
+memory requires a different access-and-search tradeoff.

@@ -1,0 +1,29 @@
+\begin{abstract}
+Pigeonhole Equal Subset Sum asks for two distinct equal-sum subsets of
+$n$ positive integers whose total is less than $2^n-1$.
+We prove that PESS admits a bounded-error quantum algorithm with $O^*(2^{3n/11})$
+time and space in the standard quantum random-access quantum-memory
+(QRAQM) model. This improves the classical $O^*(2^{n/3})$ bound of
+Jin, Williams and Zhang and holds for every input satisfying the
+PESS promise.
+
+Our main algorithmic contribution is a uniform collision-excess bound for
+$N=2^m$ implicit subset sums, where excess counts representations
+beyond the number of distinct sums. Given an integer lower bound
+$1\le\Delta<N$ on this excess, we find a collision in
+$O^*(\max\{(N^2/\Delta)^{1/4},(N^4/\Delta^3)^{1/7}\})$
+time and space, including the construction of coherent access.
+The obstacle is that collision-rich modular bins can be too large
+to search cheaply. A joint load and concentration bound guarantees
+enough small, useful bins, enabling residue search with table
+construction outside amplitude amplification. Each prime's table
+serves all relevant multiplicity scales under one global budget.
+Every call respects its prescribed budget even on a false excess
+promise, and every returned witness is verified exactly.
+
+The structural reduction needs excess as small as $N^{1/6}$, up to
+polynomial factors. The uniform theorem covers this regime and yields
+the $3/11$ worst-case PESS exponent. Memory accesses, table
+construction and stored space are charged; $O^*$ suppresses factors
+polynomial in the input bit length.
+\end{abstract}

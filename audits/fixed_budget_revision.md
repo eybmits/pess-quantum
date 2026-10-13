@@ -62,12 +62,12 @@ witness consists of two distinct `q`-subsets.
   [submission_visual_review.md](submission_visual_review.md). The minimal
   source archive was rebuilt in a fresh directory with identical pagination
   and page-by-page extracted text; see
-  [arxiv_reproduction.json](../checks/arxiv_reproduction.json).
+  [arxiv_reproduction.json](../history/2026-09-21/checks/arxiv_reproduction.json).
 
 The 35 recorded Lean proof-input hashes and the inventory of 340 component
 statements are unchanged. This revision ran no new Lean kernel verification.
 The global budget, preliminary high-multiplicity call, composed schedule and
 many-useful-bins lemma remain outside the formalized scope. Finite checks and
 successful builds do not establish end-to-end quantum verification, novelty
-or acceptance. See [current validation](../checks/submission_revision.json)
+or acceptance. See [current validation](../history/2026-09-21/checks/submission_revision.json)
 and [Lean scope](../lean/CURRENT_STATUS.md).

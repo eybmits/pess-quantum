@@ -1,41 +1,37 @@
-\section{Introduction}
-Pigeonhole Equal Subset Sum (PESS) asks for two distinct equal-sum
-subsets of positive integers $w_1,\ldots,w_n$ satisfying
-$\sum_iw_i<2^n-1$. The $2^n$ subsets attain at most
-$1+\sum_iw_i$ sums, so a witness exists; the task is to construct it.
-We prove that PESS admits a bounded-error quantum algorithm with $\Os(2^{3n/11})$
-time and space for every input satisfying this promise. The exponent
-improves the classical $\Os(2^{n/3})$ bound of Jin, Williams and
-Zhang~\cite{jwz}. We use the standard quantum random-access
-quantum-memory (QRAQM) model of the cited subset-sum algorithms
-\cite[Section~2.2]{allcock}, with memory accesses, initialization
-and stored space included in the resource bounds.
+\section{The problem and the result}
+Let $w_1,\ldots,w_n$ be integer weights. Write $[n]=\{1,\ldots,n\}$ and $w(A)=\sum_{i\in A}w_i$ for $A\subseteq[n]$. A
+subset is represented by its $n$-bit membership mask, so the map $A\mapsto w(A)$ is easy to compute,
+including coherently. Its domain nevertheless has $2^n$ elements. Equal Subset Sum asks for a collision
+in this map: distinct indexed subsets $A,B$ with $w(A)=w(B)$. Equal weights at different indices
+are different items.
 
-\paragraph{Novelty relative to prior work.}
-For $N=2^m$ implicit subset sums, collision excess is $N$ minus the
-number of distinct sums. Jin--Wu~\cite{jinwu} provide excess-sensitive
-modular filtering; Allcock et al.~\cite{allcock} provide modular
-counting/unranking, quantum claw search and amplitude amplification.
-Our new guarantee covers a different parameter range. Writing $L$ for
-the number of selected frequent sums, Jin--Wu's bin analysis chooses
-$2\le P\le2L$. For a dyadic scale $h\le f_v<2h$,
-Lemma~\ref{lem:useful-bins} works throughout
-$2\le P\le N/h$, including $P\gg L$: for a constant fraction of primes,
-it guarantees $\Omega^*(\min\{L,P\})$ bins that are \emph{simultaneously
-small and collision-rich}. This controls both residue-search success
-and cost for one fixed table. The resulting uniform excess theorem
-charges construction once per prime and caps every call, even on a
-false excess promise.
+Pigeonhole Equal Subset Sum (PESS) restricts the weights to positive integers with total
+$W<2^n-1$. Every sum lies in $\{0,\ldots,W\}$, which has fewer than $2^n$ elements. The pigeonhole
+principle therefore guarantees a collision, but does not reveal its location. For example, the weights
+$(1,2,3)$ produce the sorted list
+\[
+0,1,2,3,3,4,5,6.
+\]
+The repeated value $3$ is represented by $\{1,2\}$ and $\{3\}$. In general, canceling common indices from a
+collision gives two disjoint equal-sum subsets.
 
-\paragraph{Why the additional range is decisive.}
-The PESS reduction needs a supplied excess lower bound as small as
-$\Delta\approx N^{1/6}$ on its reduced subset sums, up to polynomial
-factors. At the lowest multiplicity scale, our choice is
-$P\approx N^{1/2}\gg L\approx N^{1/6}$: the added modulus range is
-used at the crossover that determines the final exponent.
-Our theorem gives $\Os(N^{1/2})$ time and space there, including
-access construction. Combined with the existing structural reduction
-and small-excess routine~\cite{jwz}, it yields worst-case PESS time
-$\Os(2^{3n/11})$.
-The uniform excess theorem is the main algorithmic contribution;
-the $3/11$ bound demonstrates its consequence over the full PESS promise.
+We write $\Os$ for bounds that suppress factors polynomial in the input bit length. Our main
+result improves the classical $\Os(2^{n/3})$ upper bound of Jin, Williams, and Zhang~\cite{jwz}.
+\begin{theorem}[PESS]\label{thm:main}
+For every PESS instance on $n$ positive integers, a quantum algorithm returns
+distinct equal-sum subsets with probability at least $2/3$ in time and space $\Os(2^{3n/11})$ in the quantum
+random-access quantum-memory model.
+\end{theorem}
+\paragraph{Resources.}
+The QRAQM model~\cite[Section 2.2]{allcock} permits coherent reads and writes to
+addressed memory with polylogarithmic overhead. We charge elementary gates, memory accesses,
+table construction and loading, and all stored bits and qubits. The theorem compares algorithmic
+upper bounds and asserts no classical lower bound.
+\paragraph{Strategy.}
+The algorithm separates instances with few repeated sums from those with many. After
+a simple normalization, few repetitions force the weights to resemble binary place values, which
+a classical algorithm can exploit. More repetitions help quantum collision search. A classical
+reduction connects these two regimes by compressing the original instance into shorter signed lists.
+Sections 2--5 develop the quantum search bound; Section 6 explains and proves the composition.
+Detailed comparisons with earlier work appear in Section 7. AI assistance is described in the final
+methodology statement.

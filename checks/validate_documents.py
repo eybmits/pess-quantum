@@ -1,55 +1,55 @@
-"""Artifact checks, distinct from the mathematical and Lean proof checks."""
-from pathlib import Path
-import json,re
+"""Check document completeness and provenance, not mathematical correctness."""
+import hashlib
+import json
+import re
 from pypdf import PdfReader
+from document_utils import (ROOT, TITLE, SUPPLIED_PDF_SHA256, SECTION_TITLES,
+                            abstract_word_count, current_sources, normalized)
 
-root=Path(__file__).resolve().parents[1]
-out={}
-abstract=(root/'manuscript/abstract.tex').read_text()
-abstract=re.sub(r'\$[^$]*\$',' FORMULA ',abstract,flags=re.S)
-abstract=re.sub(r'\\(?:begin|end)\{abstract\}','',abstract)
-words=abstract.split()
-assert 0<len(words)<=250,len(words)
-discussion=(root/'manuscript/discussion.tex').read_text()
-discussion=re.sub(r'\$[^$]*\$',' FORMULA ',discussion,flags=re.S)
-discussion=re.sub(r'\\[A-Za-z]+\{[^{}]*\}','',discussion)
-assert len(discussion.split())<=800,len(discussion.split())
-for name in ['PESS_Quantum_Paper','PESS_Supplementary_Information','PESS_Complete_Paper']:
-    reader=PdfReader(root/'build'/(name+'.pdf'))
-    texts=[p.extract_text() for p in reader.pages]
-    text='\n'.join(texts)
-    assert '??' not in text,name
-    assert 'Lean' in text,name
-    if name != 'PESS_Quantum_Paper':
-        assert all(c in text for c in ['104','236','340']),name
-    assert reader.metadata.title=='A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum',name
-    for forbidden in ['TODO','FIXME']:
-        assert forbidden not in text,(name,forbidden)
-    assert all(len(x.strip())>150 for x in texts),name
-    assert all(abs(float(p.mediabox.width)-612)<0.1 and
-               abs(float(p.mediabox.height)-792)<0.1 for p in reader.pages),name
-    if name != 'PESS_Supplementary_Information':
-        assert 'Abstract' in texts[0] and '1 Introduction' in texts[1],name
-        assert 'Lean' not in texts[0],name
-        early=' '.join(' '.join(texts[1:13]).split())
-        # The conceptual comparison, concurrent work and main proof must all
-        # occur in the first twelve body pages, after the separate title page.
-        for required in ['Internal comparison', 'FOCS 2026',
-                         'Proof of Theorem 1', 'Proof of Theorem 2']:
-            assert required in early,(name,required)
-    if name != 'PESS_Supplementary_Information':
-        assert 'Bhati' in text and 'Dutta' in text,name
-    out[name]={'pages':len(reader.pages),'unresolved_references':False,
-               'blank_pages':False,'paper_size':'US Letter',
-               'first_twelve_body_pages_checked':name!='PESS_Supplementary_Information',
-               'lean_scope_present':True,
-               'scoped_lean_count':340 if all(c in text for c in ['104','236','340']) else None}
-# Label crosswalk must refer to actual retained LaTeX labels.
-labels=set()
-for p in (root/'manuscript').glob('*.tex'):
-    labels.update(re.findall(r'\\label\{([^}]+)\}',p.read_text()))
-out['abstract_words_formula_as_one']=len(words)
-out['discussion_words_formula_as_one']=len(discussion.split())
-out['manuscript_labels']=sorted(labels)
-(root/'checks/document_checks.json').write_text(json.dumps(out,indent=2)+'\n')
-print(json.dumps({k:v for k,v in out.items() if k!='manuscript_labels'},indent=2))
+pdf = ROOT / 'build/PESS_Complete_Paper.pdf'
+reader = PdfReader(pdf)
+texts = [page.extract_text() or '' for page in reader.pages]
+text = normalized('\n'.join(texts))
+words = abstract_word_count()
+assert 0 < words <= 250, ('abstract words, formulas counted as one', words)
+assert len(reader.pages) == 12, ('current editorial target', len(reader.pages))
+assert reader.metadata.title == TITLE, reader.metadata.title
+assert all(len(page.strip()) > 100 for page in texts), 'Blank or nearly blank page'
+assert '??' not in text, 'Unresolved reference in PDF'
+assert not re.search(r'\b(?:TODO|FIXME|TBD|PLACEHOLDER)\b', text), 'Visible draft placeholder'
+assert all(abs(float(p.mediabox.width) - 612) < .1 and
+           abs(float(p.mediabox.height) - 792) < .1 for p in reader.pages), 'US Letter required'
+assert 'Abstract' in texts[0] and 'Markus Baumann' in normalized(texts[0])
+assert SECTION_TITLES[0] not in texts[0], 'Title and abstract must occupy their own page'
+assert SECTION_TITLES[0] in normalized(texts[1]), 'Main text must start on page 2'
+positions = [text.find(title) for title in SECTION_TITLES]
+assert all(p >= 0 for p in positions) and positions == sorted(positions), 'Missing or reordered main section'
+for anchor in ('Theorem 1', 'Theorem 2', 'Lemma 3', 'Lemma 4', 'Lemma 5',
+               'Proof of Theorem 1', 'AI methodology', 'References'):
+    assert anchor in text, ('missing content anchor', anchor)
+assert text.rfind('AI methodology') < text.rfind('References'), 'Final disclosure/reference order'
+assert '0.262777' not in text, 'Obsolete secondary headline result'
+
+supplied = ROOT / 'reference/PESS_STOC_accessible.pdf'
+supplied_hash = hashlib.sha256(supplied.read_bytes()).hexdigest()
+assert supplied_hash == SUPPLIED_PDF_SHA256, 'Author-supplied reference PDF was changed'
+assert len(PdfReader(supplied).pages) == 12
+sources = current_sources()
+labels = sorted({label for source in sources.values()
+                 for label in re.findall(r'\\label\{([^}]+)\}', source)})
+report = {
+    'PESS_Complete_Paper': {
+        'pages': len(reader.pages), 'unresolved_references': False,
+        'blank_pages': False, 'paper_size': 'US Letter',
+        'dedicated_title_abstract_page': True, 'seven_sections_present_in_order': True,
+        'headline_and_three_lemma_anchors_present': True,
+        'source_kind': 'Reconstructed editable LaTeX; not the original author source.',
+    },
+    'abstract_words_formula_as_one': words,
+    'manuscript_labels': labels,
+    'supplied_pdf': {'path': str(supplied.relative_to(ROOT)), 'sha256': supplied_hash,
+                     'pages': 12, 'original_bytes_preserved': True},
+    'scope': 'Mechanical artifact checks; not proof verification, text equivalence, or novelty review.',
+}
+(ROOT / 'checks/document_checks.json').write_text(json.dumps(report, indent=2) + '\n')
+print(json.dumps({k: v for k, v in report.items() if k != 'manuscript_labels'}, indent=2))

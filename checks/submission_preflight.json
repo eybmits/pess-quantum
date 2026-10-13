@@ -1,12 +1,12 @@
 {
   "status": "PASS",
   "errors": [],
-  "scope": "Mechanical review-manuscript checks only; no scientific clearance, arXiv submission, receipt or conference acceptance.",
+  "scope": "Mechanical reconstructed-manuscript checks only; no scientific clearance, source-text equivalence, arXiv submission, receipt or conference acceptance.",
   "pdf": "build/PESS_Complete_Paper.pdf",
-  "pdf_sha256": "b29b4dabc2600f33aeff60a1fdda36ca8e358876de4504d2035531e4dd705067",
-  "pages": 22,
+  "pdf_sha256": "a59670f3217760fb72572cfeb0bd18e06c636e96ed7203f8d341093019a9cb54",
+  "pages": 12,
   "release_placeholder_guard": true,
-  "arxiv_pdf_comparison_performed": false,
+  "explicit_pdf_comparison_performed": false,
   "checks": {
     "letter_paper": {
       "passed": true,
@@ -23,8 +23,9 @@
     "complete_paper_editorial_target": {
       "passed": true,
       "detail": {
-        "pages": 22,
-        "maximum_pages": 25,
+        "pages": 12,
+        "target_pages": 12,
+        "target_matches_author_supplied_version": true,
         "target_is_editorial_not_a_conference_rule": true
       }
     },
@@ -40,38 +41,59 @@
       "passed": true,
       "detail": "Every page has substantive extracted text; visual inspection is separate."
     },
-    "first_twelve_content_pages": {
+    "complete_seven_section_story": {
       "passed": true,
       "detail": {
-        "Technical overview": true,
-        "Internal comparison": true,
-        "FOCS 2026": true,
-        "Algorithm 1": true,
+        "The problem and the result": true,
+        "Measuring how many collisions are available": true,
+        "Making smaller search domains accessible": true,
+        "Quantum search inside a bin": true,
+        "The uniform excess algorithm": true,
+        "From collision excess to PESS": true,
+        "Related work and scope": true
+      }
+    },
+    "theorem_and_proof_anchors": {
+      "passed": true,
+      "detail": {
+        "Theorem 1": true,
+        "Theorem 2": true,
+        "Lemma 3": true,
+        "Lemma 4": true,
+        "Lemma 5": true,
         "Proof of Theorem 1": true,
-        "Proof of Theorem 2": true
+        "Coherence, precision, and unconditional budgets": true
       }
     },
     "no_graphics": {
       "passed": true,
       "detail": {
         "sources_with_graphics": [],
-        "scope": "No graphics commands or figure/drawing environments in manuscript TeX; equations and tables are retained."
+        "scope": "No graphics commands or figure/drawing environments in the active TeX input tree."
       }
     },
-    "artifact_scope": {
+    "sole_headline_result": {
       "passed": true,
-      "detail": "Current and historical counts and an explicit algorithm-coverage boundary appear."
+      "detail": "No obsolete refinement or 7-SUM headline in the current article."
     },
     "ai_disclosure_and_references_last": {
       "passed": true,
-      "detail": "The closing AI statement follows appendices and precedes the final references."
+      "detail": "The closing AI methodology statement follows Section 7 and precedes the references."
     },
     "abstract_editorial_target": {
       "passed": true,
       "detail": {
-        "words_with_each_formula_counted_as_one": 221,
+        "words_with_each_formula_counted_as_one": 237,
         "maximum_words": 250,
         "target_is_editorial_not_a_conference_rule": true
+      }
+    },
+    "author_supplied_pdf_preserved": {
+      "passed": true,
+      "detail": {
+        "path": "reference/PESS_STOC_accessible.pdf",
+        "expected_sha256": "4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558",
+        "reconstructed_pdf_byte_identity_required": false
       }
     },
     "no_visible_drafting_placeholders": {
@@ -84,7 +106,7 @@
     },
     "fonts_embedded": {
       "passed": true,
-      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBENUJI+LMRoman17-Regular             Type 1            Custom           yes yes yes    128  0\nVRCTKR+LMRoman12-Regular             Type 1            Custom           yes yes yes    129  0\nEVTDYN+LMRoman10-Regular             Type 1            Custom           yes yes yes    130  0\nWJOBUM+LMRoman10-Bold                Type 1            Custom           yes yes yes    131  0\nPSQARY+LMMathItalic10-Regular        Type 1            Custom           yes yes yes    132  0\nEVTDYN+LMRoman10-Regular             Type 1            Custom           yes yes yes    133  0\nXYLUOU+LMMathItalic8-Regular         Type 1            Custom           yes yes yes    134  0\nHAONDC+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes    135  0\nLXRYDC+LMMathSymbols8-Regular        Type 1            Custom           yes yes yes    136  0\nIQRSGF+LMRoman8-Regular              Type 1            Custom           yes yes yes    137  0\nKVSRQH+LMRoman12-Bold                Type 1            Custom           yes yes yes    153  0\nALAMSB+LMMathExtension10-Regular     Type 1            Custom           yes yes yes    154  0\nONGSNA+LMRoman10-Italic              Type 1            Custom           yes yes yes    156  0\nIADUJI+MSBM10                        Type 1            Builtin          yes yes yes    236  0\nCCSTXP+LMRoman6-Regular              Type 1            Custom           yes yes yes    249  0\nVXXAJP+LMMathItalic6-Regular         Type 1            Custom           yes yes yes    261  0\nWJOBUM+LMRoman10-Bold                Type 1            Custom           yes yes yes    262  0\nKDUOLY+LMMono10-Regular              Type 1            Custom           yes yes yes    413  0"
+      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nPFMFGK+LMRoman12-Bold                Type 1            Custom           yes yes yes     56  0\nVRCTKR+LMRoman12-Regular             Type 1            Custom           yes yes yes     57  0\nENRVUB+LMRoman10-Regular             Type 1            Custom           yes yes yes     58  0\nNZODRD+LMRoman10-Bold                Type 1            Custom           yes yes yes     59  0\nQMBTFX+LMMathItalic10-Regular        Type 1            Custom           yes yes yes     60  0\nENRVUB+LMRoman10-Regular             Type 1            Custom           yes yes yes     61  0\nLKJFCE+LMMathItalic8-Regular         Type 1            Custom           yes yes yes     62  0\nFSGEVS+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes     63  0\nWBUHPG+LMMathSymbols8-Regular        Type 1            Custom           yes yes yes     64  0\nHBBTGZ+LMRoman8-Regular              Type 1            Custom           yes yes yes     65  0\nZYIJZF+LMMathExtension10-Regular     Type 1            Custom           yes yes yes     66  0\nSYRJRY+LMRoman10-Italic              Type 1            Custom           yes yes yes     75  0\nVXBNHQ+LMMathItalic6-Regular         Type 1            Custom           yes yes yes     90  0\nNZODRD+LMRoman10-Bold                Type 1            Custom           yes yes yes     91  0\nIADUJI+MSBM10                        Type 1            Builtin          yes yes yes    100  0\nKQGTVW+LMRoman6-Regular              Type 1            Custom           yes yes yes    181  0"
     }
   }
 }

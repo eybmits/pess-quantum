@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "scope": "236 unchanged checked statements from the historical argument. This map distinguishes reused finite components, comparison-appendix components and historical alternatives. The additional 104 checked statements have a separate inventory in coverage_current.json. The replacement C_p/M_p many-useful-bins argument and global dyadic-budget schedule are not formalized.",
-    "manuscript_labels_stable_between_main_and_supplement": true,
+    "scope": "236 unchanged checked statements from the historical argument. This map distinguishes finite components related to the 13 October accessible manuscript from historical alternatives. The additional 104 checked statements retain their separate inventory in coverage_current.json. The C_p/M_p many-useful-bins argument and current integer per-scale schedule are not formalized.",
+    "manuscript_labels_stable_between_main_and_supplement": false,
     "closed_main_algorithm_theorem": null,
     "schema_version": 2,
     "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
     "historical_manuscript_url": "https://github.com/eybmits/pess-quantum/tree/f76d19d136a8a6606cfd22b29ea687c9bd6790e6/manuscript",
-    "current_manuscript_revision": "2026-09-21-single-3-11-result",
+    "current_manuscript_revision": "2026-10-13-accessible-reconstruction",
     "current_claw_restriction_formalized": false,
     "current_sparse_residue_search_formalized": false,
     "current_exponent_formulas_formalized": false,
@@ -135,10 +135,7 @@
       "module": "PESS.Hashing",
       "source": "PESS/Hashing.lean",
       "theorem_count": 8,
-      "related_manuscript_labels": [
-        "app:single-bin",
-        "lem:goodbin"
-      ],
+      "related_manuscript_labels": [],
       "supported_component": "Finite first/second moments and good-small-bin probability/count bounds from explicit numerical hypotheses.",
       "formalization_boundary": "Prime density, divisibility, the actual modular sampler, and deriving those hypotheses from it remain conventional proofs.",
       "historical_manuscript_labels": [
@@ -148,8 +145,8 @@
         "app:hashing"
       ],
       "historical_manuscript_commit": "f76d19d136a8a6606cfd22b29ea687c9bd6790e6",
-      "current_manuscript_scope": "Finite good-small-bin inequalities are reused only in the single-bin comparison appendix (app:single-bin, lem:goodbin). They do not formalize the current main C_p/M_p many-useful-bins lemma, its prime instantiation, or the unified residue-search schedule.",
-      "current_manuscript_role": "reused_component"
+      "current_manuscript_scope": "Historical finite good-small-bin inequalities used by the previous single-bin comparison appendix, which is absent from the current paper. They do not formalize the C_p/M_p many-useful-bins lemma, its prime instantiation or its search schedule.",
+      "current_manuscript_role": "historical_alternative_component"
     },
     {
       "module": "PESS.MemoryGate",
@@ -312,6 +309,6 @@
       "current_manuscript_role": "reused_component"
     }
   ],
-  "markdown_intro": "# Manuscript-to-Lean crosswalk\n\n**Scope:** this map inventories 236 historical statements, all retained unchanged. The additional 104 checked component statements are inventoried separately in `coverage_current.json`. The replacement C_p/M_p many-useful-bins lemma and global dyadic-budget schedule are not Lean-checked. Scalar exponent facts checked in `PESS.CurrentExponents` do not establish the new binning argument, the high-multiplicity phase or algorithmic cost.\n\nThe JSON companion inventories source paths, hashes, declaration locations, current roles and historical manuscript labels. The historical destinations refer to [manuscript commit `f76d19d`](https://github.com/eybmits/pess-quantum/tree/f76d19d136a8a6606cfd22b29ea687c9bd6790e6/manuscript), not to changed statements that reuse a label.\n\nCurrent related labels identify finite components; they do not assert that a complete labeled algorithm theorem is formalized. `PESS.Hashing` is reused only for the single-bin comparison appendix. Historical or alternative components in this 236-statement map have no current label assignment.\n\nThe separate `PESS.SparseBinControl` module preserves 15 checked statements for the superseded isolation-based argument. Those results are historical evidence and do not cover the replacement lemma. The original certificate flags retain their 236-statement scope; consult `verification_current.json` for the separate component check and its manuscript-revision boundary.\n\nThe active paper now presents the 3/11 PESS endpoint and uniform excess theorem. Generic/7-SUM transfer identities in the separate CurrentExponents inventory are retained as historical algebra after removal of that optional extension.\n\n",
-  "markdown_footer": "\n## Representative statements for readers\n\n- `PESS.TabulatedDP.suffix_lookup_correct`: reused finite lookup semantics; no amplified-search implementation theorem.\n- `PESS.WitnessVerification.verified_positive_witness`: accepted witnesses yield nonempty disjoint equal-sum subsets.\n- `PESS.Hashing`: finite good-small-bin components used only by the single-bin comparison appendix.\n- `PESS.equal_value_collision_probability`: historical fixed-size marked-fraction bound; not the four-wise restriction.\n- `PESS.CanonicalMemory.occupied_word_bound`: historical selected-data support bound.\n- `PESS.UniformSetup.controlled_member_cleanup`: historical cleanup conditional on the supplied sampler interface.\n- `PESS.ExponentTransfer.transferEnvelope_bound`: historical transfer identity under its displayed assumptions; current scalar exponent identities are checked separately in `PESS.CurrentExponents`.\n\nThe replacement many-useful-bins proof requires the C_p and M_p expectation bounds, a joint Markov event, two discard bounds and a Cauchy--Schwarz bin count. Its unified schedule requires K_0=max(1,floor(L/(8P))), the new success lower bound, one dyadic P satisfying both budget inequalities, whole-list search for multiplicity above N/P, table reuse across remaining scales, and the resulting pathwise cost and error bounds. None of these new proof compositions is established by this mapping. Published claw search, prime estimates, coherent capped trials, amplification and integrated circuit costs also remain outside the checked end-to-end scope.\n"
+  "markdown_intro": "# Manuscript-to-Lean crosswalk\n\n**Scope:** 236 historical statements, retained unchanged. The additional 104 checked component statements are inventoried separately in `coverage_current.json`. Neither inventory verifies the many-useful-bins lemma or current integer schedule. Adopting the 13 October accessible paper changes this label map, not the proofs or recorded kernel evidence.\n\nThe JSON companion inventories source paths, hashes, declaration locations, current roles and historical manuscript labels. Historical destinations refer to [manuscript commit `f76d19d`](https://github.com/eybmits/pess-quantum/tree/f76d19d136a8a6606cfd22b29ea687c9bd6790e6/manuscript), not to revised statements reusing those labels.\n\nCurrent labels identify related finite components, not complete formalizations of their algorithmic theorems. `PESS.Hashing` belongs to the removed single-bin comparison; it has no current label assignment. `PESS.SparseBinControl` separately preserves 15 statements about the superseded isolation argument.\n\nThe active paper presents the `3/11` PESS result and uniform excess theorem. Older generic/7-SUM transfer identities remain historical algebra. The current manuscript has no Lean appendix; coverage and missing bridges are documented in [CURRENT_STATUS.md](CURRENT_STATUS.md).\n\n",
+  "markdown_footer": "\n## Representative statements and boundaries\n\n- `PESS.TabulatedDP.suffix_lookup_correct`: finite lookup semantics, not an amplified-search implementation theorem.\n- `PESS.WitnessVerification.verified_positive_witness`: accepted witnesses yield nonempty disjoint equal-sum subsets.\n- `PESS.Hashing`: historical good-small-bin estimates, not the current joint bin lemma.\n- `PESS.equal_value_collision_probability`: historical fixed-size marked-fraction bound, not the four-wise restriction.\n- `PESS.UniformSetup.controlled_member_cleanup`: conditional cleanup for a supplied sampler interface.\n- `PESS.CurrentExponents`: separately checked scalar identities, not algorithmic cost guarantees.\n\nThe current conventional proof uses joint C_p/M_p bounds, discards unsuitable bins, and counts survivors. Its schedule sets d=ceil(Delta/(2m)), chooses one dyadic P from two budget inequalities, and handles each scale with a whole-list branch or separate modular attempts. Each table stays fixed during amplification. This mapping establishes none of those composed success or resource claims. Published claw search, concrete prime sampling, coherent capped trials, finite precision and end-to-end QRAQM costs remain outside the formal scope.\n"
 }

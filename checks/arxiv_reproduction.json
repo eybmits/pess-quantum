@@ -1,14 +1,17 @@
 {
   "status": "PASS",
   "source_archive": "dist/PESS_arXiv_sources.zip",
-  "archive_sha256": "eaf843ab983bec6d1c12a860aef12a8c31ce3bc38f43d389e18a95ea3c42624c",
-  "review_pdf_sha256": "b29b4dabc2600f33aeff60a1fdda36ca8e358876de4504d2035531e4dd705067",
-  "rebuilt_pdf_sha256": "1233e1c61e69337c7c563c8308df0112b2caf58f2147fe09a91e41d7cf5a18f0",
+  "archive_sha256": "0777f4b94e53be543263bafeb6b633cabeafd91969fa5888d3e629ab43983041",
+  "review_pdf": "build/PESS_Complete_Paper.pdf",
+  "review_pdf_sha256": "a59670f3217760fb72572cfeb0bd18e06c636e96ed7203f8d341093019a9cb54",
+  "rebuilt_pdf_sha256": "7822c82dc123789f2dcc683f39daaaaaf32ba9e503efa410cc665d817bc84290",
   "clean_extraction_build": "PASS",
-  "pages": 22,
+  "pages": 12,
   "latex_warnings": [],
   "page_by_page_extracted_text_identical": true,
+  "reconstructed_source_kind": "Editable LaTeX reconstructed from the author-supplied 13 October 2026 PDF.",
+  "comparison_scope": "Independent fresh-directory build from the packaged reconstructed sources; equal pagination and extracted text with the repository PDF. This does not assert byte identity with the preserved author PDF or arXiv output.",
   "arxiv_server_processing_performed": false,
   "arxiv_submitted": false,
-  "comparison_scope": "Local fresh-directory source build with equal pagination and extracted text; not byte identity with an arXiv-processed file."
+  "supplied_pdf_byte_identity_claimed": false
 }

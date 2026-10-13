@@ -20,7 +20,7 @@ The finite checks now include the exact 4/7 and 6/11 crossings, the 1/77 gain, a
 
 ## Scope of the handoff
 
-The current build, document, visual and fresh-source reproduction results are recorded in [checks/stoc_revision.json](../checks/stoc_revision.json). Historical checks/three_elevenths_revision.json is retained as the earlier snapshot, not a statement about the revised PDF hashes or pagination.
+The current build, document, visual and fresh-source reproduction results are recorded in [checks/stoc_revision.json](../history/2026-09-21/checks/stoc_revision.json). Historical checks/three_elevenths_revision.json is retained as the earlier snapshot, not a statement about the revised PDF hashes or pagination.
 
 The companion's 236 statements in 18 modules remain recorded component evidence. No fresh Lean kernel run, end-to-end formalization, hosted CI run, push, arXiv posting, external correspondence or conference submission was performed for this revision.
 

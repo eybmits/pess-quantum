@@ -1,3 +1,11 @@
+# Accessible paper reconstructed — 13 October 2026
+
+Adopted the author-supplied 12-page PDF and reconstructed its editable LaTeX. The original is preserved unchanged in `reference/`; the current build contains one complete paper. Archived the previous detailed source and PDFs under `history/2026-09-21/`.
+
+Both headline bounds remain unchanged. The current proof uses integer `d=ceil(Delta/(2m))`, a high-multiplicity branch at each scale, and a single capped small-excess call in the PESS reduction. Updated build, document checks, finite schedule checks, source packaging, documentation and Lean label mappings. No mathematical Lean input changed; no end-to-end formal verification is claimed. See [the reconstruction audit](audits/accessible_revision.md) and [current validation](checks/submission_revision.json).
+
+All entries below are historical and describe their own revision only.
+
 # Selected title — 21 September 2026
 
 Adopted **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum** throughout the title pages, running headers, PDF metadata, citation metadata and current documentation. Updated the existing document-title checks and rebuilt the PDFs/source package. All scientific text, theorem statements and proofs are unchanged; the full paper remains 22 pages with the same 221-word abstract.
@@ -20,7 +28,7 @@ Focused the paper on the independent `O*(2^(3n/11))` PESS theorem and uniform ex
 
 ## 21 September 2026 — submission typography correction
 
-Raised the default 10 pt abstract to the nominal 11 pt body size and aligned title-page affiliation/date and running headers with it. Retained the separate title/abstract page, all wording and proofs, and the 25-page layout. Rebuilt all three PDFs, checked actual text sizes and rendered pages, and reproduced the refreshed source archive in a clean directory. See [current validation](checks/submission_revision.json) and [visual review](audits/submission_visual_review.md).
+Raised the default 10 pt abstract to the nominal 11 pt body size and aligned title-page affiliation/date and running headers with it. Retained the separate title/abstract page, all wording and proofs, and the 25-page layout. Rebuilt all three PDFs, checked actual text sizes and rendered pages, and reproduced the refreshed source archive in a clean directory. See [current validation](history/2026-09-21/checks/submission_revision.json) and [visual review](audits/submission_visual_review.md).
 
 ## 21 September 2026 — one fixed budget across excess scales
 
@@ -52,7 +60,7 @@ The introduction, abstract and overview now explain the causal contribution: the
 
 # 21 September 2026: proof-oriented STOC revision
 
-The neutral title, strongest-result-first abstract, early sparse-excess comparison and figure, main-text algorithm outline, alphabetic appendices, current Lean scope, full BibTeX and submission preparation are recorded in [the improvement response](audits/submission_improvements.md). Validation is in [checks/submission_revision.json](checks/submission_revision.json). Full concurrent-work theorem comparison and human expert sign-off remain open; no posting or submission occurred.
+The neutral title, strongest-result-first abstract, early sparse-excess comparison and figure, main-text algorithm outline, alphabetic appendices, current Lean scope, full BibTeX and submission preparation are recorded in [the improvement response](audits/submission_improvements.md). Validation is in [checks/submission_revision.json](history/2026-09-21/checks/submission_revision.json). Full concurrent-work theorem comparison and human expert sign-off remain open; no posting or submission occurred.
 
 # Revision notes
 
@@ -62,7 +70,7 @@ The neutral title, strongest-result-first abstract, early sparse-excess comparis
 - Cite the concurrent FOCS 2026 work and the public NTU talk separately. State the comparison limits while no full manuscript was located in the dated search.
 - Remove Lean from the abstract and discussion; keep a compact accurate artifact scope and preserve historical kernel evidence.
 - Use the STOC 2027 submission layout, a separate named title page, alphanumeric citations and references at the end of the complete PDF. The key ideas and main/refinement proofs appear within the first twelve body pages.
-- See [revision audit](audits/stoc_revision.md), [current validation](checks/stoc_revision.json) and [STOC preparation](docs/STOC_2027.md).
+- See [revision audit](audits/stoc_revision.md), [current validation](history/2026-09-21/checks/stoc_revision.json) and [STOC preparation](docs/STOC_2027.md).
 
 ## 20 September 2026: claw search and sparse residues
 

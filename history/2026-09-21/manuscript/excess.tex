@@ -1,0 +1,70 @@
+\subsection{Proof of the uniform excess bound}\label{sec:excess}
+\begin{proof}[Proof of Theorem~\ref{thm:ess}]
+Put $d=\max\{1,\Delta/(2m)\}$. Choose once the smallest power of
+two $P$ satisfying
+\begin{equation}\label{eq:unified-modulus}
+ \boxed{N^2\le dP^4,\qquad N^4\le d^3P^7.}
+\end{equation}
+Since $d\ge1$ and $\Delta<N$, we have $2\le P\le N$ and $P\mid N$.
+First run capped whole-list multiplicity search with
+$(B,K,h)=(N,1,h_0)$, where $h_0=N/P+1$, using binary subset indices.
+Its cost is $\Os((N/h_0)^{2/3})\le\Os(P^{2/3})$ even if the promise
+is false. If a value occurs more than $N/P$ times, constant repetition
+finds a collision with probability at least $2/3$.
+
+For the remaining success analysis, suppose every multiplicity is
+at most $N/P$. Let $L_h$ count values with $h\le f_t<2h$ at dyadic
+scales $h\ge2$. Since $F\le2\sum_hL_hh$, some class has
+$L_hh\ge d$ when $F\ge\Delta$; for $d=1$, any repeated value suffices.
+Its scale satisfies $h\le N/P$. The algorithm tries all such scales
+with $L=\lceil d/h\rceil$, skipping $Lh>N$, without identifying the
+selected values. A correct scale contains $L$ values for analysis.
+
+In each prime attempt, sample $p\in[P,2P]$ and construct its counting
+table once. Reuse it across all retained scales. At each scale set
+\[
+ K_0=\max\{1,\lfloor L/(8P)\rfloor\},\quad
+ B_{\max}=\min\{N,\lfloor16(\Gamma+2)N/P\rfloor\},\quad
+ \rho_0=\frac{\min\{1,L/P\}}{64(\Gamma+1)}.
+\]
+Reject bins with size $B<K_0h$ or $B>B_{\max}$. Otherwise pad to
+length $B_{\max}$ and run Lemma~\ref{lem:walk} with
+$(B_{\max},K_0,h)$, including exact verification.
+The common trial cost is $\Os((N^2/(P^2K_0h^2))^{1/3})$.
+On a good prime for the correct scale, Lemma~\ref{lem:useful-bins}
+gives at least $\min\{L,P\}/(16(\Gamma+1))$ useful bins, each
+succeeding with probability at least $1/2$; thus trial success is
+at least $\rho_0$.
+
+With prime and table fixed, Lemma~\ref{lem:implementation} gives
+amplified search cost
+\begin{equation}\label{eq:unified-trial}
+ \Os\!\left(\max\left\{
+ \left(\frac{N^2}{PLh^2}\right)^{1/3},
+ \left(\frac{N^4}{PL^3h^4}\right)^{1/6}\right\}\right).
+\end{equation}
+Since $Lh\ge d$ and $h\ge1$, the two terms are at most
+\[
+ \left(\frac{N^2}{Pd}\right)^{1/3}\le P,
+ \qquad
+ \left(\frac{N^4}{Pd^3}\right)^{1/6}\le P,
+\]
+exactly by~\eqref{eq:unified-modulus}. Table construction costs
+$\Os(P)$, and at most $m$ sequential scales reuse its storage.
+Only the correct scale needs a good prime, an event of probability
+at least $1/2$. Capped repetition gives success at least $2/3$;
+Appendix~\ref{subsec:excess} specifies the clocks and error allocation.
+If $P=N$, no modular scale remains and the preliminary call suffices.
+Every call keeps its supplied budget even on false promises.
+
+Finally, the least dyadic choice obeys
+\[
+ P<2\max\{(N^2/d)^{1/4},(N^4/d^3)^{1/7}\}.
+\]
+As $\Delta/(2m)\le d\le\Delta$, the total time and space $\Os(P)$
+give~\eqref{eq:ess}. Both phases return only exactly verified witnesses.
+\end{proof}
+
+Appendix~\ref{app:single-bin} derives the comparison
+bound~\eqref{eq:dense-bound}; fixed-table residue amplification
+improves its PESS exponent from $2/7$ to $3/11$.

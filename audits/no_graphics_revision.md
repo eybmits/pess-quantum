@@ -24,7 +24,7 @@ one title, twelve main-text pages, and thirteen remaining pages. Source checks
 now reject graphics commands and figure/drawing environments. A fresh extraction
 of the graphics-free TeX archive builds with identical page-by-page text and
 pagination. See the [visual review](submission_visual_review.md) and
-[current validation](../checks/submission_revision.json).
+[current validation](../history/2026-09-21/checks/submission_revision.json).
 
 No mathematical claims or Lean sources changed. The separate integration guide
 outside the repository was not used. No fresh Lean kernel run, public posting

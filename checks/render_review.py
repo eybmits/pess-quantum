@@ -9,7 +9,7 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',type=Path,default=root/'visual_review')
 dest=parser.parse_args().output.resolve()
 dest.mkdir(parents=True,exist_ok=True)
-for name in ['PESS_Quantum_Paper','PESS_Supplementary_Information','PESS_Complete_Paper']:
+for name in ['PESS_Complete_Paper']:
     pages=dest/name
     pages.mkdir(exist_ok=True)
     for stale in pages.glob('page-*.png'):

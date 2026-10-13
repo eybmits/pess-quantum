@@ -9,7 +9,7 @@ from collections import Counter
 from fractions import Fraction as Q
 from itertools import combinations
 import json
-from math import comb, isqrt
+from math import isqrt
 
 
 def require(condition, message):
@@ -143,153 +143,159 @@ def check_prime_examples():
 
 
 def check_scale(N, P, d, L, h, counts):
-    """Check a retained scale using only supplied parameters, not its promise."""
-    require(2 <= h and L * h <= N and P * h <= N, "retained scale domain")
+    """Check every scale's clock and feasibility, without assuming its promise."""
+    require(2 <= h <= N and N % h == 0 and L * h <= N, "scale domain")
     require(d <= L * h < d + h, "rounded supplied group count")
-    # These are the cubes/sixth powers of the two displayed search terms.
+    counts["all_scale_checks"] += 1
+    if P * h > N:
+        # This is the cube of Lemma 4's whole-list cost with K=L.
+        cost3 = Q(N * N, L * h * h)
+        require(cost3 <= Q(N, h)**2 <= P**2 <= P**3,
+                "whole-list scale fits global budget")
+        counts["whole_list_scale_checks"] += 1
+        counts["whole_list_multiple_groups"] += L > 1
+        return "whole_list"
+
+    # These are the cubes/sixth powers of the two displayed modular terms.
     first3 = Q(N * N, P * L * h * h)
     second6 = Q(N**4, P * L**3 * h**4)
-    require(first3 <= Q(N * N, P) / d <= P**3, "first global budget inequality")
-    require(second6 <= Q(N**4, P) / d**3 <= P**6, "second global budget inequality")
-    counts["retained_scale_checks"] += 1
-    counts["nondividing_h"] += N % h != 0
+    require(first3 <= Q(N * N, P * d) <= P**3, "first global budget inequality")
+    require(second6 <= Q(N**4, P * d**3) <= P**6, "second global budget inequality")
+    counts["modular_scale_checks"] += 1
     counts["L_at_least_P"] += L >= P
     counts["L_below_P"] += L < P
     K = max(1, L // (8 * P))
     require(max(Q(1), Q(L, 16 * P)) <= K <= max(Q(1), Q(L, P)), "K rounding bound")
+    require(K * h <= max(h, Q(L * h, 8 * P)) <= N // P,
+            "modular supplied groups feasible")
     counts["multiple_supplied_groups"] += K > 1
     for gamma in (0, 40, 200):
         cap_factor = 16 * (gamma + 2)
-        Bmax = min(N, cap_factor * N // P)
+        Bstar = (cap_factor * N + P - 1) // P
         rho = min(Q(1), Q(L, P)) / (64 * (gamma + 1))
-        require(K * h <= Bmax <= N and 0 < rho <= 1, "padded domain feasibility")
-        # Compare the padded trial/amplification proxy to the displayed
-        # unified search expression, then to P, without floating powers.
-        amplified6 = Q(Bmax**4, K**2 * h**4) / rho**3
+        # No min(N, ...) cap is part of the new schedule: dummy padding may
+        # exceed N while remaining a polynomial factor times N/P.
+        require(K * h <= N // P <= Bstar and 0 < rho <= 1,
+                "padded domain feasibility")
+        require(Bstar == Q(cap_factor * N, P), "dyadic divisibility removes rounding loss")
+        amplified6 = Q(Bstar**4, K**2 * h**4) / rho**3
         unified6 = max(first3**2, second6)
         constant6 = cap_factor**4 * 16**2 * (64 * (gamma + 1))**3
         require(amplified6 <= constant6 * unified6 <= constant6 * P**6,
                 "fixed-table amplified cost fits global budget")
         counts["padding_and_rate_cases"] += 1
+        counts["padding_larger_than_N"] += Bstar > N
+    return "modular"
 
 
-def check_schedule(N, m, Delta, cardinality, counts):
-    """Return the high-multiplicity threshold and all retained scale guesses."""
-    require(m >= 1 and 2 <= N <= 2**m and 1 <= Delta < N, "schedule domain")
-    d = max(Q(1), Q(Delta, 2 * m))
-    dyadic = 2
-    while N * N > d * dyadic**4 or N**4 > d**3 * dyadic**7:
-        dyadic *= 2
-    require(not (N * N <= d * (dyadic // 2)**4 and
-                 N**4 <= d**3 * (dyadic // 2)**7), "least dyadic budget")
+def check_schedule(N, m, Delta, counts):
+    """Return all dyadic guesses, each assigned its prescribed search branch."""
+    require(m >= 1 and N == 2**m and 1 <= Delta < N, "schedule domain")
+    d = (Delta + 2 * m - 1) // (2 * m)
+    require(Q(Delta, 2 * m) <= d <= Delta and d - 1 < Q(Delta, 2 * m),
+            "ceiling of excess budget")
+    P = 2
+    while N * N > d * P**4 or N**4 > d**3 * P**7:
+        P *= 2
+    require(P == 2 or not (N * N <= d * (P // 2)**4 and
+                          N**4 <= d**3 * (P // 2)**7), "least admissible dyadic budget")
     # The 28th power represents max{(N^2/d)^(1/4),(N^4/d^3)^(1/7)} exactly.
-    envelope28 = max((Q(N * N) / d)**7, (Q(N**4) / d**3)**4)
-    require(envelope28 <= dyadic**28 < 2**28 * envelope28,
+    envelope28 = max(Q(N * N, d)**7, Q(N**4, d**3)**4)
+    require(envelope28 <= P**28 < 2**28 * envelope28,
             "minimal dyadic budget within factor two")
-    P = min(dyadic, N) if cardinality else dyadic
-    require(2 <= P <= N and N * N <= d * P**4 and N**4 <= d**3 * P**7,
-            "capped budget remains feasible")
-    require(envelope28 <= P**28 < 2**28 * envelope28, "rounded global envelope")
-    if not cardinality:
-        require(N == 2**m and N % P == 0, "main-family exact divisibility")
-    h0 = N // P + 1
-    require(2 <= h0 <= N and Q(N, h0) < P, "high-multiplicity threshold")
-    require(Q(N, h0)**2 <= P**2 <= P**3, "whole-list call fits global budget")
+    require(2 <= P <= N and N % P == 0, "exact dyadic divisibility")
     counts["budget_cases"] += 1
-    counts["cardinality_budget_cases"] += cardinality
-    counts["cardinality_cap_reductions"] += P < dyadic
-    counts["non_power_of_two_N"] += bool(N & (N - 1))
-    counts["rational_d_cases"] += d.denominator > 1
-    counts["non_dyadic_h0_cases"] += bool(h0 & (h0 - 1))
+    counts["ceiling_changes_d"] += Delta % (2 * m) != 0
     counts["m_one_cases"] += m == 1
-    retained = []
-    for j in range(1, N.bit_length()):
+    guesses = []
+    for j in range(1, m + 1):
         h = 1 << j
-        L = (d.numerator + d.denominator * h - 1) // (d.denominator * h)
-        if L * h > N or P * h > N:
-            counts["skipped_scale_guesses"] += 1
-            continue
-        check_scale(N, P, d, L, h, counts)
-        retained.append((h, L))
-    counts["empty_retained_scale_cases"] += not retained
+        L = (d + h - 1) // h
+        branch = check_scale(N, P, d, L, h, counts)
+        guesses.append((h, L, branch))
+    require(len(guesses) == m, "all scales attempted, no feasibility skips")
     if m == 1:
-        require(P == N and not retained, "m=1 is handled by the preliminary call")
-    return h0, retained
+        require(P == N and guesses == [(2, 1, "whole_list")],
+                "m=1 uses its whole-list scale")
+    return guesses
 
 
 def check_schedules():
     counts = Counter()
-    # Exhaust small main-family promises, then exercise large exact integers.
+    # Exhaust small promises and ceiling boundaries, then use large integers
+    # to exercise dense/sparse branches beyond floating-point precision.
     for m in tuple(range(1, 19)) + (40, 80, 160):
         N = 2**m
         deltas = range(1, N) if m <= 7 else {1, 2*m - 1, 2*m, 2*m + 1, N//2, N - 1}
         for Delta in sorted(deltas):
             if 1 <= Delta < N:
-                check_schedule(N, m, Delta, False, counts)
-    # Exhaust non-power-of-two boundary sizes without assuming h divides N.
-    for N in range(2, 65):
-        m = (N - 1).bit_length()
-        for Delta in range(1, N):
-            check_schedule(N, m, Delta, True, counts)
-    for m in tuple(range(2, 21)) + (40, 80):
-        for q in range(1, m):
-            N = comb(m, q)
-            for Delta in sorted({1, 2*m - 1, 2*m, 2*m + 1, N//2, N - 1}):
-                if 1 <= Delta < N:
-                    check_schedule(N, m, Delta, True, counts)
-    for key in ("non_power_of_two_N", "nondividing_h", "rational_d_cases",
-                "non_dyadic_h0_cases", "m_one_cases", "empty_retained_scale_cases",
-                "L_at_least_P", "L_below_P", "multiple_supplied_groups"):
+                check_schedule(N, m, Delta, counts)
+    for key in ("ceiling_changes_d", "m_one_cases", "L_at_least_P", "L_below_P",
+                "multiple_supplied_groups", "whole_list_scale_checks",
+                "modular_scale_checks", "padding_larger_than_N"):
         require(counts[key] > 0, "missing schedule coverage: " + key)
     return dict(counts)
 
 
+def frequency_profiles(total, largest=None):
+    """All multisets of positive frequencies summing to total."""
+    if total == 0:
+        yield ()
+        return
+    for first in range(min(total, largest or total), 0, -1):
+        for tail in frequency_profiles(total - first, first):
+            yield (first,) + tail
+
+
+def inspect_family(frequencies, m, counts, arithmetic_counts):
+    N, F = sum(frequencies), sum(f - 1 for f in frequencies)
+    require(N == 2**m, "full subset family cardinality")
+    classes = {h: sum(h <= f < 2*h for f in frequencies)
+               for h in (1 << j for j in range(1, m + 1))}
+    require(F <= 2 * sum(h * L for h, L in classes.items()),
+            "dyadic excess inequality on actual frequencies")
+    counts["frequency_families"] += 1
+    for Delta in range(1, N):
+        guesses = check_schedule(N, m, Delta, arithmetic_counts)
+        correct = [(h, L, branch) for h, L, branch in guesses if classes[h] >= L]
+        counts["false_scale_guesses"] += sum(classes[h] < L for h, L, _ in guesses)
+        counts["checked_delta_guesses"] += 1
+        if Delta > F:
+            counts["false_excess_promises"] += 1
+            continue
+        counts["true_excess_promises"] += 1
+        require(correct, "a true excess promise has a correct scheduled scale")
+        d = (Delta + 2 * m - 1) // (2 * m)
+        require(any(h * classes[h] >= d for h in classes),
+                "integer dyadic witness survives ceiling of Delta/(2m)")
+        counts["true_promise_with_whole_list_scale"] += any(b == "whole_list" for _, _, b in correct)
+        counts["true_promise_with_modular_scale"] += any(b == "modular" for _, _, b in correct)
+        counts["true_promise_requiring_modular_scale"] += all(b == "modular" for _, _, b in correct)
+
+
 def check_family_schedules():
-    """Check the high-call/correct-scale dichotomy on explicit indexed families."""
+    """Check scale coverage, including every frequency profile up to N=16."""
     counts, arithmetic_counts = Counter(), Counter()
+    for m in range(1, 5):
+        for frequencies in frequency_profiles(2**m):
+            inspect_family(frequencies, m, counts, arithmetic_counts)
+            counts["exhaustive_frequency_profiles"] += 1
     weights_cases = [(0,), (1,), (0, 0), (1, 2, 3), (1, 1, 2, 3, 5),
                      (-3, -1, 1, 2, 4), (0, 0, 1, 2), (0, 0, 0, 0),
                      (2, 4, 6, 8, 10, 12), (1, 2, 4, 8, 16, 32),
                      (1, 2, 4, 8, 16, 32, 33)]
     for weights in weights_cases:
         m = len(weights)
-        families = [(False, [sum(weights[i] for i in range(m) if mask >> i & 1)
-                             for mask in range(1 << m)])]
-        families += [(True, [sum(weights[i] for i in positions)
-                            for positions in combinations(range(m), q)])
-                     for q in range(1, m)]
-        for cardinality, values in families:
-            N, frequencies = len(values), Counter(values)
-            F = N - len(frequencies)
-            classes = {h: sum(h <= f < 2*h for f in frequencies.values())
-                       for h in (1 << j for j in range(1, N.bit_length()))}
-            require(F <= 2 * sum(h * L for h, L in classes.items()),
-                    "explicit-family dyadic excess bound")
-            counts["indexed_families"] += 1
-            for Delta in range(1, N):
-                h0, retained = check_schedule(N, m, Delta, cardinality, arithmetic_counts)
-                high = max(frequencies.values()) >= h0
-                correct = [(h, L) for h, L in retained if classes[h] >= L]
-                counts["false_scale_guesses"] += sum(classes[h] < L for h, L in retained)
-                counts["false_high_multiplicity_promises"] += not high
-                counts["checked_delta_guesses"] += 1
-                if Delta > F:
-                    counts["false_excess_promises"] += 1
-                    continue
-                counts["true_excess_promises"] += 1
-                require(high or correct, "true excess has a high call or a correct retained scale")
-                counts["high_call_covers_true_promise"] += high
-                counts["retained_scale_required"] += not high
-                counts["cardinality_retained_scale_required"] += cardinality and not high
-                if not high:
-                    require(all(L == 0 or h <= h0 - 1 for h, L in classes.items()),
-                            "all nonempty classes satisfy the modular threshold")
-    for key in ("false_scale_guesses", "false_high_multiplicity_promises",
-                "false_excess_promises", "true_excess_promises", "retained_scale_required",
-                "cardinality_retained_scale_required", "high_call_covers_true_promise"):
+        values = [sum(weights[i] for i in range(m) if mask >> i & 1)
+                  for mask in range(1 << m)]
+        inspect_family(tuple(Counter(values).values()), m, counts, arithmetic_counts)
+        counts["explicit_signed_subset_families"] += 1
+    for key in ("false_scale_guesses", "false_excess_promises", "true_excess_promises",
+                "true_promise_requiring_modular_scale", "true_promise_with_modular_scale",
+                "true_promise_with_whole_list_scale"):
         require(counts[key] > 0, "missing family schedule coverage: " + key)
     counts["arithmetic_budget_cases"] = arithmetic_counts["budget_cases"]
-    counts["arithmetic_retained_scale_checks"] = arithmetic_counts["retained_scale_checks"]
+    counts["arithmetic_all_scale_checks"] = arithmetic_counts["all_scale_checks"]
     counts["arithmetic_padding_and_rate_cases"] = arithmetic_counts["padding_and_rate_cases"]
     return dict(counts)
 
@@ -299,12 +305,15 @@ def main():
         "scope": "Finite exact arithmetic and bucket examples; not a proof, Lean verification, or quantum simulation.",
         "bucket_partition_checks": check_partitions(),
         "actual_signed_and_fixed_cardinality_examples": check_prime_examples(),
+        "schedule_version": "Ceiling excess budget and whole-list/modular branch at every dyadic scale (13 October 2026).",
         "fixed_budget_schedule_checks": check_schedules(),
         "explicit_family_schedule_checks": check_family_schedules(),
     }
     attempt_success = Q(3, 4) * Q(1, 2) * Q(3, 16)
     require(attempt_success == Q(9, 128) and attempt_success >= Q(1, 16), "attempt success")
-    # Exact checks of the prescribed repetition failure against 2^-q.
+    # Arithmetic check only: the amplification success bound is an interface
+    # assumption here, not independently verified quantum execution.
+    # Exact checks of repetition failure against 2^-q.
     for q in range(1, 33):
         require((1 - attempt_success)**(128*q) <= Q(1, 2**q), "repetition allocation")
     result["repetition_cases"] = 32

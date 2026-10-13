@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       build_paper:
-        description: Rebuild all PDFs and check document references
+        description: Rebuild the current reconstructed article and check document references
         type: boolean
         default: false
       check_lean:
@@ -48,7 +48,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended lmodern texlive-science poppler-utils
           python3 -m pip install pypdf==6.10.0
-      - name: Rebuild article and supplement
+      - name: Rebuild the current self-contained article
         run: python3 build_paper.py
       - name: Check rendered-document content
         run: |

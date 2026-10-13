@@ -1,0 +1,78 @@
+\subsection{Reduction and correctness}\label{sec:pess}
+The reduction supplies smaller instances whose size and guaranteed
+excess depend on a guess $k$. Our excess bound becomes cheaper as
+$k$ increases, while the complementary small-excess algorithm becomes
+more expensive. Their costs, up to polynomial factors, are
+\[
+ \Os(2^{k/2})\qquad\text{and}\qquad
+ \Os\!\left(\max\{2^{n/4},2^{(3n-2k)/7}\}\right).
+\]
+The nonconstant exponents meet at
+\[
+ k/2=(3n-2k)/7\quad\Longrightarrow\quad k=6n/11,
+\]
+and $n/4<3n/11$. This gives the $\Os(2^{3n/11})$ bound.
+We now specify ranges, rounding, false-guess budgets and witness lifting.
+
+Sort the positive weights, returning equal singleton weights immediately.
+Retain the shortest prefix satisfying PESS and call its length $n$.
+Then $w([i])\ge2^i-1$ for every proper prefix. Normalization does not
+increase the original input length.
+
+We use two explicit interfaces from Jin, Williams and Zhang~\cite{jwz}.
+Their Lemma~5 solves a normalized input in $O^*(\sqrt D)$ time given
+an \emph{upper} bound $F\le D\le2^n/(3n^2)$.
+Their Lemmas~9--10 imply that for a correct guess $2^k\le F<2^{k+1}$,
+one of polynomially many lists
+\[
+ W_{X,Y}=(w_1,\ldots,w_k)
+ \text{ with }w(X)-w(Y)\text{ appended only when }X\ne Y
+\]
+has length $m\in\{k,k+1\}$ and satisfies
+\begin{equation}\label{eq:jwz}
+ F(W_{X,Y})\ge2^{2k-n}/(200n^5).
+\end{equation}
+Here $X,Y$ are disjoint subsets of $\{k+1,\ldots,n\}$.
+Appendix~\ref{app:structural} gives the enumeration template and proves
+its polynomial runtime on \emph{every} guess. Coverage and the excess
+lower bound are needed only on the correct guess.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Treat $n<64$ by exhaustive search and try $k=0,\ldots,n-1$.
+For $k\le6n/11$, run the small-excess algorithm with
+$D=2^{k+1}$ and its prescribed $O^*(\sqrt D)$ time cutoff.
+For $n\ge64$, $6n^2\le2^{5n/11}$: the inequality holds at $64$
+and the right-to-left ratio increases thereafter. Thus
+$D\le2^n/(3n^2)$.
+A correct guess in this branch succeeds within $O^*(2^{3n/11})$.
+A wrong guess is simply stopped at the same cutoff.
+
+For $k>6n/11$, enumerate the reduced lists and use
+$\Delta_k=\lceil2^{2k-n}/(200n^5)\rceil$.
+Skip $m=0$ and $\Delta_k>2^m-1$; the successful candidate cannot
+be skipped because its integer excess is at least $\Delta_k$.
+For every remaining call, $N'=2^m\le2^{k+1}$ and
+\[
+ ((N')^2/\Delta_k)^{1/4}\le(800n^5)^{1/4}2^{n/4},\qquad
+ ((N')^4/\Delta_k^3)^{1/7}\le(16(200n^5)^3)^{1/7}2^{(3n-2k)/7}.
+\]
+Since $k>6n/11$, we have $(3n-2k)/7<3n/11$, and
+$n/4<3n/11$. Thus all calls fit $O^*(2^{3n/11})$, including false guesses.
+The number of candidates and guesses is polynomial.
+
+To lift a reduced collision, cancel its common indices.
+If the appended coordinate occurs on one side, replace it by $X$
+on that side and by $Y$ on the other side.
+The low and high index ranges are disjoint. Since an extra coordinate
+is appended only when $X\ne Y$, the lifted subsets are distinct.
+An appended zero arising from $w(X)=w(Y)$ is itself a valid original
+collision; no artificial zero is appended for $X=Y$.
+A collision using only low coordinates lifts unchanged.
+Verify the original subsets and their integer sums exactly.
+
+Every reduced weight has $O(n)$ bits. Success on one correct candidate
+is sufficient; an aggregate error budget of $1/12$ for all implemented
+calls preserves final success at least $2/3$ after constant amplification.
+Sequential execution reuses space. The time and space are both
+$O^*(2^{3n/11})$ in the original input length as well.
+\end{proof}
