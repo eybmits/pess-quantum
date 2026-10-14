@@ -29,7 +29,7 @@ report = {
         'pdf': str(Path('build') / (name + '.pdf')),
         'latex_warnings': bad,
         'compiled': True,
-        'source_kind': 'Anonymous LIPIcs preparation draft for ICALP 2027 Track A; based on the revised reconstructed manuscript.',
+        'source_kind': 'Anonymous LIPIcs preparation draft for ICALP 2027 Track A; format adaptation of the selected original reconstruction.',
         'target_venue': 'ICALP 2027 Track A',
         'final_track_a_compliance_verified': False,
         'supplied_pdf': 'reference/PESS_STOC_accessible.pdf',

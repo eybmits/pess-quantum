@@ -14,14 +14,14 @@ Active target as of **14 October 2026**: Track A, Algorithms, Complexity and Gam
 
 Sources: [EATCS conference listing](https://eatcs.org/index.php/future-icalps), [2027 announcement by the Track B cochair](https://lists.seas.upenn.edu/pipermail/types-announce/2026/012640.html), [conference website](https://icalp.uj.edu.pl/home/).
 
-The available detailed guidelines are explicitly for **Track B**: a separate anonymous title/abstract page, contributions within the next ten pages, no overall page limit, and recommended LIPIcs formatting. These are a **provisional design reference**, not verified Track A requirements. Do not copy Track B's deadlines, rebuttal or submission instructions into a Track A declaration. [Dated announcement](https://lists.seas.upenn.edu/pipermail/types-announce/2026/012640.html).
+The conference site still returned HTTP 404 for `/track-a/` on 14 October 2026. The available [official detailed guidelines](https://icalp.uj.edu.pl/track-b/) are explicitly for **Track B**: a separate anonymous title/abstract page, contributions within the next ten pages, no overall page limit, and recommended LIPIcs formatting. These are a **provisional design reference**, not verified Track A requirements. Do not copy Track B's deadlines, rebuttal or submission instructions into a Track A declaration. [Dated announcement](https://lists.seas.upenn.edu/pipermail/types-announce/2026/012640.html).
 
 ## Current project choices
 
 - One anonymous review PDF: `build/PESS_Complete_Paper.pdf`.
 - Official, unmodified `lipics-v2021` class and `plainurl` BibTeX style; [template provenance and hashes](../manuscript/template/UPSTREAM.json). No custom margins, font compression or paper graphics.
-- Twelve pages through the references (ten main-text pages), plus six pages of technical appendices containing the detailed interfaces and proofs. The full draft has eighteen pages. These are editorial choices pending the final Track A call. The actual build result is in [current validation](../checks/submission_revision.json).
-- The uniform collision-excess theorem carries the method; `O*(2^(3n/11))` remains the principal PESS result. The `5/18` hybrid is a derived comparison, not a published bound.
+- The user-selected original paper is the content baseline, reconstructed at `f9f038c`; later appendices and scientific revisions are not part of this draft. The editorial target is twelve pages including a separate title/abstract page and references, with ten main-text pages. The actual build result is in [current validation](../checks/submission_revision.json). These are editorial choices pending the final Track A call.
+- The uniform collision-excess theorem and `O*(2^(3n/11))` remain the results of the selected version. The later `5/18` comparison is not included. This format adaptation does not resolve the scientific review items recorded in [the selected-version audit](../audits/selected_version_icalp_2026-10-14.md).
 - No invented submission ID, DOI, volume, publication license, acceptance status or author consent.
 - The substantive AI-methodology disclosure remains. Its existence does not certify human review or end-to-end Lean verification.
 

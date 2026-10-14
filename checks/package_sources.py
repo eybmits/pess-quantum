@@ -89,7 +89,7 @@ def main():
         'files': {name: hashlib.sha256(data).hexdigest() for name, data in sorted(files.items())},
         'verified_template_assets': verified,
         'bibliography_kind': 'BibTeX database, plainurl style and built main.bbl',
-        'source_kind': 'Anonymous LIPIcs draft revised from the reconstructed author PDF.',
+        'source_kind': 'Selected author PDF reconstructed at f9f038c; format adaptation to anonymous LIPIcs.',
         'preserved_reference_pdf_sha256': SUPPLIED_PDF_SHA256,
         'local_review_pdf_sha256': hashlib.sha256(pdf.read_bytes()).hexdigest(),
         'active_source_and_bibliography_identifier_scan': 'PASS',

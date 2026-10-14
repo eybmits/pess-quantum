@@ -1,0 +1,165 @@
+{
+  "revision": "2026-10-14-selective-proof-simplification",
+  "date": "2026-10-14",
+  "baseline_commit": "4a5e93a753abd00e08ed1e4fbf3aca00757994d8",
+  "target_venue": "ICALP 2027 Track A",
+  "scope": "Selective proof simplification with the same headline bounds. Named PASS results establish only the checks described, not scientific certification.",
+  "pdf_sha256": {
+    "PESS_Complete_Paper.pdf": "672bee838af772a5a4f48f53fffb86cabffeea0fa15c766b4ee68061286ec3bd"
+  },
+  "pages": {
+    "PESS_Complete_Paper.pdf": 18
+  },
+  "main_text_pages": 10,
+  "review_pages_including_title_and_references": 12,
+  "reference_pages": 1,
+  "appendix_pages": 6,
+  "abstract_words_formula_as_one": 225,
+  "source_document": {
+    "path": "reference/PESS_STOC_accessible.pdf",
+    "sha256": "4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558",
+    "pages": 12,
+    "bytes_unchanged": true,
+    "latex_supplied": false
+  },
+  "changes": {
+    "sampling": "Separate degree-aware combinatorial moment lemma in Appendix D; binary-linear coloring; retained prime-Q cubic sampler and explicit common execution cap.",
+    "binning": "Weighted-load and concentration interpretation; explicit sparse/dense regimes and lower-bound wording.",
+    "budget": "Prominent fourth/seventh-root formula; exact integer and least-dyadic definitions retained.",
+    "implementation": "Bin access, prime sampling, coherent quantum wrapper and precision collected in Appendix A.",
+    "reduction": "Signed-digit enumeration, strict threshold identity, attained-anchor excess accounting and unconditional witness lifting.",
+    "preserved": "Both headline theorems, 3/11 focus, exact JWZ source contracts, full reduction and derived 5/18 comparison.",
+    "not_adopted": "Binary-field replacement adds construction machinery; dropping dense regime misses guesses; general graph sampling retains degree dependence."
+  },
+  "visual_review": {
+    "status": "PASS",
+    "pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "main_pages_inspected_by": "primary agent",
+    "appendix_pages_inspected_by": "separate agent",
+    "graphics": false,
+    "text_tables": 1,
+    "scope": "Actual final rendered pages checked for clipping, equations, labels, headers, boundaries and bibliography. Pages 1-4 pixel-identical to earlier inspected render; pages 5-18 re-inspected after final wording corrections."
+  },
+  "latex_build": {
+    "status": "PASS",
+    "record": "build/document_build.json",
+    "warnings": []
+  },
+  "mechanical_preflight": {
+    "status": "PASS",
+    "record": "checks/submission_preflight.json"
+  },
+  "document_checks": {
+    "status": "PASS",
+    "record": "checks/document_checks.json"
+  },
+  "source_package_reproduction": {
+    "status": "PASS",
+    "target_venue": "ICALP 2027 Track A",
+    "source_archive": "dist/PESS_ICALP_sources.zip",
+    "archive_sha256": "32dca68a1d1c3839bd7e81ec0f27ea89e50894927e449ba6f3add39c8cca6fce",
+    "review_pdf": "build/PESS_Complete_Paper.pdf",
+    "review_pdf_sha256": "672bee838af772a5a4f48f53fffb86cabffeea0fa15c766b4ee68061286ec3bd",
+    "rebuilt_pdf_sha256": "7ec8eb4cc9308e27929a4d3ce2e59ca506099efb56c3e9f5a7134aa0b83f9646",
+    "clean_extraction_build": "PASS",
+    "pages": 18,
+    "appendix_start_pdf_page": 13,
+    "appendix_pages": 6,
+    "review_pages_including_title_and_references": 12,
+    "reference_pages": 1,
+    "main_text_start_pdf_page": 2,
+    "references_start_pdf_page": 12,
+    "main_text_pages": 10,
+    "latex_warnings": [],
+    "page_by_page_extracted_text_identical": true,
+    "anonymous_identifier_scan": "PASS",
+    "scope": "Fresh standalone anonymous-source build with matching pagination and extracted text, not PDF byte identity, proof verification or conference-server processing.",
+    "conference_submitted": false,
+    "final_track_a_compliance_verified": false
+  },
+  "anonymity_checks": {
+    "status": "PASS",
+    "negative_controls": 6,
+    "test_script": "checks/test_submission_safety.py",
+    "scope": "Known identifiers in PDF text, metadata and URI annotations, active source comments, bibliography and built references; archive allowlist/path guards. Not a guarantee against all indirect identity clues."
+  },
+  "finite_checks": {
+    "status": "PASS",
+    "records": [
+      "checks/example_results.json",
+      "checks/unified_binning_results.json",
+      "checks/simplification_results.json"
+    ],
+    "scope": "All three finite suites reproduced their recorded results, including star negative controls. No quantum simulation or general proof."
+  },
+  "source_preservation": {
+    "status": "PASS",
+    "headline_theorem_statements_byte_identical": 2,
+    "lean_proof_inputs_unchanged": 35,
+    "scope": "Source comparison against the baseline; sampling/reduction proof prose deliberately changed."
+  },
+  "proof_evidence_consistency": {
+    "status": "PASS",
+    "new_kernel_run": false,
+    "end_to_end_algorithm_verified": false,
+    "record": "lean/logs/release_check.json"
+  },
+  "mathematical_review": {
+    "ai_assisted": true,
+    "independent_human_review": false,
+    "separate_agent_cross_review": true,
+    "new_blocking_gap_found_in_reviewed_changes": false,
+    "clarifications_applied": [
+      "Anchor must be attained",
+      "Dense useful-bin count is a lower bound",
+      "Prime-Q branches share an explicit parameter-dependent cap"
+    ],
+    "audits": [
+      "audits/proof_simplification_2026-10-14.md",
+      "audits/sampling_simplification.md",
+      "audits/reduction_simplification.md"
+    ],
+    "scope": "Sampling moments/coloring, reduction, budget and changed interface accounting; not universal certification or a fresh audit of every cited algorithm."
+  },
+  "literature_review": {
+    "date": "2026-10-14",
+    "audit": "audits/literature_review_2026-10-14.md",
+    "both_Bhati_full_manuscripts_retrieved": false,
+    "full_technique_overlap_assessed": false,
+    "repeated_in_this_revision": false
+  },
+  "venue_policy": {
+    "record": "docs/ICALP_2027.md",
+    "official_class_unmodified": true,
+    "native_typography_preserved": true,
+    "anonymous": true,
+    "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
+    "length_targets_are_editorial": true
+  },
+  "administrative_state": {
+    "arxiv_posted": false,
+    "conference_submitted": false,
+    "external_messages_sent": false,
+    "new_manuscript_license_selected": false
+  },
+  "repository_state_scope": "Local checks before commit. Final private remote SHA and hosted CI verified separately."
+}

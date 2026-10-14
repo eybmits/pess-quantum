@@ -1,9 +1,10 @@
 \begin{abstract}
 Pigeonhole Equal Subset Sum asks for two distinct subsets of $n$ positive integers with the same
-sum, under the promise that their total is less than $2^n-1$. We give a bounded-error quantum algorithm
-using $\Os(2^{3n/11})$ time and space in the quantum random-access quantum-memory (QRAQM) model.
-This exponent is below the classical $1/3$ upper-bound exponent. The comparison is across computational
-models: our bound permits exponential quantum memory and includes constructing and storing the search data.
+sum. The input promise says that the total of the integers is less than $2^n-1$, so there are more
+subsets than possible sums and a solution must exist. We give a bounded-error quantum algorithm
+using $\Os(2^{3n/11})$ time and space, improving the classical $\Os(2^{n/3})$ upper bound. The model permits
+quantum random access to quantum memory, and the bounds include constructing and storing the
+search data.
 
 Our main result quantifies how repeated sums make collision search easier. For $N=2^m$ subset
 representations, define the collision excess as $N$ minus the number of distinct sums. Given an excess
@@ -12,12 +13,12 @@ lower bound $1\le\Delta<N$, our algorithm finds a collision in
 \Os\!\left(\max\left\{\left(\frac{N^2}{\Delta}\right)^{1/4},
 \left(\frac{N^4}{\Delta^3}\right)^{1/7}\right\}\right)
 \]
-time and space. Sampling turns repeated values into collision search between two short lists.
-Reduction modulo a random prime then creates sufficiently many lists that are simultaneously small
-and contain repetitions. A counting table gives coherent access to these lists and stays fixed during
-amplitude amplification, so its construction is paid only once per search.
+time and space. The proof has two main steps. First, sampling turns many repeated values into a
+collision search between two short lists. Second, reduction modulo a random prime creates enough
+small lists containing repeated values. A counting table gives coherent access to these lists and stays
+fixed during amplitude amplification, so its construction is paid only once per search.
 
-The bound applies even when repetitions are sparse. Combining it with the structural reduction of
+This bound applies even when the excess is sparse. Combining it with the structural reduction of
 Jin, Williams, and Zhang yields the PESS algorithm. Every search has a prescribed resource bound,
 even on an incorrect excess guess, and every returned collision is verified exactly. The notation $\Os$
 suppresses factors polynomial in the input bit length.

@@ -1,3 +1,11 @@
+# Author-selected accessible content, ICALP format — 14 October 2026
+
+Restore the abstract, seven main sections and disclosure from the original accessible reconstruction at commit `f9f038c`, matching the PDF selected again by the author. Adapt the presentation to the official anonymous LIPIcs format with numeric references; include no graphics or technical appendices. Use native unnumbered paragraph headings, put six short unnumbered displays inline for flow, and correct the bound-variable notation in the definition of `P` without changing its budget. The result has twelve pages: one title/abstract, ten main text and one references. The expanded/simplified draft remains recoverable at commit `43384a7`. Actual page counts and build checks are in [current validation](checks/submission_revision.json).
+
+Update repository documentation to distinguish selected content from later scientific revisions and dated audits. Preserve the outstanding JWZ/claw exposition, literature and novelty-review findings. In particular, a stronger fixed-prime VTAA construction can reach the same uniform bound, so the older `5/18` comparison does not establish an exponent advantage for the joint-bin lemma. This is an internally derived alternative, not a located prior publication. No mathematical Lean inputs or checking evidence change. See the [selection audit](audits/selected_version_icalp_2026-10-14.md).
+
+All entries below are historical accounts of their identified revisions. Their page counts, manuscript descriptions and review findings are not statements about the selected active paper. In particular, older positive assessments of the `5/18` novelty comparison are superseded by the finding above.
+
 # Selective proof simplification — 14 October 2026
 
 Separate the sampling second moment from the quantum claw interface, use binary-linear coloring, and explain the joint bin estimate, sparse/dense regimes and fourth/seventh-root budget. Move implementation details to Appendix A while keeping precise interfaces in the main text. Rewrite the structural enumeration with signed binary digits and account for excess with one attained anchor per sum. The exact dyadic schedule, dense case, full reduction proof, `3/11` theorem, and `5/18` comparison remain.

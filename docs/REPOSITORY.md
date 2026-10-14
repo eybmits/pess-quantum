@@ -7,7 +7,7 @@ The canonical repository is [eybmits/pess-quantum](https://github.com/eybmits/pe
 | `manuscript/PESS_Complete_Paper.tex` | Current anonymous ICALP Track A review source |
 | `build/PESS_Complete_Paper.pdf` | Single current reading/review PDF |
 | `manuscript/` | Section sources, BibTeX references and official LIPIcs dependencies |
-| `reference/PESS_STOC_accessible.pdf` | Unchanged supplied PDF; historical reconstruction input |
+| `reference/PESS_STOC_accessible.pdf` | Unchanged supplied PDF; selected scientific-content baseline |
 | `history/2026-09-21/` | Previous detailed sources, PDFs and historical records |
 | `history/2026-10-13-stoc/` | Preserved STOC validation records and pointer to its source/PDF commit |
 | `lean/` | Proof sources, inventories, controls and dated checking evidence |
@@ -16,7 +16,7 @@ The canonical repository is [eybmits/pess-quantum](https://github.com/eybmits/pe
 | `docs/STOC_2027.md`, `docs/VIDEO_OUTLINE.md` | Historical notes, not active submission instructions |
 | `dist/`, `visual_review/` | Ignored generated source archive and render previews |
 
-Keep one active PDF, including its four technical appendices. There is no separate supplement or Lean appendix. The original reconstruction, scientific revisions and ICALP format migration have distinct provenance. The supplied PDF stays unchanged; its text-fidelity report does not describe the current paper. The [selective simplification](../audits/proof_simplification_2026-10-14.md), [review response](../audits/reviewer_response_2026-10-14.md) and [current validation](../checks/submission_revision.json) identify the current changes and checks; the earlier [ICALP format audit](../audits/icalp_revision.md) describes the migration baseline.
+Keep one active PDF with the author-selected accessible content, anonymous official LIPIcs formatting and no appendices. The original reconstruction is based on commit `f9f038c`. The expanded/simplified draft remains recoverable at [commit `43384a7`](https://github.com/eybmits/pess-quantum/tree/43384a7e025d7b2d9d7f392f7b6906bbf151ec51); later scientific additions are not silently merged into the selected text. The [selection audit](../audits/selected_version_icalp_2026-10-14.md) identifies scope and open review issues, and [current validation](../checks/submission_revision.json) identifies actual artifact checks. Dated review and format audits continue to describe their own versions.
 
 The private repository contains the author's identity. The anonymous review PDF and source ZIP are separate artifacts. The archive excludes author worksheets, historical PDFs, Git metadata, audits and Lean files. Do not link the named private repository in an anonymous submission as though it were an anonymized artifact.
 

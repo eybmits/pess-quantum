@@ -3,7 +3,7 @@
     "pdf": "build/PESS_Complete_Paper.pdf",
     "latex_warnings": [],
     "compiled": true,
-    "source_kind": "Anonymous LIPIcs preparation draft for ICALP 2027 Track A; based on the revised reconstructed manuscript.",
+    "source_kind": "Anonymous LIPIcs preparation draft for ICALP 2027 Track A; format adaptation of the selected original reconstruction.",
     "target_venue": "ICALP 2027 Track A",
     "final_track_a_compliance_verified": false,
     "supplied_pdf": "reference/PESS_STOC_accessible.pdf",

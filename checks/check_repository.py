@@ -79,9 +79,13 @@ for name in entries:
 report = json.loads((ROOT/'checks/submission_revision.json').read_text())
 for name, expected in report['pdf_sha256'].items():
     assert digest(ROOT/'build'/name) == expected, f'Stale document validation: {name}'
+fidelity = json.loads((ROOT/'checks/selected_source_fidelity.json').read_text())
+for name, evidence in fidelity['sections'].items():
+    assert digest(ROOT/name) == evidence['current_sha256'], f'Stale selected-source comparison: {name}'
 print(json.dumps({'status': 'PASS', 'manifest_files': len(entries),
                   'local_markdown_links': links,
                   'current_proof_inputs_match': len(proof['proof_input_sha256']),
+                  'selected_source_records_match': len(fidelity['sections']),
                   'reviewed_pdf_hashes_match': True,
                   'scope': 'Integrity and recorded evidence, not fresh Lean or scientific clearance.'},
                  indent=2))

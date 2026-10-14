@@ -71,11 +71,9 @@ check('review_section_editorial_target',
       page_counts['review_pages_including_title_and_references'] is not None and
       page_counts['review_pages_including_title_and_references'] <= EDITORIAL_MAX_REVIEW_PAGES,
       {**page_counts, 'maximum_review_pages': EDITORIAL_MAX_REVIEW_PAGES})
-appendix_positions = [text.find(title) for title in APPENDIX_TITLES]
-check('four_technical_appendices_after_references',
-      min(appendix_positions) > text.rfind('References') and
-      appendix_positions == sorted(appendix_positions),
-      {title: title in text for title in APPENDIX_TITLES})
+check('selected_version_has_no_appendices',
+      not APPENDIX_TITLES and not any(r'\appendix' in source for source in sources.values()),
+      'The selected source has seven sections and no later technical appendices.')
 check('title_metadata', reader.metadata.title == TITLE, reader.metadata.title)
 check('no_unresolved_references', '??' not in all_text,
       'No unresolved-reference markers in extracted PDF text.')
@@ -84,7 +82,7 @@ check('no_blank_pages', all(len(t.strip())>100 for t in texts),
 positions = [text.find(title) for title in SECTION_TITLES]
 check('complete_seven_section_story', all(p >= 0 for p in positions) and
       positions == sorted(positions), {s: s in text for s in SECTION_TITLES})
-anchors = ['Theorem 1', 'Theorem 2', 'Lemma 3', 'Lemma 4', 'Lemma 5', 'Lemma 6',
+anchors = ['Theorem 1', 'Theorem 2', 'Lemma 3', 'Lemma 4', 'Lemma 5',
            'Proof of Theorem 1', 'Coherence, precision, and unconditional budgets']
 check('theorem_and_proof_anchors', all(s in text for s in anchors),
       {s: s in text for s in anchors})

@@ -1,15 +1,13 @@
 {
   "status": "PASS",
-  "target_venue": "ICALP 2027 Track A",
   "source_archive": "dist/PESS_ICALP_sources.zip",
-  "archive_sha256": "32dca68a1d1c3839bd7e81ec0f27ea89e50894927e449ba6f3add39c8cca6fce",
-  "review_pdf": "build/PESS_Complete_Paper.pdf",
-  "review_pdf_sha256": "672bee838af772a5a4f48f53fffb86cabffeea0fa15c766b4ee68061286ec3bd",
-  "rebuilt_pdf_sha256": "7ec8eb4cc9308e27929a4d3ce2e59ca506099efb56c3e9f5a7134aa0b83f9646",
+  "archive_sha256": "7118e2e6b092b0d40354916b8f5091f0a66b112c86d5555153c924aa90fb2730",
+  "review_pdf_sha256": "8066b787ffdaf16c995888577f3d25a16cf6367c5e24b4392591649aece26df3",
+  "rebuilt_pdf_sha256": "54c42b39dc3b2f4db65f52c88bc706eddff6027addb354df66fbc0f0d1e66936",
   "clean_extraction_build": "PASS",
-  "pages": 18,
-  "appendix_start_pdf_page": 13,
-  "appendix_pages": 6,
+  "pages": 12,
+  "appendix_start_pdf_page": null,
+  "appendix_pages": 0,
   "review_pages_including_title_and_references": 12,
   "reference_pages": 1,
   "main_text_start_pdf_page": 2,
@@ -18,7 +16,5 @@
   "latex_warnings": [],
   "page_by_page_extracted_text_identical": true,
   "anonymous_identifier_scan": "PASS",
-  "scope": "Fresh standalone anonymous-source build with matching pagination and extracted text, not PDF byte identity, proof verification or conference-server processing.",
-  "conference_submitted": false,
-  "final_track_a_compliance_verified": false
+  "scope": "Fresh standalone anonymous source rebuild, matching page text and pagination; not byte identity or proof verification."
 }

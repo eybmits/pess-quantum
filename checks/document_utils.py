@@ -7,13 +7,10 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 TITLE = 'A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum'
 SUPPLIED_PDF_SHA256 = '4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558'
-EDITORIAL_MAX_PAGES = 18
+EDITORIAL_MAX_PAGES = 12
 EDITORIAL_MAX_REVIEW_PAGES = 12
 EDITORIAL_MAX_MAIN_PAGES = 10
-APPENDIX_TITLES = ('Implementation details for the search',
-                   'Derivation of the variable-time hybrid',
-                   'Details of the structural reduction',
-                   'Short-seed sampling of collision pairs')
+APPENDIX_TITLES = ()  # The selected source version has no appendices.
 LIPICS_RELEASE = 'v2021.1.3'
 TEMPLATE_ASSETS = ('lipics-v2021.cls', 'plainurl.bst', 'cc-by.pdf',
                    'lipics-logo-bw.pdf', 'orcid.pdf')
@@ -138,11 +135,12 @@ def main_text_page_count(texts):
     references = next((i for i, text in enumerate(texts)
                        if re.search(r'(?m)^\s*References\s*\d*\s*$', text)), None)
     appendix = next((i for i, text in enumerate(texts)
-                     if APPENDIX_TITLES[0] in normalized(text)), None)
+                     if any(title in normalized(text) for title in APPENDIX_TITLES)), None)
+    review_end = len(texts) if appendix is None else appendix
     return {'appendix_start_pdf_page': None if appendix is None else appendix + 1,
-            'appendix_pages': None if appendix is None else len(texts) - appendix,
-            'review_pages_including_title_and_references': appendix,
-            'reference_pages': None if appendix is None or references is None else appendix - references,
+            'appendix_pages': 0 if appendix is None else len(texts) - appendix,
+            'review_pages_including_title_and_references': review_end,
+            'reference_pages': None if references is None else review_end - references,
             'main_text_start_pdf_page': None if start is None else start + 1,
             'references_start_pdf_page': None if references is None else references + 1,
             'main_text_pages': None if start is None or references is None else references - start}

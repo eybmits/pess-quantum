@@ -27,16 +27,14 @@ assert not pdf_anonymity_findings(reader), pdf_anonymity_findings(reader)
 page_counts = main_text_page_count(texts)
 assert page_counts['main_text_pages'] is not None, 'Reference boundary not detected'
 assert 0 < page_counts['main_text_pages'] <= EDITORIAL_MAX_MAIN_PAGES, page_counts
-assert page_counts['review_pages_including_title_and_references'] is not None, 'Appendix missing'
 assert page_counts['review_pages_including_title_and_references'] <= EDITORIAL_MAX_REVIEW_PAGES, page_counts
-appendix_positions = [text.find(title) for title in APPENDIX_TITLES]
-assert min(appendix_positions) > text.rfind('References'), 'Appendices must follow references'
-assert appendix_positions == sorted(appendix_positions), 'Appendix order'
+assert not APPENDIX_TITLES, 'The selected version has no appendices'
+assert not any(r'\appendix' in source for source in current_sources().values()), 'Unexpected appendix'
 assert SECTION_TITLES[0] not in texts[0], 'Title and abstract must occupy their own page'
 assert SECTION_TITLES[0] in normalized(texts[1]), 'Main text must start on page 2'
 positions = [text.find(title) for title in SECTION_TITLES]
 assert all(p >= 0 for p in positions) and positions == sorted(positions), 'Missing or reordered main section'
-for anchor in ('Theorem 1', 'Theorem 2', 'Lemma 3', 'Lemma 4', 'Lemma 5', 'Lemma 6',
+for anchor in ('Theorem 1', 'Theorem 2', 'Lemma 3', 'Lemma 4', 'Lemma 5',
                'Proof of Theorem 1', 'AI methodology', 'References'):
     assert anchor in text, ('missing content anchor', anchor)
 assert text.rfind('AI methodology') < text.rfind('References'), 'Final disclosure/reference order'
@@ -57,11 +55,11 @@ report = {
         'editorial_max_pages': EDITORIAL_MAX_PAGES,
         'editorial_max_main_text_pages': EDITORIAL_MAX_MAIN_PAGES,
         'editorial_max_review_pages': EDITORIAL_MAX_REVIEW_PAGES,
-        'four_technical_appendices': True,
+        'technical_appendices': 0,
         'track_a_final_submission_compliance': 'PENDING_FINAL_CALL_VERIFICATION',
         'dedicated_title_abstract_page': True, 'seven_sections_present_in_order': True,
-        'headline_and_four_lemma_anchors_present': True,
-        'source_kind': 'Anonymous LIPIcs preparation draft, revised from the reconstructed author PDF.',
+        'headline_and_three_lemma_anchors_present': True,
+        'source_kind': 'Selected author PDF reconstructed at f9f038c; format adaptation to anonymous LIPIcs.',
     },
     'abstract_words_formula_as_one': words,
     'manuscript_labels': labels,

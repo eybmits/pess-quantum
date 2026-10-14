@@ -16,18 +16,22 @@ C_{i,a}=C_{i-1,a}+C_{i-1,(a-w_i)\bmod p},\qquad C_{0,a}=\mathbf1[a=0].
 \end{equation}
 The table has $(m+1)p$ entries of at most $m+1$ bits, and $B_a=C_{m,a}$.
 
-\paragraph*{Bin-access interface.}
-The table is built in $\Os(p)$ time and space. Given a residue $a$ and a rank
-$z\in\{0,\ldots,B_a-1\}$, omit-or-include decisions in \eqref{eq:dp} recover its unique subset
-with $m$ table accesses. Computing, copying and uncomputing its mask and exact sum gives a clean
-oracle at polynomial cost, also on superposed residues and ranks~\cite[Lemma 3.2 and Theorem 3.5]{allcock}.
-Signed weights use the same recurrence. Appendix~\ref{app:claw} details this unranking and the
-dummy records used to pad bins to a common length.
+A rank $z\in\{0,\ldots,B_a-1\}$ names a subset in the order defined by the following omit-or-include
+decisions. Compare $z$ with $C_{m-1,a}$. If it is smaller, omit item $m$; otherwise include that item,
+subtract the count, and replace $a$ by $(a-w_m)\bmod p$. Recurse on the first $m-1$ items. This
+procedure, called unranking, gives a bijection between ranks and subsets using $m$ table accesses. In
+the example's residue-zero bin, ranks $0,1,2,3$ give $\emptyset,\{1,2\},\{3\},\{1,2,3\}$.
+
+Computing, copying, and uncomputing the subset and its exact sum produces a clean value
+oracle, including on superposed ranks and residues~\cite[Lemma 3.2 and Theorem 3.5]{allcock}. Thus a
+stored table of size $\Os(p)$ gives polynomial-time coherent access to every bin. Signed weights use
+the same recurrence. When a search needs a common list length, padding positions receive distinct
+dummy values that cannot collide with genuine values.
 
 \subsection{Enough bins are both small and useful}
-For a random prime $p\in[P,2P]$, setup costs $\Os(P)$ and average bin size is $N/p$. Repetitions
-might concentrate in large bins: separately counting small bins and useful bins does not ensure
-that these sets intersect. The next lemma controls size and usefulness jointly.
+Let $P$ be a chosen size parameter and sample a prime $p\in[P,2P]$. The table costs $\Os(P)$, while the
+average bin size is $N/p$. This average alone is insufficient: the repeated values we need might lie in
+unusually large bins. The next lemma controls size and useful repetitions together.
 
 Two unequal sums $u,v$ share a bin exactly when $p$ divides $u-v$. Let $W=\sum_i|w_i|$ and
 $b=\max\{1,\lceil\log_2(W+1)\rceil\}$. Distinct subset sums differ by a nonzero integer of absolute value less
@@ -36,8 +40,12 @@ prime $p\in[P,2P]$, $P\ge2$,
 \begin{equation}\label{eq:prime-collision}
 \Prb[p\mid(u-v)]\le\frac\gamma P\qquad(u\ne v).
 \end{equation}
-Appendix~\ref{app:claw} proves this elementary estimate and gives a uniform prime sampler with
-a prescribed polynomial budget.
+To see this, $[P,2P]$ contains at least $P/(10\ln(2P))$ primes~\cite[Corollary 1]{rosserschoenfeld}, whereas a nonzero
+difference has fewer than $b\ln2/\ln P$ prime divisors there. The prime-density estimate follows directly
+from the cited bounds for $P\ge17$; for $2\le P\le16$, one prime suffices. Uniform rejection sampling
+with a deterministic polynomial-time primality test~\cite{aks}, stopped after $O(\log P\log(1/\eta))$ trials,
+fails with probability at most $\eta$ and is uniform conditional on success. Thus this sampling has a
+prescribed polynomial budget.
 
 \begin{lemma}[Many useful bins]\label{lem:many-bins}
 Fix $L$ distinct subset sums whose multiplicities lie in $[h,2h)$, where
@@ -54,7 +62,7 @@ there. Consider the two quantities
 \[
 C_p=\sum_aY_aB_a,\qquad M_p=\sum_aY_a^2.
 \]
-Call $C_p$ the weighted load seen by the selected sums and $M_p$ their concentration.
+The first measures the bin load seen by the selected sums; the second measures their concentration.
 For each selected $v$, \eqref{eq:prime-collision} and $h\le N/P$ give $\E B_{v\bmod p}\le2h+\gamma N/P\le(\gamma+2)N/P$. Summing over
 selected sums, and then over pairs of selected sums, yields
 \[
@@ -72,6 +80,3 @@ $L/2$ selected sums remain in acceptable bins. If $J$ is their number, Cauchy--S
 \]
 The size and multiplicity guarantees hold by construction.
 \end{proof}
-When $L<P$, the lemma supplies $\Omega^*(L)$ useful bins, each with at least one repeated value.
-When $L\ge P$, it supplies $\Omega^*(P)$ useful bins, each with at least
-$K=\Theta(\max\{1,L/P\})$ repeated values. This makes searches inside densely populated bins cheaper.

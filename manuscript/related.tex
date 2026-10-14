@@ -1,31 +1,24 @@
 \section{Related work and scope}\label{sec:related}
-\paragraph*{The nearest variable-time comparison.}
-Jin--Wu use $P\le2L$~\cite[Section 3.2]{jinwu}. Allcock et al.~\cite[Lemmas 3.9--3.10, Algorithm 4]{allcock}
-already handle sparse useful bins by variable-time amplitude amplification (VTAA), which adapts
-amplification to differing branch lengths. Their trial includes table construction. Our joint
-fixed-prime guarantee permits the table to be built once, outside residue amplification.
+Jin and Wu~\cite{jinwu} obtained a classical $\Os(2^{2n/5})$ PESS algorithm using low-excess structure; Jin,
+Williams, and Zhang~\cite{jwz} improved it to $\Os(2^{n/3})$. We retain these classical ingredients. Our
+counting, unranking, and quantum search primitives follow~\cite{allcock,bhmt,mnrs}.
 
-For a closer comparison, keep our Lemma~\ref{lem:collision} and use their older moment-based
-strategy instead of Lemma~\ref{lem:many-bins}. Appendix~\ref{app:vtaa} derives the resulting bound
-\[
-\Os\!\left(\max\{(N^2/\Delta)^{1/4},N^{3/5}/\sqrt\Delta\}\right).
-\]
-In its sparse branch, the table is rebuilt within each amplified trial. Direct first- and
-second-moment calculations give root-mean-square running time
-$\Os(P+(N/(Ph))^{2/3})$ and success $\Omega^*(L/P)$.
-Truncation accounts for VTAA's maximum-time term, including on incorrect guesses.
-The reduction then costs $\Os(\max\{2^{n/4},2^{n/2-2k/5}\})$; balancing with $2^{k/2}$ at
-$k=5n/9$ gives exponent $5/18$. Thus $3/11$ improves even this closer hybrid by $1/198$
-in the exponent. This is a proved comparison using our collision routine, not a published
-$5/18$ bound or an optimality barrier for earlier techniques.
+Our contribution is the joint bin estimate and the uniform excess bound~\eqref{eq:excess-bound}. Jin and Wu's bin
+analysis uses a modulus scale at most $2L$~\cite[Section 3.2]{jinwu}; the fast-excess interface in~\cite[Lemma 6]{jwz}
+requires $\Delta\ge\sqrt N$. Lemma~\ref{lem:many-bins} allows every $2\le P\le N/h$, including $P\gg L$. At the
+PESS crossover and lowest multiplicity scale, $L$ is about $N^{1/6}$ and $P$ about $N^{1/2}$, up to polynomial
+factors. The composition needs this range. Dependence between bin size and usefulness also occurs
+in Shifted-Sums, which seeks subset sums with a prescribed difference~\cite[Section 1.2]{allcock}. That
+work uses variable-time amplification; our estimate allows a fixed table and common trial budget.
 
-\paragraph*{Other recent results.}
-Chukhin et al.~\cite[Theorem 4.2]{cklm} give $\Os(3^{2n/7})$ quantum time for modular PESS.
-Ordinary PESS is included: modulo $W+1$, congruence of sums in $[0,W]$ means equality.
-Their exponent exceeds $1/3$; their faster target Subset Sum algorithm solves another problem.
-The FOCS 2026 work of Bhati et al.~\cite{bhati,dutta-talk} announces deterministic $\poly(n)M^{o(1)}$
-time for weights bounded by $M=2^{o(n)}$, and average-case guarantees. Our weights may be exponential.
-The same authors separately list \emph{Weak Pigeonhole Equal-Sums made Simpler and Faster}~\cite{bhati-weak}
-as submitted. In our 14 October 2026 check, neither author listing provided a full-text link.
-The exact weak promise and complete theorem and technique overlap therefore remain to be assessed;
-we compare only the publicly announced guarantees.
+Recent work~\cite{cklm} improves quantum algorithms for Subset Sum (finding a subset with a
+specified target sum) and modular PESS (seeking equal sums modulo an integer). Their promises
+differ from ordinary PESS. Concurrent work by Bhati, Dutta, Joux, Rajasree, and W\k{e}grzycki is listed
+for FOCS 2026~\cite{bhati}. Its public seminar abstract~\cite{dutta-talk} announces deterministic $\poly(n)M^{o(1)}$
+time for weights bounded by $M=2^{o(n)}$, and average-case guarantees. Our result covers the full
+PESS promise, including exponentially large weights. This comparison uses announcements checked
+on 13 October 2026; we did not locate the full manuscript.
+
+The excess theorem also applies to signed Equal Subset Sum without the PESS promise. Our
+time bound uses exponential QRAQM storage; obtaining comparable time with substantially less
+memory requires a different access-and-search tradeoff.

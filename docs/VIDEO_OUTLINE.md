@@ -1,5 +1,7 @@
 # Historical STOC presentation outline — inactive
 
+**Historical version note (14 October 2026):** this outline predates the selected-version restoration. Its `5/18` comparison is absent from the active manuscript and is superseded for novelty assessment by the [fixed-prime review finding](../audits/selected_version_icalp_2026-10-14.md).
+
 The project now targets [ICALP 2027, Track A](ICALP_2027.md). No video obligation has been adopted for that target. This 25-minute outline is preserved as historical presentation planning, not a current submission requirement or a record of recording/upload.
 
 | Time | Topic | Essential point |

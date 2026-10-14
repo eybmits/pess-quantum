@@ -1,12 +1,12 @@
 # Manuscript-to-Lean crosswalk
 
-**Scope:** 236 historical statements, retained unchanged. The additional 104 checked component statements are inventoried separately in `coverage_current.json`. Neither inventory verifies the many-useful-bins lemma or current integer schedule. Adopting the 13 October accessible paper changes this label map, not the proofs or recorded kernel evidence.
+**Scope:** 236 historical statements, retained unchanged. The additional 104 checked component statements are inventoried separately in `coverage_current.json`. Neither inventory verifies the many-useful-bins lemma or current integer schedule. The active manuscript again uses the 13 October accessible content, with ICALP formatting. Selecting it does not change the proofs or recorded kernel evidence.
 
 The JSON companion inventories source paths, hashes, declaration locations, current roles and historical manuscript labels. Historical destinations refer to [manuscript commit `f76d19d`](https://github.com/eybmits/pess-quantum/tree/f76d19d136a8a6606cfd22b29ea687c9bd6790e6/manuscript), not to revised statements reusing those labels.
 
 Current labels identify related finite components, not complete formalizations of their algorithmic theorems. `PESS.Hashing` belongs to the removed single-bin comparison; it has no current label assignment. `PESS.SparseBinControl` separately preserves 15 statements about the superseded isolation argument.
 
-The active paper presents the `3/11` PESS result and uniform excess theorem. Older generic/7-SUM transfer identities remain historical algebra. The current manuscript has no Lean appendix; coverage and missing bridges are documented in [CURRENT_STATUS.md](CURRENT_STATUS.md).
+The active paper presents the `3/11` PESS result and uniform excess theorem. Older generic/7-SUM transfer identities remain historical algebra. The current manuscript has no appendices; coverage and missing bridges are documented in [CURRENT_STATUS.md](CURRENT_STATUS.md).
 
 | Module | Count | Current role | Current related labels | Historical labels | Checked component and boundary |
 | --- | ---: | --- | --- | --- | --- |

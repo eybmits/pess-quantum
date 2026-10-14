@@ -2,7 +2,7 @@
 
 The [current source](../manuscript/PESS_Complete_Paper.tex) targets an anonymous ICALP 2027 Track A review draft in the official LIPIcs class. The [current PDF](../build/PESS_Complete_Paper.pdf) is the single active paper. Its reconstruction input remains unchanged in [reference](../reference/PESS_STOC_accessible.pdf); earlier STOC formatting and package records remain in [history](../history/2026-10-13-stoc/). These historical files do not validate the new format.
 
-Actual results are in [current validation](../checks/submission_revision.json), with scope in the [selective simplification](../audits/proof_simplification_2026-10-14.md) and [review response](../audits/reviewer_response_2026-10-14.md). The [VTAA/claw audit](../audits/vtaa_claw_revision.md) records the preceding scientific revision. Equal extracted text between two builds does not establish PDF byte identity.
+The active scientific content is the author's selected accessible PDF, reconstructed at commit `f9f038c` and adapted to ICALP formatting. Actual results are in [current validation](../checks/submission_revision.json), with selection and review boundaries in [the current audit](../audits/selected_version_icalp_2026-10-14.md). The expanded/simplified draft at commit `43384a7` and its dated audits are historical alternatives. Equal extracted text between builds does not establish PDF byte identity.
 
 ## Paper and source package
 
@@ -32,7 +32,7 @@ This local archive is not a conference submission, an arXiv upload or evidence o
 make check
 ```
 
-This checks package hashes, local links, recorded Lean source evidence and finite examples/arithmetic. The additional `checks/check_simplification.py` exercises sampling moments, coloring, signed digits, anchor accounting and dyadic budgets, including star negative controls for arbitrary graphs. These are not quantum simulations or proofs of general asymptotic claims. After intentional changes and refreshed validation records, `make manifest` updates package hashes only.
+This checks package hashes, local links, recorded Lean source evidence and finite examples/arithmetic. The retained `checks/check_simplification.py` exercises sampling moments, coloring, signed digits, anchor accounting and dyadic budgets, including star negative controls for arbitrary graphs. These checks were added for the later simplified draft; their continued success does not establish that its presentation or lemmas occur in the selected manuscript. These are not quantum simulations or proofs of general asymptotic claims. After intentional changes and refreshed validation records, `make manifest` updates package hashes only.
 
 ## Fresh Lean checking
 
@@ -48,7 +48,7 @@ python3 verification/check_current.py
 
 The toolchain is Lean 4.19.0 and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The historical and supplemental inventories contain 236 and 104 statements. Positive and expected-rejection controls distinguish an actual kernel check from environment failure. See [Lean status](../lean/CURRENT_STATUS.md) for recorded runs and their limits.
 
-`python3 lean/verification/check_release.py` checks retained source hashes, maps and logs without rerunning Lean. The proofs do not cover the many-useful-bins lemma, current per-scale schedule, new VTAA comparison or full quantum algorithm. The earlier explicit-path procedure remains in [TOOLCHAIN_REPORT.md](../lean/verification/TOOLCHAIN_REPORT.md). These checks do not establish independent human expert review.
+`python3 lean/verification/check_release.py` checks retained source hashes, maps and logs without rerunning Lean. The proofs do not cover the many-useful-bins lemma, current per-scale schedule or full quantum algorithm. The earlier explicit-path procedure remains in [TOOLCHAIN_REPORT.md](../lean/verification/TOOLCHAIN_REPORT.md). These checks do not establish independent human expert review.
 
 ## Hosted checks
 
