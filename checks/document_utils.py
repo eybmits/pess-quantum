@@ -6,22 +6,31 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 TITLE = 'A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum'
-SUPPLIED_PDF_SHA256 = '4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558'
-EDITORIAL_MAX_PAGES = 12
-EDITORIAL_MAX_REVIEW_PAGES = 12
-EDITORIAL_MAX_MAIN_PAGES = 10
-APPENDIX_TITLES = ()  # The selected source version has no appendices.
+SUPPLIED_PDF_PATH = 'reference/PESS_ICALP_submission.pdf'
+SUPPLIED_PDF_SHA256 = 'e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618'
+PRESERVED_REFERENCE_PDFS = {
+    SUPPLIED_PDF_PATH: SUPPLIED_PDF_SHA256,
+    'reference/PESS_STOC_accessible.pdf': '4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558',
+}
+EDITORIAL_MAX_PAGES = 19
+EDITORIAL_MAX_REVIEW_PAGES = 15
+EDITORIAL_MAX_MAIN_PAGES = 13
+EDITORIAL_MAX_ABSTRACT_WORDS = 300
+APPENDIX_TITLES = (
+    'The structural reduction, including incorrect guesses',
+    'Coherent access and fixed budgets',
+)
+FIGURE_ASSETS = frozenset({'figures/balance.pdf', 'figures/bins.pdf', 'figures/digits.pdf'})
 LIPICS_RELEASE = 'v2021.1.3'
 TEMPLATE_ASSETS = ('lipics-v2021.cls', 'plainurl.bst', 'cc-by.pdf',
                    'lipics-logo-bw.pdf', 'orcid.pdf')
 SECTION_TITLES = (
-    'The problem and the result',
-    'Measuring how many collisions are available',
-    'Making smaller search domains accessible',
-    'Quantum search inside a bin',
-    'The uniform excess algorithm',
-    'From collision excess to PESS',
-    'Related work and scope',
+    'Introduction',
+    'The algorithm',
+    'Collision search in a list with many repeats',
+    'Hash bins that are both small and useful',
+    'Proof of Theorem 5',
+    'Conclusion and limitations',
 )
 
 
@@ -87,6 +96,33 @@ def pdf_anonymity_findings(reader):
     return anonymity_findings(content)
 
 
+def figure_dependencies(sources, root=ROOT):
+    """Collect the selected version's explicit PDF figures; reject other graphics.
+
+    Resolving paths first preserves the ordinary input-tree escape protection,
+    including for symlinks. Figure source documents are not runtime inputs.
+    """
+    from pypdf import PdfReader
+    manuscript = root / 'manuscript'
+    figures = {}
+    pattern = r'\\includegraphics\*?(?:\[[^]]*\])?\{([^}]+)\}'
+    for path, content in sources.items():
+        if re.search(r'\\begin\{(?:tikzpicture|picture)\}', content):
+            raise ValueError(f'Unapproved inline drawing in active manuscript: {path.name}')
+        matches = re.findall(pattern, content)
+        if len(matches) != len(re.findall(r'\\includegraphics\b', content)):
+            raise ValueError(f'Unsupported graphics dependency syntax: {path.name}')
+        for name in matches:
+            asset = manuscript_asset(manuscript, name)
+            if name not in FIGURE_ASSETS:
+                raise ValueError(f'Nonallowlisted figure dependency: {name}')
+            findings = pdf_anonymity_findings(PdfReader(asset))
+            if findings:
+                raise ValueError(f'Identity leak in figure {name}: {findings}')
+            figures[name] = asset
+    return figures
+
+
 def template_integrity(root=ROOT):
     """Verify exact upstream assets against the separately recorded release."""
     manuscript = root / 'manuscript'
@@ -136,14 +172,36 @@ def main_text_page_count(texts):
                        if re.search(r'(?m)^\s*References\s*\d*\s*$', text)), None)
     appendix = next((i for i, text in enumerate(texts)
                      if any(title in normalized(text) for title in APPENDIX_TITLES)), None)
-    review_end = len(texts) if appendix is None else appendix
+    # Boundary pages are inclusive: the selected manuscript shares the last
+    # main-text page with references and the last reference page with Appendix A.
+    # These counts intentionally overlap and must not be added as disjoint parts.
+    review_end = len(texts) if appendix is None else appendix + 1
     return {'appendix_start_pdf_page': None if appendix is None else appendix + 1,
             'appendix_pages': 0 if appendix is None else len(texts) - appendix,
+            'appendix_page_range_inclusive': None if appendix is None else [appendix + 1, len(texts)],
             'review_pages_including_title_and_references': review_end,
+            'review_page_range_inclusive': [1, review_end],
             'reference_pages': None if references is None else review_end - references,
+            'reference_page_range_inclusive': None if references is None else [references + 1, review_end],
             'main_text_start_pdf_page': None if start is None else start + 1,
             'references_start_pdf_page': None if references is None else references + 1,
-            'main_text_pages': None if start is None or references is None else references - start}
+            'main_text_pages': None if start is None or references is None else references - start + 1,
+            'main_text_page_range_inclusive': None if start is None or references is None else [start + 1, references + 1],
+            'page_count_convention': 'Inclusive boundary pages; main text, references and appendices overlap on shared pages.'}
+
+
+def main_section_positions(text):
+    """Locate numbered headings, avoiding prose such as 'The algorithm uses'.
+
+    The optional trailing integer is the LIPIcs review line number extracted
+    next to the heading; it is not part of the section title.
+    """
+    positions = []
+    for number, title in enumerate(SECTION_TITLES, 1):
+        title_pattern = r'\s+'.join(re.escape(word) for word in title.split())
+        match = re.search(rf'(?m)^\s*{number}\s+{title_pattern}\s*\d*\s*$', text)
+        positions.append(-1 if match is None else match.start())
+    return positions
 
 
 def abstract_word_count():

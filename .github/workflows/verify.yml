@@ -31,12 +31,15 @@ jobs:
       - name: Check recorded source and proof evidence
         run: python3 lean/verification/check_release.py
       - name: Check anonymous-source packaging controls
-        run: python3 checks/test_submission_safety.py
+        run: |
+          python3 -m pip install -r requirements.txt
+          python3 checks/test_submission_safety.py
       - name: Reproduce finite examples and unified-binning sanity checks
         run: |
           python3 checks/check_examples.py
           python3 checks/check_unified_binning.py
           python3 checks/check_simplification.py
+          python3 checks/check_direct_walk.py
 
   paper:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_paper }}

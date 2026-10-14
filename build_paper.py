@@ -28,11 +28,12 @@ report = {
     name: {
         'pdf': str(Path('build') / (name + '.pdf')),
         'latex_warnings': bad,
+        'layout_notices': re.findall(r'^.*Underfull.*$', log, re.M),
         'compiled': True,
-        'source_kind': 'Anonymous LIPIcs preparation draft for ICALP 2027 Track A; format adaptation of the selected original reconstruction.',
+        'source_kind': 'Anonymous LIPIcs preparation draft for ICALP 2027 Track A reconstructed from the selected 19-page author PDF.',
         'target_venue': 'ICALP 2027 Track A',
         'final_track_a_compliance_verified': False,
-        'supplied_pdf': 'reference/PESS_STOC_accessible.pdf',
+        'supplied_pdf': 'reference/PESS_ICALP_submission.pdf',
         'supplied_pdf_byte_identity_claimed': False,
     }
 }

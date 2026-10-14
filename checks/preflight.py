@@ -12,11 +12,14 @@ import json
 import re
 import subprocess
 from pypdf import PdfReader
-from document_utils import (ROOT, TITLE, SUPPLIED_PDF_SHA256, SECTION_TITLES,
+from document_utils import (ROOT, TITLE, SUPPLIED_PDF_SHA256, SUPPLIED_PDF_PATH,
+                            PRESERVED_REFERENCE_PDFS, SECTION_TITLES,
                             abstract_word_count, current_sources, normalized, EDITORIAL_MAX_PAGES,
-                            EDITORIAL_MAX_MAIN_PAGES, EDITORIAL_MAX_REVIEW_PAGES, APPENDIX_TITLES,
+                            EDITORIAL_MAX_MAIN_PAGES, EDITORIAL_MAX_REVIEW_PAGES,
+                            EDITORIAL_MAX_ABSTRACT_WORDS, APPENDIX_TITLES, FIGURE_ASSETS,
+                            figure_dependencies,
                             pdf_anonymity_findings,
-                            anonymity_findings, main_text_page_count, layout_findings,
+                            anonymity_findings, main_text_page_count, main_section_positions, layout_findings,
                             template_integrity)
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -71,41 +74,48 @@ check('review_section_editorial_target',
       page_counts['review_pages_including_title_and_references'] is not None and
       page_counts['review_pages_including_title_and_references'] <= EDITORIAL_MAX_REVIEW_PAGES,
       {**page_counts, 'maximum_review_pages': EDITORIAL_MAX_REVIEW_PAGES})
-check('selected_version_has_no_appendices',
-      not APPENDIX_TITLES and not any(r'\appendix' in source for source in sources.values()),
-      'The selected source has seven sections and no later technical appendices.')
+check('selected_version_technical_appendices',
+      all(title in text for title in APPENDIX_TITLES) and
+      any(r'\appendix' in source for source in sources.values()),
+      {'appendix_titles': APPENDIX_TITLES, 'expected_count': 2})
 check('title_metadata', reader.metadata.title == TITLE, reader.metadata.title)
 check('no_unresolved_references', '??' not in all_text,
       'No unresolved-reference markers in extracted PDF text.')
 check('no_blank_pages', all(len(t.strip())>100 for t in texts),
       'Every page has substantive extracted text; visual inspection is separate.')
-positions = [text.find(title) for title in SECTION_TITLES]
-check('complete_seven_section_story', all(p >= 0 for p in positions) and
+positions = main_section_positions(all_text)
+check('complete_six_section_story', all(p >= 0 for p in positions) and
       positions == sorted(positions), {s: s in text for s in SECTION_TITLES})
-anchors = ['Theorem 1', 'Theorem 2', 'Lemma 3', 'Lemma 4', 'Lemma 5',
-           'Proof of Theorem 1', 'Coherence, precision, and unconditional budgets']
+anchors = ['Theorem 1', 'Corollary 2', 'Lemma 3', 'Lemma 4', 'Theorem 5',
+           'Lemma 6', 'Lemma 7', 'Proof of Theorem 1', 'Coherent access and fixed budgets']
 check('theorem_and_proof_anchors', all(s in text for s in anchors),
       {s: s in text for s in anchors})
 sources = current_sources()
-graphic_sources = [str(path.relative_to(ROOT/'manuscript')) for path, content in sources.items()
-                   if re.search(r'\\includegraphics|\\begin\{(?:figure\*?|tikzpicture|picture)\}', content)]
-check('no_graphics', not graphic_sources,
-      {'sources_with_graphics': graphic_sources,
-       'scope': 'No graphics commands or figure/drawing environments in the active TeX input tree.'})
-check('sole_headline_result', '0.262777' not in all_text and '7-SUM' not in all_text,
-      'No obsolete refinement or 7-SUM headline in the current article.')
-ai_pos, references_pos = text.rfind('AI methodology'), text.rfind('References')
+try:
+    figures = figure_dependencies(sources)
+    check('allowlisted_anonymous_figures', set(figures) == FIGURE_ASSETS,
+          {'included': sorted(figures), 'allowed': sorted(FIGURE_ASSETS),
+           'figure_pdf_text_metadata_and_links': 'PASS'})
+except (OSError, ValueError) as error:
+    check('allowlisted_anonymous_figures', False, str(error))
+check('selected_headline_and_short_list_solver', '0.262777' in all_text and '7-SUM' in all_text,
+      'Selected version includes the optimized exponent and integer 7-SUM solver.')
+ai_pos, references_pos = all_text.rfind('Use of AI tools'), all_text.rfind('References')
 check('ai_disclosure_before_references', ai_pos > positions[-1] and references_pos > ai_pos,
-      'The closing AI methodology statement follows Section 7 and precedes the references.')
+      'The closing AI disclosure follows Section 6 and precedes the references.')
 word_count = abstract_word_count()
-check('abstract_editorial_target', 0 < word_count <= 250,
-      {'words_with_each_formula_counted_as_one': word_count, 'maximum_words': 250,
+check('abstract_editorial_target', 0 < word_count <= EDITORIAL_MAX_ABSTRACT_WORDS,
+      {'words_with_each_formula_counted_as_one': word_count, 'maximum_words': EDITORIAL_MAX_ABSTRACT_WORDS,
        'target_is_editorial_not_a_conference_rule': True})
-supplied = ROOT/'reference/PESS_STOC_accessible.pdf'
+supplied = ROOT/SUPPLIED_PDF_PATH
 check('author_supplied_pdf_preserved', supplied.is_file() and
       hashlib.sha256(supplied.read_bytes()).hexdigest() == SUPPLIED_PDF_SHA256,
       {'path': str(supplied.relative_to(ROOT)), 'expected_sha256': SUPPLIED_PDF_SHA256,
        'reconstructed_pdf_byte_identity_required': False})
+check('historical_reference_pdfs_preserved',
+      all((ROOT/name).is_file() and hashlib.sha256((ROOT/name).read_bytes()).hexdigest() == expected
+          for name, expected in PRESERVED_REFERENCE_PDFS.items()),
+      PRESERVED_REFERENCE_PDFS)
 visible_placeholders = re.findall(r'\b(?:TODO|FIXME|TBD|PLACEHOLDER)\b', all_text)
 if args.release:
     check('no_visible_drafting_placeholders', not visible_placeholders, visible_placeholders)

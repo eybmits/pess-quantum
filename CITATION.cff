@@ -7,12 +7,13 @@ authors:
     given-names: Markus
 abstract: >-
   Manuscript sources, conventional proofs, and a scoped Lean companion for
-  a uniform quantum collision-excess theorem whose principal consequence is
-  worst-case Pigeonhole Equal Subset Sum time and space O*(2^(3n/11))
-  in the quantum random-access quantum-memory model. The companion checks 104 supplemental
-  component statements alongside 236 unchanged historical statements.
-  No end-to-end algorithm certificate
-  or completed submission is claimed.
+  a uniform quantum collision-excess theorem. Combining structural reduction
+  with a 7-SUM short-list solver gives worst-case Pigeonhole Equal Subset Sum
+  time and space O*(2^(5n/19)), or O*(2^(alpha*n)) with optimized
+  alpha = 3 log_2(3)/(7 log_2(6)), approximately 0.262777368, in the
+  quantum random-access quantum-memory model. The unchanged companion records
+  104 supplemental component statements alongside 236 historical statements.
+  No end-to-end algorithm certificate or completed submission is claimed.
 keywords:
   - quantum algorithms
   - Pigeonhole Equal Subset Sum

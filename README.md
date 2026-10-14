@@ -2,39 +2,39 @@
 
 **[Read the current paper](build/PESS_Complete_Paper.pdf)** · [Editable LaTeX](manuscript/PESS_Complete_Paper.tex) · [ICALP preparation](docs/ICALP_2027.md)
 
-Private research repository of Markus Baumann, LMU Munich. The active target is **ICALP 2027, Track A: Algorithms, Complexity and Games**. At the author's request on 14 October 2026, the active manuscript again follows the supplied [accessible version](reference/PESS_STOC_accessible.pdf), with a format-only adaptation to the official LIPIcs class, anonymous metadata and numeric references. It has **12 pages: one title/abstract page, ten main-text pages and one reference page**, with no appendices or graphics. Checks are recorded in [current validation](checks/submission_revision.json). Final Track A requirements must be checked before submission.
+Private research repository of Markus Baumann, LMU Munich. The active target is **ICALP 2027, Track A: Algorithms, Complexity and Games**. On 14 October 2026 the author selected a [new supplied ICALP manuscript](reference/PESS_ICALP_submission.pdf). Its editable reconstruction uses the official, unmodified LIPIcs class and anonymous metadata. The selected PDF and its reconstruction have 19 pages, with six main sections, two technical appendices, three figures and two tables. Detailed page counts and checks are recorded in [current validation](checks/submission_revision.json); final Track A length requirements remain to be checked.
 
-## Result and scope
+## Result and method
 
-The manuscript states a uniform collision-excess bound for implicit subset sums. With `N = 2^m` representations and a supplied excess lower bound `1 ≤ Δ < N`, its algorithm uses
+Theorem 1 gives worst-case PESS time and space **`O*(2^(5n/19))`**. Corollary 2 optimizes the switching threshold to **`O*(2^(αn))`**, where `α = 3 log₂(3)/(7 log₂(6)) = 0.262777368…`. Both use quantum random-access quantum memory (QRAQM), with exponential storage permitted and its construction/access charged.
 
-`O*(max{(N²/Δ)^(1/4), (N⁴/Δ³)^(1/7)})`
+The main technical result is the uniform collision-excess theorem. For `N = 2^m` subset representations and a supplied lower bound `1 ≤ Δ < N`, the time and space are
 
-time and space. It succeeds with probability at least `2/3` when the promise holds and obeys its resource budget even when it does not. Combining this with the classical structural reduction yields the worst-case PESS bound **`O*(2^(3n/11))`** in quantum random-access quantum memory (QRAQM). The model permits exponential storage; comparisons concern upper bounds, not a classical lower bound or measured hardware speedup.
+`O*(max{(N²/Δ)^(1/4), (N⁴/Δ³)^(1/7)})`.
 
-The selected text develops sampling, a joint bin estimate, fixed-table amplitude amplification and the structural reduction in seven sections. Its scientific wording is preserved rather than merged with later revisions; the self-referential set notation defining `P` is corrected to use the bound variable `j`. The expanded draft at [commit `43384a7`](https://github.com/eybmits/pess-quantum/tree/43384a7e025d7b2d9d7f392f7b6906bbf151ec51) remains recoverable, including its source-contract details and technical appendices.
+The algorithm succeeds with probability at least `2/3` when the excess promise holds and retains its budget otherwise. The new presentation uses a direct element-distinctness walk, a joint small-and-useful-bin estimate and a table fixed during amplitude amplification. After the structural reduction, a 7-SUM solver handles short lists and the excess theorem handles lists with many repeated sums. The classical small-excess solver and the earlier claw reduction are not dependencies of this version.
 
-Selecting the earlier presentation does not resolve the later review findings. In particular, a stronger fixed-prime VTAA construction can recover the same uniform bound using the present collision routine, so the older `5/18` comparison cannot establish an exponent advantage for the joint-bin lemma. This is an internally derived alternative, not a located prior publication. The selected manuscript contains neither that comparison nor the later corrections. See the [selection and open-review record](audits/selected_version_icalp_2026-10-14.md) and [claims and assumptions](docs/CLAIMS.md).
+These are upper bounds, not a classical lower bound, hardware speedup or polynomial-space result. The [claims](docs/CLAIMS.md), [citation scope](docs/CITATION_AUDIT.md) and [adoption audit](audits/new_icalp_submission_2026-10-14.md) identify the proof interfaces and remaining review boundaries. A fixed-prime VTAA alternative can recover the same excess envelope, so the old `5/18` comparison does not establish that the joint-bin lemma is necessary for the exponent.
 
 ## Reproduction
 
 ```sh
 python3 -m pip install -r requirements.txt
-make check       # package integrity, recorded proof evidence and finite checks
-make paper       # rebuild and check the single anonymous paper
-make package     # prepare dist/PESS_ICALP_sources.zip locally; no submission
+make check       # integrity, recorded component evidence and finite checks
+make paper       # rebuild and check the anonymous manuscript
+make package     # prepare dist/PESS_ICALP_sources.zip; no submission
 ```
 
-PDF work needs `latexmk`, a TeX distribution and Poppler. Fresh Lean checking is separate: `make lean`, using pinned Lean 4.19.0 and mathlib. [Reproduction instructions](docs/REPRODUCIBILITY.md) explain each command and the clean archive rebuild.
+PDF work needs `latexmk`, a TeX distribution and Poppler. Fresh Lean checking is separate: `make lean`, with pinned Lean 4.19.0 and mathlib. [Reproduction instructions](docs/REPRODUCIBILITY.md) distinguish these operations and the clean source-archive rebuild.
 
-## Documentation and provenance
+## Provenance and verification
 
-- [ICALP preparation](docs/ICALP_2027.md), [submission checklist](docs/SUBMISSION_CHECKLIST.md) and [private author worksheet](docs/SUBMISSION_METADATA.md).
-- [Repository layout](docs/REPOSITORY.md), [revision history](REVISION_NOTES.md) and [current selection record](audits/selected_version_icalp_2026-10-14.md).
-- [Verification scope](docs/VERIFICATION.md), [Lean status](lean/CURRENT_STATUS.md) and [audit index](audits/README.md).
+- [Repository layout](docs/REPOSITORY.md), [revision history](REVISION_NOTES.md), [audit index](audits/README.md).
+- [Submission checklist](docs/SUBMISSION_CHECKLIST.md) and [private author worksheet](docs/SUBMISSION_METADATA.md).
+- [Verification scope](docs/VERIFICATION.md) and [Lean status](lean/CURRENT_STATUS.md).
 
-The unchanged Lean companion records **340 component statements: 104 supplemental and 236 historical**. It does not verify the many-useful-bins lemma, current integer schedule or end-to-end quantum algorithm. Independent human expert sign-off is not recorded.
+The unchanged Lean companion records **340 component statements: 104 supplemental and 236 historical**. It does not verify the complete current algorithm, the new direct-walk implementation, 7-SUM instantiation or the joint-bin theorem. No fresh kernel run or independent human expert sign-off is implied by this manuscript adoption.
 
-The manuscript's concurrent-work discussion retains its 13 October wording. A later [bounded literature check](audits/literature_review_2026-10-14.md) is separate review evidence and does not establish complete overlap with the FOCS or submitted Weak Pigeonhole manuscripts. Dated audits describe their own versions, not automatic approval of the active text. The [September snapshot](history/2026-09-21/) and [October STOC records](history/2026-10-13-stoc/) remain preserved.
+The original supplied PDFs remain unchanged. The preceding 12-page selection at commit `8cf4934` is preserved in [history](history/2026-10-14-before-new-submission/); older STOC and expanded versions remain recoverable. Dated audits describe their own versions. The full technical overlap with the announced FOCS and submitted Weak Pigeonhole work remains unassessed without their full texts.
 
-The repository is private and identifies the author; it is not an anonymous review artifact. The source ZIP contains only the anonymous paper and required build dependencies. A private push does not publish or submit the paper. Hosted status is shown in [GitHub Actions](https://github.com/eybmits/pess-quantum/actions). No public reuse license has been selected for the research; the vendored LIPIcs files retain their own license. See [CITATION.cff](CITATION.cff) and [review conventions](CONTRIBUTING.md).
+The private repository identifies the author and is not an anonymous review artifact. The source ZIP contains only the anonymous paper and build dependencies. A push does not publish or submit the paper. Inspect [GitHub Actions](https://github.com/eybmits/pess-quantum/actions) for the exact pushed commit. No public reuse license has been selected for the research; vendored LIPIcs files retain their own license. See [CITATION.cff](CITATION.cff) and [review conventions](CONTRIBUTING.md).

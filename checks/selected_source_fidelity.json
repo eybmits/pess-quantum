@@ -1,96 +1,102 @@
 {
   "status": "PASS",
   "date": "2026-10-14",
-  "source_commit": "f9f038ca7905ed6985e83ea0b98d3f0afd30e8d4",
-  "selected_pdf_sha256": "4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558",
+  "baseline_commit": "8cf493467e010878607324929b775814ad11520c",
+  "selected_pdf_path": "reference/PESS_ICALP_submission.pdf",
+  "selected_pdf_sha256": "e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618",
   "selected_pdf_identical_to_preserved_reference": true,
+  "original_author_latex_available": false,
+  "method": "Reconstruction from supplied PDF; all rendered pages compared, prose/formula extraction inspected, references and numbering checked.",
   "sections": {
+    "manuscript/PESS_Complete_Paper.tex": {
+      "current_sha256": "01620e490cc57e2ac02aba8066eb16042dfbf4cbf9b2ea631ce4e0691a36d246"
+    },
     "manuscript/abstract.tex": {
-      "baseline_sha256": "3f364431bb3081d50a9452a88c98adccfab3169498312540dcf01e4ec90e9b60",
-      "current_sha256": "3f364431bb3081d50a9452a88c98adccfab3169498312540dcf01e4ec90e9b60",
-      "canonical_sha256": "becd6308f1c5f8f794cc84e41bd056393c855728925f2014d79fa2d515403c81",
-      "match_after_listed_layout_and_notation_normalization": true
+      "current_sha256": "cc0f33ed9989ad276005f842afe4dd552b7e9bc5cb6f7324779f6dbce4123859"
+    },
+    "manuscript/algorithm.tex": {
+      "current_sha256": "c8426074c600d90021ea3441d255914616a18b70e1581efe45833a1d36aea439"
+    },
+    "manuscript/conclusion.tex": {
+      "current_sha256": "818c7f32969d1cdae46ef3c800c5097ae68c55ae17303d745a3edbdc84b25d0e"
     },
     "manuscript/disclosures.tex": {
-      "baseline_sha256": "06d40094e82f50b90bb5f49b9b4ea5bfd76c7524697e916fb68f72f0939a9f4e",
-      "current_sha256": "ecec3cc489a11008a34fa80ac32aa090b8f98bfdf523d168e055df6ed5e68a02",
-      "canonical_sha256": "52221fda059752c5cd5b7844c563484d6c543453ebbbe4aba21c37ceb377270f",
-      "match_after_listed_layout_and_notation_normalization": true
+      "current_sha256": "b97a2ddbeb1412353a855e8e7023a030a800baae3d7ab910df5c428e3f11bee2"
     },
     "manuscript/excess.tex": {
-      "baseline_sha256": "c7a9db486f91b252e6a336b02aa900af82ae842416f173b1454ebecd4bbc9fbc",
-      "current_sha256": "207b8f2ee69b76de3942adbc0ca0b7496118e73b512b0a765a012044cb9bf6df",
-      "canonical_sha256": "c02b64e7a114af2066da0fc3dbc78676f5d0cd02828dcabf65f35cef5a63e68b",
-      "match_after_listed_layout_and_notation_normalization": true
+      "current_sha256": "83b7b362f11e36d7359415ac08af16adfb8efa6736646df9ed2528c1d695d78b"
+    },
+    "manuscript/figures/balance-caption.tex": {
+      "current_sha256": "0527e68ccc8d6edd8afcf2f03bffb9936489e99ff7bb0e064be86da43923b252"
+    },
+    "manuscript/figures/bins-caption.tex": {
+      "current_sha256": "d0f7d5615277c986ad98b3bf260caadca91ba5c57db28fe3577f3e761eabb5db"
+    },
+    "manuscript/figures/digits-caption.tex": {
+      "current_sha256": "5bac824b12bd260f53e8b0a8406e4aa688c2f8e922511ad9028a9ebce32fd85f"
     },
     "manuscript/hashing.tex": {
-      "baseline_sha256": "fce82349c33fe96fb8a0e10c42a82bf4583d4c7cb06b9a3f2f3e501cc7389f09",
-      "current_sha256": "fce82349c33fe96fb8a0e10c42a82bf4583d4c7cb06b9a3f2f3e501cc7389f09",
-      "canonical_sha256": "f7684c0c575f89e2ab8a7752ddfb8c004de8485ce97e2b0b3d4d3d7987fee14f",
-      "match_after_listed_layout_and_notation_normalization": true
+      "current_sha256": "4f5380322e03014e0d19bd00bd0853aa03c292dbe629f810613987f15e6ee561"
     },
     "manuscript/introduction.tex": {
-      "baseline_sha256": "051c65ec10bcec6954c6a3d03d09c9dcc3e796d3692353c08f96b8ebd3f92be6",
-      "current_sha256": "3c07a11028c525e0321b414e54e7bea4b1332f0304aa76c6ad6d545e95494272",
-      "canonical_sha256": "a57a7bfd29dbf287044367b7136ddbd9179a9086aad7efae3f0637d5d59d738c",
-      "match_after_listed_layout_and_notation_normalization": true
+      "current_sha256": "b41ba8bc4e50cffd1cea063f515f7f88653a6c07d27235f2d63718530cb1c958"
     },
     "manuscript/main_body.tex": {
-      "baseline_sha256": "763217d0564b692aafa87f7485abdd0b32dbcabe4bdf93a7eb92ac11155f1c48",
-      "current_sha256": "763217d0564b692aafa87f7485abdd0b32dbcabe4bdf93a7eb92ac11155f1c48",
-      "canonical_sha256": "679d5edf52d6023ef9307413171778fb8cf1be5499a218cd2bad5110250b2a2e",
-      "match_after_listed_layout_and_notation_normalization": true
+      "current_sha256": "7baff6fd1543730c72d830f0ab32a79bd3d4ff4d6e92f51b43018e898e0e1eb8"
     },
-    "manuscript/main_results.tex": {
-      "baseline_sha256": "1ad8da2cf4152c064c007707919b0e32ba49ff2d8685808dbe5ca1b038e8e25e",
-      "current_sha256": "0affbe1aaad39af4794d57f98a9cee39a5e53d94ce39322e6938e26187e336a3",
-      "canonical_sha256": "1aa3e591dfcac0dc4b2bd7f6673689c22f835556aef211fa45f466c0dff9d4bc",
-      "match_after_listed_layout_and_notation_normalization": true
+    "manuscript/preamble.tex": {
+      "current_sha256": "9f11840b98e6def04a0c969004dfa35eb916361ffbc41d518b0098b41c58e4cc"
     },
-    "manuscript/pess.tex": {
-      "baseline_sha256": "6a1f563a78f1ba3bd3be5c39a801e9276601ac267058e3d96c5b26edbf61c3a9",
-      "current_sha256": "bb909c53894ef22470214d82824934a2a892df18f9f05f53804280377ce33226",
-      "canonical_sha256": "2361c3c7331429533d3b81687bb03da346c7890a9f813c1d80770a1bd0612b22",
-      "match_after_listed_layout_and_notation_normalization": true
+    "manuscript/quantum_details.tex": {
+      "current_sha256": "2495b1dcae22092761da6c0fd869a59852a868f8f90a1ae12fa32bc3007107bd"
     },
-    "manuscript/related.tex": {
-      "baseline_sha256": "297af28facd233d8205e6fcf1b78e924d9af4bbba037f7e366e93c0b58d7dacd",
-      "current_sha256": "297af28facd233d8205e6fcf1b78e924d9af4bbba037f7e366e93c0b58d7dacd",
-      "canonical_sha256": "e54e591ca987ad7cc261b1dbc42d9c70e8d2781d0ba059999d23fd29b7cfa688",
-      "match_after_listed_layout_and_notation_normalization": true
+    "manuscript/reduction_details.tex": {
+      "current_sha256": "884db04e03ea4c66483486fa38ff6c6d1dfcb8da155003cee0b0fac406fb3085"
+    },
+    "manuscript/references.tex": {
+      "current_sha256": "1ecda57d7764bb09eab765b4ad1e6a5bf524c97cf26e9267c82ca84fcf2bc06d"
     },
     "manuscript/walk.tex": {
-      "baseline_sha256": "8045a01d9b35ab545275ec076fd391a7e266ddedfec7e871a5c52deadb4679d9",
-      "current_sha256": "e8253bbf3bf3789230fd9cc58a40b97d6f982400c6dd4cf104aea3575a685e29",
-      "canonical_sha256": "3acbb640b49169d084d839bc4b4d7439cc16449b54b3034808cc5d8cb9b45e5d",
-      "match_after_listed_layout_and_notation_normalization": true
+      "current_sha256": "76cb081163e4018526557be333bc7d52870ee1dbbdaedd28481612fa9e04a939"
+    },
+    "manuscript/references.bib": {
+      "current_sha256": "cd3195723cd856f30198932934715ce6d91faa0cc1dacec3524e9c1cfd998e98"
+    },
+    "manuscript/figures/balance.pdf": {
+      "current_sha256": "7faaa0795352b874fc879c42dadd369c3ed02d97dca96fa25179157e7068d22e"
+    },
+    "manuscript/figures/bins.pdf": {
+      "current_sha256": "7bfd39cb6cdf1239f4ebdcc10be04fb9fdcb7ad94e6dc0811e929666f7de13d0"
+    },
+    "manuscript/figures/digits.pdf": {
+      "current_sha256": "630ceb018ab4990668f51b5d47bb5df48144957e1e0a852ddb2601633d93e46d"
     }
   },
-  "unchanged_theorem_statement_sha256": [
-    "75d2fcde399210332086bd3d0a86b1673701b23b2fed9be0f5c77144355540e7",
-    "caef08d36da05a9e03f7d09e45714a00a745a774daa3dea34a765359b7a70e44"
+  "content_inventory": {
+    "main_sections": 6,
+    "appendices": 2,
+    "figures": 3,
+    "tables": 2,
+    "numbered_statements": 7,
+    "numbered_equations": 21,
+    "references": 13
+  },
+  "diagnostic_prose_alignment": {
+    "method": "Alphabetic tokens after layout/line-number removal, dehyphenation and Unicode normalization; SequenceMatcher with autojunk disabled.",
+    "selected_tokens": 8465,
+    "rebuilt_tokens": 8466,
+    "matching_ratio": 0.9851751225562577,
+    "all_difference_blocks_inspected": true,
+    "interpretation": "Diagnostic only; differences include formula extraction order, figure/table placement and the two stated clarifications. Not exact text identity."
+  },
+  "intentional_clarifications": [
+    "Equation (14) uses candidate 2^j in the defining inequalities for P, removing a free self-reference.",
+    "Appendix A.3 explicitly assigns the low-only list to every diagonal pair X=Y."
   ],
-  "bibliography_keys_preserved": [
-    "aks",
-    "allcock",
-    "bhati",
-    "bhmt",
-    "cklm",
-    "dutta-talk",
-    "jinwu",
-    "jwz",
-    "mnrs",
-    "rosserschoenfeld"
+  "presentation_changes": [
+    "Official anonymous A4 LIPIcs wrapper and native unnumbered paragraph headings.",
+    "Three figures redrawn as vector graphics with editable TikZ/PGFPlots sources.",
+    "BibTeX plainurl formatting; preserved thirteen references; native float and page placement."
   ],
-  "normalization": [
-    "Ignore source whitespace and display-versus-inline math delimiters.",
-    "Use unnumbered native LIPIcs paragraph headings.",
-    "Repair free P in the defining set using the bound candidate 2^j."
-  ],
-  "separate_format_changes": [
-    "Anonymous LIPIcs A4 wrapper, native fonts and spacing, separate title/abstract page.",
-    "Ten original bibliography items typeset using plainurl and numeric citations.",
-    "Six short unnumbered formulas/typeset lists moved inline; no sentences removed."
-  ],
-  "scope": "Exact normalized comparison to the historical editable reconstruction, not original author LaTeX identity or mathematical certification."
+  "scope": "Inspected reconstruction fidelity, not original author LaTeX identity, pixel equality, mathematical certification or novelty clearance."
 }

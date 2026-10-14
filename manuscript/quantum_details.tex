@@ -1,0 +1,64 @@
+\section{Coherent access and fixed budgets}\label{app:implementation}
+These details ensure time and space bounds, not only query bounds. They do not change
+the combinatorial arguments.
+
+\paragraph*{Unranking and padding.}
+Given a residue $a$ and a rank $z$, compare $z$ with $C_{m-1,a}$. If $z$ is smaller, omit item $m$;
+otherwise include it, subtract $C_{m-1,a}$ from $z$, and replace $a$ by $(a-u_m)\bmod p$. Recurse on
+the first $m-1$ items. By~\eqref{eq:dp} this is a bijection, and it needs $m$ table accesses. Compute
+the subset mask and the exact sum, copy them, and uncompute the local scratch space. The
+collision key of a genuine position is the pair $(0,\text{exact sum})$; its subset mask is a separate
+witness field and not part of the key. A padding position has the key $(1,\text{position index})$, so
+padding keys differ from all genuine keys and from each other.
+
+\paragraph*{The walk data structure.}
+The coherent element-distinctness data structure~\cite[Section~6]{ambainis} stores the sampled indices
+with their records, supports clean updates, and maintains whether two equal records occur.
+At a marked vertex, a scan extracts a pair. Record bit lengths are included in $\Os$. If a
+record universe of polynomial size is required, hash the collision keys with a shared pairwise-
+independent hash function into a power-of-two range of size at least $100B^2$. Among at most
+$B$ distinct records, an accidental equality then occurs with probability below $1/100$, and
+genuine equalities survive. Evaluating the hash takes time polynomial in the original record
+length and $\log B$. A constant number of independent attempts, each ending with exact
+verification, preserves the success and budget guarantees. The moment computation in the
+proof of Lemma~\ref{lem:collision} applies conditioned on no accidental equality.
+
+\paragraph*{Integer 7-SUM and bit length.}
+The integer 7-SUM theorem of~\cite{cklm} can be used with overhead polynomial in the record bit
+length, even when this length is large compared with $\log M$. To see this, let $b$ bound the
+bit length of every possible sum of seven entries, and put $R=c(b+1)M$ for a sufficiently
+large absolute constant $c$. Choose a uniformly random prime $q\in[R^7,2R^7]$ and reduce all
+entries modulo $q$. There are at most $M^7$ index tuples, and the prime-divisor estimate bounds
+the probability that some nonzero original tuple sum vanishes modulo $q$ by $O(bM^7/R^7)$;
+every true zero sum survives. Try the integer targets $jq$ for $j=0,\ldots,6$ on the reduced
+entries. Padding the lists to length $R$ with repeated valid entries makes the entry bit length
+$7\log_2 R+O(1)$, as the standard formulation requires, and changes the running time only
+by a factor polynomial in $b$. Decoded witnesses are verified in the original integers. Lists of
+bounded length are handled directly.
+
+\paragraph*{Uniform primes with a fixed running time.}
+The bound $|\{p\text{ prime}:P\le p\le2P\}|\ge P/(10\log(2P))$ follows from the estimates of~\cite{rosserschoenfeld} for
+$P\ge17$; the finitely many smaller cases are immediate. Rejection sampling from the integers
+in $[P,2P]$ with deterministic polynomial-time primality testing~\cite{aks} is uniform conditioned on
+success. Stopping after $O(\log P\log(1/\eta))$ trials makes the failure probability at most $\eta$. The
+same sampler is used for the prime choices of the short-list solver.
+
+\paragraph*{Circuits and inverses.}
+We use the bounded search schedule of~\cite[Section~3.3]{mnrs} with the supplied lower bound on
+the marked fraction; its duration is the same when this bound is false. Random choices are
+prepared coherently, control registers are retained, and measurements are deferred; stopped
+branches apply the identity. Each walk update is clean and uncomputes its local scratch
+space instead of keeping a history of walk vertices. Reflection ancillas and deferred outcomes
+need at most the charged time in workspace. Exact witness verification supplies the success
+flag, and reversing the actual gate sequence supplies the adjoint. The counting table is
+read-only and is not part of the reversed computation.
+
+\paragraph*{Precision and amplification.}
+Before the outer amplification, make the inner implementation errors small enough for the
+total prescribed number of calls. For a circuit with at most $H$ operations and error allowance
+$\eta$, an operator error of $O(\eta/H)$ per approximate gate suffices by the hybrid argument; this
+needs $O(\log(H/\eta))$ bits of precision, which is polynomial in the input length. Inverse circuits
+use the actual adjoints. Constant amplification of the ideal success probability, followed by a
+constant total error allowance, gives the stated success probability $2/3$. A final classical exact
+check excludes false witnesses even when an internal approximation errs. No running-time
+bound is chosen from an unverified promise or from a measured running time.

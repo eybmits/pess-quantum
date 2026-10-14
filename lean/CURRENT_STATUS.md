@@ -1,50 +1,46 @@
-# Lean verification scope — updated 13 October 2026
+# Lean verification scope — updated 14 October 2026
 
-Kernel evidence below is dated 20 September; the manuscript reconstruction did not rerun those proofs.
+**The current PESS algorithm is not verified end to end.** The recorded kernel evidence is dated 20 September 2026: 104 supplemental component statements and 236 historical statements, 340 total. Adoption of the new ICALP manuscript changes no mathematical Lean input or theorem inventory and does not rerun those proofs. Counts are inventories, not a completion percentage.
 
-**The PESS algorithm is not verified end to end.** The 20 September attempt added 104 checked component theorems in five modules and reproduced the unchanged 236 earlier component theorems with standard native Lean/Lake: 340 statements in total. The subsequent manuscript revisions, including the 13 October accessible reconstruction, change no Lean source or theorem inventory. Its “Many useful bins” lemma and global-budget search schedule are not covered by those checks. There is still no closed theorem about a specified quantum program achieving the paper's success probability and worst-case time/space bounds. Counts are inventories, not a completion percentage.
+The new paper states the uniform excess theorem, a rational `5/19` PESS consequence and optimized exponent `α=3 log₂(3)/(7 log₂(6))≈0.262777368`. Its direct element-distinctness search and 7-SUM short-list branch are conventional arguments, not newly Lean-verified algorithms. The [manuscript crosswalk](MANUSCRIPT_MAP.md) describes related components and boundaries.
 
-## What this attempt establishes
+## Recorded supplemental evidence
 
-| New module | Theorems | Proved result | Boundary |
-|---|---:|---|---|
-| `PESS/CurrentExponents.lean` | 45 | Fourth/seventh-root leading-exponent envelope, sparse balance and minimization, the `3/11` PESS envelope, and symbolic generic/7-SUM exponent transfer. | Algebra of real expressions. No costed algorithm, integer rounding, polynomial overhead, or logarithmic/numerical instantiation of the 7-SUM decimal. |
-| `PESS/CurrentColoring.lean` | 8 | Actual cross-color edge count, expectation, and probability at least `1/3` of retaining at least `Kh²/16` edges. | Requires a stated pairwise sampling law. Does not construct the efficient hash family, four-wise restriction, or claw search. |
-| `PESS/SparseBinControl.lean` | 15 | Finite isolation and size-control bounds for the superseded sparse-bin argument, double counting, and probability at least `1/3` of keeping at least one quarter of selected values good. Includes nonempty sample-space conditions and an injective residue-image bound. | Requires explicit pair-collision and mean-bin-size estimates. It does not prove the replacement `C_p`/`M_p` mass-and-concentration lemma, its probability `1/2`, or its new constants. |
-| `PESS/VerifiedComposition.lean` | 23 | Recursive first-valid-candidate selector, soundness/completeness, exact prefix traversal, unconditional inspected-slot bound, and finite weighted success propagation. Includes exact PESS witness soundness. | Counts inspected list slots, not candidate-generation or verification cost. Quantum production of candidates and sequential memory reuse are open. |
-| `PESS/CappedSampling.lean` | 13 | Recursive PMF rejection sampler: failure `q^r`, accepted-output masses, conditional source distribution, and a draw counter projecting to the same sampler and bounded by `r` without a success premise. | Probabilistic semantics and draw accounting. Concrete random-bit generation, prime density, primality testing, an adequate cap, and bit/gate costs remain open. |
+| Module | Statements | Scope and boundary |
+| --- | ---: | --- |
+| `CurrentExponents` | 45 | Fourth/seventh-root envelope, sparse balance, earlier `3/11` balance and symbolic generic/7-SUM transfer. No costed algorithm, integer schedule or logarithmic numerical instantiation. |
+| `CurrentColoring` | 8 | Cross-color edge counts and success under a supplied sampling law. Historical alternative; the current proof does not use coloring. |
+| `SparseBinControl` | 15 | Earlier isolation/size-control bounds under explicit numerical hypotheses. Does not prove the replacement joint `C_p`/`M_p` lemma. |
+| `VerifiedComposition` | 23 | Verified candidate selection and finite success propagation. Candidate generation, charged quantum cost and sequential space reuse remain outside coverage. |
+| `CappedSampling` | 13 | Rejection-sampling semantics and draw caps. Concrete bits, prime density/primality and gate cost remain outside coverage. |
 
-All 104 statements were compiled and their transitive axiom reports checked. Only `propext`, `Classical.choice`, and `Quot.sound` are permitted; one theorem needs none. No project axiom, `sorry`, or `native_decide` is used in these sources. This is not sufficient for algorithm closure: an ordinary hypothesis can still contain an essential unproved input law, as the table makes explicit.
+All 104 statements were compiled and their transitive axiom reports checked in the recorded run. Only `propext`, `Classical.choice` and `Quot.sound` are permitted; one theorem needs none. Those sources use no project axiom, `sorry` or `native_decide`. Explicit hypotheses can still contain essential unproved input laws.
 
-The older 18 mathematical modules are byte-for-byte unchanged. Their 236 statements remain useful finite semantics, probability, state-identity, and historical-exponent components. The earlier finite `Hashing` estimates relate to the historical single-bin comparison, which is no longer in the current paper; they do not prove the replacement many-bin lemma. In particular, an earlier linear-equivalence cleanup identity is not a costed unitary implementation, a table-cell count is not total memory, and a rank/select field-access count is not gate complexity.
+The older 18 mathematical modules and their 236 statements are unchanged. They contain finite semantics, collision moments, state identities and historical exponent algebra. Some fixed-size collision/Johnson-sampling statements relate to the new Lemma 6, but their conditions/constants have not been assembled into a formal proof of that lemma or its quantum implementation. A cleanup identity is not a costed circuit; table-cell counts are not total memory; rank/select field accesses are not gate complexity.
 
-## Scope for the 13 October accessible paper
+## Active manuscript coverage
 
-The active manuscript now has one PESS endpoint, `3/11`, and the uniform excess theorem. Generic-ESS and 7-SUM transfer statements in `CurrentExponents` are retained as historical algebra; they are not active manuscript claims. All 35 proof-input hashes, theorem inventories and recorded kernel results are unchanged.
+The conventional joint-bin proof assumes selected multiplicities `h≤f_v<2h` and `2≤P≤N/h`. It controls `C_p=sum_a Y_a B_a` and `M_p=sum_a Y_a²`, discards overloaded/underpopulated bins, and obtains a useful-bin count for at least half the primes. The current trial uses `rho0=min(1,L/P)/(64(Gamma+1))`. The integer budget is `d=ceil(Delta/(2m))`, `N²≤dP⁴`, `N⁴≤d³P⁷`.
 
-The manuscript uses a whole-list branch for high multiplicity scales and a modular residue-search branch for the remaining scales. Its conventional “Many useful bins” proof assumes `h≤f_v<2h` for the selected values and `2≤P≤N/h`. It controls `C_p = sum_a Y_a B_a` and `M_p = sum_a Y_a^2` together, discards oversized and underpopulated bins, and counts the surviving bins. With probability at least `1/2` over a uniform prime in `[P,2P]`, it gives at least `min(L,P)/(16(Gamma+1))` bins with load at most `16(Gamma+2)N/P` and at least `K0 = max(1,floor(L/(8P)))` selected values. The resulting fixed-prime trial uses `rho0 = min(1,L/P)/(64(Gamma+1))`.
+Neither the joint lemma nor that exact schedule is proved by the package. This includes per-scale whole-list calls when `h>N/P`, separate modular attempts otherwise, table-preserving bounded amplification and unconditional caps on incorrect guesses. The table is fixed during each amplification; cross-scale reuse is not required.
 
-Neither this lemma nor the global dyadic budget `N²≤dP⁴`, `N⁴≤d³P⁷` is proved by the existing Lean package. This includes the current integer choice `d=ceil(Delta/(2m))`, per-scale whole-list calls with `(N,L,h)` when `h>N/P`, separate modular table attempts at the other scales, and the capped schedule on incorrect guesses. The table remains fixed during each amplification; cross-scale table reuse is not required. `CurrentExponents` remains relevant to the final real-valued exponent envelope; it does not certify this parameter choice or its algorithmic implementation. The prior isolation proof is retained as historical formal work, not a certificate for the replacement proof.
+The full structural reduction, excess transfer and witness-producing 7-SUM instantiation are not formalized. Existing symbolic transfer identities are relevant algebra, but they do not certify Theorem 1, Corollary 2 or the source interface. The previous small-excess/claw obligations in dated records describe historical implementations.
 
-## Exact end-to-end target
+## End-to-end target and missing bridges
 
-The target is one uniform, explicitly defined QRAQM program `A`, with fixed constants `C,d` independent of its input. For every promised input `w` of length `n` and binary encoding length `ell(w)`, it must return an exact valid collision with probability at least `2/3`. Every execution branch must take at most `C*(1+ell(w))^d*2^(3*n/11)` charged steps and use at most that much peak space in the specified model. Registers, addresses, work space, tables and initialization must all be accounted for. The program cannot be chosen anew for each input using an existence theorem.
+A complete result would specify one uniform QRAQM program with fixed constants, success at least `2/3` on every promised input, and charged worst-case time/space `poly(ell(w))·2^(5n/19)`, or the optimized `poly(ell(w))·2^(αn)`. All registers, addresses, tables, initialization and finite precision must be accounted for. The excess procedure separately needs unconditional resource caps for false supplied promises. No such theorem is present.
 
-The excess procedure needs a separate uniform endpoint: success is conditional on the excess promise, while its time and space caps hold for every supplied guess, including false guesses. Neither endpoint has been proved here. The former optional 7-SUM endpoint has been removed from the active paper; its checked symbolic identities remain historical components.
+Missing bridges for the active version are:
 
-## What prevents closure
+1. A costed quantum/QRAQM semantics, finite precision and accumulated error.
+2. Binary arithmetic, reversible table construction and clean coherent unranking.
+3. Concrete capped prime sampling, divisibility bounds, primality correctness and bit costs.
+4. Direct Johnson-graph element-distinctness search, exact marked fraction, coherent record updates and witness extraction with fixed budgets.
+5. Fixed-table amplitude amplification with an unknown actual success probability.
+6. The joint-bin lemma, integer budget, all multiplicity scales and complete excess procedure.
+7. The structural reduction, low-only/diagonal coverage, excess transfer, 7-SUM interface and complete outer composition.
 
-The [obligation register](obligations_current.json) and [dependency audit](../audits/lean_end_to_end_attempt.md) identify the remaining implementation/proof connections:
-
-1. A costed quantum/QRAQM execution model, including finite precision and accumulated error.
-2. Binary arithmetic, reversible table loading and read-only unranking, with clean work registers and charged time/space.
-3. Actual prime/hash sampling: density, divisibility, primality-test correctness and cost, and four-wise restriction moments.
-4. The published `O*(t^(2/3))` claw-finding algorithm, including witness recovery and unconditional finite budgets.
-5. Fixed-table amplitude amplification, instantiated with the actual table-preserving trial and an unknown-success schedule.
-6. The replacement many-useful-bins mass/concentration lemma, instantiated modular-bin distributions, the global budget and high-multiplicity phase, all guesses, and the complete excess procedure.
-7. The JWZ structural reduction, witness lifting, and small-excess solver, followed by the complete PESS composition.
-
-A bounded search found relevant external amplitude-amplification and prime-density developments, but no directly reusable closed costed claw implementation. Those external sources use newer Lean versions. They were inspected, not imported or successfully built as part of this package. Details and pinned links are in the dependency audit. This is a report of the search, not a claim that no suitable formalization exists anywhere.
+The [obligation register](obligations_current.json) and [dependency audit](../audits/lean_end_to_end_attempt.md) record the earlier formalization attempt. Their claw/small-excess references must not be read as a newly checked map of the current algorithm. Prior external Lean searches were inspected, not imported as a complete current implementation.
 
 ## Reproduce and inspect
 
@@ -57,18 +53,14 @@ python3 verification/check_current.py
 python3 verification/check_release.py
 ```
 
-`lake-manifest.json` locks mathlib to `c44e0c8ee63ca166450922a373c7409c5d26b00b` and pins its dependencies. `verify.sh` audits the historical 236-statement inventory. `check_current.py` compiles `PESS.Current`, checks every theorem in `coverage_current.json`, and runs both a positive control and an intentionally false `0 = 1` rejection control. `check_release.py` checks consistency of the historical evidence; it is not another proof checker. The legacy inventory-regeneration scripts are for the frozen historical package and should not be used to merge these inventories.
+`lake-manifest.json` pins mathlib to `c44e0c8ee63ca166450922a373c7409c5d26b00b`. `verify.sh` checks the historical inventory; `check_current.py` compiles `PESS.Current`, checks the supplemental inventory and runs positive/expected-rejection controls. `check_release.py` checks consistency of preserved evidence, without rerunning the kernel.
 
-The native run used the official unmodified macOS ARM Lean 4.19.0 distribution and downloaded pinned mathlib cache. The project sources were checked afresh; the complete mathlib dependency source was not rebuilt. A second project-source build uses a clean project directory with the same cached dependencies. Separate source/statement review and re-elaboration use the same official checker, not an independently implemented proof checker or independent human peer review.
+The recorded native run used the official macOS ARM Lean 4.19.0 distribution and pinned mathlib cache. Project sources were checked afresh; the entire mathlib source dependency was not rebuilt. A clean project-source reproduction used the same cached dependencies. This is not an independent proof-checker implementation or independent human peer review.
 
-Evidence:
-
-- [Current machine-readable status](verification_current.json).
-- [Current build and axiom results](logs/current/verification.json), [axiom output](logs/current/axioms.log), and [complete source/declaration inventory](coverage_current.json).
-- [Fresh historical native result](logs/native-2026-09-20/verification.json).
+- [Machine-readable recorded evidence](verification_current.json).
+- [Supplemental build/axioms](logs/current/verification.json), [axiom output](logs/current/axioms.log), [inventory](coverage_current.json).
+- [Historical native result](logs/native-2026-09-20/verification.json).
 - [Clean project reproduction](logs/clean-reproduction/reproduction.json).
-- [Statement-scope review](../audits/lean_current_statement_scope.md).
+- [Statement-scope audit](../audits/lean_current_statement_scope.md).
 
-The original `coverage.json`, `manuscript_map.json`, `verification_certificate.json`, and earlier logs refer to the historical 236-statement snapshot. Their earlier negative flags about new exponent algebra are scoped to that snapshot; this supplemental inventory records the new algebra. The selected accessible manuscript, adapted to ICALP, has no appendices. The expanded/simplified draft remains recoverable at commit `43384a7`; its later exposition is not part of the active selection. This repository report records coverage and explicitly excludes the replacement bin lemma and current integer schedule. Earlier dated source archives remain immutable snapshots. Use this report for the current proof-companion status; recorded checks do not expand when the manuscript changes.
-
-Accurate description: **340 Lean-checked component statements, with explicit probability hypotheses, verified candidate selection, and capped rejection-sampling semantics. The unified binning proof, its global-budget schedule, and the main quantum algorithm and complexity guarantees remain unverified in Lean.**
+Earlier certificates, maps and archives retain their original scope. All 35 mathematical proof-input hashes remain unchanged. Accurate description: **340 Lean-checked component statements; the current direct-walk/7-SUM composition, joint-bin proof, integer schedule and complete time/space/success guarantees remain unverified in Lean.**

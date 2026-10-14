@@ -1,40 +1,60 @@
 {
-  "revision": "2026-10-14-selected-accessible-version-icalp",
+  "revision": "2026-10-14-new-icalp-submission",
   "date": "2026-10-14",
-  "baseline_commit": "43384a7e025d7b2d9d7f392f7b6906bbf151ec51",
-  "selected_content_commit": "f9f038ca7905ed6985e83ea0b98d3f0afd30e8d4",
-  "scope": "User-selected source restoration and ICALP formatting. Artifact validation does not resolve the recorded scientific review items.",
+  "baseline_commit": "8cf493467e010878607324929b775814ad11520c",
+  "scope": "Adoption and editable reconstruction of the new supplied manuscript, with scoped interface review and artifact validation.",
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "8066b787ffdaf16c995888577f3d25a16cf6367c5e24b4392591649aece26df3"
+    "PESS_Complete_Paper.pdf": "f47ef47dbde766997507941389860e7ca8f2adcb92242e7cdfb9d2b84bd3952b"
   },
   "pages": {
-    "PESS_Complete_Paper.pdf": 12
+    "PESS_Complete_Paper.pdf": 19
   },
-  "main_text_pages": 10,
-  "review_pages_including_title_and_references": 12,
-  "reference_pages": 1,
-  "appendix_pages": 0,
-  "abstract_words_formula_as_one": 237,
+  "appendix_start_pdf_page": 15,
+  "appendix_pages": 5,
+  "appendix_page_range_inclusive": [
+    15,
+    19
+  ],
+  "review_pages_including_title_and_references": 15,
+  "review_page_range_inclusive": [
+    1,
+    15
+  ],
+  "reference_pages": 2,
+  "reference_page_range_inclusive": [
+    14,
+    15
+  ],
+  "main_text_start_pdf_page": 2,
+  "references_start_pdf_page": 14,
+  "main_text_pages": 13,
+  "main_text_page_range_inclusive": [
+    2,
+    14
+  ],
+  "page_count_convention": "Inclusive boundary pages; main text, references and appendices overlap on shared pages.",
+  "abstract_words_formula_as_one": 259,
   "source_document": {
-    "path": "reference/PESS_STOC_accessible.pdf",
-    "sha256": "4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558",
-    "pages": 12,
+    "path": "reference/PESS_ICALP_submission.pdf",
+    "sha256": "e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618",
+    "pages": 19,
     "bytes_unchanged": true,
     "identical_to_selected_attachment": true,
     "latex_supplied": false
   },
   "changes": {
-    "format": "Official unmodified LIPIcs, anonymous A4, plainurl numeric bibliography; native unnumbered paragraph headings and six short displays moved inline.",
-    "notation": "Use bound variable j in the two inequalities defining P; no budget change.",
-    "preserved": "Abstract and seven-section scientific text from original reconstruction; two theorem statements byte-identical.",
-    "not_imported": "Later source-contract expansion, coherent-search appendices, 5/18 hybrid and proof simplifications."
+    "scientific": "Selected new 5/19 theorem and optimized alpha; direct element-distinctness search and 7-SUM short-list solver.",
+    "clarifications": [
+      "Equation (14) uses candidate 2^j in the defining inequalities for P, removing a free self-reference.",
+      "Appendix A.3 explicitly assigns the low-only list to every diagonal pair X=Y."
+    ],
+    "format": "Official unmodified anonymous LIPIcs; six sections, two appendices, three vector figures, two tables."
   },
   "source_fidelity": {
     "status": "PASS",
     "record": "checks/selected_source_fidelity.json",
-    "matched_source_files": 10,
-    "unchanged_theorem_statements": 2,
-    "original_bibliography_items": 10
+    "method": "Reconstruction from supplied PDF; all rendered pages compared, prose/formula extraction inspected, references and numbering checked.",
+    "original_bibliography_items": 13
   },
   "visual_review": {
     "status": "PASS",
@@ -50,7 +70,14 @@
       9,
       10,
       11,
-      12
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
     ],
     "primary_agent_pages": [
       1,
@@ -58,23 +85,33 @@
       3,
       4,
       5,
-      6
-    ],
-    "separate_agent_pages": [
+      6,
       7,
       8,
-      9,
+      9
+    ],
+    "separate_agent_pages": [
       10,
       11,
-      12
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
     ],
-    "graphics": false,
-    "scope": "All final rendered pages inspected for equations, clipping, overlap, typography, headers and references."
+    "scope": "All final rendered pages inspected for formula fidelity, clipping, overlap, typography, headers and references."
   },
   "latex_build": {
     "status": "PASS",
     "record": "build/document_build.json",
-    "warnings": []
+    "warnings": [],
+    "layout_notices": [
+      "Underfull \\vbox (badness 8094) has occurred while \\output is active []"
+    ],
+    "layout_notices_visually_reviewed": true
   },
   "mechanical_preflight": {
     "status": "PASS",
@@ -87,22 +124,43 @@
   "source_package_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_ICALP_sources.zip",
-    "archive_sha256": "7118e2e6b092b0d40354916b8f5091f0a66b112c86d5555153c924aa90fb2730",
-    "review_pdf_sha256": "8066b787ffdaf16c995888577f3d25a16cf6367c5e24b4392591649aece26df3",
-    "rebuilt_pdf_sha256": "54c42b39dc3b2f4db65f52c88bc706eddff6027addb354df66fbc0f0d1e66936",
+    "archive_sha256": "e97ff30c0dde9f701ec0f55ac08b1e804a5f5e90118fef7d6ad44ca95034f2db",
+    "review_pdf_sha256": "f47ef47dbde766997507941389860e7ca8f2adcb92242e7cdfb9d2b84bd3952b",
+    "rebuilt_pdf_sha256": "59477bdcb29f304987962d7c6d2e1d28adf5bd17546ab1cc2ec3c9ebbc07f361",
     "clean_extraction_build": "PASS",
-    "pages": 12,
-    "appendix_start_pdf_page": null,
-    "appendix_pages": 0,
-    "review_pages_including_title_and_references": 12,
-    "reference_pages": 1,
+    "pages": 19,
+    "appendix_start_pdf_page": 15,
+    "appendix_pages": 5,
+    "appendix_page_range_inclusive": [
+      15,
+      19
+    ],
+    "review_pages_including_title_and_references": 15,
+    "review_page_range_inclusive": [
+      1,
+      15
+    ],
+    "reference_pages": 2,
+    "reference_page_range_inclusive": [
+      14,
+      15
+    ],
     "main_text_start_pdf_page": 2,
-    "references_start_pdf_page": 12,
-    "main_text_pages": 10,
+    "references_start_pdf_page": 14,
+    "main_text_pages": 13,
+    "main_text_page_range_inclusive": [
+      2,
+      14
+    ],
+    "page_count_convention": "Inclusive boundary pages; main text, references and appendices overlap on shared pages.",
     "latex_warnings": [],
+    "layout_notices": [
+      "Underfull \\vbox (badness 8094) has occurred while \\output is active []"
+    ],
+    "layout_notice_review": "The underfull vertical box before page 11 reflects native page spacing; final rendered page inspected, with no clipping or overlap.",
     "page_by_page_extracted_text_identical": true,
     "anonymous_identifier_scan": "PASS",
-    "scope": "Fresh standalone anonymous source rebuild, matching page text and pagination; not byte identity or proof verification."
+    "scope": "Fresh standalone anonymous source rebuild with identical page text and pagination; not PDF byte identity or proof verification."
   },
   "proof_evidence_consistency": {
     "new_kernel_run": false,
@@ -110,18 +168,17 @@
     "record": "lean/logs/release_check.json"
   },
   "mathematical_review": {
-    "performed_in_this_format_revision": false,
+    "performed_in_this_revision": "Scoped direct-walk arithmetic, structural coverage and 7-SUM interface review.",
     "independent_human_review": false,
-    "open_findings": "audits/selected_version_icalp_2026-10-14.md",
-    "scope": "A format adaptation and content-preservation check do not certify proofs or novelty."
+    "record": "audits/new_icalp_submission_2026-10-14.md",
+    "scope": "No mathematical or novelty certification; preserved component Lean evidence is not end-to-end."
   },
   "literature_review": {
-    "repeated_in_this_revision": false,
-    "selected_manuscript_retains_date": "2026-10-13",
-    "later_audit": "audits/literature_review_2026-10-14.md"
+    "new_primary_source_checked": "Chukhin et al., arXiv:2608.07309v1, Theorem 1.2 and integer/colored 7-SUM interface.",
+    "full_competing_manuscript_review": false,
+    "record": "docs/CITATION_AUDIT.md"
   },
   "venue_policy": {
-    "live_checked": "2026-10-14",
     "record": "docs/ICALP_2027.md",
     "official_class_unmodified": true,
     "native_typography_preserved": true,
@@ -139,12 +196,13 @@
     "status": "PASS",
     "command": "make check",
     "fresh_lean_kernel_run": false,
-    "privacy_negative_controls": 6,
+    "privacy_negative_controls": 11,
     "finite_suites": [
       "checks/check_examples.py",
       "checks/check_unified_binning.py",
-      "checks/check_simplification.py"
+      "checks/check_simplification.py",
+      "checks/check_direct_walk.py"
     ],
-    "scope": "Current package integrity and unchanged component evidence; finite suites include historical comparator and simplification fixtures, not certification of the selected paper."
+    "scope": "Artifact integrity, recorded component evidence and finite independent checks. Not end-to-end quantum or novelty certification."
   }
 }

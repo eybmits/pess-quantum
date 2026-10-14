@@ -1,3 +1,13 @@
+# New supplied ICALP manuscript — 14 October 2026
+
+Adopt the author's new `pess-icalp-submission (1).pdf` as the active content baseline and preserve its immutable copy in `reference/PESS_ICALP_submission.pdf`. Reconstruct six main sections, two technical appendices, three figures, two tables and 13 references in the official anonymous LIPIcs format. The preceding twelve-page state at `8cf4934` is preserved in [history](history/2026-10-14-before-new-submission/).
+
+The selected manuscript replaces the classical small-excess branch with a 7-SUM solver on reduced short lists, giving rational exponent `5/19` and optimized `α≈0.262777368`. Its collision primitive directly uses the element-distinctness walk, removing auxiliary sampled lists, coloring and claw finding. Retain the full supplied exposition, including figures, and make only two narrow clarifications: bind the candidate `2^j` in the budget definition, and explicitly include the diagonal high-part case in Appendix A.3 through the low-only list. See the [adoption audit](audits/new_icalp_submission_2026-10-14.md).
+
+Update active documentation and preserve all dated audits. Existing 340 Lean component statements and recorded kernel results remain unchanged; no end-to-end verification or independent human expert sign-off is implied. The old `5/18` comparison remains superseded for novelty assessment by the stronger fixed-prime VTAA alternative. Actual rebuilt pagination and validation belong to [current validation](checks/submission_revision.json); final Track A length requirements remain to be checked.
+
+All entries below describe historical revisions, including their then-current page counts and editorial choices.
+
 # Author-selected accessible content, ICALP format — 14 October 2026
 
 Restore the abstract, seven main sections and disclosure from the original accessible reconstruction at commit `f9f038c`, matching the PDF selected again by the author. Adapt the presentation to the official anonymous LIPIcs format with numeric references; include no graphics or technical appendices. Use native unnumbered paragraph headings, put six short unnumbered displays inline for flow, and correct the bound-variable notation in the definition of `P` without changing its budget. The result has twelve pages: one title/abstract, ten main text and one references. The expanded/simplified draft remains recoverable at commit `43384a7`. Actual page counts and build checks are in [current validation](checks/submission_revision.json).

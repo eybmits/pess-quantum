@@ -9,6 +9,8 @@ import hashlib
 import json
 import tempfile
 import unittest
+from pypdf import PdfWriter
+from pypdf.generic import DictionaryObject, NameObject, DecodedStreamObject
 from document_utils import TEMPLATE_ASSETS, pdf_anonymity_findings
 from package_sources import collect_source_files
 
@@ -95,6 +97,58 @@ class SubmissionSafety(unittest.TestCase):
         findings = pdf_anonymity_findings(Reader())
         self.assertIn('author_name', findings)
         self.assertIn('account_or_private_repository', findings)
+
+    def write_figure(self, *, author='', text='Public diagram'):
+        """A real one-page PDF so figure identity checks exercise extraction."""
+        path = self.manuscript/'figures/balance.pdf'
+        path.parent.mkdir(exist_ok=True)
+        writer = PdfWriter()
+        page = writer.add_blank_page(width=200, height=100)
+        font = DictionaryObject({NameObject('/Type'): NameObject('/Font'),
+                                 NameObject('/Subtype'): NameObject('/Type1'),
+                                 NameObject('/BaseFont'): NameObject('/Helvetica')})
+        page[NameObject('/Resources')] = DictionaryObject({NameObject('/Font'):
+            DictionaryObject({NameObject('/F1'): writer._add_object(font)})})
+        stream = DecodedStreamObject()
+        stream.set_data(f'BT /F1 10 Tf 10 20 Td ({text}) Tj ET'.encode())
+        page[NameObject('/Contents')] = writer._add_object(stream)
+        writer.add_metadata({'/Author': author})
+        with path.open('wb') as output:
+            writer.write(output)
+        return path
+
+    def test_only_requested_anonymous_figure_is_packaged(self):
+        figure = self.write_figure()
+        (self.manuscript/'figures/private.tex').write_text('Private figure source')
+        (self.manuscript/'body.tex').write_text(r'\includegraphics[width=.8\linewidth]{figures/balance.pdf}')
+        files, _ = collect_source_files(self.root)
+        self.assertEqual(files['figures/balance.pdf'], figure.read_bytes())
+        self.assertNotIn('figures/private.tex', files)
+
+    def test_nonallowlisted_figure_is_rejected(self):
+        (self.manuscript/'body.tex').write_text(r'\includegraphics{private-figure.pdf}')
+        with self.assertRaisesRegex(ValueError, 'Nonallowlisted figure'):
+            collect_source_files(self.root)
+
+    def test_figure_metadata_and_visible_identity_are_rejected(self):
+        (self.manuscript/'body.tex').write_text(r'\includegraphics{figures/balance.pdf}')
+        for metadata, visible in (('Markus Baumann', 'Public diagram'), ('', 'Markus Baumann')):
+            self.write_figure(author=metadata, text=visible)
+            with self.assertRaisesRegex(ValueError, 'Identity leak in figure'):
+                collect_source_files(self.root)
+
+    def test_figure_dependency_cannot_escape(self):
+        (self.manuscript/'body.tex').write_text(r'\includegraphics{../private.pdf}')
+        with self.assertRaisesRegex(ValueError, 'escapes'):
+            collect_source_files(self.root)
+
+    def test_allowlisted_figure_symlink_cannot_escape(self):
+        (self.manuscript/'figures').mkdir()
+        (self.root/'private.pdf').write_bytes(b'private PDF')
+        (self.manuscript/'figures/balance.pdf').symlink_to(self.root/'private.pdf')
+        (self.manuscript/'body.tex').write_text(r'\includegraphics{figures/balance.pdf}')
+        with self.assertRaisesRegex(ValueError, 'escapes'):
+            collect_source_files(self.root)
 
 
 if __name__ == '__main__':

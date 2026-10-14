@@ -1,80 +1,38 @@
-\section{Quantum search inside a bin}
-Write $[B]_0=\{0,\ldots,B-1\}$. A clean value oracle implements $|i,y,0\rangle\mapsto|i,y\oplus f(i),0\rangle$; the preceding
-table supplies such an oracle at polynomial cost.
-\paragraph*{Claw search.}
-A claw is a pair of positions, one from each of two lists, holding the same value.
-For two implicit lists of length $t$, quantum claw search finds a claw, if one exists, with constant
-probability in $\Os(t^{2/3})$ time~\cite[Theorem 2.8, equal-length single-claw case]{allcock}.
+\section{Collision search in a list with many repeats}\label{sec:walk}
+\paragraph*{Idea.}
+Suppose a list of length $B$ contains $K$ groups of $h$ equal values. A random sample of $r$ positions then contains two positions from the same group with probability about $Kh^2r^2/B^2$, as in the birthday paradox. A larger sample is more likely to contain such a pair but costs more to load. Ambainis's element-distinctness walk~\cite{ambainis} keeps a sample in quantum memory, exchanges one position at a time, and amplifies, much like Grover search, the samples that contain a pair of equal values. Loading the first sample costs about $r$, and the search costs about $B/(h\sqrt{Kr})$. Balancing the two gives $r=(B^2/(Kh^2))^{1/3}$, which is the bound~\eqref{eq:collision-cost} below. For a single colliding pair ($K=1$, $h=2$) this is Ambainis's $O(B^{2/3})$ bound, and every further group makes the search cheaper. The list never has to be written down; the walk only looks up values at given positions. The proof confirms the birthday estimate with a second-moment bound, which rules out that the equal pairs are concentrated in few samples.
 
-To meet that theorem's polynomial output-range condition, encode genuine values and dummy
-records as fixed-width strings and apply one shared pairwise-independent hash to the smallest
-power-of-two range $R\ge100(2t)^2$. Then $R=\Theta(t^2)$, and among at most $2t$ distinct records the
-probability of any false equality is below $1/100$. True equalities survive; exact comparison rejects
-false matches. Hashing costs polynomial time. Use the bounded schedule of~\cite[Section 3.3,
-Theorem 7]{mnrs} so a claw-free input obeys the same clock. Retain seeds and measurement outcomes
-coherently to obtain an invertible trial. Its workspace is at most its charged time, up to polynomial
-word factors.
-\paragraph*{Why sampling helps.}
-Suppose a length-$B$ list contains $K$ disjoint groups of $h$ equal entries.
-These groups supply on the order of $Kh^2$ colliding pairs. In two random samples of length $t$, their
-expected number of cross-sample matches is of order $t^2Kh^2/B^2$. Thus $t\approx B/(h\sqrt K)$ should suffice,
-followed by a claw search costing $t^{2/3}$. The proof below controls the dependence among matches
-and generates the samples from a short seed, without storing them. A random coloring makes the
-two sides use distinct original positions.
+An implicit list of length $B$ is given by a clean coherent oracle that returns the value at a given position. The cost of an oracle call and of arithmetic on values is polynomial in the bit lengths of values and indices; such factors are suppressed below. Preprocessing needed to implement the oracle is charged separately.
 
 \begin{lemma}[Collision search with multiplicity]\label{lem:collision}
-Suppose an implicit list of length $B$ contains $K\ge1$
-disjoint groups of $h\ge2$ positions, each group having a common value, with $Kh\le B$. Given $B,K,h$,
-a quantum algorithm finds distinct equal-value positions with constant probability in time and space
+Suppose an implicit list of length $B$ contains $K\ge1$ disjoint groups of $h\ge2$ positions each, where all positions of a group hold a common value, and $Kh\le B$. Given $B,K$ and $h$, a quantum algorithm finds two distinct positions with equal values with probability at least $1/2$. On every input it runs in time and space
 \begin{equation}\label{eq:collision-cost}
-\Os\!\left(\left(\frac{B^2}{Kh^2}\right)^{1/3}\right),
+\Os\left(\left(\frac{B^2}{Kh^2}\right)^{1/3}\right).
 \end{equation}
-after separately charged oracle preprocessing. The same clock applies when the group promise is
-false.
+The groups themselves need not be given.
 \end{lemma}
 \begin{proof}
-Color positions with a pairwise-independent unbiased binary hash. Let $E_c$ count edges
-between opposite colors within the promised groups. Then
+\emph{Sample size.} Let $a=(B^2/(Kh^2))^{1/3}$ and $r=\max\{2,\lceil a\rceil\}$. The hypotheses give $a\ge1$, hence $a\le r\le2a$. Lists with $B\le16$ are handled by direct comparison; otherwise $r\le B/2$. We run the element-distinctness walk on the Johnson graph $J(B,r)$: a vertex is an $r$-subset of positions together with their values, and it is marked if two stored positions hold equal values.
+
+\emph{Marked fraction.} For the analysis only, consider the graph on positions whose edges are all pairs inside the $K$ promised groups. It has $C=K\binom h2$ edges and maximum degree at most $h-1$. For a uniformly random $r$-subset, let $Z$ count the edges it contains. With $q_j=(r)_j/(B)_j$, where $(x)_j=x(x-1)\cdots(x-j+1)$,
 \[
-\E E_c=Kh(h-1)/4\ge Kh^2/8,\qquad E_c\le Kh^2/4.
+\mu:=\E Z=Cq_2=\Theta\left(\frac{Kh^2r^2}{B^2}\right)=\Theta(1/r).
 \]
-Consequently $\Prb[E_c\ge Kh^2/16]\ge1/3$. Fix such a coloring and orient its edges from color zero to
-color one. The resulting bipartite graph has maximum degree at most $h$.
-
-If $h\sqrt K<16$, run claw search on two length-$B$ lists, keeping only the appropriate color on each
-side. Its $\Os(B^{2/3})$ cost satisfies \eqref{eq:collision-cost} within a constant factor. Otherwise choose a prime $Q\in[B,2B]$
-and put $t=\lceil4Q/(h\sqrt K)\rceil$. Here $B\ge16$ and $2t\le Q$. A uniformly random cubic polynomial over
-$\mathbb F_Q$, evaluated at $2t$ distinct points, supplies four-wise-independent uniform samples. The first $t$
-form the left list and the other $t$ the right list. Samples outside $[B]_0$, or of the wrong color, receive
-side-specific dummy records. No sampled list is materialized.
-
-Let $Z$ count graph edges occurring between sampled slots. Writing $\mu=t^2E_c/Q^2\ge1$, four-wise
-independence and the maximum-degree bound give
-\begin{equation}\label{eq:second-moment}
-\E Z^2\le\mu^2+\mu+\frac{2t^3hE_c}{Q^3}=\mu^2+\mu(1+2th/Q)\le\mu^2+11\mu.
+Two edges counted in $Z^2$ are identical, share one endpoint, or are disjoint. There are at most $2Ch$ ordered pairs of the second kind and at most $C^2$ of the third. Since $q_3\le q_2r/B$ and $q_4\le q_2^2$,
+\begin{equation}\label{eq:walk-second-moment}
+\E Z^2\le Cq_2+2Chq_3+C^2q_4\le\mu\left(1+\frac{2hr}{B}\right)+\mu^2.
 \end{equation}
-Indeed, pairs of occurrences with four different slots contribute at most $\mu^2$, identical occurrences
-contribute $\mu$, and occurrences sharing a slot give the remaining term. Also $th/Q\le4/\sqrt K+h/Q\le5$.
-Hence
-\[
-\Prb[Z>0]\ge\frac{(\E Z)^2}{\E Z^2}\ge\frac1{12}.
-\]
-Coloring ensures that a claw uses distinct original positions even when a sample is repeated. Applying
-the claw primitive to the two length-$t$ lists proves \eqref{eq:collision-cost}. Prime sampling takes polynomial time with
-a constant failure allowance, as described in Section 3. All lengths, seeds, and clocks depend only
-on $B,K,h$, not on the promised groups. Constant repetition, with exact verification, gives success
-at least $1/2$.
-\end{proof}
-\paragraph*{Amplification with a fixed table.}
-Suppose preprocessing costs $S$ and produces a read-only
-table. A unitary trial using that table costs $T$ and has an exactly verified success flag of probability $\rho$.
-Given $0<\rho_0\le1$, bounded amplitude amplification~\cite{bhmt} succeeds with constant probability
-whenever $\rho\ge\rho_0$, at total cost $S+\Os(T/\sqrt{\rho_0}).$
-Rebuilding the table inside the amplified circuit would instead charge its construction on every
-iteration. Keeping it outside is essential here.
+Moreover, $hr/B\le2(h/(KB))^{1/3}\le2$. Consequently, the Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:walk-marked}
+\epsilon:=\Pr[Z>0]\ge\frac{\mu^2}{\E Z^2}=\Omega(1/r).
+\end{equation}
+Concretely, the inequalities above give $1/(8r)\le\mu\le8/r$, and hence the usable bound $\epsilon\ge1/(100r)$. Collisions outside the promised groups only increase the marked fraction.
 
-The schedule need not know $\rho$: choose with equal probability between an unamplified trial and a
-uniformly random number $j<\lceil2/\sqrt{\rho_0}\rceil$ of Grover iterations. The standard amplitude-amplification
-calculation gives constant success for $\rho\ge\rho_0$. This always uses $O(1/\sqrt{\rho_0})$ calls to the trial and its
-inverse, even when the lower bound is false. Only work registers are reversed; the table remains
-fixed.
+\emph{Cost.} The lazy walk on $J(B,r)$ has spectral gap $\delta=\Omega(1/r)$. The coherent element-distinctness data structure~\cite[Section 6]{ambainis} has setup cost $\Os(r)$, update cost $\Os(1)$ and checking cost $\Os(1)$. The bounded search schedule of Magniez et al.~\cite[Theorem 7]{mnrs}, run with the lower bound on $\epsilon$, therefore costs
+\[
+\Os\left(r+\frac1{\sqrt\epsilon}\left(\frac1{\sqrt\delta}+1\right)\right)=\Os(r).
+\]
+Scanning the stored records of the returned vertex to extract a pair costs another $\Os(r)$. The schedule depends only on $B,K$ and $h$. Exact verification and a constant number of repetitions give success probability at least $1/2$. Appendix~\ref{app:implementation} describes coherent control and record handling.
+\end{proof}
+
+No auxiliary sampling lists, binary coloring, or claw reduction are needed: sampling without replacement is already built into the stationary distribution of the walk.

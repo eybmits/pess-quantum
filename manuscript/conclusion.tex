@@ -1,0 +1,4 @@
+\section{Conclusion and limitations}\label{sec:conclusion}
+We showed that PESS can be solved by a quantum algorithm in time and space $\Os(2^{0.2628n})$, below the exponent $1/3$ of the fastest published classical algorithm. The main new ingredient is Theorem~\ref{thm:ess}, which turns the excess of a list into speed even when the repetitions are sparse, while the hash table is built only once.
+
+The result is a worst-case upper bound in the QRAQM model with exponential memory. It neither rules out a faster classical algorithm nor gives a practical or polynomial-space quantum implementation with the same exponent. We make no optimality claim for the collision-excess bound or for the resulting exponent. After the structural reduction the excess solver never costs less than $2^{n/4}$, so an exponent below $1/4$ would require a stronger excess bound, a reduction that transfers more excess, or a different approach.

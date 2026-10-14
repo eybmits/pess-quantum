@@ -9,6 +9,7 @@ check:
 	$(PYTHON) checks/check_examples.py
 	$(PYTHON) checks/check_unified_binning.py
 	$(PYTHON) checks/check_simplification.py
+	$(PYTHON) checks/check_direct_walk.py
 
 paper:
 	$(PYTHON) build_paper.py

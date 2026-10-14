@@ -1,34 +1,83 @@
-\section{The problem and the result}
-Let $w_1,\ldots,w_n$ be integer weights. Write $[n]=\{1,\ldots,n\}$ and $w(A)=\sum_{i\in A}w_i$ for $A\subseteq[n]$. A
-subset is represented by its $n$-bit membership mask, so the map $A\mapsto w(A)$ is easy to compute,
-including coherently. Its domain nevertheless has $2^n$ elements. Equal Subset Sum asks for a collision
-in this map: distinct indexed subsets $A,B$ with $w(A)=w(B)$. Equal weights at different indices
-are different items.
+\begin{table}[t]
+\caption{Worst-case upper bounds for PESS on $n$ weights. Decimal exponents are rounded up.}\label{tab:bounds}
+\small
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
+\toprule
+Algorithm & Model & Time\\
+\midrule
+Meet-in-the-middle; Allcock et al.~\cite{allcock} & classical & $\Os(2^{n/2})$\\
+Allcock et al.~\cite{allcock} & quantum & $\Os(2^{2n/5})$\\
+Jin and Wu~\cite{jinwu} & classical, randomized & $\Os(2^{0.4n})$\\
+Jin, Williams, and Zhang~\cite{jwz} & classical & $\Os(2^{n/3})$\\
+Theorem~\ref{thm:main} (this paper) & quantum (QRAQM) & $\Os(2^{5n/19})=\Os(2^{0.2632n})$\\
+Corollary~\ref{cor:optimized} (this paper) & quantum (QRAQM) & $\Os(2^{\alpha n})=\Os(2^{0.2628n})$\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-Pigeonhole Equal Subset Sum (PESS) restricts the weights to positive integers with total
-$W<2^n-1$. Every sum lies in $\{0,\ldots,W\}$, which has fewer than $2^n$ elements. The pigeonhole
-principle therefore guarantees a collision, but does not reveal its location. For example, the weights
-$(1,2,3)$ produce the sorted list $0,1,2,3,3,4,5,6.$
-The repeated value $3$ is represented by $\{1,2\}$ and $\{3\}$. In general, canceling common indices from a
-collision gives two disjoint equal-sum subsets.
+\section{Introduction}\label{sec:introduction}
+For indexed integer weights $w_1,\ldots,w_n$ and $A\subseteq[n]$ write $w(A)=\sum_{i\in A}w_i$. Equal Subset Sum asks for two distinct sets $A,B\subseteq[n]$ with $w(A)=w(B)$; we call such a pair a \emph{collision}. Pigeonhole Equal Subset Sum (PESS) additionally assumes positive weights and the promise
+\begin{equation}\label{eq:pess-promise}
+W:=\sum_{i=1}^n w_i<2^n-1.
+\end{equation}
+There are $2^n$ subsets but at most $W+1<2^n$ possible sums, so a collision always exists, and canceling common indices turns it into two disjoint, nonempty sets with equal sums. PESS was introduced by Papadimitriou~\cite{papadimitriou} as a member of PPP, the class of total search problems whose solutions are guaranteed by the pigeonhole principle. The question is therefore not whether a solution exists, but how fast one can be found.
 
-We write $\Os$ for bounds that suppress factors polynomial in the input bit length. Our main
-result improves the classical $\Os(2^{n/3})$ upper bound of Jin, Williams, and Zhang~\cite{jwz}.
-\begin{theorem}[PESS]\label{thm:main}
-For every PESS instance on $n$ positive integers, a quantum algorithm returns
-distinct equal-sum subsets with probability at least $2/3$ in time and space $\Os(2^{3n/11})$ in the quantum
-random-access quantum-memory model.
+The fastest algorithms are recent. Meet-in-the-middle and the dynamic-programming approach of Allcock et al.~\cite{allcock} solve PESS in time $\Os(2^{n/2})$, where $\Os$ suppresses factors polynomial in the input bit length. Jin and Wu~\cite{jinwu} gave a randomized $\Os(2^{0.4n})$ algorithm based on a structural characterization of instances with few solutions, and Jin, Williams, and Zhang~\cite{jwz} refined their technique to obtain $\Os(2^{n/3})$. On the quantum side, Allcock et al.~\cite{allcock} gave an $\Os(2^{2n/5})$ algorithm. Table~\ref{tab:bounds} lists these bounds.
+
+\subsection{Results}
+\begin{theorem}[A rational exponent]\label{thm:main}
+In the QRAQM model, a quantum algorithm solves every PESS instance on $n$ positive integers with probability at least $2/3$ in time and space $\Os(2^{5n/19})$. It returns either an exactly verified solution or failure.
 \end{theorem}
-\paragraph*{Resources.}
-The QRAQM model~\cite[Section 2.2]{allcock} permits coherent reads and writes to
-addressed memory with polylogarithmic overhead. We charge elementary gates, memory accesses,
-table construction and loading, and all stored bits and qubits. The theorem compares algorithmic
-upper bounds and asserts no classical lower bound.
-\paragraph*{Strategy.}
-The algorithm separates instances with few repeated sums from those with many. After
-a simple normalization, few repetitions force the weights to resemble binary place values, which
-a classical algorithm can exploit. More repetitions help quantum collision search. A classical
-reduction connects these two regimes by compressing the original instance into shorter signed lists.
-Sections 2--5 develop the quantum search bound; Section 6 explains and proves the composition.
-Detailed comparisons with earlier work appear in Section 7. AI assistance is described in the final
-methodology statement.
+\begin{corollary}[Optimized parameters]\label{cor:optimized}
+The same algorithmic ingredients give time and space $\Os(2^{\alpha n})$, where
+\[
+\alpha=\frac{3\log_2 3}{7\log_2 6}=0.262777368\ldots.
+\]
+\end{corollary}
+The QRAQM model, a quantum computer with quantum random-access memory, is explained in Section~\ref{sec:model}. The classical $\Os(2^{n/3})$ algorithm of~\cite{jwz} also runs on a quantum computer. It is therefore the relevant benchmark, rather than only the earlier quantum $\Os(2^{2n/5})$ algorithm~\cite[Theorem 6.3]{allcock}, and Theorem~\ref{thm:main} improves on it. The comparison is between upper bounds; it is not a separation from all classical algorithms.
+
+\paragraph*{Contribution.}
+Our main technical result, Theorem~\ref{thm:ess}, finds a collision faster the more surplus subsets with repeated sums a list has, a quantity we call its excess. The bound holds even when the repetitions are sparse, and a joint estimate on hash bins that are both small and useful (Lemma~\ref{lem:many-bins}) lets us build the hash table once, outside amplitude amplification. The structural reduction~\cite{jwz}, the 7-SUM algorithm~\cite{cklm}, the quantum walk~\cite{ambainis,mnrs} and amplitude amplification~\cite{bhmt} are known ingredients. The new bound combines them through this excess analysis and by applying 7-SUM to the reduced instances.
+
+\subsection{Overview of the approach}
+This subsection explains the ideas informally; the formal treatment starts in Section~\ref{sec:algorithm}.
+
+\paragraph*{Excess.}
+Usually many sums are hit more than once. The central quantity of this paper counts the surplus subsets; it is called the excess,
+\[
+F=2^n-\#\{\text{distinct subset sums}\},
+\]
+the number of subsets left over after one subset has been set aside for each attained sum. The promise~\eqref{eq:pess-promise} gives $F\ge1$, and it is tight: the weights $1,2,4,\ldots,2^{n-1}$ have total $2^n-1$ and $2^n$ distinct subset sums. For example, the weights $(1,2,4,5)$ have total $12<15$. The subsets of $(1,2,4)$ realize each sum $0,\ldots,7$ exactly once, and adding the weight $5$ shifts these sums to $5,\ldots,12$. So the $16$ subsets produce only the $13$ sums $0,\ldots,12$, and $F=3$: each of $5,6,7$ is hit twice; for instance, $\{5\}$ and $\{1,4\}$ both sum to $5$.
+
+\paragraph*{Why excess helps.}
+A large excess means many pairs of subsets with equal sums, and a search may stop at any one of them. This is the effect behind the birthday paradox: if a list contains many repeated values, a random sample much smaller than the list already contains a repeat. An algorithm that ignores the excess must be prepared to find a single needle in a haystack; an algorithm that exploits it looks for one of many needles.
+
+\paragraph*{The trade-off behind the exponent.}
+The algorithm does not know $F$, so it tries every guess $k=0,\ldots,n-1$ for its order of magnitude, $2^k\le F<2^{k+1}$. There are only $n$ guesses, so it suffices to bound the cost of each, and only the correct guess has to succeed. For a guess $k$, the structural reduction of Jin, Williams, and Zhang (Lemma~\ref{lem:reduction}) replaces the input by polynomially many lists of only $k$ or $k+1$ numbers. For the correct guess, one of these lists still has excess at least $2^{2k-n}/q(n)$, where $q(n)=200n^5$. Roughly, the excess $F\ge2^k$ is divided into at most $2^{n-k}$ shares, up to polynomial factors, and some list receives a whole share. Two solvers are available for such a list:
+\begin{itemize}
+\item the short-list solver (Lemma~\ref{lem:short}) ignores the excess and costs $3^{2k/7}\approx2^{0.453k}$, which is small when $k$ is small;
+\item the excess solver (Theorem~\ref{thm:ess}) costs $\max\{2^{n/4},2^{(3n-2k)/7}\}$ up to polynomial factors, which is small when $k$ is large, because then the list has many repeated sums.
+\end{itemize}
+\input{figures/balance-caption}
+The algorithm uses the short-list solver for small guesses and the excess solver for large ones. The worst guess is where the two costs meet, at $k\approx0.58n$; there both equal $2^{\alpha n}$ with $\alpha\approx0.2628$ (Figure~\ref{fig:balance}). Switching at $k_0=\lfloor11n/19\rfloor$ instead gives the simpler bound of Theorem~\ref{thm:main}.
+
+\paragraph*{How the excess solver works.}
+The excess solver must find a collision among the $N=2^m$ subsets of a list $U$ of $m$ numbers, far too many to write down. It sorts the subsets into bins by their sum modulo a random prime $p\approx P$ (Figure~\ref{fig:bins} in Section~\ref{sec:hashing}). Subsets with equal sums always share a bin, and a typical bin has only about $N/P$ subsets. A dynamic-programming table of size about $mP$ gives access to the members of any bin without writing the bin down. Inside a bin, Ambainis's quantum walk for element distinctness~\cite{ambainis} finds a repeated sum, and it is faster the more repeated sums the bin contains (Lemma~\ref{lem:collision}). A random bin need not contain a repeated sum, so we use amplitude amplification over the bins. The key estimate (Lemma~\ref{lem:many-bins}) shows that, for a single random prime, many bins are simultaneously small and useful, that is, they contain repeated sums. Hence the table is built once and reused by every round of amplification. A larger $P$ makes the bins smaller and the search cheaper, but the table more expensive; balancing the two gives the bound of Theorem~\ref{thm:ess}.
+
+\subsection{Related work}
+Jin and Wu~\cite{jinwu} exploited the near-binary structure of normalized PESS instances (see Appendix~\ref{app:binary}), and Jin, Williams, and Zhang~\cite{jwz} used it to produce shorter instances, obtaining the classical exponent $1/3$. We keep their reduction, including the transfer of excess to the short instances, and change how the reduced lists are solved; their classical routine for small excess is not needed. Allcock et al.~\cite{allcock} developed modular counting tables with coherent access and used them in quantum algorithms for several Subset Sum variants. Their analysis of sparse bins uses variable-time amplitude amplification, with the table construction inside the amplified computation. Our joint estimate yields enough small and useful bins for a single fixed prime, so the table stays outside the amplification. The collision search of Lemma~\ref{lem:collision} is a direct application of Ambainis's element-distinctness walk~\cite{ambainis} and the search framework of Magniez et al.~\cite{mnrs}. Chukhin et al.~\cite{cklm} gave the worst-case quantum 7-SUM algorithm that we use on short lists. Applied directly to all $n$ coordinates, their ternary reduction costs $\Os(3^{2n/7})=\Os(2^{0.453n})$; we apply it only after the structural reduction and combine it with the excess solver.
+
+Bhati, Dutta, Joux, Sreekumar Rajasree, and W\k{e}grzycki announced results on PESS with weights bounded by $M$~\cite{bhati,bhati-weak}. According to a public abstract~\cite{dutta-talk}, these include a deterministic $\poly(n)\,M^{o(1)}$-time algorithm for $M=2^{o(n)}$, a conditional lower bound derived from lattice problems, and an average-case algorithm with running time $\poly(n)\,M^{1/4}$. Our worst-case bound allows weights exponential in $n$. Full versions of these manuscripts were not available to us at the time of writing, so a detailed comparison of results and techniques is deferred; the explicit benchmark used here is the published bound of~\cite{jwz}.
+
+\subsection{Model and conventions}\label{sec:model}
+\paragraph*{Computational model.}
+Computation takes place in the quantum random-access quantum-memory (QRAQM) model of~\cite{allcock,cklm}. Informally, this is a quantum computer with a large memory that holds quantum data and can be read and written at an address that is itself in superposition; one such access costs polylogarithmic time. We charge for all gates and memory accesses, for building and loading data, and for every stored bit and qubit. The memory used is exponential in $n$, not polynomial.
+
+\paragraph*{Quantum tools.}
+All quantum ingredients come from prior work and are used as black boxes: amplitude amplification~\cite{bhmt}, quantum-walk search~\cite{ambainis,mnrs}, and the 7-SUM algorithm of~\cite{cklm}. Amplitude amplification generalizes Grover search. If a procedure succeeds with probability at least $\rho$ and success can be checked, then $O(1/\sqrt\rho)$ runs of the procedure and its inverse give constant success probability, whereas classical repetition needs $O(1/\rho)$ runs. All other steps are classical computations on subset sums, executed coherently where needed.
+
+\paragraph*{Promises and fixed budgets.}
+Several subroutines are guaranteed to work only under a promise, for example a correct guess of the excess or a good random prime. We never check such a promise. Instead, every subroutine (i) stops after a number of steps fixed in advance by its input parameters, and (ii) reports two subsets only after verifying exactly that they are distinct and have equal sums. A call with a false promise may therefore fail, but it can neither run longer than its bound nor return a wrong answer. To show that the algorithm succeeds, it thus suffices that one call has a true promise. When a running time below is stated ``on every input'', this convention is meant. Appendix~\ref{app:implementation} shows how the fixed budgets are implemented.
+
+\paragraph*{Organization.}
+Section~\ref{sec:algorithm} states the three ingredients and assembles the algorithm. Sections~\ref{sec:walk}--\ref{sec:excess} prove Theorem~\ref{thm:ess}: Section~\ref{sec:walk} finds a repeated value in a list that is known to contain many, Section~\ref{sec:hashing} shows that many hash bins are both small and useful, and Section~\ref{sec:excess} combines the two. Section~\ref{sec:conclusion} discusses limitations. Appendix~\ref{app:reduction} proves the structural reduction and works through an example, and Appendix~\ref{app:implementation} collects implementation details that can be skipped on a first reading.

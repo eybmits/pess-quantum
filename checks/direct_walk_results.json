@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "direct_walk": {
+    "B_range_inclusive": [
+      17,
+      200
+    ],
+    "all_feasible_h_and_K": true,
+    "parameter_cases": 79873,
+    "minimum_r_times_exact_marked_fraction": "9/53",
+    "minimum_r_times_claimed_moment_lower_bound": "11/118",
+    "required_r_times_marked_fraction": "1/100"
+  },
+  "seven_list_interface": {
+    "signed_list_fixtures": 786,
+    "exhaustive_lengths_inclusive": [
+      0,
+      4
+    ],
+    "exhaustive_weight_alphabet": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "additional_eight_coordinate_fixtures": 5,
+    "fixed_coordinate_seven_tuples_checked": 158510,
+    "distinct_witnesses_up_to_sign_checked": 8240,
+    "collision_free_fixtures": 14,
+    "comparison": "All decoded seven-list witnesses equal independent subset-pair witnesses, up to sign."
+  },
+  "exponent_interface": {
+    "integer_certificate": "3^22 < 2^35",
+    "rational_threshold": "11/19",
+    "rational_exponent": "5/19",
+    "certified_log2_3_interval": [
+      "198/125",
+      "317/200"
+    ],
+    "certified_alpha_interval": [
+      "594/2261",
+      "951/3619"
+    ],
+    "certified_optimized_threshold_interval": [
+      "300/517",
+      "375/646"
+    ],
+    "exact_rational_nearby_threshold_comparisons": 603,
+    "alpha_numeric_diagnostic_only": 0.2627773683280536
+  },
+  "scope": "Finite exact combinatorial/arithmetic checks and exhaustive small witness comparisons; not a proof of quantum time, coherence, the external 7-SUM theorem, or the end-to-end PESS theorem."
+}

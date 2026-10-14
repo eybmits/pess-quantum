@@ -10,9 +10,11 @@ import hashlib
 import json
 import re
 import zipfile
-from document_utils import (ROOT, SUPPLIED_PDF_SHA256, current_sources,
+from document_utils import (ROOT, SUPPLIED_PDF_SHA256, SUPPLIED_PDF_PATH,
+                            PRESERVED_REFERENCE_PDFS, current_sources,
                             manuscript_asset, anonymity_findings,
-                            template_integrity, TEMPLATE_ASSETS)
+                            template_integrity, TEMPLATE_ASSETS,
+                            FIGURE_ASSETS, figure_dependencies)
 
 
 def collect_source_files(root=ROOT):
@@ -21,11 +23,11 @@ def collect_source_files(root=ROOT):
     entry = (manuscript/'PESS_Complete_Paper.tex').resolve()
     files = {}
     uses_bibtex = False
-    for path, content in current_sources(root).items():
+    sources = current_sources(root)
+    figures = figure_dependencies(sources, root)
+    for path, content in sources.items():
         name = 'main.tex' if path == entry else path.relative_to(manuscript).as_posix()
         files[name] = path.read_bytes()
-        if re.search(r'\\includegraphics|\\begin\{(?:figure\*?|tikzpicture|picture)\}', content):
-            raise ValueError(f'Paper graphics are outside the current source profile: {name}')
         if re.search(r'\\(?:externaldocument|includeonly|InputIfFileExists|inputminted|includepdf)\b', content):
             raise ValueError(f'Unsupported external dependency command: {name}')
         for bib in re.findall(r'\\bibliography\{([^}]+)\}', content):
@@ -47,14 +49,16 @@ def collect_source_files(root=ROOT):
         findings = anonymity_findings(data.decode('utf-8'))
         if findings:
             raise ValueError(f'Identity leak in source archive member {name}: {findings}')
-    # Only these upstream runtime assets are allowed. Never include a directory
-    # recursively: nearby author PDFs, repository records and scratch files stay out.
+    # Explicit selected-version figures have already passed path and PDF identity
+    # scans. Never include a directory recursively: nearby material stays out.
+    for name, asset in figures.items():
+        files[name] = asset.read_bytes()
     verified = template_integrity(root)
     for name in (*TEMPLATE_ASSETS, 'template/LICENSE.md'):
         if name in files:
             raise ValueError(f'Manuscript dependency shadows a template asset: {name}')
         files[name] = manuscript_asset(manuscript, name).read_bytes()
-    allowed = set(TEMPLATE_ASSETS) | {'template/LICENSE.md'}
+    allowed = set(TEMPLATE_ASSETS) | {'template/LICENSE.md'} | FIGURE_ASSETS
     if any(not name.endswith(('.tex', '.bib', '.bbl')) and name not in allowed for name in files):
         raise ValueError('Unexpected archive asset')
     return files, verified
@@ -68,9 +72,9 @@ def main():
     pdf = ROOT/'build/PESS_Complete_Paper.pdf'
     if not pdf.is_file():
         raise ValueError('Build the current article before packaging.')
-    supplied = ROOT/'reference/PESS_STOC_accessible.pdf'
-    if hashlib.sha256(supplied.read_bytes()).hexdigest() != SUPPLIED_PDF_SHA256:
-        raise ValueError('Preserved author PDF was modified.')
+    for name, expected in PRESERVED_REFERENCE_PDFS.items():
+        if hashlib.sha256((ROOT/name).read_bytes()).hexdigest() != expected:
+            raise ValueError(f'Preserved author PDF was modified: {name}')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.output, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for name, data in sorted(files.items()):
@@ -89,14 +93,16 @@ def main():
         'files': {name: hashlib.sha256(data).hexdigest() for name, data in sorted(files.items())},
         'verified_template_assets': verified,
         'bibliography_kind': 'BibTeX database, plainurl style and built main.bbl',
-        'source_kind': 'Selected author PDF reconstructed at f9f038c; format adaptation to anonymous LIPIcs.',
+        'source_kind': 'Selected 19-page author ICALP PDF reconstructed in anonymous LIPIcs.',
+        'preserved_reference_pdf': SUPPLIED_PDF_PATH,
         'preserved_reference_pdf_sha256': SUPPLIED_PDF_SHA256,
         'local_review_pdf_sha256': hashlib.sha256(pdf.read_bytes()).hexdigest(),
-        'active_source_and_bibliography_identifier_scan': 'PASS',
+        'active_source_bibliography_and_figure_identifier_scan': 'PASS',
+        'included_figure_assets': sorted(set(files) & FIGURE_ASSETS),
         'conference_submitted': False,
         'track_a_final_submission_compliance': 'PENDING_FINAL_CALL_VERIFICATION',
         'supplied_pdf_byte_identity_claimed': False,
-        'scope': 'Active TeX/bibliography plus a fixed allowlist of official template assets and license. No historical paper, author PDF, private repository records, logs or proof binaries.',
+        'scope': 'Active TeX/bibliography plus three explicitly allowlisted figure PDFs, official template assets and license. No historical paper, author PDF, private repository records, logs or proof binaries.',
     }
     (ROOT/'checks/source_package.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps({k: v for k, v in report.items() if k not in ('files', 'verified_template_assets')}, indent=2))

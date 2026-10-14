@@ -1,0 +1,116 @@
+\section{The algorithm}\label{sec:algorithm}
+For a list $U=(u_1,\ldots,u_m)$ of integers, possibly negative, define
+\begin{equation}\label{eq:excess-definition}
+\begin{aligned}
+N&=2^m, & f_v&=\bigl|\{A\subseteq[m]:u(A)=v\}\bigr|,\\
+F(U)&=\sum_v(f_v-1)_+=N-\bigl|\{u(A):A\subseteq[m]\}\bigr|.
+\end{aligned}
+\end{equation}
+$F(U)$ is the \emph{excess} of $U$, and $U$ has a collision exactly when $F(U)>0$. For the input weights we write $F(w)$, or simply $F$. In reduced lists the empty set is an allowed subset; a collision consists of two distinct index sets with equal sums, while the weights themselves need not be distinct.
+
+\subsection{Three ingredients}
+\paragraph*{Normalization.}
+Sort the weights. If two weights are equal, the two singletons form a solution, and we return it. Otherwise keep the shortest prefix that still satisfies the promise~\eqref{eq:pess-promise}. Writing $n$ again for its length, the instance now satisfies
+\begin{equation}\label{eq:normalization}
+0<w_1<\cdots<w_n,\qquad w([n])<2^n-1,\qquad w([i])\ge 2^i-1\quad(i<n).
+\end{equation}
+Normalization preserves solutions and never increases $n$.
+
+\begin{lemma}[Structural reduction; Jin, Williams, and Zhang~\cite{jwz}]\label{lem:reduction}
+For every normalized instance and each $0\le k<n$, polynomial time suffices to construct at most $q(n)=200n^5$ signed lists of length $k$ or $k+1$ such that every collision of an output list lifts to a collision of the input. If $2^k\le F(w)<2^{k+1}$, then at least one output list $U$ satisfies
+\begin{equation}\label{eq:reduced-excess}
+F(U)\ge\frac{2^{2k-n}}{q(n)}.
+\end{equation}
+The construction, the bound on the number of lists, and the lifting are valid for every guess $k$, correct or not.
+\end{lemma}
+
+\paragraph*{Why short lists suffice.}
+The promise and the normalization force the weights to be close to powers of two: by~\eqref{eq:binary-structure} in Appendix~\ref{app:binary}, $|w_i-2^{i-1}|\le nF$. In other words, an instance with small excess looks almost like the binary weights $1,2,\ldots,2^{n-1}$. Split the indices into the low indices $1,\ldots,k$ and the high indices $k+1,\ldots,n$. If $A\cup X$ and $B\cup Y$ have equal sums, with $A,B$ low and $X,Y$ high, then
+\[
+w(X)-w(Y)=w(B)-w(A),
+\]
+and for the correct guess the right-hand side is at most $w([k])\le(k+1)2^{k+1}$ in absolute value. Because the high weights behave almost like the binary digits $2^k,\ldots,2^{n-1}$, two high subsets with nearly equal weights also have nearly equal binary values. Once common indices are removed, only polynomially many pairs $(X,Y)$ remain possible (Figure~\ref{fig:digits}). For each such pair, the high part can be summarized by the single number $w(X)-w(Y)$, which gives the list $(w_1,\ldots,w_k,w(X)-w(Y))$ of length $k+1$. Every collision of this list turns back into a collision of the input, and the surplus subsets of the input are distributed over these lists, so one of them inherits a large excess.
+
+The reduction is based on~\cite[Lemmas 4, 9, and 10]{jwz}. Appendix~\ref{app:reduction} gives an explicit construction with a polynomial bound for every guess. In particular, the lemma applies to small $k$: there the lower bound~\eqref{eq:reduced-excess} is below one but positive, so integrality still guarantees a collision.
+
+\begin{lemma}[Short-list solver]\label{lem:short}
+Equal Subset Sum on $m$ arbitrary integers can be solved with bounded error in time and space $\Os(3^{2m/7})$ on every input.
+\end{lemma}
+\paragraph*{Idea.}
+Two distinct subsets $A,B$ with equal sums give a nonzero vector $\varepsilon\in\{-1,0,1\}^m$, with $+1$ on $A\setminus B$ and $-1$ on $B\setminus A$, such that $\sum_i\varepsilon_i u_i=0$; conversely, every such vector gives two distinct subsets with equal sums. Trying all $3^m$ vectors is too slow. Instead, cut the coordinates into seven blocks of about $m/7$ coordinates each. Every block contributes one of at most $M=3^{\lceil m/7\rceil}$ partial sums, and we need one partial sum from each block such that the seven add up to zero. This is an instance of 7-SUM with lists of size $M$, which the quantum algorithm of Chukhin et al.~\cite{cklm} solves in time $\widetilde O(M^2)=\Os(3^{2m/7})$.
+
+\begin{proof}
+A collision is equivalent to a nonzero vector $\varepsilon\in\{-1,0,1\}^m$ with $\sum_i\varepsilon_i u_i=0$. For each $i\in[m]$, run one trial that requires $\varepsilon_i=1$; after negation if necessary, these $m$ trials cover every nonzero solution, and fixing a coordinate to $1$ excludes the trivial solution $\varepsilon=0$. Partition the coordinates into seven blocks of balanced size. Each block contributes a list of at most $M=3^{\lceil m/7\rceil}$ signed partial sums, each stored with its coefficient vector; in the block containing $i$, only vectors with $\varepsilon_i=1$ are listed. A zero-sum 7-tuple is a witness of integer 7-SUM and is nonzero by construction. The worst-case 7-SUM algorithm of Chukhin et al.~\cite[Theorem 1.2]{cklm} runs in time $\widetilde O(M^2)$, and building the lists is cheaper. Its witness gives the positive and the negative support of $\varepsilon$, that is, the two subsets. Polynomially many trials keep the bound $\Os(3^{2m/7})$. This is the ternary reduction of~\cite[Theorem 4.2]{cklm}, used with exact target zero and without a modular pigeonhole promise. Lists of bounded length are checked directly, and Appendix~\ref{app:implementation} handles large bit lengths.
+\end{proof}
+
+\begin{theorem}[Uniform collision-excess bound]\label{thm:ess}
+Let $U$ be a list of $m\ge1$ integers, let $N=2^m$, and let $\Delta$ be an integer with $1\le\Delta<N$. A quantum algorithm runs on every input in time and space
+\begin{equation}\label{eq:excess-bound}
+\Os\left(\max\left\{\left(\frac{N^2}{\Delta}\right)^{1/4},\left(\frac{N^4}{\Delta^3}\right)^{1/7}\right\}\right)
+\end{equation}
+and finds a collision of $U$ with probability at least $2/3$ whenever $F(U)\ge\Delta$.
+\end{theorem}
+\paragraph*{In words.}
+Theorem~\ref{thm:ess} turns excess into speed: the more surplus subsets a list has, the cheaper it is to find two with equal sums. For $\Delta\ge N^{2/5}$ the first term of~\eqref{eq:excess-bound} dominates, and otherwise the second; as $\Delta$ approaches $N$, the cost approaches $N^{1/4}$. The theorem assumes neither positive weights nor the PESS promise, and the algorithm never computes $F(U)$: it receives only the lower bound $\Delta$, which the proof of Theorem~\ref{thm:main} derives from the guess $k$. Section~\ref{sec:excess} proves the theorem, using the tools of Sections~\ref{sec:walk} and~\ref{sec:hashing}.
+
+\subsection{The algorithm and the proof of Theorem~\ref{thm:main}}\label{sec:algorithm-proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Normalize the input and set $k_0=\lfloor11n/19\rfloor$. For each guess $k=0,\ldots,n-1$, construct the lists of Lemma~\ref{lem:reduction}, and for every nonempty list $U$ do the following:
+\begin{enumerate}
+\item if $k\le k_0$, run the short-list solver of Lemma~\ref{lem:short} on $U$;
+\item if $k>k_0$, run the algorithm of Theorem~\ref{thm:ess} on $U$ with
+\[
+\Delta_k=\left\lceil\frac{2^{2k-n}}{q(n)}\right\rceil.
+\]
+\end{enumerate}
+Lift each reported collision to the input and verify the two original sums. Return the first verified collision, or failure if all calls fail. Empty lists have no collision and are skipped.
+
+\emph{Running time.} For $k\le k_0$ the list length is at most $k+1$, so a call costs $\Os(3^{2k/7})$. Since $3<2^{35/22}$,
+\begin{equation}\label{eq:rational-short-cost}
+3^{2k/7}\le3^{22n/133}<2^{5n/19}.
+\end{equation}
+For $k>k_0$ all parameters are valid: $k\ge1$ and $1\le\Delta_k\le2^{k-1}<2^m$ for $m\in\{k,k+1\}$. Substituting $N=2^m\le2^{k+1}$ and $\Delta_k\ge2^{2k-n}/q(n)$ into~\eqref{eq:excess-bound} gives
+\begin{equation}\label{eq:reduced-cost}
+\Os\bigl(\max\{2^{n/4},2^{(3n-2k)/7}\}\bigr).
+\end{equation}
+Here $k>11n/19$, hence $(3n-2k)/7<5n/19$; also $1/4<5/19$. The number of guesses and lists is polynomial, and sequential calls reuse space.
+
+\emph{Success.} The promise gives $1\le F(w)<2^n$, so the correct guess $k=\lfloor\log_2F(w)\rfloor$ is tried. For it, Lemma~\ref{lem:reduction} supplies a list with positive excess. If $k\le k_0$, Lemma~\ref{lem:short} succeeds on that list. If $k>k_0$, the excess of the list is an integer that is at least $2^{2k-n}/q(n)$, hence at least $\Delta_k$, and Theorem~\ref{thm:ess} succeeds. After constant amplification this call succeeds with probability at least $2/3$. By the convention of Section~\ref{sec:model}, all other calls either return a verified collision or fail, so they do not weaken this guarantee. Normalization only decreased $n$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:optimized}]
+Put $\beta=2\log_2 3/7$. The two $k$-dependent exponents $\beta k$ and $(3n-2k)/7$ are equal for $k=3n/(2\log_2 6)$. Use a switching threshold within one of this value, computable with polynomial-bit arithmetic. Both branches then cost $\Os(2^{\alpha n})$ with
+\[
+\alpha=\frac{3\beta}{7\beta+2}=\frac{3\log_2 3}{7\log_2 6}>\frac14.
+\]
+Rounding the threshold changes costs only by a constant factor, and the remaining term $2^{n/4}$ is smaller. The success argument is unchanged.
+\end{proof}
+
+\paragraph*{What is optimized.}
+Corollary~\ref{cor:optimized} gives the best exponent obtainable by balancing these two cost bounds; it is not an optimality claim for PESS. After the structural reduction the first term of~\eqref{eq:excess-bound} equals $2^{n/4}$, so these estimates alone cannot give an exponent below $1/4$.
+
+Table~\ref{tab:notation} collects the notation of the remaining sections.
+\begin{table}[t]
+\caption{Notation used in the proofs.}\label{tab:notation}
+\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Symbol & Meaning & Introduced\\
+\midrule
+$n,w_i,W$ & number of weights after normalization; the weights; their total & \eqref{eq:normalization}\\
+$F$ & excess of the input: $2^n$ minus the number of distinct subset sums & \eqref{eq:excess-definition}\\
+$k$ & guess for the order of magnitude of $F$, i.e.\ $2^k\le F<2^{k+1}$ & Section~\ref{sec:algorithm-proof}\\
+$q(n)$ & $200n^5$; bounds the number of reduced lists per guess & Lemma~\ref{lem:reduction}\\
+$U,m,N$ & a list of integers; its length (in the algorithm $m\in\{k,k+1\}$); $N=2^m$ & \eqref{eq:excess-definition}\\
+$f_v,F(U)$ & number of subsets of $U$ with sum $v$; the excess of $U$ & \eqref{eq:excess-definition}\\
+$\Delta,d$ & promised lower bound on $F(U)$; $d=\lceil\Delta/(2m)\rceil$, its share at the best scale & Theorem~\ref{thm:ess}, \eqref{eq:budget}\\
+$h,L$ & multiplicity scale $h\in\{2,4,\ldots,N\}$; number $L=\lceil d/h\rceil$ of sums with $h$ to $2h-1$ representations that the search relies on & Section~\ref{sec:excess}\\
+$p,P$ & random prime in $[P,2P]$ that defines the bins; $P$ also bounds the table size and the cost & Section~\ref{sec:hashing}, \eqref{eq:budget}\\
+$B_a,B^*$ & number of subsets in bin $a$; size cap of a small bin & Section~\ref{sec:hashing}, \eqref{eq:bin-parameters}\\
+$K$ & number of repeated sums guaranteed in a useful bin & Lemma~\ref{lem:many-bins}\\
+$\gamma$ & polynomial factor that bounds false hash collisions & \eqref{eq:prime-collision}\\
+$B,r$ & length of the list searched by the walk; number of positions the walk holds & Lemma~\ref{lem:collision}\\
+$\rho_0$ & lower bound on the success probability of one bin trial & \eqref{eq:bin-parameters}\\
+\bottomrule
+\end{tabularx}
+\end{table}

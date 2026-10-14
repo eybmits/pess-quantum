@@ -4,31 +4,30 @@ The canonical repository is [eybmits/pess-quantum](https://github.com/eybmits/pe
 
 | Path | Purpose |
 | --- | --- |
-| `manuscript/PESS_Complete_Paper.tex` | Current anonymous ICALP Track A review source |
+| `manuscript/PESS_Complete_Paper.tex` | Current anonymous ICALP Track A source |
 | `build/PESS_Complete_Paper.pdf` | Single current reading/review PDF |
-| `manuscript/` | Section sources, BibTeX references and official LIPIcs dependencies |
-| `reference/PESS_STOC_accessible.pdf` | Unchanged supplied PDF; selected scientific-content baseline |
-| `history/2026-09-21/` | Previous detailed sources, PDFs and historical records |
-| `history/2026-10-13-stoc/` | Preserved STOC validation records and pointer to its source/PDF commit |
-| `lean/` | Proof sources, inventories, controls and dated checking evidence |
-| `checks/`, `audits/` | Current validation entry points and dated review records |
-| `docs/ICALP_2027.md` | Current submission target and policy boundary |
+| `manuscript/` | Six main sections, two appendices, figure assets, references and official LIPIcs dependencies |
+| `reference/PESS_ICALP_submission.pdf` | Immutable newly supplied 19-page PDF; active reconstruction baseline |
+| `reference/PESS_STOC_accessible.pdf` | Immutable earlier supplied PDF; historical content baseline |
+| `history/2026-10-14-before-new-submission/` | Preceding `8cf4934` selection and preservation record |
+| `history/2026-09-21/`, `history/2026-10-13-stoc/` | Earlier sources, PDFs and validation provenance |
+| `lean/` | Proof inputs, inventories, controls and dated component evidence |
+| `checks/`, `audits/` | Validation entry points and scoped technical review records |
+| `docs/ICALP_2027.md` | Active submission target and policy boundary |
 | `docs/STOC_2027.md`, `docs/VIDEO_OUTLINE.md` | Historical notes, not active submission instructions |
-| `dist/`, `visual_review/` | Ignored generated source archive and render previews |
+| `dist/`, `visual_review/` | Ignored generated archive and render previews |
 
-Keep one active PDF with the author-selected accessible content, anonymous official LIPIcs formatting and no appendices. The original reconstruction is based on commit `f9f038c`. The expanded/simplified draft remains recoverable at [commit `43384a7`](https://github.com/eybmits/pess-quantum/tree/43384a7e025d7b2d9d7f392f7b6906bbf151ec51); later scientific additions are not silently merged into the selected text. The [selection audit](../audits/selected_version_icalp_2026-10-14.md) identifies scope and open review issues, and [current validation](../checks/submission_revision.json) identifies actual artifact checks. Dated review and format audits continue to describe their own versions.
+Keep one active PDF, matching the selected new manuscript with the narrow clarifications documented in the [adoption audit](../audits/new_icalp_submission_2026-10-14.md). This version includes its supplied figures and appendices; the earlier no-graphics and exclusive `3/11` choices describe prior versions. The original reference PDFs and dated audits stay unchanged. The expanded draft at commit `43384a7` and preceding selection at `8cf4934` remain recoverable.
 
-The private repository contains the author's identity. The anonymous review PDF and source ZIP are separate artifacts. The archive excludes author worksheets, historical PDFs, Git metadata, audits and Lean files. Do not link the named private repository in an anonymous submission as though it were an anonymized artifact.
+The private repository identifies the author. The anonymous review PDF/source ZIP are separate artifacts; the archive excludes author worksheets, reference PDFs, history, Git metadata, audits and Lean files. Do not present the named repository as an anonymized artifact.
 
 ## Maintenance
 
-1. Edit the current source; preserve reference and historical files.
-2. Rebuild manuscript changes with `make paper`. Preserve the official class and style files unmodified; adjust manuscript content rather than compressing the template.
-3. Run `make package` and verify `dist/PESS_ICALP_sources.zip` in a fresh directory. Record actual page, anonymity, visual and reproduction checks without carrying forward stale PASS results.
-4. Run checks appropriate to the mathematical change. Lean input changes need fresh kernel evidence; a manuscript build is not formal verification.
+1. Edit current source while preserving immutable reference/history files.
+2. Rebuild with `make paper`; keep official class/style files unmodified.
+3. Run `make package`, rebuild the ZIP in a fresh directory and inspect all rendered pages. Record actual page, anonymity and reproduction checks.
+4. Run checks appropriate to the scientific changes. Lean input changes require fresh kernel evidence; builds and hashes are not formal verification.
 5. Refresh package hashes with `make manifest`, then run `make check` and `git diff --check`.
-6. Commit relevant files, push normally and verify the live remote SHA and hosted checks. Retain research evidence when cleaning generated debris.
+6. Commit relevant files, push normally, and verify the remote SHA and hosted checks. Preserve research evidence when cleaning generated files.
 
-`SHA256SUMS` covers the versioned artifact. The separate 35 Lean proof-input hashes preserve the recorded proof scope; checksum refreshes do not create proof evidence. The two historical verification certificates are intentionally retained and compared by the release checker.
-
-Caches, TeX intermediates, previews and generated ZIPs are ignored. The research has no selected public reuse license; vendored template files keep their own license. A private push does not authorize public posting, conference submission or a license change.
+`SHA256SUMS` covers versioned artifacts. The separate 35 Lean proof-input hashes preserve recorded scope; refreshing hashes creates no proof evidence. Caches, TeX intermediates, previews and generated ZIPs are ignored. The research has no selected public reuse license; vendored template files keep their own license. A push does not authorize public posting, conference submission or a license change.

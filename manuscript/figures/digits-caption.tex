@@ -1,0 +1,14 @@
+\begin{figure}[t]
+\centering
+\includegraphics[width=.94\linewidth]{figures/digits.pdf}
+\caption{The shape of a disjoint close pair $(X,Y)$ of high subsets whose highest
+element $i$ lies in $X$. By~\eqref{eq:signed-digits}, $v(X)-v(Y)$ is at least
+$2^k+2^{j-1}$ whenever some position $j$ with $k<j<i$ is not in $Y$.
+The enumeration keeps only pairs with $\lvert v(X)-v(Y)\rvert\le T=6n^2 2^k$
+(for the correct guess, every disjoint close pair qualifies), so every position
+$j<i$ with $2^{j-1}\ge T$ must lie in $Y$: a chain of borrows, as in
+$1000_2-0111_2=1$. Only the lowest $t=\lceil\log_2(6n^2)\rceil$ high positions
+remain free. Choosing $i$, the side that contains it, and the free positions
+gives at most $1+2n\,3^t<q(n)$ patterns.}
+\label{fig:digits}
+\end{figure}

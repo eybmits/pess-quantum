@@ -1,25 +1,5 @@
 \begin{abstract}
-Pigeonhole Equal Subset Sum asks for two distinct subsets of $n$ positive integers with the same
-sum. The input promise says that the total of the integers is less than $2^n-1$, so there are more
-subsets than possible sums and a solution must exist. We give a bounded-error quantum algorithm
-using $\Os(2^{3n/11})$ time and space, improving the classical $\Os(2^{n/3})$ upper bound. The model permits
-quantum random access to quantum memory, and the bounds include constructing and storing the
-search data.
+Given $n$ positive integers whose sum is less than $2^n-1$, two different subsets must have the same sum, because there are $2^n$ subsets but fewer than $2^n$ possible sums. Pigeonhole Equal Subset Sum (PESS) asks to find two such subsets. We give a bounded-error quantum algorithm that solves PESS in time and space $\Os(2^{\alpha n})$ with $\alpha=\frac{3\log_2 3}{7\log_2 6}\approx0.2628$; a rational parameter choice gives the simpler bound $\Os(2^{5n/19})$. The algorithm uses quantum random-access quantum memory (QRAQM). Both bounds improve on the exponent $1/3$ of the fastest published classical algorithm, which a quantum computer can also run, and on the exponent $2/5$ of the previous quantum algorithm.
 
-Our main result quantifies how repeated sums make collision search easier. For $N=2^m$ subset
-representations, define the collision excess as $N$ minus the number of distinct sums. Given an excess
-lower bound $1\le\Delta<N$, our algorithm finds a collision in
-\[
-\Os\!\left(\max\left\{\left(\frac{N^2}{\Delta}\right)^{1/4},
-\left(\frac{N^4}{\Delta^3}\right)^{1/7}\right\}\right)
-\]
-time and space. The proof has two main steps. First, sampling turns many repeated values into a
-collision search between two short lists. Second, reduction modulo a random prime creates enough
-small lists containing repeated values. A counting table gives coherent access to these lists and stays
-fixed during amplitude amplification, so its construction is paid only once per search.
-
-This bound applies even when the excess is sparse. Combining it with the structural reduction of
-Jin, Williams, and Zhang yields the PESS algorithm. Every search has a prescribed resource bound,
-even on an incorrect excess guess, and every returned collision is verified exactly. The notation $\Os$
-suppresses factors polynomial in the input bit length.
+The algorithm rests on two observations. First, the structural reduction of Jin, Williams, and Zhang turns a PESS instance into polynomially many short Equal Subset Sum instances, and the more repeated subset sums the input has, the more of them one of the short instances keeps. Second, short instances can be solved with a recent quantum 7-SUM algorithm, whereas instances with many repeated sums are solved faster by searching for a repeat directly. Our main technical result treats the second case: if the $N=2^m$ subsets of $m$ integers have at least $\Delta$ fewer distinct sums than there are subsets, then two subsets with equal sums can be found in time and space $\Os\bigl(\max\{(N^2/\Delta)^{1/4},(N^4/\Delta^3)^{1/7}\}\bigr)$. The proof hashes subset sums modulo a random prime, searches a hash bin with a quantum walk, and applies amplitude amplification over the bins, building the hash table only once. Balancing the two cases yields the exponent $\alpha$.
 \end{abstract}
