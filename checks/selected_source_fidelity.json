@@ -1,24 +1,24 @@
 {
   "status": "PASS",
   "date": "2026-10-14",
-  "baseline_commit": "8cf493467e010878607324929b775814ad11520c",
+  "baseline_commit": "7205604c1c84cf9d46aa07b603115d3afd8e27aa",
   "selected_pdf_path": "reference/PESS_ICALP_submission.pdf",
   "selected_pdf_sha256": "e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618",
   "selected_pdf_identical_to_preserved_reference": true,
-  "original_author_latex_available": false,
-  "method": "Reconstruction from supplied PDF; all rendered pages compared, prose/formula extraction inspected, references and numbering checked.",
+  "current_paper_equivalence_to_supplied_pdf_claimed": false,
+  "method": "Framing revision of the reconstructed baseline. Title, abstract, introduction and Section 6 are intentionally revised; source hashes track this revision.",
   "sections": {
     "manuscript/PESS_Complete_Paper.tex": {
-      "current_sha256": "01620e490cc57e2ac02aba8066eb16042dfbf4cbf9b2ea631ce4e0691a36d246"
+      "current_sha256": "1811f06684e6d97f5ffb0459cc4f79536e96a9957671a77f7643499ea850addb"
     },
     "manuscript/abstract.tex": {
-      "current_sha256": "cc0f33ed9989ad276005f842afe4dd552b7e9bc5cb6f7324779f6dbce4123859"
+      "current_sha256": "ed439efed8ae81029629e7273d0b59d221b170e171e2507a419c26234061842c"
     },
     "manuscript/algorithm.tex": {
-      "current_sha256": "c8426074c600d90021ea3441d255914616a18b70e1581efe45833a1d36aea439"
+      "current_sha256": "2441e5fdf589973840c50619e554623b4173d3c7ac7e2f48ceb69c1b13391d71"
     },
     "manuscript/conclusion.tex": {
-      "current_sha256": "818c7f32969d1cdae46ef3c800c5097ae68c55ae17303d745a3edbdc84b25d0e"
+      "current_sha256": "d49e1efceedf958b2bfbd509d8ab61e3613eb65544d84fe1a673ff1f5fe6ca21"
     },
     "manuscript/disclosures.tex": {
       "current_sha256": "b97a2ddbeb1412353a855e8e7023a030a800baae3d7ab910df5c428e3f11bee2"
@@ -39,7 +39,7 @@
       "current_sha256": "4f5380322e03014e0d19bd00bd0853aa03c292dbe629f810613987f15e6ee561"
     },
     "manuscript/introduction.tex": {
-      "current_sha256": "b41ba8bc4e50cffd1cea063f515f7f88653a6c07d27235f2d63718530cb1c958"
+      "current_sha256": "c3182f54a088752f31d7fc4bdf36cd868377d5afdf588525978d0f89cab9884c"
     },
     "manuscript/main_body.tex": {
       "current_sha256": "7baff6fd1543730c72d830f0ab32a79bd3d4ff4d6e92f51b43018e898e0e1eb8"
@@ -72,31 +72,30 @@
       "current_sha256": "630ceb018ab4990668f51b5d47bb5df48144957e1e0a852ddb2601633d93e46d"
     }
   },
+  "byte_identical_core_proof_and_asset_sources": {
+    "manuscript/walk.tex": "76cb081163e4018526557be333bc7d52870ee1dbbdaedd28481612fa9e04a939",
+    "manuscript/hashing.tex": "4f5380322e03014e0d19bd00bd0853aa03c292dbe629f810613987f15e6ee561",
+    "manuscript/excess.tex": "83b7b362f11e36d7359415ac08af16adfb8efa6736646df9ed2528c1d695d78b",
+    "manuscript/reduction_details.tex": "884db04e03ea4c66483486fa38ff6c6d1dfcb8da155003cee0b0fac406fb3085",
+    "manuscript/quantum_details.tex": "2495b1dcae22092761da6c0fd869a59852a868f8f90a1ae12fa32bc3007107bd",
+    "manuscript/references.bib": "cd3195723cd856f30198932934715ce6d91faa0cc1dacec3524e9c1cfd998e98",
+    "manuscript/figures/balance.pdf": "7faaa0795352b874fc879c42dadd369c3ed02d97dca96fa25179157e7068d22e",
+    "manuscript/figures/bins.pdf": "7bfd39cb6cdf1239f4ebdcc10be04fb9fdcb7ad94e6dc0811e929666f7de13d0",
+    "manuscript/figures/digits.pdf": "630ceb018ab4990668f51b5d47bb5df48144957e1e0a852ddb2601633d93e46d"
+  },
+  "added_statements": [
+    "thm:transfer (Theorem 8): standalone 2/7 and modular sigma(beta)",
+    "cor:published (Corollary 9): original-input small-excess composition at 3/11"
+  ],
+  "historical_reconstruction_fidelity": "history/2026-10-14-before-framing/selected_source_fidelity.json",
   "content_inventory": {
     "main_sections": 6,
     "appendices": 2,
     "figures": 3,
     "tables": 2,
-    "numbered_statements": 7,
+    "numbered_statements": 9,
     "numbered_equations": 21,
     "references": 13
   },
-  "diagnostic_prose_alignment": {
-    "method": "Alphabetic tokens after layout/line-number removal, dehyphenation and Unicode normalization; SequenceMatcher with autojunk disabled.",
-    "selected_tokens": 8465,
-    "rebuilt_tokens": 8466,
-    "matching_ratio": 0.9851751225562577,
-    "all_difference_blocks_inspected": true,
-    "interpretation": "Diagnostic only; differences include formula extraction order, figure/table placement and the two stated clarifications. Not exact text identity."
-  },
-  "intentional_clarifications": [
-    "Equation (14) uses candidate 2^j in the defining inequalities for P, removing a free self-reference.",
-    "Appendix A.3 explicitly assigns the low-only list to every diagonal pair X=Y."
-  ],
-  "presentation_changes": [
-    "Official anonymous A4 LIPIcs wrapper and native unnumbered paragraph headings.",
-    "Three figures redrawn as vector graphics with editable TikZ/PGFPlots sources.",
-    "BibTeX plainurl formatting; preserved thirteen references; native float and page placement."
-  ],
-  "scope": "Inspected reconstruction fidelity, not original author LaTeX identity, pixel equality, mathematical certification or novelty clearance."
+  "scope": "Revision provenance and retained core sources, not equality with the supplied paper, end-to-end proof or novelty certification."
 }

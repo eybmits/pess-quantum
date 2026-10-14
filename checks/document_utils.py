@@ -5,7 +5,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-TITLE = 'A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum'
+TITLE = 'Breaking the 2^(n/3) Barrier for Pigeonhole Equal Subset Sum with Quantum Walks'
 SUPPLIED_PDF_PATH = 'reference/PESS_ICALP_submission.pdf'
 SUPPLIED_PDF_SHA256 = 'e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618'
 PRESERVED_REFERENCE_PDFS = {
@@ -15,7 +15,7 @@ PRESERVED_REFERENCE_PDFS = {
 EDITORIAL_MAX_PAGES = 19
 EDITORIAL_MAX_REVIEW_PAGES = 15
 EDITORIAL_MAX_MAIN_PAGES = 13
-EDITORIAL_MAX_ABSTRACT_WORDS = 300
+EDITORIAL_MAX_ABSTRACT_WORDS = 250
 APPENDIX_TITLES = (
     'The structural reduction, including incorrect guesses',
     'Coherent access and fixed budgets',
@@ -30,7 +30,7 @@ SECTION_TITLES = (
     'Collision search in a list with many repeats',
     'Hash bins that are both small and useful',
     'Proof of Theorem 5',
-    'Conclusion and limitations',
+    'Consequences of the excess theorem',
 )
 
 

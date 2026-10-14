@@ -2,11 +2,9 @@
   "PESS_Complete_Paper": {
     "pdf": "build/PESS_Complete_Paper.pdf",
     "latex_warnings": [],
-    "layout_notices": [
-      "Underfull \\vbox (badness 8094) has occurred while \\output is active []"
-    ],
+    "layout_notices": [],
     "compiled": true,
-    "source_kind": "Anonymous LIPIcs preparation draft for ICALP 2027 Track A reconstructed from the selected 19-page author PDF.",
+    "source_kind": "Anonymous LIPIcs framing revision developed from the selected 19-page author ICALP PDF; adds solver transfer and published-ingredients corollaries.",
     "target_venue": "ICALP 2027 Track A",
     "final_track_a_compliance_verified": false,
     "supplied_pdf": "reference/PESS_ICALP_submission.pdf",

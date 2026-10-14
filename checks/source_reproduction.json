@@ -1,9 +1,9 @@
 {
   "status": "PASS",
   "source_archive": "dist/PESS_ICALP_sources.zip",
-  "archive_sha256": "e97ff30c0dde9f701ec0f55ac08b1e804a5f5e90118fef7d6ad44ca95034f2db",
-  "review_pdf_sha256": "f47ef47dbde766997507941389860e7ca8f2adcb92242e7cdfb9d2b84bd3952b",
-  "rebuilt_pdf_sha256": "59477bdcb29f304987962d7c6d2e1d28adf5bd17546ab1cc2ec3c9ebbc07f361",
+  "archive_sha256": "e03a580f07f075fb3e7a53d25b9be995eacf4a5d9c64862225c965e76742dc23",
+  "review_pdf_sha256": "4d413201962b7a49aa033b698483746787bfe08df2f6160ec27ef1cb860ee527",
+  "rebuilt_pdf_sha256": "a3e7e112ee7ccec3dbd69ed837431d06cce8348fc4f4351f5d601420a8e32e25",
   "clean_extraction_build": "PASS",
   "pages": 19,
   "appendix_start_pdf_page": 15,
@@ -31,11 +31,8 @@
   ],
   "page_count_convention": "Inclusive boundary pages; main text, references and appendices overlap on shared pages.",
   "latex_warnings": [],
-  "layout_notices": [
-    "Underfull \\vbox (badness 8094) has occurred while \\output is active []"
-  ],
-  "layout_notice_review": "The underfull vertical box before page 11 reflects native page spacing; final rendered page inspected, with no clipping or overlap.",
+  "layout_notices": [],
   "page_by_page_extracted_text_identical": true,
   "anonymous_identifier_scan": "PASS",
-  "scope": "Fresh standalone anonymous source rebuild with identical page text and pagination; not PDF byte identity or proof verification."
+  "scope": "Independent rebuild of the revised anonymous source ZIP, matching page text and pagination. Not byte identity or scientific certification."
 }

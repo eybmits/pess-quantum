@@ -37,10 +37,10 @@ assert SECTION_TITLES[0] in normalized(texts[1]), 'Main text must start on page 
 positions = main_section_positions('\n'.join(texts))
 assert all(p >= 0 for p in positions) and positions == sorted(positions), 'Missing or reordered main section'
 for anchor in ('Theorem 1', 'Corollary 2', 'Lemma 3', 'Lemma 4', 'Theorem 5',
-               'Lemma 6', 'Lemma 7', 'Proof of Theorem 1', 'Use of AI tools', 'References'):
+               'Lemma 6', 'Lemma 7', 'Theorem 8', 'Corollary 9', 'Proof of Theorem 1', 'Use of AI tools', 'References'):
     assert anchor in text, ('missing content anchor', anchor)
 assert text.rfind('Use of AI tools') < text.rfind('References'), 'Final disclosure/reference order'
-assert '0.262777' in text and '7-SUM' in text, 'Missing selected-version result or short-list solver'
+assert '0.262777' in text and '7-SUM' in text, 'Missing current result or short-list solver'
 
 supplied = ROOT / SUPPLIED_PDF_PATH
 supplied_hash = hashlib.sha256(supplied.read_bytes()).hexdigest()
@@ -66,7 +66,7 @@ report = {
         'dedicated_title_abstract_page': True, 'six_sections_present_in_order': True,
         'theorem_corollary_and_lemma_anchors_present': True,
         'allowlisted_figure_assets': sorted(figures),
-        'source_kind': 'Selected 19-page author ICALP PDF reconstructed in anonymous LIPIcs.',
+        'source_kind': 'Anonymous LIPIcs framing revision developed from the selected 19-page author ICALP PDF; adds solver transfer and published-ingredients corollaries.',
     },
     'abstract_words_formula_as_one': words,
     'manuscript_labels': labels,

@@ -1,6 +1,6 @@
 # Manuscript-to-Lean crosswalk
 
-**Scope:** 236 historical statements remain unchanged; 104 supplemental statements are inventoried separately in `coverage_current.json`. Neither inventory verifies the complete active algorithm. The new selected ICALP manuscript uses direct element-distinctness search, the uniform excess theorem and a 7-SUM branch, with `5/19` and optimized `α≈0.262777368` endpoints. No new kernel run accompanies this label/scope update.
+**Scope:** 236 historical statements remain unchanged; 104 supplemental statements are inventoried separately in `coverage_current.json`. Neither inventory verifies the complete active algorithm. The current ICALP manuscript uses direct element-distinctness search, the uniform excess theorem and a 7-SUM branch, with `5/19` and optimized `α≈0.262777368` endpoints. The framing revision adds a `2/7` baseline, complete solver-transfer formula and original-input `3/11` corollary; those additions are not newly Lean-checked algorithms. No new kernel run accompanies this label/scope update.
 
 The JSON companion inventories original source paths, hashes, declarations and historical roles. Historical destinations refer to [manuscript commit `f76d19d`](https://github.com/eybmits/pess-quantum/tree/f76d19d136a8a6606cfd22b29ea687c9bd6790e6/manuscript), not revised statements that reuse labels. Dated machine-readable evidence is not silently upgraded by manuscript changes.
 
@@ -32,6 +32,8 @@ The table below retains module counts and historical assignments. Its finite col
 | Active statement or label | Related evidence | Unproved bridge |
 | --- | --- | --- |
 | `thm:main`, `cor:optimized` | Existence/witness semantics; symbolic exponent-transfer identities | Full structural/7-SUM/excess composition, integer threshold, logarithmic instantiation and costed QRAQM program |
+| `thm:transfer` | Symbolic generic transfer and exponent identities | Actual `min` envelope including the direct solver and `2/7` baseline, all capped interfaces and time/space/success composition |
+| `cor:published` | Earlier `3/11` balance identities | Original normalized-input small-excess algorithm, admissible parameter range, false-promise caps and complete composition |
 | `lem:reduction`, `app:reduction` | Exact witness verification and finite arithmetic components | Complete reduction, enumeration, excess transfer and lifting |
 | `lem:short` | Symbolic generic/7-SUM transfer algebra | Actual integer 7-SUM algorithm, ternary reduction, bit-length handling and resource guarantees |
 | `lem:collision` | Historical fixed-size collision counts, overlap and moment inequalities | Current rounded sample radius, constants, direct quantum walk and coherent bounded implementation |
@@ -39,4 +41,4 @@ The table below retains module counts and historical assignments. Its finite col
 | `lem:many-bins` | No complete formalization | Joint `C_p`/`M_p` proof and modular-prime instantiation |
 | `thm:ess`, `sec:excess` | Scalar envelope identities and verified selection | Integer budget, all scales, amplification, sampling and unconditional time/space caps |
 
-The active conventional proof includes two appendices. Its schedule fixes a dyadic budget and keeps each table unchanged during its amplification. Neither that composition nor the direct-walk/7-SUM interfaces is certified by this crosswalk. See [CURRENT_STATUS.md](CURRENT_STATUS.md) for precise recorded evidence and remaining obligations.
+The active conventional proof includes two appendices. Its schedule fixes a dyadic budget and keeps each table unchanged during its amplification. Neither that composition, the direct-walk/7-SUM interfaces nor the new transfer and published-ingredients corollary is certified by this crosswalk. See [CURRENT_STATUS.md](CURRENT_STATUS.md) for precise recorded evidence and remaining obligations.

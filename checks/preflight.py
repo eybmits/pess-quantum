@@ -2,7 +2,7 @@
 
 Run after build_paper.py. --release also rejects visible drafting placeholders.
 --compare checks byte identity against an explicitly supplied comparison PDF.
-The preserved author PDF is provenance; the reconstruction need not be byte-identical.
+The preserved author PDF is provenance; the current framing revision intentionally adds material.
 No arXiv receipt, author declaration, human review or novelty result is inferred.
 """
 from pathlib import Path
@@ -87,7 +87,7 @@ positions = main_section_positions(all_text)
 check('complete_six_section_story', all(p >= 0 for p in positions) and
       positions == sorted(positions), {s: s in text for s in SECTION_TITLES})
 anchors = ['Theorem 1', 'Corollary 2', 'Lemma 3', 'Lemma 4', 'Theorem 5',
-           'Lemma 6', 'Lemma 7', 'Proof of Theorem 1', 'Coherent access and fixed budgets']
+           'Lemma 6', 'Lemma 7', 'Theorem 8', 'Corollary 9', 'Proof of Theorem 1', 'Coherent access and fixed budgets']
 check('theorem_and_proof_anchors', all(s in text for s in anchors),
       {s: s in text for s in anchors})
 sources = current_sources()
@@ -99,7 +99,7 @@ try:
 except (OSError, ValueError) as error:
     check('allowlisted_anonymous_figures', False, str(error))
 check('selected_headline_and_short_list_solver', '0.262777' in all_text and '7-SUM' in all_text,
-      'Selected version includes the optimized exponent and integer 7-SUM solver.')
+      'The current framing revision retains the optimized exponent and integer 7-SUM solver.')
 ai_pos, references_pos = all_text.rfind('Use of AI tools'), all_text.rfind('References')
 check('ai_disclosure_before_references', ai_pos > positions[-1] and references_pos > ai_pos,
       'The closing AI disclosure follows Section 6 and precedes the references.')
@@ -111,7 +111,8 @@ supplied = ROOT/SUPPLIED_PDF_PATH
 check('author_supplied_pdf_preserved', supplied.is_file() and
       hashlib.sha256(supplied.read_bytes()).hexdigest() == SUPPLIED_PDF_SHA256,
       {'path': str(supplied.relative_to(ROOT)), 'expected_sha256': SUPPLIED_PDF_SHA256,
-       'reconstructed_pdf_byte_identity_required': False})
+       'current_revision_adds_material_to_supplied_pdf': True,
+       'supplied_pdf_content_equivalence_claimed': False})
 check('historical_reference_pdfs_preserved',
       all((ROOT/name).is_file() and hashlib.sha256((ROOT/name).read_bytes()).hexdigest() == expected
           for name, expected in PRESERVED_REFERENCE_PDFS.items()),
@@ -143,6 +144,7 @@ report = {'status': 'PASS' if not errors else 'FAIL', 'errors': errors,
           'pdf_sha256': hashlib.sha256(args.pdf.read_bytes()).hexdigest(),
           'pages': len(reader.pages), **page_counts,
           'target_venue': 'ICALP 2027 Track A',
+          'source_kind': 'Anonymous LIPIcs framing revision developed from the selected 19-page author ICALP PDF; adds solver transfer and published-ingredients corollaries.',
           'conference_submitted': False,
           'track_a_final_submission_compliance': 'PENDING_FINAL_CALL_VERIFICATION',
           'release_placeholder_guard': args.release,

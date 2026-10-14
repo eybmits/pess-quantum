@@ -1,10 +1,10 @@
 {
-  "revision": "2026-10-14-new-icalp-submission",
+  "revision": "2026-10-14-stronger-framing-and-modular-transfer",
   "date": "2026-10-14",
-  "baseline_commit": "8cf493467e010878607324929b775814ad11520c",
-  "scope": "Adoption and editable reconstruction of the new supplied manuscript, with scoped interface review and artifact validation.",
+  "baseline_commit": "7205604c1c84cf9d46aa07b603115d3afd8e27aa",
+  "scope": "Stronger source-backed framing and proved consequences of the existing excess theorem.",
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "f47ef47dbde766997507941389860e7ca8f2adcb92242e7cdfb9d2b84bd3952b"
+    "PESS_Complete_Paper.pdf": "4d413201962b7a49aa033b698483746787bfe08df2f6160ec27ef1cb860ee527"
   },
   "pages": {
     "PESS_Complete_Paper.pdf": 19
@@ -33,28 +33,34 @@
     14
   ],
   "page_count_convention": "Inclusive boundary pages; main text, references and appendices overlap on shared pages.",
-  "abstract_words_formula_as_one": 259,
+  "abstract_words_formula_as_one": 224,
   "source_document": {
     "path": "reference/PESS_ICALP_submission.pdf",
     "sha256": "e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618",
     "pages": 19,
     "bytes_unchanged": true,
-    "identical_to_selected_attachment": true,
-    "latex_supplied": false
+    "latex_supplied": false,
+    "current_content_equality_claimed": false
   },
   "changes": {
-    "scientific": "Selected new 5/19 theorem and optimized alpha; direct element-distinctness search and 7-SUM short-list solver.",
-    "clarifications": [
-      "Equation (14) uses candidate 2^j in the defining inequalities for P, removing a free self-reference.",
-      "Appendix A.3 explicitly assigns the low-only list to every diagonal pair X=Y."
+    "title": "Breaking the 2^(n/3) Barrier for Pigeonhole Equal Subset Sum with Quantum Walks",
+    "new_results": [
+      "standalone 2/7 consequence",
+      "modular solver transfer sigma(beta)",
+      "published-ingredients 3/11 corollary"
     ],
-    "format": "Official unmodified anonymous LIPIcs; six sections, two appendices, three vector figures, two tables."
+    "calibration": [
+      "prior upper-bound benchmark, not a lower bound",
+      "sparse guaranteed excess, not proved hard instances",
+      "small-excess solver on original normalized PESS only",
+      "quarter floor is not universal",
+      "MITM rounded correctly and dominated by standalone bound"
+    ]
   },
   "source_fidelity": {
     "status": "PASS",
     "record": "checks/selected_source_fidelity.json",
-    "method": "Reconstruction from supplied PDF; all rendered pages compared, prose/formula extraction inspected, references and numbering checked.",
-    "original_bibliography_items": 13
+    "scope": "Intentional revision with core proofs/figures preserved; not current PDF equivalence."
   },
   "visual_review": {
     "status": "PASS",
@@ -102,16 +108,13 @@
       18,
       19
     ],
-    "scope": "All final rendered pages inspected for formula fidelity, clipping, overlap, typography, headers and references."
+    "scope": "All final pages viewed for clipping, overlap, equations, tables, figures and references."
   },
   "latex_build": {
     "status": "PASS",
     "record": "build/document_build.json",
     "warnings": [],
-    "layout_notices": [
-      "Underfull \\vbox (badness 8094) has occurred while \\output is active []"
-    ],
-    "layout_notices_visually_reviewed": true
+    "layout_notices": []
   },
   "mechanical_preflight": {
     "status": "PASS",
@@ -124,9 +127,9 @@
   "source_package_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_ICALP_sources.zip",
-    "archive_sha256": "e97ff30c0dde9f701ec0f55ac08b1e804a5f5e90118fef7d6ad44ca95034f2db",
-    "review_pdf_sha256": "f47ef47dbde766997507941389860e7ca8f2adcb92242e7cdfb9d2b84bd3952b",
-    "rebuilt_pdf_sha256": "59477bdcb29f304987962d7c6d2e1d28adf5bd17546ab1cc2ec3c9ebbc07f361",
+    "archive_sha256": "e03a580f07f075fb3e7a53d25b9be995eacf4a5d9c64862225c965e76742dc23",
+    "review_pdf_sha256": "4d413201962b7a49aa033b698483746787bfe08df2f6160ec27ef1cb860ee527",
+    "rebuilt_pdf_sha256": "a3e7e112ee7ccec3dbd69ed837431d06cce8348fc4f4351f5d601420a8e32e25",
     "clean_extraction_build": "PASS",
     "pages": 19,
     "appendix_start_pdf_page": 15,
@@ -154,13 +157,10 @@
     ],
     "page_count_convention": "Inclusive boundary pages; main text, references and appendices overlap on shared pages.",
     "latex_warnings": [],
-    "layout_notices": [
-      "Underfull \\vbox (badness 8094) has occurred while \\output is active []"
-    ],
-    "layout_notice_review": "The underfull vertical box before page 11 reflects native page spacing; final rendered page inspected, with no clipping or overlap.",
+    "layout_notices": [],
     "page_by_page_extracted_text_identical": true,
     "anonymous_identifier_scan": "PASS",
-    "scope": "Fresh standalone anonymous source rebuild with identical page text and pagination; not PDF byte identity or proof verification."
+    "scope": "Independent rebuild of the revised anonymous source ZIP, matching page text and pagination. Not byte identity or scientific certification."
   },
   "proof_evidence_consistency": {
     "new_kernel_run": false,
@@ -168,20 +168,23 @@
     "record": "lean/logs/release_check.json"
   },
   "mathematical_review": {
-    "performed_in_this_revision": "Scoped direct-walk arithmetic, structural coverage and 7-SUM interface review.",
+    "record": "audits/stronger_framing_2026-10-14.md",
     "independent_human_review": false,
-    "record": "audits/new_icalp_submission_2026-10-14.md",
-    "scope": "No mathematical or novelty certification; preserved component Lean evidence is not end-to-end."
+    "scope": "Separate agent derivation and read-back of new consequences; finite exact checks, not full quantum certification."
   },
   "literature_review": {
-    "new_primary_source_checked": "Chukhin et al., arXiv:2608.07309v1, Theorem 1.2 and integer/colored 7-SUM interface.",
-    "full_competing_manuscript_review": false,
-    "record": "docs/CITATION_AUDIT.md"
+    "refreshed_primary_sources": [
+      "CKLM arXiv:2608.07309v1",
+      "JWZ ESA2025",
+      "Jin-Wu ICALP2024",
+      "AHJ arXiv:2111.07059v2"
+    ],
+    "record": "docs/CITATION_AUDIT.md",
+    "full_concurrent_manuscript_overlap_resolved": false
   },
   "venue_policy": {
     "record": "docs/ICALP_2027.md",
     "official_class_unmodified": true,
-    "native_typography_preserved": true,
     "anonymous": true,
     "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
     "length_targets_are_editorial": true
@@ -203,6 +206,7 @@
       "checks/check_simplification.py",
       "checks/check_direct_walk.py"
     ],
-    "scope": "Artifact integrity, recorded component evidence and finite independent checks. Not end-to-end quantum or novelty certification."
+    "new_finite_scope": "65,536 integer budgets; 5,767,168 rational schedule cases; 680 independent envelope breakpoints; normalized-input small-excess range and sparse-parameter checks.",
+    "scope": "Finite arithmetic, artifact integrity and recorded component evidence; not end-to-end quantum proof or independent human review."
   }
 }

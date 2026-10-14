@@ -42,14 +42,15 @@
       "figures/bins.pdf",
       "figures/digits.pdf"
     ],
-    "source_kind": "Selected 19-page author ICALP PDF reconstructed in anonymous LIPIcs."
+    "source_kind": "Anonymous LIPIcs framing revision developed from the selected 19-page author ICALP PDF; adds solver transfer and published-ingredients corollaries."
   },
-  "abstract_words_formula_as_one": 259,
+  "abstract_words_formula_as_one": 224,
   "manuscript_labels": [
     "app:binary",
     "app:implementation",
     "app:reduction",
     "cor:optimized",
+    "cor:published",
     "eq:amplified-cost",
     "eq:bin-parameters",
     "eq:binary-structure",
@@ -91,7 +92,8 @@
     "tab:bounds",
     "tab:notation",
     "thm:ess",
-    "thm:main"
+    "thm:main",
+    "thm:transfer"
   ],
   "supplied_pdf": {
     "path": "reference/PESS_ICALP_submission.pdf",

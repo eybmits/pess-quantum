@@ -2,13 +2,13 @@
 
 These are scoped AI-assisted reviews and provenance, not independent human expert sign-off.
 
-The active [ICALP manuscript](../build/PESS_Complete_Paper.pdf) follows the new supplied 19-page version. Start with the [new adoption audit](new_icalp_submission_2026-10-14.md), [current validation](../checks/submission_revision.json), [claims](../docs/CLAIMS.md) and [policy status](../docs/ICALP_2027.md).
+The active [ICALP manuscript](../build/PESS_Complete_Paper.pdf) develops the selected ICALP version with stronger framing and a modularity theorem. Start with the [framing audit](stronger_framing_2026-10-14.md), [current validation](../checks/submission_revision.json), [claims](../docs/CLAIMS.md) and [policy status](../docs/ICALP_2027.md). The [adoption audit](new_icalp_submission_2026-10-14.md) and its supplied-PDF fidelity findings apply to the preceding reconstruction at commit `7205604`, preserved in [history](../history/2026-10-14-before-framing/).
 
 The [earlier selection audit](selected_version_icalp_2026-10-14.md) describes the preceding twelve-page accessible version. Its fixed-prime VTAA finding remains relevant: the old `5/18` comparison is not a decisive novelty benchmark. The new paper includes neither that comparison nor the earlier claw implementation.
 
 The [proof simplification](proof_simplification_2026-10-14.md), [sampling review](sampling_simplification.md), [signed-digit reduction](reduction_simplification.md), [reviewer response](reviewer_response_2026-10-14.md), [JWZ contract](jwz_source_contract.md), [claw/VTAA review](claw_vtaa_review.md) and [literature check](literature_review_2026-10-14.md) retain their stated version/source scope. In particular, the positive `5/18` assessment in older records has been superseded; dated files are not rewritten to suggest that they originally found this issue.
 
-The [format migration](icalp_revision.md), [13 October revision](vtaa_claw_revision.md), [novelty clarification](novelty_clarification.md) and [accessible reconstruction](accessible_revision.md) are historical. The active source is [the new supplied PDF](../reference/PESS_ICALP_submission.pdf); the [old supplied PDF](../reference/PESS_STOC_accessible.pdf) stays immutable. [Lean status](../lean/CURRENT_STATUS.md) distinguishes unchanged component evidence from the new direct-walk/7-SUM proof.
+The [format migration](icalp_revision.md), [13 October revision](vtaa_claw_revision.md), [novelty clarification](novelty_clarification.md) and [accessible reconstruction](accessible_revision.md) are historical. The [selected supplied PDF](../reference/PESS_ICALP_submission.pdf) and [old supplied PDF](../reference/PESS_STOC_accessible.pdf) stay immutable. The active LaTeX intentionally adds material beyond those PDFs. [Lean status](../lean/CURRENT_STATUS.md) distinguishes unchanged component evidence from the new direct-walk/7-SUM proof.
 
 The September reports below describe earlier manuscript versions. Their original findings, hashes and scope remain historical; they do not automatically certify the reconstructed paper or its changed per-scale schedule.
 

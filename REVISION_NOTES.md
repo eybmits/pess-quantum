@@ -1,3 +1,15 @@
+# Stronger framing and explicit modularity — 14 October 2026
+
+Center the title, abstract and introduction on the uniform collision-excess theorem and the improvement below the previously best known `1/3` exponent. Use the title **Breaking the 2^(n/3) Barrier for Pigeonhole Equal Subset Sum with Quantum Walks**, keep QRAQM explicit, and distinguish the prior upper-bound benchmark from a lower bound or quantum–classical separation.
+
+Retain Theorem 1 (`5/19`), Corollary 2 (`α≈0.262777368`) and Theorem 5. Add Theorem 8: the excess theorem and structural reduction alone give `2/7`, while an imported short solver of exponent `β` gives `min{β,2/7,max{1/4,3β/(7β+2)}}`. The direct-solver option prevents a false `1/4` floor. Textbook meet-in-the-middle gives a `0.315002994…` transfer calculation, but `2/7` already dominates it. Add Corollary 9 (`3/11`) using Jin–Wu's published small-excess routine on the original normalized input; this improvement is independent of the recent 7-SUM preprint.
+
+Explain that the reduction's supplied excess guarantee at the optimized crossover is `N^(0.276691…)/poly(n)`, below the threshold of Jin–Wu's classical excess lemma. Do not equate this guarantee with actual excess or a hardness theorem. Refresh the primary-source comparison, credit AHJ's existing sparse-bin analysis and retain the full-text overlap boundary for the two announced Bhati papers.
+
+Preserve commit `7205604` and its reports in [history](history/2026-10-14-before-framing/). Both supplied PDFs stay immutable; the current framing and added results intentionally go beyond the selected PDF, so its previous reconstruction-fidelity report is historical. The Lean component evidence is unchanged and does not certify these new algorithmic statements. Actual build, pagination, visual review and package checks are in [current validation](checks/submission_revision.json). See the [framing audit](audits/stronger_framing_2026-10-14.md).
+
+The following entries retain their historical scope, including old titles and page counts.
+
 # New supplied ICALP manuscript — 14 October 2026
 
 Adopt the author's new `pess-icalp-submission (1).pdf` as the active content baseline and preserve its immutable copy in `reference/PESS_ICALP_submission.pdf`. Reconstruct six main sections, two technical appendices, three figures, two tables and 13 references in the official anonymous LIPIcs format. The preceding twelve-page state at `8cf4934` is preserved in [history](history/2026-10-14-before-new-submission/).

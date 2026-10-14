@@ -2,7 +2,7 @@
 
 Identify the current theorem, equation or source line and explain the exact issue. A proposed repair should state whether success, time, space or model assumptions change.
 
-The editable paper is `manuscript/PESS_Complete_Paper.tex`, an anonymous ICALP Track A draft using the official LIPIcs class. The author-selected new version centers on the uniform excess theorem, the `5/19` rational consequence and optimized exponent `α≈0.262777368`. Preserve this selected content and its three figures/two appendices unless a further revision is requested. Keep the class and bibliography style unmodified. The final Track A call governs submission choices; see [policy status](docs/ICALP_2027.md).
+The editable paper is `manuscript/PESS_Complete_Paper.tex`, an anonymous ICALP Track A draft using the official LIPIcs class. The current **Breaking the 2^(n/3) Barrier for Pigeonhole Equal Subset Sum with Quantum Walks** centers on the uniform excess theorem, the `5/19` rational consequence and optimized exponent `α≈0.262777368`. Section 6 makes the preprint-independent `2/7` and `3/11` consequences and the generic solver-transfer statement explicit. Preserve the distinctions between a prior upper-bound benchmark, a reduction-supplied excess promise and a lower-bound claim. The current figures and appendices develop the selected source PDF; no verbatim PDF-fidelity claim is made. Keep the class and bibliography style unmodified. The final Track A call governs submission choices; see [policy status](docs/ICALP_2027.md).
 
 Before requesting review:
 

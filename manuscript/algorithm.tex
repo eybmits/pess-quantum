@@ -25,20 +25,17 @@ The construction, the bound on the number of lists, and the lifting are valid fo
 \end{lemma}
 
 \paragraph*{Why short lists suffice.}
-The promise and the normalization force the weights to be close to powers of two: by~\eqref{eq:binary-structure} in Appendix~\ref{app:binary}, $|w_i-2^{i-1}|\le nF$. In other words, an instance with small excess looks almost like the binary weights $1,2,\ldots,2^{n-1}$. Split the indices into the low indices $1,\ldots,k$ and the high indices $k+1,\ldots,n$. If $A\cup X$ and $B\cup Y$ have equal sums, with $A,B$ low and $X,Y$ high, then
+Normalization gives $|w_i-2^{i-1}|\le nF$ (Appendix~\ref{app:binary}): small-excess instances resemble binary weights. Split the indices into low indices $1,\ldots,k$ and high indices $k+1,\ldots,n$. A collision between low sets $A,B$ and high sets $X,Y$ implies
 \[
 w(X)-w(Y)=w(B)-w(A),
 \]
-and for the correct guess the right-hand side is at most $w([k])\le(k+1)2^{k+1}$ in absolute value. Because the high weights behave almost like the binary digits $2^k,\ldots,2^{n-1}$, two high subsets with nearly equal weights also have nearly equal binary values. Once common indices are removed, only polynomially many pairs $(X,Y)$ remain possible (Figure~\ref{fig:digits}). For each such pair, the high part can be summarized by the single number $w(X)-w(Y)$, which gives the list $(w_1,\ldots,w_k,w(X)-w(Y))$ of length $k+1$. Every collision of this list turns back into a collision of the input, and the surplus subsets of the input are distributed over these lists, so one of them inherits a large excess.
+For the correct guess, its absolute value is at most $w([k])\le(k+1)2^{k+1}$. The near-binary structure leaves polynomially many high pairs after common indices are removed (Figure~\ref{fig:digits}). Replacing each pair by the signed weight $w(X)-w(Y)$ gives a list of length $k+1$. Its collisions lift to the input, and averaging the input's surplus representations over these lists gives the excess bound.
 
-The reduction is based on~\cite[Lemmas 4, 9, and 10]{jwz}. Appendix~\ref{app:reduction} gives an explicit construction with a polynomial bound for every guess. In particular, the lemma applies to small $k$: there the lower bound~\eqref{eq:reduced-excess} is below one but positive, so integrality still guarantees a collision.
+Appendix~\ref{app:reduction} makes~\cite[Lemmas 4, 9, and 10]{jwz} explicit for every guess. Even when~\eqref{eq:reduced-excess} is below one, positivity and integrality guarantee a collision.
 
 \begin{lemma}[Short-list solver]\label{lem:short}
 Equal Subset Sum on $m$ arbitrary integers can be solved with bounded error in time and space $\Os(3^{2m/7})$ on every input.
 \end{lemma}
-\paragraph*{Idea.}
-Two distinct subsets $A,B$ with equal sums give a nonzero vector $\varepsilon\in\{-1,0,1\}^m$, with $+1$ on $A\setminus B$ and $-1$ on $B\setminus A$, such that $\sum_i\varepsilon_i u_i=0$; conversely, every such vector gives two distinct subsets with equal sums. Trying all $3^m$ vectors is too slow. Instead, cut the coordinates into seven blocks of about $m/7$ coordinates each. Every block contributes one of at most $M=3^{\lceil m/7\rceil}$ partial sums, and we need one partial sum from each block such that the seven add up to zero. This is an instance of 7-SUM with lists of size $M$, which the quantum algorithm of Chukhin et al.~\cite{cklm} solves in time $\widetilde O(M^2)=\Os(3^{2m/7})$.
-
 \begin{proof}
 A collision is equivalent to a nonzero vector $\varepsilon\in\{-1,0,1\}^m$ with $\sum_i\varepsilon_i u_i=0$. For each $i\in[m]$, run one trial that requires $\varepsilon_i=1$; after negation if necessary, these $m$ trials cover every nonzero solution, and fixing a coordinate to $1$ excludes the trivial solution $\varepsilon=0$. Partition the coordinates into seven blocks of balanced size. Each block contributes a list of at most $M=3^{\lceil m/7\rceil}$ signed partial sums, each stored with its coefficient vector; in the block containing $i$, only vectors with $\varepsilon_i=1$ are listed. A zero-sum 7-tuple is a witness of integer 7-SUM and is nonzero by construction. The worst-case 7-SUM algorithm of Chukhin et al.~\cite[Theorem 1.2]{cklm} runs in time $\widetilde O(M^2)$, and building the lists is cheaper. Its witness gives the positive and the negative support of $\varepsilon$, that is, the two subsets. Polynomially many trials keep the bound $\Os(3^{2m/7})$. This is the ternary reduction of~\cite[Theorem 4.2]{cklm}, used with exact target zero and without a modular pigeonhole promise. Lists of bounded length are checked directly, and Appendix~\ref{app:implementation} handles large bit lengths.
 \end{proof}
@@ -79,15 +76,14 @@ Here $k>11n/19$, hence $(3n-2k)/7<5n/19$; also $1/4<5/19$. The number of guesses
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:optimized}]
-Put $\beta=2\log_2 3/7$. The two $k$-dependent exponents $\beta k$ and $(3n-2k)/7$ are equal for $k=3n/(2\log_2 6)$. Use a switching threshold within one of this value, computable with polynomial-bit arithmetic. Both branches then cost $\Os(2^{\alpha n})$ with
+Apply Theorem~\ref{thm:transfer} with $\beta=2\log_2 3/7$. Since $2/5<\beta<4/7$, its exponent is
 \[
 \alpha=\frac{3\beta}{7\beta+2}=\frac{3\log_2 3}{7\log_2 6}>\frac14.
 \]
-Rounding the threshold changes costs only by a constant factor, and the remaining term $2^{n/4}$ is smaller. The success argument is unchanged.
+The threshold $3n/(2\log_2 6)$ can be computed within one using polynomial-bit arithmetic; rounding changes only a constant factor.
 \end{proof}
 
-\paragraph*{What is optimized.}
-Corollary~\ref{cor:optimized} gives the best exponent obtainable by balancing these two cost bounds; it is not an optimality claim for PESS. After the structural reduction the first term of~\eqref{eq:excess-bound} equals $2^{n/4}$, so these estimates alone cannot give an exponent below $1/4$.
+This optimizes the two displayed cost bounds, not PESS itself. Section~\ref{sec:conclusion} gives the modular transfer and its limitations.
 
 Table~\ref{tab:notation} collects the notation of the remaining sections.
 \begin{table}[t]

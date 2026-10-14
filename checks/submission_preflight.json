@@ -3,7 +3,7 @@
   "errors": [],
   "scope": "Mechanical anonymous LIPIcs preparation checks only; not scientific clearance, final ICALP Track A rules compliance, submission or acceptance.",
   "pdf": "build/PESS_Complete_Paper.pdf",
-  "pdf_sha256": "f47ef47dbde766997507941389860e7ca8f2adcb92242e7cdfb9d2b84bd3952b",
+  "pdf_sha256": "4d413201962b7a49aa033b698483746787bfe08df2f6160ec27ef1cb860ee527",
   "pages": 19,
   "appendix_start_pdf_page": 15,
   "appendix_pages": 5,
@@ -30,6 +30,7 @@
   ],
   "page_count_convention": "Inclusive boundary pages; main text, references and appendices overlap on shared pages.",
   "target_venue": "ICALP 2027 Track A",
+  "source_kind": "Anonymous LIPIcs framing revision developed from the selected 19-page author ICALP PDF; adds solver transfer and published-ingredients corollaries.",
   "conference_submitted": false,
   "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
   "release_placeholder_guard": true,
@@ -147,7 +148,7 @@
     },
     "title_metadata": {
       "passed": true,
-      "detail": "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum"
+      "detail": "Breaking the 2^(n/3) Barrier for Pigeonhole Equal Subset Sum with Quantum Walks"
     },
     "no_unresolved_references": {
       "passed": true,
@@ -165,7 +166,7 @@
         "Collision search in a list with many repeats": true,
         "Hash bins that are both small and useful": true,
         "Proof of Theorem 5": true,
-        "Conclusion and limitations": true
+        "Consequences of the excess theorem": true
       }
     },
     "theorem_and_proof_anchors": {
@@ -178,6 +179,8 @@
         "Theorem 5": true,
         "Lemma 6": true,
         "Lemma 7": true,
+        "Theorem 8": true,
+        "Corollary 9": true,
         "Proof of Theorem 1": true,
         "Coherent access and fixed budgets": true
       }
@@ -200,7 +203,7 @@
     },
     "selected_headline_and_short_list_solver": {
       "passed": true,
-      "detail": "Selected version includes the optimized exponent and integer 7-SUM solver."
+      "detail": "The current framing revision retains the optimized exponent and integer 7-SUM solver."
     },
     "ai_disclosure_before_references": {
       "passed": true,
@@ -209,8 +212,8 @@
     "abstract_editorial_target": {
       "passed": true,
       "detail": {
-        "words_with_each_formula_counted_as_one": 259,
-        "maximum_words": 300,
+        "words_with_each_formula_counted_as_one": 224,
+        "maximum_words": 250,
         "target_is_editorial_not_a_conference_rule": true
       }
     },
@@ -219,7 +222,8 @@
       "detail": {
         "path": "reference/PESS_ICALP_submission.pdf",
         "expected_sha256": "e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618",
-        "reconstructed_pdf_byte_identity_required": false
+        "current_revision_adds_material_to_supplied_pdf": true,
+        "supplied_pdf_content_equivalence_claimed": false
       }
     },
     "historical_reference_pdfs_preserved": {
@@ -239,7 +243,7 @@
     },
     "fonts_embedded": {
       "passed": true,
-      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nJUVHIO+LMSans10-Bold                 Type 1            Custom           yes yes yes     88  0\nHKNAUO+LMSans8-Regular               Type 1            Custom           yes yes yes     89  0\nCZZPNM+LMRoman12-Bold                Type 1            Custom           yes yes yes     90  0\nQMRXGC+LMRoman9-Regular              Type 1            Custom           yes yes yes     91  0\nMRFYGC+LMMathItalic9-Regular         Type 1            Custom           yes yes yes     92  0\nQMRXGC+LMRoman9-Regular              Type 1            Custom           yes yes yes     93  0\nXBMUEM+LMMathItalic6-Regular         Type 1            Custom           yes yes yes     94  0\nODKYKP+LMMathSymbols9-Regular        Type 1            Custom           yes yes yes     95  0\nYJNAQM+LMMathSymbols6-Regular        Type 1            Custom           yes yes yes     96  0\nENIKPO+LMRoman6-Regular              Type 1            Custom           yes yes yes     97  0\nGHEYNL+LMRoman5-Regular              Type 1            Custom           yes yes yes     98  0\nTCVPOM+LMMathExtension10-Regular     Type 1            Custom           yes yes yes     99  0\nWUDCTL+LMRoman10-Regular             Type 1            Custom           yes yes yes    141  0\nLMEDII+LMMathItalic10-Regular        Type 1            Custom           yes yes yes    142  0\nHBTKCA+LMRoman7-Regular              Type 1            Custom           yes yes yes    143  0\nOZLEHD+LMMathItalic7-Regular         Type 1            Custom           yes yes yes    144  0\nWXAVJI+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes    145  0\nWUDCTL+LMRoman10-Regular             Type 1            Custom           yes yes yes    146  0\nLZKFXF+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes    147  0\nAOUZLB+LMRoman10-Italic              Type 1            Custom           yes yes yes    148  0\nPJAWGR+MSAM10                        Type 1            Builtin          yes yes yes    151  0\nKQMTJP+LMSans10-Regular              Type 1            Custom           yes yes yes    152  0\nQJYZSX+CMR9                          Type 1            Custom           yes yes yes    209  0\nKXTOOW+CMMI9                         Type 1            Custom           yes yes yes    212  0\nOSAOZZ+CMR8                          Type 1            Custom           yes yes yes    215  0\nOFASGW+CMMI8                         Type 1            Custom           yes yes yes    218  0\nIWDHWF+CMSY8                         Type 1            Custom           yes yes yes    221  0\nBGYSAM+CMMI6                         Type 1            Custom           yes yes yes    224  0\nRZTYJJ+CMSY9                         Type 1            Custom           yes yes yes    227  0\nOWGGST+CMR6                          Type 1            Custom           yes yes yes    230  0\nRAZVEJ+MSBM10                        Type 1            Builtin          yes yes yes    428  0\nLUBMKF+LMMathItalic5-Regular         Type 1            Custom           yes yes yes    440  0\nOSAOZZ+CMR8                          Type 1            Custom           yes yes yes    443  0\nOFASGW+CMMI8                         Type 1            Custom           yes yes yes    445  0\nZHJZJA+CMSY6                         Type 1            Custom           yes yes yes    448  0\nPJAWGR+MSAM10                        Type 1            Custom           yes yes yes    451  0\nSUOCWY+LMRoman9-Italic               Type 1            Custom           yes yes yes    506  0\nOIMAGZ+LMMono9-Regular               Type 1            Custom           yes yes yes    507  0\nOSAOZZ+CMR8                          Type 1            Custom           yes yes yes    561  0\nOFASGW+CMMI8                         Type 1            Custom           yes yes yes    563  0\nZFCKQJ+CMMI10                        Type 1            Custom           yes yes yes    566  0\nIWDHWF+CMSY8                         Type 1            Custom           yes yes yes    568  0\nLNNVUB+CMR10                         Type 1            Custom           yes yes yes    571  0\nCKUQXN+CMSY10                        Type 1            Custom           yes yes yes    574  0\nBGYSAM+CMMI6                         Type 1            Custom           yes yes yes    576  0\nZHJZJA+CMSY6                         Type 1            Custom           yes yes yes    578  0\nOWGGST+CMR6                          Type 1            Custom           yes yes yes    580  0"
+      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nJUVHIO+LMSans10-Bold                 Type 1            Custom           yes yes yes     88  0\nIFLMGL+LMRoman12-Bold                Type 1            Custom           yes yes yes     89  0\nTZBUEY+LMMathItalic10-Bold           Type 1            Custom           yes yes yes     90  0\nHKNAUO+LMSans8-Regular               Type 1            Custom           yes yes yes     91  0\nIFLMGL+LMRoman12-Bold                Type 1            Custom           yes yes yes     92  0\nEIXRGR+LMRoman9-Regular              Type 1            Custom           yes yes yes     93  0\nMRFYGC+LMMathItalic9-Regular         Type 1            Custom           yes yes yes     94  0\nEIXRGR+LMRoman9-Regular              Type 1            Custom           yes yes yes     95  0\nXBMUEM+LMMathItalic6-Regular         Type 1            Custom           yes yes yes     96  0\nODKYKP+LMMathSymbols9-Regular        Type 1            Custom           yes yes yes     97  0\nYJNAQM+LMMathSymbols6-Regular        Type 1            Custom           yes yes yes     98  0\nWDNHTW+LMRoman6-Regular              Type 1            Custom           yes yes yes     99  0\nTCVPOM+LMMathExtension10-Regular     Type 1            Custom           yes yes yes    100  0\nWIQHLU+LMRoman10-Regular             Type 1            Custom           yes yes yes    139  0\nRNRJDX+LMMathItalic10-Regular        Type 1            Custom           yes yes yes    140  0\nYICBNW+LMRoman7-Regular              Type 1            Custom           yes yes yes    141  0\nCWWHMQ+LMMathItalic7-Regular         Type 1            Custom           yes yes yes    142  0\nUWXTNL+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes    143  0\nWIQHLU+LMRoman10-Regular             Type 1            Custom           yes yes yes    144  0\nLZKFXF+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes    145  0\nNJHGHV+LMRoman10-Italic              Type 1            Custom           yes yes yes    146  0\nPJAWGR+MSAM10                        Type 1            Builtin          yes yes yes    150  0\nTFGEYO+LMSans10-Regular              Type 1            Custom           yes yes yes    151  0\nQJYZSX+CMR9                          Type 1            Custom           yes yes yes    212  0\nKXTOOW+CMMI9                         Type 1            Custom           yes yes yes    215  0\nOSAOZZ+CMR8                          Type 1            Custom           yes yes yes    218  0\nOFASGW+CMMI8                         Type 1            Custom           yes yes yes    221  0\nIWDHWF+CMSY8                         Type 1            Custom           yes yes yes    224  0\nBGYSAM+CMMI6                         Type 1            Custom           yes yes yes    227  0\nRZTYJJ+CMSY9                         Type 1            Custom           yes yes yes    230  0\nOWGGST+CMR6                          Type 1            Custom           yes yes yes    233  0\nRAZVEJ+MSBM10                        Type 1            Builtin          yes yes yes    417  0\nLUBMKF+LMMathItalic5-Regular         Type 1            Custom           yes yes yes    430  0\nOSAOZZ+CMR8                          Type 1            Custom           yes yes yes    433  0\nOFASGW+CMMI8                         Type 1            Custom           yes yes yes    435  0\nZHJZJA+CMSY6                         Type 1            Custom           yes yes yes    438  0\nPJAWGR+MSAM10                        Type 1            Custom           yes yes yes    441  0\nIACSPA+LMRoman5-Regular              Type 1            Custom           yes yes yes    515  0\nSUOCWY+LMRoman9-Italic               Type 1            Custom           yes yes yes    519  0\nOIMAGZ+LMMono9-Regular               Type 1            Custom           yes yes yes    520  0\nOSAOZZ+CMR8                          Type 1            Custom           yes yes yes    575  0\nOFASGW+CMMI8                         Type 1            Custom           yes yes yes    577  0\nZFCKQJ+CMMI10                        Type 1            Custom           yes yes yes    580  0\nIWDHWF+CMSY8                         Type 1            Custom           yes yes yes    582  0\nLNNVUB+CMR10                         Type 1            Custom           yes yes yes    585  0\nCKUQXN+CMSY10                        Type 1            Custom           yes yes yes    588  0\nBGYSAM+CMMI6                         Type 1            Custom           yes yes yes    590  0\nZHJZJA+CMSY6                         Type 1            Custom           yes yes yes    592  0\nOWGGST+CMR6                          Type 1            Custom           yes yes yes    594  0"
     }
   }
 }

@@ -30,7 +30,7 @@ report = {
         'latex_warnings': bad,
         'layout_notices': re.findall(r'^.*Underfull.*$', log, re.M),
         'compiled': True,
-        'source_kind': 'Anonymous LIPIcs preparation draft for ICALP 2027 Track A reconstructed from the selected 19-page author PDF.',
+        'source_kind': 'Anonymous LIPIcs framing revision developed from the selected 19-page author ICALP PDF; adds solver transfer and published-ingredients corollaries.',
         'target_venue': 'ICALP 2027 Track A',
         'final_track_a_compliance_verified': False,
         'supplied_pdf': 'reference/PESS_ICALP_submission.pdf',

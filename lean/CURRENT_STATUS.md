@@ -1,8 +1,8 @@
 # Lean verification scope — updated 14 October 2026
 
-**The current PESS algorithm is not verified end to end.** The recorded kernel evidence is dated 20 September 2026: 104 supplemental component statements and 236 historical statements, 340 total. Adoption of the new ICALP manuscript changes no mathematical Lean input or theorem inventory and does not rerun those proofs. Counts are inventories, not a completion percentage.
+**The current PESS algorithm is not verified end to end.** The recorded kernel evidence is dated 20 September 2026: 104 supplemental component statements and 236 historical statements, 340 total. The stronger framing and new transfer/corollary statements change no mathematical Lean input or theorem inventory and do not rerun those proofs. Counts are inventories, not a completion percentage.
 
-The new paper states the uniform excess theorem, a rational `5/19` PESS consequence and optimized exponent `α=3 log₂(3)/(7 log₂(6))≈0.262777368`. Its direct element-distinctness search and 7-SUM short-list branch are conventional arguments, not newly Lean-verified algorithms. The [manuscript crosswalk](MANUSCRIPT_MAP.md) describes related components and boundaries.
+The new paper states the uniform excess theorem, a rational `5/19` PESS consequence and optimized exponent `α=3 log₂(3)/(7 log₂(6))≈0.262777368`. Its direct element-distinctness search, 7-SUM short-list branch, Theorem 8 modularity statement and Corollary 9 published-ingredients `3/11` statement are conventional arguments, not newly Lean-verified algorithms. The [manuscript crosswalk](MANUSCRIPT_MAP.md) describes related components and boundaries.
 
 ## Recorded supplemental evidence
 
@@ -24,7 +24,7 @@ The conventional joint-bin proof assumes selected multiplicities `h≤f_v<2h` an
 
 Neither the joint lemma nor that exact schedule is proved by the package. This includes per-scale whole-list calls when `h>N/P`, separate modular attempts otherwise, table-preserving bounded amplification and unconditional caps on incorrect guesses. The table is fixed during each amplification; cross-scale reuse is not required.
 
-The full structural reduction, excess transfer and witness-producing 7-SUM instantiation are not formalized. Existing symbolic transfer identities are relevant algebra, but they do not certify Theorem 1, Corollary 2 or the source interface. The previous small-excess/claw obligations in dated records describe historical implementations.
+The full structural reduction, excess transfer and witness-producing 7-SUM instantiation are not formalized. Existing symbolic transfer identities are relevant algebra, but they do not certify Theorem 1, Corollary 2, Theorem 8, Corollary 9 or their source interfaces. In particular, the new minimum over the direct solver, the `2/7` baseline and the balanced route is not certified as a costed algorithm. Corollary 9 restores an original-input small-excess branch with an explicit source contract; older small-excess obligations remain evidence only for the implementations they identify. The claw obligations in dated records concern a historical alternative.
 
 ## End-to-end target and missing bridges
 
@@ -39,8 +39,9 @@ Missing bridges for the active version are:
 5. Fixed-table amplitude amplification with an unknown actual success probability.
 6. The joint-bin lemma, integer budget, all multiplicity scales and complete excess procedure.
 7. The structural reduction, low-only/diagonal coverage, excess transfer, 7-SUM interface and complete outer composition.
+8. The new modularity theorem, its direct-solver option and the original-input small-excess corollary, including the capped promise interfaces.
 
-The [obligation register](obligations_current.json) and [dependency audit](../audits/lean_end_to_end_attempt.md) record the earlier formalization attempt. Their claw/small-excess references must not be read as a newly checked map of the current algorithm. Prior external Lean searches were inspected, not imported as a complete current implementation.
+The [obligation register](obligations_current.json) and [dependency audit](../audits/lean_end_to_end_attempt.md) record the earlier formalization attempt. Their claw/small-excess references must not be read as a newly checked map of the current algorithms. Prior external Lean searches were inspected, not imported as a complete current implementation.
 
 ## Reproduce and inspect
 
@@ -63,4 +64,4 @@ The recorded native run used the official macOS ARM Lean 4.19.0 distribution and
 - [Clean project reproduction](logs/clean-reproduction/reproduction.json).
 - [Statement-scope audit](../audits/lean_current_statement_scope.md).
 
-Earlier certificates, maps and archives retain their original scope. All 35 mathematical proof-input hashes remain unchanged. Accurate description: **340 Lean-checked component statements; the current direct-walk/7-SUM composition, joint-bin proof, integer schedule and complete time/space/success guarantees remain unverified in Lean.**
+Earlier certificates, maps and archives retain their original scope. All 35 mathematical proof-input hashes remain unchanged. Accurate description: **340 Lean-checked component statements; the current direct-walk/7-SUM composition, new transfer and small-excess corollary, joint-bin proof, integer schedule and complete time/space/success guarantees remain unverified in Lean.**

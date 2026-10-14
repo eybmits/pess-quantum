@@ -7,8 +7,9 @@ The canonical repository is [eybmits/pess-quantum](https://github.com/eybmits/pe
 | `manuscript/PESS_Complete_Paper.tex` | Current anonymous ICALP Track A source |
 | `build/PESS_Complete_Paper.pdf` | Single current reading/review PDF |
 | `manuscript/` | Six main sections, two appendices, figure assets, references and official LIPIcs dependencies |
-| `reference/PESS_ICALP_submission.pdf` | Immutable newly supplied 19-page PDF; active reconstruction baseline |
+| `reference/PESS_ICALP_submission.pdf` | Immutable supplied 19-page PDF; baseline before stronger framing |
 | `reference/PESS_STOC_accessible.pdf` | Immutable earlier supplied PDF; historical content baseline |
+| `history/2026-10-14-before-framing/` | Pre-framing `7205604` reconstruction and preservation record |
 | `history/2026-10-14-before-new-submission/` | Preceding `8cf4934` selection and preservation record |
 | `history/2026-09-21/`, `history/2026-10-13-stoc/` | Earlier sources, PDFs and validation provenance |
 | `lean/` | Proof inputs, inventories, controls and dated component evidence |
@@ -17,7 +18,7 @@ The canonical repository is [eybmits/pess-quantum](https://github.com/eybmits/pe
 | `docs/STOC_2027.md`, `docs/VIDEO_OUTLINE.md` | Historical notes, not active submission instructions |
 | `dist/`, `visual_review/` | Ignored generated archive and render previews |
 
-Keep one active PDF, matching the selected new manuscript with the narrow clarifications documented in the [adoption audit](../audits/new_icalp_submission_2026-10-14.md). This version includes its supplied figures and appendices; the earlier no-graphics and exclusive `3/11` choices describe prior versions. The original reference PDFs and dated audits stay unchanged. The expanded draft at commit `43384a7` and preceding selection at `8cf4934` remain recoverable.
+Keep one active PDF of **Breaking the 2^(n/3) Barrier for Pigeonhole Equal Subset Sum with Quantum Walks**, incorporating the changes documented in the [framing audit](../audits/stronger_framing_2026-10-14.md). The current manuscript develops the selected baseline and adds a solver-transfer theorem and the independent `3/11` corollary; it does not claim fidelity to the supplied PDF. It retains three figures and two appendices; the earlier no-graphics and exclusive `3/11` choices describe prior versions. The original reference PDFs and dated audits stay unchanged. The expanded draft at commit `43384a7` and preceding selection at `8cf4934` remain recoverable.
 
 The private repository identifies the author. The anonymous review PDF/source ZIP are separate artifacts; the archive excludes author worksheets, reference PDFs, history, Git metadata, audits and Lean files. Do not present the named repository as an anonymized artifact.
 

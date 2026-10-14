@@ -93,7 +93,7 @@ def main():
         'files': {name: hashlib.sha256(data).hexdigest() for name, data in sorted(files.items())},
         'verified_template_assets': verified,
         'bibliography_kind': 'BibTeX database, plainurl style and built main.bbl',
-        'source_kind': 'Selected 19-page author ICALP PDF reconstructed in anonymous LIPIcs.',
+        'source_kind': 'Anonymous LIPIcs framing revision developed from the selected 19-page author ICALP PDF; adds solver transfer and published-ingredients corollaries.',
         'preserved_reference_pdf': SUPPLIED_PDF_PATH,
         'preserved_reference_pdf_sha256': SUPPLIED_PDF_SHA256,
         'local_review_pdf_sha256': hashlib.sha256(pdf.read_bytes()).hexdigest(),
