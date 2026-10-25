@@ -1,32 +1,35 @@
 # Verification scope
 
-**The quantum algorithm is not verified end to end in Lean.** The retained companion records 104 supplemental and 236 historical component statements checked in September 2026. The stronger framing and added transfer/corollary statements change neither those proof inputs nor their recorded kernel evidence. No fresh kernel run is claimed.
+**The expanded quarter-exponent algorithm is not verified end to end in Lean.** The unchanged companion records 104 supplemental and 236 historical component statements checked in September 2026. Those 340 earlier components and their dated evidence remain preserved; adopting the new paper supplies no new kernel evidence.
 
-The [Lean status](../lean/CURRENT_STATUS.md), [recorded machine-readable evidence](../lean/verification_current.json), and [statement crosswalk](../lean/MANUSCRIPT_MAP.md) describe scope. Updating a manuscript map is documentation, not a new proof.
+The [current manuscript](../manuscript/PESS_Complete_Paper.tex) is reconstructed from the author's [expanded PDF](../reference/PESS_STOC_Expanded.pdf), with the earlier title and an anonymous LIPIcs wrapper. See [current validation](../checks/submission_revision.json) for the exact sources, output and checks. The [Lean status](../lean/CURRENT_STATUS.md), [recorded evidence](../lean/verification_current.json) and [statement crosswalk](../lean/MANUSCRIPT_MAP.md) describe the retained component scope. A documentation update is not a proof update.
 
 | Evidence | What it establishes |
 | --- | --- |
-| Current manuscript | A conventional argument, including the new modularity and published-ingredients corollary, subject to scientific review |
-| Rebuilt PDF and package checks | Compilation, recorded rendered review and reproducibility for the identified current sources; the earlier supplied-PDF fidelity result applies only to the archived reconstruction |
-| Primary-source inspection | The inspected imported statement and hypotheses, not the composed algorithm |
-| Lean component checks | Inventoried statements under their displayed assumptions |
-| Recorded-evidence check | Hashes, inventories, controls and maps agree with preserved evidence |
-| Finite Python checks | Exact examples and bounded arithmetic, not a general theorem or quantum simulation |
-| AI-assisted audits | Their stated scope, not independent human expert approval |
+| Current manuscript | The author's conventional argument, subject to scientific review |
+| PDF/source-package checks | Compilation, recorded presentation checks and reproduction of identified sources |
+| Supplied-PDF correspondence | Reconstruction against the selected input, with deliberate title and format changes; not mathematical correctness |
+| Primary-source inspection | The inspected statement and hypotheses, not the composed algorithm |
+| Retained Lean checks | Inventoried earlier component statements under their displayed assumptions |
+| Recorded-evidence check | Preserved hashes, inventories, controls and maps remain consistent |
+| Finite Python checks | Their bounded examples and arithmetic, not general theorems or quantum implementations |
+| AI-assisted review | Its stated scope, not independent human expert approval |
 
-The [framing audit](../audits/stronger_framing_2026-10-14.md) records the current additions. The [adoption audit](../audits/new_icalp_submission_2026-10-14.md) records the earlier reconstruction and its narrow clarifications; its supplied-PDF correspondence does not extend to the current rewritten text. The direct-walk arithmetic was examined for finite parameter values `17≤B≤400`; no counterexample was found. This finite check cannot certify all integer parameters, the quantum walk or its resource accounting.
+## Current arguments outside Lean
 
-The versioned [direct-walk suite](../checks/check_direct_walk.py) independently counts the exact marked fraction for all 79,873 feasible `(B,h,K)` choices with `17≤B≤200`, compares seven-list witnesses against subset enumeration on 786 signed-list fixtures, and checks the rational exponent inequalities. Its [recorded results](../checks/direct_walk_results.json) are reproducible with `make check`; they do not test a quantum implementation.
+The Fourier excess sampler, amplitude preparation and precision accounting, dense-excess procedure, excess-preserving padding, compact arbitrary-digit access, mixed-radix stability, modular kernel, adjacent-block lifts, quarter-exponent tradeoff and polynomial-space collision-energy algorithm have not been assembled into an end-to-end formal certificate. Historical formal statements about exponents, finite collision models, sampling or amplification do not establish these new constructions or their full resource bounds.
 
-## What remains outside Lean
+The main time/space claims distinguish fixed classical records supporting coherent reads from active quantum workspace. Neither build validation nor the historical Lean inventory verifies the physical implementation or cost model of that device. No independent human expert sign-off is recorded.
 
-The new solver-transfer theorem and `3/11` corollary have not been newly formalized. The current direct element-distinctness implementation, concrete prime distribution and bit costs, joint `C_p`/`M_p` bin lemma, fixed-table amplification, finite precision, full structural reduction and the 7-SUM instantiation remain unformalized as one costed algorithm. So do the integer dyadic budget, false-promise caps, witness-production success and complete time/space composition.
+## Historical checks retained by `make check`
 
-`CurrentExponents` contains real-expression identities for the fourth/seventh-root envelope and symbolic generic/7-SUM transfer, alongside the earlier `3/11` balance. These identities do not establish the new `min` formula as a costed algorithm or its fixed-budget promise interfaces. The module does not prove that an algorithm realizes those costs, establish the current rational threshold or certify the logarithmic numerical value `α`. Existing finite collision/Johnson-sampling statements are related components, not a proof of the new Lemma 6 with its exact constants and implementation. Coloring and claw-related evidence now concerns an alternative historical proof.
+The existing finite suites remain useful regression evidence for earlier versions. In particular, [check_direct_walk.py](../checks/check_direct_walk.py) examines exact marked fractions, signed-list witnesses and exponent inequalities for the previous direct-walk argument; its [recorded results](../checks/direct_walk_results.json) do not certify the new Fourier-based main proof. Older sampling, coloring, binning and budget checks likewise retain their original scope. Their success must not be relabeled as validation of the quarter-exponent algorithm.
+
+Dated audits and PASS records apply to the versions they identify. The prior paper at `112af6a` is [preserved](../history/2026-10-25-before-expanded/PESS_Complete_Paper.pdf), so its evidence remains interpretable.
 
 ## Recorded runs and reproduction
 
-The native Lean 4.19.0/Lake route checked both inventories on 20 September, using pinned mathlib dependencies. Existing logs include project-source reproduction, axiom reports and positive/expected-rejection controls. Their dates and assumptions remain unchanged.
+Native Lean 4.19.0/Lake runs checked the historical and supplemental inventories on 20 September 2026, using pinned mathlib dependencies. Existing logs include source reproduction, axiom reports and positive/expected-rejection controls; their dates and assumptions are unchanged.
 
 - [Supplemental result](../lean/logs/current/verification.json) and [axiom report](../lean/logs/current/axioms.log).
 - [Historical native result](../lean/logs/native-2026-09-20/verification.json).
@@ -34,4 +37,4 @@ The native Lean 4.19.0/Lake route checked both inventories on 20 September, usin
 - [Statement-scope audit](../audits/lean_current_statement_scope.md).
 - [Toolchain provenance](../lean/verification/TOOLCHAIN_REPORT.md).
 
-`make check` checks retained evidence and finite controls; `make lean` performs fresh kernel checks. Neither substitutes for independent review. Dated audits and their old PASS results apply only to the versions they identify. See [reproduction commands](REPRODUCIBILITY.md).
+`make check` checks retained evidence and finite controls; `make lean` performs fresh kernel checks of the retained sources. Neither independently proves the current manuscript. See [reproduction commands](REPRODUCIBILITY.md).

@@ -1,0 +1,212 @@
+{
+  "revision": "2026-10-14-stronger-framing-and-modular-transfer",
+  "date": "2026-10-14",
+  "baseline_commit": "7205604c1c84cf9d46aa07b603115d3afd8e27aa",
+  "scope": "Stronger source-backed framing and proved consequences of the existing excess theorem.",
+  "pdf_sha256": {
+    "PESS_Complete_Paper.pdf": "4d413201962b7a49aa033b698483746787bfe08df2f6160ec27ef1cb860ee527"
+  },
+  "pages": {
+    "PESS_Complete_Paper.pdf": 19
+  },
+  "appendix_start_pdf_page": 15,
+  "appendix_pages": 5,
+  "appendix_page_range_inclusive": [
+    15,
+    19
+  ],
+  "review_pages_including_title_and_references": 15,
+  "review_page_range_inclusive": [
+    1,
+    15
+  ],
+  "reference_pages": 2,
+  "reference_page_range_inclusive": [
+    14,
+    15
+  ],
+  "main_text_start_pdf_page": 2,
+  "references_start_pdf_page": 14,
+  "main_text_pages": 13,
+  "main_text_page_range_inclusive": [
+    2,
+    14
+  ],
+  "page_count_convention": "Inclusive boundary pages; main text, references and appendices overlap on shared pages.",
+  "abstract_words_formula_as_one": 224,
+  "source_document": {
+    "path": "reference/PESS_ICALP_submission.pdf",
+    "sha256": "e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618",
+    "pages": 19,
+    "bytes_unchanged": true,
+    "latex_supplied": false,
+    "current_content_equality_claimed": false
+  },
+  "changes": {
+    "title": "Breaking the 2^(n/3) Barrier for Pigeonhole Equal Subset Sum with Quantum Walks",
+    "new_results": [
+      "standalone 2/7 consequence",
+      "modular solver transfer sigma(beta)",
+      "published-ingredients 3/11 corollary"
+    ],
+    "calibration": [
+      "prior upper-bound benchmark, not a lower bound",
+      "sparse guaranteed excess, not proved hard instances",
+      "small-excess solver on original normalized PESS only",
+      "quarter floor is not universal",
+      "MITM rounded correctly and dominated by standalone bound"
+    ]
+  },
+  "source_fidelity": {
+    "status": "PASS",
+    "record": "checks/selected_source_fidelity.json",
+    "scope": "Intentional revision with core proofs/figures preserved; not current PDF equivalence."
+  },
+  "visual_review": {
+    "status": "PASS",
+    "pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "primary_agent_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "separate_agent_pages": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "scope": "All final pages viewed for clipping, overlap, equations, tables, figures and references."
+  },
+  "latex_build": {
+    "status": "PASS",
+    "record": "build/document_build.json",
+    "warnings": [],
+    "layout_notices": []
+  },
+  "mechanical_preflight": {
+    "status": "PASS",
+    "record": "checks/submission_preflight.json"
+  },
+  "document_checks": {
+    "status": "PASS",
+    "record": "checks/document_checks.json"
+  },
+  "source_package_reproduction": {
+    "status": "PASS",
+    "source_archive": "dist/PESS_ICALP_sources.zip",
+    "archive_sha256": "e03a580f07f075fb3e7a53d25b9be995eacf4a5d9c64862225c965e76742dc23",
+    "review_pdf_sha256": "4d413201962b7a49aa033b698483746787bfe08df2f6160ec27ef1cb860ee527",
+    "rebuilt_pdf_sha256": "a3e7e112ee7ccec3dbd69ed837431d06cce8348fc4f4351f5d601420a8e32e25",
+    "clean_extraction_build": "PASS",
+    "pages": 19,
+    "appendix_start_pdf_page": 15,
+    "appendix_pages": 5,
+    "appendix_page_range_inclusive": [
+      15,
+      19
+    ],
+    "review_pages_including_title_and_references": 15,
+    "review_page_range_inclusive": [
+      1,
+      15
+    ],
+    "reference_pages": 2,
+    "reference_page_range_inclusive": [
+      14,
+      15
+    ],
+    "main_text_start_pdf_page": 2,
+    "references_start_pdf_page": 14,
+    "main_text_pages": 13,
+    "main_text_page_range_inclusive": [
+      2,
+      14
+    ],
+    "page_count_convention": "Inclusive boundary pages; main text, references and appendices overlap on shared pages.",
+    "latex_warnings": [],
+    "layout_notices": [],
+    "page_by_page_extracted_text_identical": true,
+    "anonymous_identifier_scan": "PASS",
+    "scope": "Independent rebuild of the revised anonymous source ZIP, matching page text and pagination. Not byte identity or scientific certification."
+  },
+  "proof_evidence_consistency": {
+    "new_kernel_run": false,
+    "end_to_end_algorithm_verified": false,
+    "record": "lean/logs/release_check.json"
+  },
+  "mathematical_review": {
+    "record": "audits/stronger_framing_2026-10-14.md",
+    "independent_human_review": false,
+    "scope": "Separate agent derivation and read-back of new consequences; finite exact checks, not full quantum certification."
+  },
+  "literature_review": {
+    "refreshed_primary_sources": [
+      "CKLM arXiv:2608.07309v1",
+      "JWZ ESA2025",
+      "Jin-Wu ICALP2024",
+      "AHJ arXiv:2111.07059v2"
+    ],
+    "record": "docs/CITATION_AUDIT.md",
+    "full_concurrent_manuscript_overlap_resolved": false
+  },
+  "venue_policy": {
+    "record": "docs/ICALP_2027.md",
+    "official_class_unmodified": true,
+    "anonymous": true,
+    "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
+    "length_targets_are_editorial": true
+  },
+  "administrative_state": {
+    "conference_submitted": false,
+    "arxiv_posted": false,
+    "external_messages_sent": false,
+    "new_manuscript_license_selected": false
+  },
+  "repository_check_suite": {
+    "status": "PASS",
+    "command": "make check",
+    "fresh_lean_kernel_run": false,
+    "privacy_negative_controls": 11,
+    "finite_suites": [
+      "checks/check_examples.py",
+      "checks/check_unified_binning.py",
+      "checks/check_simplification.py",
+      "checks/check_direct_walk.py"
+    ],
+    "new_finite_scope": "65,536 integer budgets; 5,767,168 rational schedule cases; 680 independent envelope breakpoints; normalized-input small-excess range and sparse-parameter checks.",
+    "scope": "Finite arithmetic, artifact integrity and recorded component evidence; not end-to-end quantum proof or independent human review."
+  }
+}

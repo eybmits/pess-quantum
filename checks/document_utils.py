@@ -5,32 +5,33 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-TITLE = 'Breaking the 2^(n/3) Barrier for Pigeonhole Equal Subset Sum with Quantum Walks'
-SUPPLIED_PDF_PATH = 'reference/PESS_ICALP_submission.pdf'
-SUPPLIED_PDF_SHA256 = 'e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618'
+TITLE = 'A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum'
+SOURCE_KIND = 'Editable reconstruction of the selected 16-page expanded author PDF, with restored title and anonymous official LIPIcs layout.'
+SUPPLIED_PDF_PATH = 'reference/PESS_STOC_Expanded.pdf'
+SUPPLIED_PDF_SHA256 = '743cd471ae2977865766cffe03724dfaf403638dcfbbb585cc454cd15ee3d901'
+SUPPLIED_PDF_PAGES = 16
 PRESERVED_REFERENCE_PDFS = {
     SUPPLIED_PDF_PATH: SUPPLIED_PDF_SHA256,
+    'reference/PESS_ICALP_submission.pdf': 'e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618',
     'reference/PESS_STOC_accessible.pdf': '4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558',
 }
-EDITORIAL_MAX_PAGES = 19
-EDITORIAL_MAX_REVIEW_PAGES = 15
-EDITORIAL_MAX_MAIN_PAGES = 13
-EDITORIAL_MAX_ABSTRACT_WORDS = 250
-APPENDIX_TITLES = (
-    'The structural reduction, including incorrect guesses',
-    'Coherent access and fixed budgets',
-)
-FIGURE_ASSETS = frozenset({'figures/balance.pdf', 'figures/bins.pdf', 'figures/digits.pdf'})
+EDITORIAL_MAX_PAGES = 16
+EDITORIAL_MAX_REVIEW_PAGES = 16
+EDITORIAL_MAX_MAIN_PAGES = 14
+# Preserve the full abstract selected on 25 October; this is not a venue rule.
+EDITORIAL_MAX_ABSTRACT_WORDS = 325
+APPENDIX_TITLES = ()
+FIGURE_ASSETS = frozenset()
 LIPICS_RELEASE = 'v2021.1.3'
 TEMPLATE_ASSETS = ('lipics-v2021.cls', 'plainurl.bst', 'cc-by.pdf',
                    'lipics-logo-bw.pdf', 'orcid.pdf')
 SECTION_TITLES = (
     'Introduction',
-    'The algorithm',
-    'Collision search in a list with many repeats',
-    'Hash bins that are both small and useful',
-    'Proof of Theorem 5',
-    'Consequences of the excess theorem',
+    'Sampling the excess representations',
+    'Dense excess with fixed tables',
+    'From modular to integer sums',
+    'Polynomial total space and collision energy',
+    'Reconstructing the quantum comparison',
 )
 
 
@@ -172,9 +173,8 @@ def main_text_page_count(texts):
                        if re.search(r'(?m)^\s*References\s*\d*\s*$', text)), None)
     appendix = next((i for i, text in enumerate(texts)
                      if any(title in normalized(text) for title in APPENDIX_TITLES)), None)
-    # Boundary pages are inclusive: the selected manuscript shares the last
-    # main-text page with references and the last reference page with Appendix A.
-    # These counts intentionally overlap and must not be added as disjoint parts.
+    # The expanded selection gives references their own page. All ranges are
+    # inclusive, but main text and references are disjoint in this profile.
     review_end = len(texts) if appendix is None else appendix + 1
     return {'appendix_start_pdf_page': None if appendix is None else appendix + 1,
             'appendix_pages': 0 if appendix is None else len(texts) - appendix,
@@ -185,9 +185,9 @@ def main_text_page_count(texts):
             'reference_page_range_inclusive': None if references is None else [references + 1, review_end],
             'main_text_start_pdf_page': None if start is None else start + 1,
             'references_start_pdf_page': None if references is None else references + 1,
-            'main_text_pages': None if start is None or references is None else references - start + 1,
-            'main_text_page_range_inclusive': None if start is None or references is None else [start + 1, references + 1],
-            'page_count_convention': 'Inclusive boundary pages; main text, references and appendices overlap on shared pages.'}
+            'main_text_pages': None if start is None or references is None else references - start,
+            'main_text_page_range_inclusive': None if start is None or references is None else [start + 1, references],
+            'page_count_convention': 'Inclusive disjoint ranges: dedicated title/abstract page, main text, then references on their own page.'}
 
 
 def main_section_positions(text):

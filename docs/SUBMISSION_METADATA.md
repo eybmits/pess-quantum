@@ -1,6 +1,6 @@
 # ICALP Track A metadata worksheet — private
 
-Updated **14 October 2026**. This named worksheet is excluded from the anonymous source archive. **Author to provide** marks unresolved information, not a proposed declaration. No submission form has been completed by this preparation.
+Updated **25 October 2026**. This named worksheet is excluded from the anonymous source archive. **Author to provide** marks unresolved information, not a proposed declaration. No submission form has been completed by this preparation.
 
 | Field | Supported value or status |
 | --- | --- |
@@ -12,7 +12,7 @@ Updated **14 October 2026**. This named worksheet is excluded from the anonymous
 | Contact email / ORCID | Author to provide |
 | Corresponding / submitting author | Author to designate |
 | Abstract | Use `manuscript/abstract.tex`; expand custom macros and inspect the portal preview |
-| Suggested keywords | Quantum algorithms; equal subset sum; pigeonhole principle; collision search; exponential-time algorithms |
+| Suggested keywords | Quantum algorithms; Pigeonhole Equal Subset Sum; Fourier sampling; collision excess; time–space tradeoffs; mixed-radix stability |
 | Exact submission deadline / portal | Pending the final Track A call; see [ICALP preparation](ICALP_2027.md) |
 | Conference submission identifier | Not assigned in this preparation |
 | Prior or simultaneous submissions | Author to provide the actual record |

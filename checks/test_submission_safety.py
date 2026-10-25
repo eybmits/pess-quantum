@@ -9,6 +9,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pypdf import PdfWriter
 from pypdf.generic import DictionaryObject, NameObject, DecodedStreamObject
 from document_utils import TEMPLATE_ASSETS, pdf_anonymity_findings
@@ -117,6 +118,8 @@ class SubmissionSafety(unittest.TestCase):
             writer.write(output)
         return path
 
+    @patch("document_utils.FIGURE_ASSETS", frozenset({"figures/balance.pdf"}))
+    @patch("package_sources.FIGURE_ASSETS", frozenset({"figures/balance.pdf"}))
     def test_only_requested_anonymous_figure_is_packaged(self):
         figure = self.write_figure()
         (self.manuscript/'figures/private.tex').write_text('Private figure source')
@@ -130,6 +133,7 @@ class SubmissionSafety(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Nonallowlisted figure'):
             collect_source_files(self.root)
 
+    @patch("document_utils.FIGURE_ASSETS", frozenset({"figures/balance.pdf"}))
     def test_figure_metadata_and_visible_identity_are_rejected(self):
         (self.manuscript/'body.tex').write_text(r'\includegraphics{figures/balance.pdf}')
         for metadata, visible in (('Markus Baumann', 'Public diagram'), ('', 'Markus Baumann')):

@@ -2,7 +2,7 @@
 
 Run after build_paper.py. --release also rejects visible drafting placeholders.
 --compare checks byte identity against an explicitly supplied comparison PDF.
-The preserved author PDF is provenance; the current framing revision intentionally adds material.
+The preserved author PDF is provenance; the current reconstruction restores the earlier title and uses anonymous LIPIcs typography.
 No arXiv receipt, author declaration, human review or novelty result is inferred.
 """
 from pathlib import Path
@@ -12,7 +12,7 @@ import json
 import re
 import subprocess
 from pypdf import PdfReader
-from document_utils import (ROOT, TITLE, SUPPLIED_PDF_SHA256, SUPPLIED_PDF_PATH,
+from document_utils import (ROOT, TITLE, SOURCE_KIND, SUPPLIED_PDF_PAGES, SUPPLIED_PDF_SHA256, SUPPLIED_PDF_PATH,
                             PRESERVED_REFERENCE_PDFS, SECTION_TITLES,
                             abstract_word_count, current_sources, normalized, EDITORIAL_MAX_PAGES,
                             EDITORIAL_MAX_MAIN_PAGES, EDITORIAL_MAX_REVIEW_PAGES,
@@ -76,8 +76,8 @@ check('review_section_editorial_target',
       {**page_counts, 'maximum_review_pages': EDITORIAL_MAX_REVIEW_PAGES})
 check('selected_version_technical_appendices',
       all(title in text for title in APPENDIX_TITLES) and
-      any(r'\appendix' in source for source in sources.values()),
-      {'appendix_titles': APPENDIX_TITLES, 'expected_count': 2})
+      bool(APPENDIX_TITLES) == any(r'\appendix' in source for source in sources.values()),
+      {'appendix_titles': APPENDIX_TITLES, 'expected_count': len(APPENDIX_TITLES)})
 check('title_metadata', reader.metadata.title == TITLE, reader.metadata.title)
 check('no_unresolved_references', '??' not in all_text,
       'No unresolved-reference markers in extracted PDF text.')
@@ -86,8 +86,8 @@ check('no_blank_pages', all(len(t.strip())>100 for t in texts),
 positions = main_section_positions(all_text)
 check('complete_six_section_story', all(p >= 0 for p in positions) and
       positions == sorted(positions), {s: s in text for s in SECTION_TITLES})
-anchors = ['Theorem 1', 'Corollary 2', 'Lemma 3', 'Lemma 4', 'Theorem 5',
-           'Lemma 6', 'Lemma 7', 'Theorem 8', 'Corollary 9', 'Proof of Theorem 1', 'Coherent access and fixed budgets']
+anchors = ['Theorem 1', 'Theorem 2', 'Lemma 3', 'Lemma 4', 'Lemma 5',
+           'Lemma 6', 'Lemma 7', 'Corollary 8', 'Proof of Theorem 1', 'collision energy']
 check('theorem_and_proof_anchors', all(s in text for s in anchors),
       {s: s in text for s in anchors})
 sources = current_sources()
@@ -98,9 +98,10 @@ try:
            'figure_pdf_text_metadata_and_links': 'PASS'})
 except (OSError, ValueError) as error:
     check('allowlisted_anonymous_figures', False, str(error))
-check('selected_headline_and_short_list_solver', '0.262777' in all_text and '7-SUM' in all_text,
-      'The current framing revision retains the optimized exponent and integer 7-SUM solver.')
-ai_pos, references_pos = all_text.rfind('Use of AI tools'), all_text.rfind('References')
+check('selected_quarter_exponent_and_model', 'quarter exponent' in all_text and 'Fourier' in all_text and
+      'polynomial active quantum workspace' in text,
+      'Selected expanded paper: quarter exponent, Fourier sampling and fixed coherent-read tables.')
+ai_pos, references_pos = all_text.rfind('AI methodology'), all_text.rfind('References')
 check('ai_disclosure_before_references', ai_pos > positions[-1] and references_pos > ai_pos,
       'The closing AI disclosure follows Section 6 and precedes the references.')
 word_count = abstract_word_count()
@@ -111,7 +112,7 @@ supplied = ROOT/SUPPLIED_PDF_PATH
 check('author_supplied_pdf_preserved', supplied.is_file() and
       hashlib.sha256(supplied.read_bytes()).hexdigest() == SUPPLIED_PDF_SHA256,
       {'path': str(supplied.relative_to(ROOT)), 'expected_sha256': SUPPLIED_PDF_SHA256,
-       'current_revision_adds_material_to_supplied_pdf': True,
+       'restored_title_and_anonymous_lipics_layout': True,
        'supplied_pdf_content_equivalence_claimed': False})
 check('historical_reference_pdfs_preserved',
       all((ROOT/name).is_file() and hashlib.sha256((ROOT/name).read_bytes()).hexdigest() == expected
@@ -144,7 +145,7 @@ report = {'status': 'PASS' if not errors else 'FAIL', 'errors': errors,
           'pdf_sha256': hashlib.sha256(args.pdf.read_bytes()).hexdigest(),
           'pages': len(reader.pages), **page_counts,
           'target_venue': 'ICALP 2027 Track A',
-          'source_kind': 'Anonymous LIPIcs framing revision developed from the selected 19-page author ICALP PDF; adds solver transfer and published-ingredients corollaries.',
+          'source_kind': SOURCE_KIND,
           'conference_submitted': False,
           'track_a_final_submission_compliance': 'PENDING_FINAL_CALL_VERIFICATION',
           'release_placeholder_guard': args.release,

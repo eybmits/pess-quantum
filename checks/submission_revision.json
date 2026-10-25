@@ -1,66 +1,47 @@
 {
-  "revision": "2026-10-14-stronger-framing-and-modular-transfer",
-  "date": "2026-10-14",
-  "baseline_commit": "7205604c1c84cf9d46aa07b603115d3afd8e27aa",
-  "scope": "Stronger source-backed framing and proved consequences of the existing excess theorem.",
+  "revision": "2026-10-25-expanded-selection-restored-title",
+  "date": "2026-10-25",
+  "baseline_commit": "112af6a2958773e642f9257af669c2600738cd37",
+  "scope": "Adopt the supplied expanded manuscript and restore the earlier title. Preserve all scientific content in the existing anonymous LIPIcs wrapper.",
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "4d413201962b7a49aa033b698483746787bfe08df2f6160ec27ef1cb860ee527"
+    "PESS_Complete_Paper.pdf": "7e2aae41656be406aeeddf1d731f32a845af7dfc4f09003657eaebc2642f3f12"
   },
   "pages": {
-    "PESS_Complete_Paper.pdf": 19
+    "PESS_Complete_Paper.pdf": 16
   },
-  "appendix_start_pdf_page": 15,
-  "appendix_pages": 5,
-  "appendix_page_range_inclusive": [
-    15,
-    19
-  ],
-  "review_pages_including_title_and_references": 15,
+  "appendix_start_pdf_page": null,
+  "appendix_pages": 0,
+  "appendix_page_range_inclusive": null,
+  "review_pages_including_title_and_references": 16,
   "review_page_range_inclusive": [
     1,
-    15
+    16
   ],
-  "reference_pages": 2,
+  "reference_pages": 1,
   "reference_page_range_inclusive": [
-    14,
-    15
+    16,
+    16
   ],
   "main_text_start_pdf_page": 2,
-  "references_start_pdf_page": 14,
-  "main_text_pages": 13,
+  "references_start_pdf_page": 16,
+  "main_text_pages": 14,
   "main_text_page_range_inclusive": [
     2,
-    14
+    15
   ],
-  "page_count_convention": "Inclusive boundary pages; main text, references and appendices overlap on shared pages.",
-  "abstract_words_formula_as_one": 224,
+  "page_count_convention": "Inclusive disjoint ranges: dedicated title/abstract page, main text, then references on their own page.",
+  "abstract_words_formula_as_one": 261,
   "source_document": {
-    "path": "reference/PESS_ICALP_submission.pdf",
-    "sha256": "e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618",
-    "pages": 19,
+    "path": "reference/PESS_STOC_Expanded.pdf",
+    "sha256": "743cd471ae2977865766cffe03724dfaf403638dcfbbb585cc454cd15ee3d901",
+    "pages": 16,
     "bytes_unchanged": true,
-    "latex_supplied": false,
-    "current_content_equality_claimed": false
+    "latex_supplied": false
   },
-  "changes": {
-    "title": "Breaking the 2^(n/3) Barrier for Pigeonhole Equal Subset Sum with Quantum Walks",
-    "new_results": [
-      "standalone 2/7 consequence",
-      "modular solver transfer sigma(beta)",
-      "published-ingredients 3/11 corollary"
-    ],
-    "calibration": [
-      "prior upper-bound benchmark, not a lower bound",
-      "sparse guaranteed excess, not proved hard instances",
-      "small-excess solver on original normalized PESS only",
-      "quarter floor is not universal",
-      "MITM rounded correctly and dominated by standalone bound"
-    ]
-  },
+  "title": "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum",
   "source_fidelity": {
-    "status": "PASS",
-    "record": "checks/selected_source_fidelity.json",
-    "scope": "Intentional revision with core proofs/figures preserved; not current PDF equivalence."
+    "status": "RECONSTRUCTED_AND_REVIEWED",
+    "record": "checks/selected_source_fidelity.json"
   },
   "visual_review": {
     "status": "PASS",
@@ -80,10 +61,7 @@
       13,
       14,
       15,
-      16,
-      17,
-      18,
-      19
+      16
     ],
     "primary_agent_pages": [
       1,
@@ -93,22 +71,19 @@
       5,
       6,
       7,
-      8,
-      9
+      8
     ],
     "separate_agent_pages": [
+      9,
       10,
       11,
       12,
       13,
       14,
       15,
-      16,
-      17,
-      18,
-      19
+      16
     ],
-    "scope": "All final pages viewed for clipping, overlap, equations, tables, figures and references."
+    "scope": "All rendered pages inspected for clipping, overlap, equation rendering, headings and references."
   },
   "latex_build": {
     "status": "PASS",
@@ -127,40 +102,37 @@
   "source_package_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_ICALP_sources.zip",
-    "archive_sha256": "e03a580f07f075fb3e7a53d25b9be995eacf4a5d9c64862225c965e76742dc23",
-    "review_pdf_sha256": "4d413201962b7a49aa033b698483746787bfe08df2f6160ec27ef1cb860ee527",
-    "rebuilt_pdf_sha256": "a3e7e112ee7ccec3dbd69ed837431d06cce8348fc4f4351f5d601420a8e32e25",
+    "archive_sha256": "6108950320be2152faf0a0760c69601cfcab1af53e12295f061789c2e8763f85",
+    "review_pdf_sha256": "7e2aae41656be406aeeddf1d731f32a845af7dfc4f09003657eaebc2642f3f12",
+    "rebuilt_pdf_sha256": "b7460688adef5d67110b9e66d9547b70a789feb570f7d6ab36fabff49e31e7a6",
     "clean_extraction_build": "PASS",
-    "pages": 19,
-    "appendix_start_pdf_page": 15,
-    "appendix_pages": 5,
-    "appendix_page_range_inclusive": [
-      15,
-      19
-    ],
-    "review_pages_including_title_and_references": 15,
+    "pages": 16,
+    "appendix_start_pdf_page": null,
+    "appendix_pages": 0,
+    "appendix_page_range_inclusive": null,
+    "review_pages_including_title_and_references": 16,
     "review_page_range_inclusive": [
       1,
-      15
+      16
     ],
-    "reference_pages": 2,
+    "reference_pages": 1,
     "reference_page_range_inclusive": [
-      14,
-      15
+      16,
+      16
     ],
     "main_text_start_pdf_page": 2,
-    "references_start_pdf_page": 14,
-    "main_text_pages": 13,
+    "references_start_pdf_page": 16,
+    "main_text_pages": 14,
     "main_text_page_range_inclusive": [
       2,
-      14
+      15
     ],
-    "page_count_convention": "Inclusive boundary pages; main text, references and appendices overlap on shared pages.",
+    "page_count_convention": "Inclusive disjoint ranges: dedicated title/abstract page, main text, then references on their own page.",
     "latex_warnings": [],
     "layout_notices": [],
     "page_by_page_extracted_text_identical": true,
     "anonymous_identifier_scan": "PASS",
-    "scope": "Independent rebuild of the revised anonymous source ZIP, matching page text and pagination. Not byte identity or scientific certification."
+    "scope": "Fresh extraction and build of active anonymous source archive; matching page text and pagination, not PDF byte identity or proof verification."
   },
   "proof_evidence_consistency": {
     "new_kernel_run": false,
@@ -168,19 +140,9 @@
     "record": "lean/logs/release_check.json"
   },
   "mathematical_review": {
-    "record": "audits/stronger_framing_2026-10-14.md",
+    "record": "audits/expanded_selection_2026-10-25.md",
     "independent_human_review": false,
-    "scope": "Separate agent derivation and read-back of new consequences; finite exact checks, not full quantum certification."
-  },
-  "literature_review": {
-    "refreshed_primary_sources": [
-      "CKLM arXiv:2608.07309v1",
-      "JWZ ESA2025",
-      "Jin-Wu ICALP2024",
-      "AHJ arXiv:2111.07059v2"
-    ],
-    "record": "docs/CITATION_AUDIT.md",
-    "full_concurrent_manuscript_overlap_resolved": false
+    "scope": "Faithful reconstruction and bounded source/algebra checks; no new complete proof audit."
   },
   "venue_policy": {
     "record": "docs/ICALP_2027.md",
@@ -200,13 +162,12 @@
     "command": "make check",
     "fresh_lean_kernel_run": false,
     "privacy_negative_controls": 11,
-    "finite_suites": [
+    "historical_finite_suites": [
       "checks/check_examples.py",
       "checks/check_unified_binning.py",
       "checks/check_simplification.py",
       "checks/check_direct_walk.py"
     ],
-    "new_finite_scope": "65,536 integer budgets; 5,767,168 rational schedule cases; 680 independent envelope breakpoints; normalized-input small-excess range and sparse-parameter checks.",
-    "scope": "Finite arithmetic, artifact integrity and recorded component evidence; not end-to-end quantum proof or independent human review."
+    "scope": "Artifact integrity, anonymous-package controls, recorded Lean evidence and historical finite regressions. Does not test or certify the new Fourier/dense/stability algorithms."
   }
 }

@@ -1,40 +1,31 @@
 # Claims and assumptions
 
-The [current manuscript](../manuscript/PESS_Complete_Paper.tex) develops the author's [selected ICALP PDF](../reference/PESS_ICALP_submission.pdf), adding stronger framing and an explicit modularity theorem on 14 October 2026. The supplied PDF is unchanged. The reconstruction at commit `7205604` is preserved in [history](../history/2026-10-14-before-framing/); the current revision is not claimed to match that PDF verbatim.
+The [current manuscript](../manuscript/PESS_Complete_Paper.tex) reconstructs the author's [expanded 16-page PDF](../reference/PESS_STOC_Expanded.pdf), selected on 25 October 2026, with the restored title **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum** and an anonymous official LIPIcs wrapper. The earlier `112af6a` paper is [archived](../history/2026-10-25-before-expanded/PESS_Complete_Paper.pdf). Current pagination is recorded in [validation](../checks/submission_revision.json).
 
 ## Stated results
 
-PESS takes positive integer weights with total less than `2^n−1` and asks for distinct equal-sum subsets. Canceling common indices gives disjoint nonempty witnesses.
+The domain is `X = ∏ᵢ {0,…,dᵢ−1}`, with population `N = ∏ᵢ dᵢ`. All weights and digit sizes are binary encoded. Integer PESS requires positive weights and span `W = ∑ᵢ(dᵢ−1)aᵢ < N−1`; modular PESS allows signed weights and requires `q<N`. Binary PESS has all `dᵢ=2`. Excess `F = N−|supp f|` counts representations beyond the first; `C₂ = ∑ᵥ fᵥ(fᵥ−1)` counts ordered collision pairs.
 
-| Result | Guarantee |
+| Result | Guarantee and scope |
 | --- | --- |
-| Theorem 1 | Worst-case PESS time and space `O*(2^(5n/19))`, success at least `2/3` |
-| Corollary 2 | The same ingredients with optimized threshold give `O*(2^(αn))`, `α = 3 log₂(3)/(7 log₂(6)) = 0.262777368…` |
-| Theorem 5 | For `N=2^m` signed subset representations and supplied `1≤Δ<N`, time and space `O*(max{(N²/Δ)^(1/4),(N⁴/Δ³)^(1/7)})`; success at least `2/3` when collision excess is at least `Δ` |
-| Theorem 8 | Structural reduction plus Theorem 5 gives PESS exponent `2/7` without a separate short-instance solver. A supplied general Equal Subset Sum solver of exponent `β` gives `σ(β)=min{β,2/7,max{1/4,3β/(7β+2)}}` |
-| Corollary 9 | Theorem 5, structural reduction and Jin–Wu's published original-input small-excess solver give PESS exponent `3/11`, independently of 7-SUM |
+| Theorem 1 | Integer PESS time `O*(√N/S)` and `O*(S)` fixed records for `1≤S≤N^(1/4)`, with success at least `2/3`; binary time/table size `O*(2^(n/4))` |
+| Theorem 2 | Modular PESS time `O*(S+√(N/S))` and `O*(S)` records for `1≤S≤N`, with success at least `2/3`; restricting to a genuine sub-box gives optimized time/table size `O*(q^(1/3))` |
+| Lemma 3 | Fourier excess sampler with a fixed budget; a correct guess `F≤B<2F` gives a repeated residue with constant probability in `O*(√B)` time and polynomial total workspace |
+| Lemma 5 | Dense-excess search for bounded-digit modular sums or bit-additive integer keys on population `M`, for `1≤S≤M` and `M/S≤Δ<M`, costs `O*(S+M/(S√Δ))` and `O*(S)` records; constant success when `F≥Δ` |
+| Lemma 6 | Polynomial-time coordinate ordering with `A = ∑ᵢ(dᵢ−1)|aᵢ−Pᵢ| ≤ 17D`, where `Pᵢ=∏ₕ<ᵢdₕ` and `D=∑ₜ₌₀ᵂ|fₜ−1|`; no pigeonhole promise required for this stability bound |
+| Lemma 7 and Section 4 | Under integer PESS, a modular kernel with population `<16A`, and a polynomial family of adjacent-block cores with explicit injective collision lifts |
+| Corollary 8 | Expected time `O*(min{√A,F/√C₂}) ≤ O*(√F)` with polynomial total workspace and no coherent random-access memory; a supplied upper bound `F≤B` gives bounded-error time `O*(√B)` |
 
-Excess is `N` minus the number of distinct subset sums, not the number of colliding pairs. Every call has a fixed budget even if its promise is false and returns only an exactly verified witness or failure.
+## Model and proof structure
 
-The bounds use QRAQM as in the cited Allcock and Chukhin papers. All gates, memory accesses, construction/loading, stored bits and qubits are charged. Exponential memory is permitted; no polynomial-space variant with these exponents is proved. `O*` suppresses factors polynomial in input bit length. The excess theorem uses subset-sum counting structure and is not an arbitrary collision-oracle theorem.
+The quarter-exponent and modular tradeoffs use fixed classical tables supporting coherent reads. Construction and storage are charged. They use polynomial active quantum workspace **in addition to the coherent-read device**, whose table can be exponential in the binary input dimension. `O*` suppresses polynomial factors in complete input bit length, including encoded digit sizes. This is not a claim of polynomial total space for the worst-case quarter exponent.
 
-The named classical comparison is `O*(2^(n/3))` from Jin–Williams–Zhang, and the earlier dedicated quantum bound is `O*(2^(2n/5))` from Allcock et al. The classical algorithm is itself available to a quantum computer. The title's barrier is this previously best known exponent, not a lower bound. Comparing upper bounds establishes neither a classical lower bound nor an experimental speedup. The first-result claim is qualified by the inspected literature and concerns worst-case quantum algorithms for unrestricted promised PESS, rather than every possible computational model or restricted input regime.
+Section 2 prepares the Fourier transform of the discrepancy `f−1`, then recovers witnesses through compact domains. Section 3 combines direct sample-and-search with excess-preserving padding and residue counting to handle dense excess. Section 4 proves mixed-radix stability, a small modular kernel and adjacent-block reductions; these yield the integer tradeoff. Section 5 gives the separate polynomial-space refinement. All reported collisions are verified.
 
-## Current proof structure
+Section 6 reconstructs the quantum exponent `γ = 3 log₂(3)/(7 log₂(6)) ≈ 0.262777` from prior tools, allowing a coherently writable quantum dictionary. It is not attributed to a separately published PESS theorem. The new main result is `1/4`, using the fixed classical tables specified above. The comparison between upper bounds is neither a classical lower bound nor an experimental speedup.
 
-Section 2 assembles the JWZ structural reduction (Lemma 3), the ternary reduction to integer 7-SUM (Lemma 4), and the uniform excess theorem (Theorem 5). Short reduced lists cost `O*(3^(2k/7))`; large-excess lists cost `O*(max{2^(n/4),2^((3n−2k)/7)})`. Switching at `floor(11n/19)` gives `5/19`; balancing gives `α`.
+## Review boundaries
 
-Section 3 uses the element-distinctness walk directly on the Johnson graph, with a second-moment bound and explicit marked-fraction lower bound. Auxiliary sampled lists, coloring and claw finding are absent. Section 4 proves coherent bin access and the joint load/concentration estimate. Section 5 uses one dyadic budget `N²≤dP⁴`, `N⁴≤d³P⁷`, where `d=ceil(Δ/(2m))`, with whole-list or binned searches for each multiplicity scale. Appendix A proves the structural reduction and lifting, including incorrect guesses. Appendix B describes bounded coherent implementation and the large-bit-length 7-SUM interface.
+The supplied manuscript's claims are conventional mathematical arguments subject to scientific review. This adoption does not certify them formally or establish independent expert approval. The old Lean components and finite checks do not prove the new Fourier, padding or mixed-radix arguments.
 
-Section 6 separates the collision theorem from the choice of short solver. The `2/7` consequence uses the collision theorem also on short lists, with supplied excess one. The modularity statement includes running an imported solver directly on the PESS input, which explains the `β` term. A meet-in-the-middle instantiation with `β=log₂(3)/2` yields `0.315002994…` by balancing, but is dominated by `2/7`; it is not presented as the strongest preprint-independent consequence. The `3/11` corollary instead uses Jin–Wu's `O*(sqrt(D))` routine on the original normalized PESS input, with its upper-bound promise and admissible range checked. That routine is not a general signed short-list solver.
-
-At the optimized 7-SUM balancing point, the reduction supplies an excess lower bound of `N^(ρ)/poly(n)` with `ρ=2−2log₂(6)/3=0.276691…`. This lies below the `sqrt(N)` lower-bound requirement in Jin–Wu's classical excess lemma. It does not assert that the actual excess equals that promise, that these inputs are provably hardest, or that all previous quantum techniques require `sqrt(N)` excess.
-
-## Limits of the claim
-
-- The old `5/18` hybrid is not a decisive novelty comparator. An internally derived fixed-prime VTAA alternative reaches the same excess envelope; it is not a located prior publication. The joint-bin proof supports a fixed-duration amplification argument, not a proved necessity or optimality claim.
-- The `1/4` term limits the displayed reduced-instance balance, not all imported algorithms or PESS. In particular, Theorem 8 includes the direct exponent `β` and makes no `1/4` floor claim when `β<1/4`.
-- Full-text overlap with the announced FOCS and submitted Weak Pigeonhole work remains unresolved. Public announcements do not establish all results or techniques in either full paper.
-- Finite arithmetic checks, build checks and existing Lean component evidence do not certify the complete quantum algorithm or the new transfer theorem. No independent human expert sign-off is recorded.
-
-See [verification scope](VERIFICATION.md), [citation dependencies](CITATION_AUDIT.md) and the [framing audit](../audits/stronger_framing_2026-10-14.md).
+The related FOCS work now has [full text](https://arxiv.org/abs/2610.31056). Current comparisons must use the inspected statements and their promises, rather than earlier unavailability notes. Results for restricted weight ranges, growing density, average-case instances or large equal digit sizes are not automatically guarantees for arbitrary promised PESS. See [citation dependencies](CITATION_AUDIT.md) and [verification scope](VERIFICATION.md).

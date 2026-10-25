@@ -1,26 +1,26 @@
 cff-version: 1.2.0
-message: "Please cite the manuscript when referring to its algorithmic claims, and identify the artifact commit when referring to the Lean companion."
+message: "Please cite the manuscript for its algorithmic claims and identify the artifact commit when referring to the historical Lean companion."
 type: software
-title: "Breaking the 2^(n/3) Barrier for Pigeonhole Equal Subset Sum with Quantum Walks: manuscript and Lean proof companion"
+title: "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum: manuscript and historical Lean companion"
 authors:
   - family-names: Baumann
     given-names: Markus
 abstract: >-
-  Manuscript sources, conventional proofs, and a scoped Lean companion for
-  a uniform quantum collision-excess theorem. Combining structural reduction
-  with a 7-SUM short-list solver gives worst-case Pigeonhole Equal Subset Sum
-  time and space O*(2^(5n/19)), or O*(2^(alpha*n)) with optimized
-  alpha = 3 log_2(3)/(7 log_2(6)), approximately 0.262777368, in the
-  quantum random-access quantum-memory model. The collision-excess theorem
-  also yields exponent 2/7 without a separate short-instance solver, and
-  exponent 3/11 with the published Jin-Wu small-excess routine. The barrier
-  denotes the prior upper-bound benchmark, not a lower bound. The unchanged
-  companion records
-  104 supplemental component statements alongside 236 historical statements.
-  No end-to-end algorithm certificate or completed submission is claimed.
+  Editable reconstruction of the author's expanded Pigeonhole Equal Subset Sum
+  manuscript, retaining the earlier title and an anonymous ICALP LIPIcs wrapper.
+  The manuscript states quantum time O*(sqrt(N)/S) with O*(S) fixed classical
+  records supporting coherent reads, for 1 <= S <= N^(1/4), giving the binary
+  worst-case exponent 1/4. Active quantum workspace is polynomial in addition
+  to the coherent-read device. It also gives modular tradeoffs, constructive
+  mixed-radix stability and collision-preserving reductions, and a separate
+  excess-sensitive algorithm using polynomial total space. The retained Lean
+  companion contains 104 supplemental and 236 historical component statements
+  from earlier versions; it does not certify the new algorithm. No end-to-end
+  formal verification, fresh kernel run, or completed submission is claimed.
 keywords:
   - quantum algorithms
   - Pigeonhole Equal Subset Sum
+  - Fourier sampling
   - collision excess
+  - time-space tradeoffs
   - Lean
-  - formal verification

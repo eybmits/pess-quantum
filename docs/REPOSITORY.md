@@ -1,33 +1,37 @@
 # Repository and maintenance
 
-The canonical repository is [eybmits/pess-quantum](https://github.com/eybmits/pess-quantum), under the author's normal GitHub account. It is maintained as a private research repository. Visibility and synchronization must be checked on the actual remote.
+The canonical repository is [eybmits/pess-quantum](https://github.com/eybmits/pess-quantum), under the author's normal GitHub account. It is maintained as a private research repository. Verify visibility and synchronization on the actual remote.
 
 | Path | Purpose |
 | --- | --- |
 | `manuscript/PESS_Complete_Paper.tex` | Current anonymous ICALP Track A source |
-| `build/PESS_Complete_Paper.pdf` | Single current reading/review PDF |
-| `manuscript/` | Six main sections, two appendices, figure assets, references and official LIPIcs dependencies |
-| `reference/PESS_ICALP_submission.pdf` | Immutable supplied 19-page PDF; baseline before stronger framing |
-| `reference/PESS_STOC_accessible.pdf` | Immutable earlier supplied PDF; historical content baseline |
-| `history/2026-10-14-before-framing/` | Pre-framing `7205604` reconstruction and preservation record |
-| `history/2026-10-14-before-new-submission/` | Preceding `8cf4934` selection and preservation record |
-| `history/2026-09-21/`, `history/2026-10-13-stoc/` | Earlier sources, PDFs and validation provenance |
-| `lean/` | Proof inputs, inventories, controls and dated component evidence |
-| `checks/`, `audits/` | Validation entry points and scoped technical review records |
+| `build/PESS_Complete_Paper.pdf` | Single active reading/review PDF |
+| `manuscript/` | Six main sections, bibliography and official LIPIcs dependencies; no figures or appendices in this selection |
+| `reference/PESS_STOC_Expanded.pdf` | Immutable selected 16-page expanded manuscript |
+| `reference/PESS_ICALP_submission.pdf` | Immutable earlier supplied 19-page PDF |
+| `reference/PESS_STOC_accessible.pdf` | Immutable earlier supplied PDF |
+| `history/2026-10-25-before-expanded/` | Prior `112af6a` paper and preservation records |
+| `history/2026-10-14-before-framing/` | Earlier `7205604` reconstruction and preservation record |
+| `history/2026-10-14-before-new-submission/` | Earlier `8cf4934` selection and preservation record |
+| `history/2026-09-21/`, `history/2026-10-13-stoc/` | Earlier sources, PDFs and provenance |
+| `lean/` | Unchanged earlier proof inputs, inventories, controls and dated component evidence |
+| `checks/`, `audits/` | Validation tools and scoped, version-specific review records |
 | `docs/ICALP_2027.md` | Active submission target and policy boundary |
 | `docs/STOC_2027.md`, `docs/VIDEO_OUTLINE.md` | Historical notes, not active submission instructions |
 | `dist/`, `visual_review/` | Ignored generated archive and render previews |
 
-Keep one active PDF of **Breaking the 2^(n/3) Barrier for Pigeonhole Equal Subset Sum with Quantum Walks**, incorporating the changes documented in the [framing audit](../audits/stronger_framing_2026-10-14.md). The current manuscript develops the selected baseline and adds a solver-transfer theorem and the independent `3/11` corollary; it does not claim fidelity to the supplied PDF. It retains three figures and two appendices; the earlier no-graphics and exclusive `3/11` choices describe prior versions. The original reference PDFs and dated audits stay unchanged. The expanded draft at commit `43384a7` and preceding selection at `8cf4934` remain recoverable.
+Keep one active paper titled **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum**. The selected expanded PDF replaces the prior scientific content, introducing the quarter-exponent result, Fourier excess sampling, mixed-radix reductions and a separate polynomial-space refinement. The earlier title and anonymous LIPIcs wrapper are intentional changes from the supplied PDF; the active venue remains ICALP 2027 Track A. Final Track A rules are still pending. Record actual pagination in [current validation](../checks/submission_revision.json), not in a guessed page-count claim.
 
-The private repository identifies the author. The anonymous review PDF/source ZIP are separate artifacts; the archive excludes author worksheets, reference PDFs, history, Git metadata, audits and Lean files. Do not present the named repository as an anonymized artifact.
+Preserve supplied PDFs, historical papers and dated audits. The previous `0.262777…` result now appears as a reconstructed comparator in Section 6, not the main theorem or an independently published result. The original 340 Lean component statements and finite regression suites retain their earlier scope; see [verification](VERIFICATION.md).
+
+The private repository identifies the author. The anonymous review PDF/source ZIP are separate artifacts; the ZIP excludes author worksheets, reference PDFs, history, Git metadata, audits and Lean files. The named repository is not an anonymized artifact.
 
 ## Maintenance
 
-1. Edit current source while preserving immutable reference/history files.
-2. Rebuild with `make paper`; keep official class/style files unmodified.
-3. Run `make package`, rebuild the ZIP in a fresh directory and inspect all rendered pages. Record actual page, anonymity and reproduction checks.
-4. Run checks appropriate to the scientific changes. Lean input changes require fresh kernel evidence; builds and hashes are not formal verification.
+1. Edit current sources while preserving immutable reference/history files.
+2. Run `make paper`; leave official class/style files unmodified.
+3. Run `make package`, rebuild the ZIP in a fresh directory and inspect its rendered pages. Record actual pagination, anonymity and reproduction checks.
+4. Run checks appropriate to the changes and state their scope. Lean input changes require fresh kernel evidence; builds and hashes do not prove mathematical claims.
 5. Refresh package hashes with `make manifest`, then run `make check` and `git diff --check`.
 6. Commit relevant files, push normally, and verify the remote SHA and hosted checks. Preserve research evidence when cleaning generated files.
 

@@ -30,10 +30,10 @@ report = {
         'latex_warnings': bad,
         'layout_notices': re.findall(r'^.*Underfull.*$', log, re.M),
         'compiled': True,
-        'source_kind': 'Anonymous LIPIcs framing revision developed from the selected 19-page author ICALP PDF; adds solver transfer and published-ingredients corollaries.',
+        'source_kind': 'Editable reconstruction of the selected 16-page expanded author PDF, with restored title and anonymous official LIPIcs layout.',
         'target_venue': 'ICALP 2027 Track A',
         'final_track_a_compliance_verified': False,
-        'supplied_pdf': 'reference/PESS_ICALP_submission.pdf',
+        'supplied_pdf': 'reference/PESS_STOC_Expanded.pdf',
         'supplied_pdf_byte_identity_claimed': False,
     }
 }

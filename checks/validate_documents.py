@@ -3,7 +3,7 @@ import hashlib
 import json
 import re
 from pypdf import PdfReader
-from document_utils import (ROOT, TITLE, SUPPLIED_PDF_SHA256, SUPPLIED_PDF_PATH,
+from document_utils import (ROOT, TITLE, SOURCE_KIND, SUPPLIED_PDF_PAGES, SUPPLIED_PDF_SHA256, SUPPLIED_PDF_PATH,
                             PRESERVED_REFERENCE_PDFS, SECTION_TITLES,
                             abstract_word_count, current_sources, normalized,
                             EDITORIAL_MAX_PAGES, EDITORIAL_MAX_MAIN_PAGES,
@@ -31,21 +31,21 @@ assert page_counts['main_text_pages'] is not None, 'Reference boundary not detec
 assert 0 < page_counts['main_text_pages'] <= EDITORIAL_MAX_MAIN_PAGES, page_counts
 assert page_counts['review_pages_including_title_and_references'] <= EDITORIAL_MAX_REVIEW_PAGES, page_counts
 assert all(title in text for title in APPENDIX_TITLES), 'Missing technical appendix'
-assert any(r'\appendix' in source for source in current_sources().values()), 'Missing appendix switch'
+assert bool(APPENDIX_TITLES) == any(r'\appendix' in source for source in current_sources().values()), 'Unexpected appendix structure'
 assert SECTION_TITLES[0] not in texts[0], 'Title and abstract must occupy their own page'
 assert SECTION_TITLES[0] in normalized(texts[1]), 'Main text must start on page 2'
 positions = main_section_positions('\n'.join(texts))
 assert all(p >= 0 for p in positions) and positions == sorted(positions), 'Missing or reordered main section'
-for anchor in ('Theorem 1', 'Corollary 2', 'Lemma 3', 'Lemma 4', 'Theorem 5',
-               'Lemma 6', 'Lemma 7', 'Theorem 8', 'Corollary 9', 'Proof of Theorem 1', 'Use of AI tools', 'References'):
+for anchor in ('Theorem 1', 'Theorem 2', 'Lemma 3', 'Lemma 4', 'Lemma 5',
+               'Lemma 6', 'Lemma 7', 'Corollary 8', 'Proof of Theorem 1', 'AI methodology', 'References'):
     assert anchor in text, ('missing content anchor', anchor)
-assert text.rfind('Use of AI tools') < text.rfind('References'), 'Final disclosure/reference order'
-assert '0.262777' in text and '7-SUM' in text, 'Missing current result or short-list solver'
+assert text.rfind('AI methodology') < text.rfind('References'), 'Final disclosure/reference order'
+assert 'quarter exponent' in text and 'Fourier' in text and 'polynomial active quantum workspace' in text, 'Missing current method or resource statement'
 
 supplied = ROOT / SUPPLIED_PDF_PATH
 supplied_hash = hashlib.sha256(supplied.read_bytes()).hexdigest()
 assert supplied_hash == SUPPLIED_PDF_SHA256, 'Author-supplied reference PDF was changed'
-assert len(PdfReader(supplied).pages) == 19
+assert len(PdfReader(supplied).pages) == SUPPLIED_PDF_PAGES
 for name, expected in PRESERVED_REFERENCE_PDFS.items():
     assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, ('Preserved reference changed', name)
 sources = current_sources()
@@ -66,12 +66,12 @@ report = {
         'dedicated_title_abstract_page': True, 'six_sections_present_in_order': True,
         'theorem_corollary_and_lemma_anchors_present': True,
         'allowlisted_figure_assets': sorted(figures),
-        'source_kind': 'Anonymous LIPIcs framing revision developed from the selected 19-page author ICALP PDF; adds solver transfer and published-ingredients corollaries.',
+        'source_kind': SOURCE_KIND,
     },
     'abstract_words_formula_as_one': words,
     'manuscript_labels': labels,
     'supplied_pdf': {'path': str(supplied.relative_to(ROOT)), 'sha256': supplied_hash,
-                     'pages': 19, 'original_bytes_preserved': True},
+                     'pages': SUPPLIED_PDF_PAGES, 'original_bytes_preserved': True},
     'preserved_reference_pdfs': PRESERVED_REFERENCE_PDFS,
     'scope': 'Mechanical artifact checks; not proof verification, text equivalence, or novelty review.',
 }

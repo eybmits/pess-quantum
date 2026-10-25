@@ -1,3 +1,11 @@
+# Expanded paper and restored title — 25 October 2026
+
+Adopt the complete `PESS_STOC_Expanded.pdf` and restore **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum**. Reconstruct all six scientific sections, the full abstract, AI methodology and twelve references. Retain the existing anonymous official LIPIcs wrapper for ICALP preparation. The selected manuscript has no figures or appendices. The new principal result is the quarter exponent with fixed classical coherent-read tables, alongside arbitrary bounded digits, a modular tradeoff, mixed-radix stability and a separate polynomial-total-space algorithm. The former `0.262777…` result appears only as a reconstructed comparison.
+
+The original PDF is preserved byte-for-byte. The preceding active state is commit `112af6a2958773e642f9257af669c2600738cd37`, with a reading PDF and scoped records in [history](history/2026-10-25-before-expanded/). Existing Lean inputs and evidence remain unchanged and do not verify the new algorithms. See the [adoption record](audits/expanded_selection_2026-10-25.md) and [current validation](checks/submission_revision.json).
+
+All entries below retain their historical scope, titles and page counts.
+
 # Stronger framing and explicit modularity — 14 October 2026
 
 Center the title, abstract and introduction on the uniform collision-excess theorem and the improvement below the previously best known `1/3` exponent. Use the title **Breaking the 2^(n/3) Barrier for Pigeonhole Equal Subset Sum with Quantum Walks**, keep QRAQM explicit, and distinguish the prior upper-bound benchmark from a lower bound or quantum–classical separation.

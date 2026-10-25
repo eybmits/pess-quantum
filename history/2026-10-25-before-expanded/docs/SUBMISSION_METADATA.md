@@ -1,0 +1,42 @@
+# ICALP Track A metadata worksheet — private
+
+Updated **14 October 2026**. This named worksheet is excluded from the anonymous source archive. **Author to provide** marks unresolved information, not a proposed declaration. No submission form has been completed by this preparation.
+
+| Field | Supported value or status |
+| --- | --- |
+| Title | A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum |
+| Target | ICALP 2027, Track A: Algorithms, Complexity and Games |
+| Known author | Markus Baumann; omitted from the review PDF |
+| Known affiliation | Ludwig-Maximilians-Universität München (LMU), Munich, Germany; omitted from the review PDF |
+| Author order / additional authors | Author to confirm; no additional author inferred |
+| Contact email / ORCID | Author to provide |
+| Corresponding / submitting author | Author to designate |
+| Abstract | Use `manuscript/abstract.tex`; expand custom macros and inspect the portal preview |
+| Suggested keywords | Quantum algorithms; equal subset sum; pigeonhole principle; collision search; exponential-time algorithms |
+| Exact submission deadline / portal | Pending the final Track A call; see [ICALP preparation](ICALP_2027.md) |
+| Conference submission identifier | Not assigned in this preparation |
+| Prior or simultaneous submissions | Author to provide the actual record |
+| Student-award eligibility | Author to determine from the actual rules and status |
+| Funding / acknowledgments | Author to provide approved details; unknown does not mean absent |
+| Conflicts of interest | Author to declare privately under the final Track A rules |
+| AI methodologies | Substantive OpenAI ChatGPT/Codex assistance; actual disclosure in `manuscript/disclosures.tex` |
+| Required declarations / consents | Author to inspect and decide in the final form; no consent recorded here |
+| DOI / proceedings volume / article number | Unassigned; do not populate the review draft with invented values |
+| Publication license | Not selected for the research; do not infer from the template's separate license |
+| Registration / travel / presentation | Not arranged by this preparation |
+| Optional preprint posting | Not authorized or performed by this preparation; no arXiv identifier assigned |
+
+Policy entry points: [conference website](https://icalp.uj.edu.pl/home/), [dated policy status](ICALP_2027.md). The source ZIP contains paper sources and build dependencies only, not this worksheet or historical named PDFs.
+
+## Evidence to record at submission freeze
+
+| Evidence | Value after the relevant action |
+| --- | --- |
+| Repository commit | Full hash of the final authorized release |
+| Review PDF | Actual upload filename, SHA-256, page count and anonymity checks |
+| Source archive | Filename, SHA-256 and fresh-build comparison |
+| Build provenance | Tool versions, clean build log, preflight and hosted check result |
+| Conference receipt | Actual submission time, submission ID and final uploaded PDF hash |
+| Optional preprint receipt | Record separately only if an authorized posting occurs |
+
+A local build is not a server receipt. Keep personal conflict, consent and account details outside versioned research files unless deliberately approved for inclusion. No STOC-specific submission count, video or arXiv/conference PDF-identity requirement is carried over to ICALP.

@@ -1,91 +1,43 @@
-\begin{table}[t]
-\caption{Worst-case upper bounds for PESS on $n$ weights. Decimal exponents are rounded up.}\label{tab:bounds}
-\small
-\begin{tabularx}{\linewidth}{@{}Xll@{}}
-\toprule
-Algorithm & Model & Time\\
-\midrule
-Meet-in-the-middle; Allcock et al.~\cite{allcock} & classical & $\Os(2^{n/2})$\\
-Allcock et al.~\cite{allcock} & quantum & $\Os(2^{2n/5})$\\
-Jin and Wu~\cite{jinwu} & classical, randomized & $\Os(2^{0.4n})$\\
-Jin, Williams, and Zhang~\cite{jwz} & classical & $\Os(2^{n/3})$\\
-Theorem~\ref{thm:transfer}, excess theorem alone & quantum (QRAQM) & $\Os(2^{2n/7})$\\
-Corollary~\ref{cor:published}, published small-excess solver & quantum (QRAQM) & $\Os(2^{3n/11})$\\
-Theorem~\ref{thm:main} (this paper) & quantum (QRAQM) & $\Os(2^{5n/19})=\Os(2^{0.2632n})$\\
-Corollary~\ref{cor:optimized} (this paper) & quantum (QRAQM) & $\Os(2^{\alpha n})=\Os(2^{0.2628n})$\\
-\bottomrule
-\end{tabularx}
-\end{table}
-
 \section{Introduction}\label{sec:introduction}
-For indexed integer weights $w_1,\ldots,w_n$ and $A\subseteq[n]$ write $w(A)=\sum_{i\in A}w_i$. Equal Subset Sum asks for two distinct sets $A,B\subseteq[n]$ with $w(A)=w(B)$; we call such a pair a \emph{collision}. Pigeonhole Equal Subset Sum (PESS) additionally assumes positive weights and the promise
-\begin{equation}\label{eq:pess-promise}
-W:=\sum_{i=1}^n w_i<2^n-1.
-\end{equation}
-There are $2^n$ subsets but at most $W+1<2^n$ possible sums, so a collision always exists, and canceling common indices turns it into two disjoint, nonempty sets with equal sums. PESS was introduced by Papadimitriou~\cite{papadimitriou} as a member of PPP, the class of total search problems whose solutions are guaranteed by the pigeonhole principle. The question is therefore not whether a solution exists, but how fast one can be found.
+There are $2^n$ subsets of $n$ positive integers. If their total sum is less than $2^n-1$, two distinct subsets have equal sum. We study this \emph{Pigeonhole Equal Subset Sum} problem (PESS) and the following natural extension. The domain is the box $\mathcal X=\prod_{i=1}^m\{0,\ldots,d_i-1\}$, with positive integer weights $a_i$, population $N=\prod_i d_i$, and span $W=\sum_i(d_i-1)a_i<N-1$. All numbers, including the digit sizes $d_i\ge2$, are binary encoded. A collision gives a nonzero relation $\sum_i a_i z_i=0$ with $|z_i|<d_i$. Write $\sigma(x)=\sum_i a_i x_i$ for the weighted sum. Binary PESS is the case $d_i=2$. The modular problem allows arbitrary integer weights and promises $q<N$.
 
-The best published general worst-case bound is $\Os(2^{n/3})$~\cite{jwz}, where $\Os$ suppresses factors polynomial in the input bit length. It followed bounds $\Os(2^{n/2})$~\cite{allcock} and $\Os(2^{0.4n})$~\cite{jinwu}; the earlier dedicated quantum algorithm also costs $\Os(2^{2n/5})$~\cite{allcock}. Chukhin et al.~\cite[Section 1]{cklm} explicitly identify $1/3$ as the best known exponent even in the quantum setting. We improve this benchmark. Here ``barrier'' refers to that prior upper bound, not a lower bound or a separation from all classical algorithms.
+Let $f_v$ count the inputs with value $v$, and define
+\[
+ F=N-|\operatorname{supp}f|=\sum_v(f_v-1)_+,
+ \qquad C_2=\sum_v f_v(f_v-1).
+\]
+The excess $F$ is the number of representations left after retaining one per occupied value; $C_2$ counts ordered collision pairs. Our quantum step subtracts one from every modular count. A product formula prepares the Fourier amplitudes of this difference, and the inverse transform samples by squared discrepancy. The quantities $F$ and $C_2$ are used only in the analysis.
 
-\paragraph*{What makes the improvement possible.}
-Our uniform excess theorem (Theorem~\ref{thm:ess}) already gives exponent $2/7$ when combined only with the published structural reduction. Thus the gain below $1/3$ is independent of any recent preprint or additional solver. The published Jin--Wu small-excess routine improves it to $3/11$, and recent quantum 7-SUM machinery sharpens it to $0.262777\ldots$. Table~\ref{tab:bounds} separates these consequences. The technical contribution is a collision bound valid for sparse repetitions, proved by a joint estimate that keeps the modular counting table outside amplification; it is not a new quantum walk or a new amplification procedure.
+\paragraph*{Results and computational model.}
+We use classical tables with coherent read access: a fixed table $T$ supports $|j,z\rangle\mapsto|j,z\oplus T[j]\rangle$ in polynomial time per polynomial-bit record. All construction and storage are charged. Tables remain fixed throughout each search. Our main algorithms use polynomial active quantum workspace in addition to the coherent-read device. The notation $\Os$ suppresses factors polynomial in the complete input bit length. Table budgets are positive integers.
 
-\subsection{Results}
-\begin{theorem}[A rational exponent]\label{thm:main}
-In the QRAQM model, a quantum algorithm solves every PESS instance on $n$ positive integers with probability at least $2/3$ in time and space $\Os(2^{5n/19})$. It returns either an exactly verified solution or failure.
+\begin{theorem}[Integer PESS on a bounded-digit box]\label{thm:integer}
+For $1\le S\le N^{1/4}$, integer PESS has a quantum algorithm with success probability at least $2/3$, time $\Os(\sqrt N/S)$ and $\Os(S)$ fixed records. Thus its time and table size are $\Os(N^{1/4})$.
 \end{theorem}
-\begin{corollary}[Optimized parameters]\label{cor:optimized}
-The same algorithmic ingredients give time and space $\Os(2^{\alpha n})$, where
+
+\begin{theorem}[Modular PESS on a bounded-digit box]\label{thm:modular}
+For $q<N$ and $1\le S\le N$, modular PESS has time $\Os(S+\sqrt{N/S})$ and $\Os(S)$ records, with success probability at least $2/3$. Its optimized time and table size are $\Os(q^{1/3})$.
+\end{theorem}
+
+For the last bound, retain a prefix of product $P\le q$ immediately before it crosses $q$, restrict the next digit to $\lfloor q/P\rfloor+1$ values, and fix later digits to zero. This gives a genuine sub-box with population in $(q,2q]$. For integer sums, truncate at population $W+2$: the retained box has $W+2\le N'<2(W+2)$ and span at most $W$, giving time and table size $\Os((W+2)^{1/4})$.
+
+Put $D=\sum_{t=0}^W|f_t-1|$. We prove that a polynomial-time ordering of the coordinates satisfies
 \[
-\alpha=\frac{3\log_2 3}{7\log_2 6}=0.262777368\ldots.
+ A=\sum_i(d_i-1)|a_i-P_i|\le17D,\qquad P_i=\prod_{h<i}d_h.
 \]
-\end{corollary}
-Both results use QRAQM, the same model as the cited quantum algorithms (Section~\ref{sec:model}). The classical $\Os(2^{n/3})$ algorithm also runs on a quantum computer, making $1/3$ the relevant benchmark. To our knowledge, these are the first general worst-case quantum PESS bounds below that exponent.
+This stability theorem applies without the pigeonhole promise. \Cref{cor:polyspace} gives polynomial total space and expected time $\Os(\min\{\sqrt A,F/\sqrt{C_2}\})$. The quarter theorem uses the coherent-read tables specified above.
 
-\paragraph*{A theorem beyond one exponent.}
-Theorem~\ref{thm:ess} applies to arbitrary signed integer lists without a pigeonhole promise, throughout $1\le\Delta<N$. Theorem~\ref{thm:transfer} makes the composition modular: an Equal Subset Sum solver with exponent $\beta$ gives PESS exponent at most $\max\{1/4,3\beta/(7\beta+2)\}$, and the standalone $2/7$ algorithm is always available. The proof also identifies when a better short-instance solver matters: $\beta\le2/5$ suffices for exponent $1/4$. These are constructive upper bounds, not optimality claims.
+\paragraph*{Prior algorithms.}
+For binary inputs, quantum PESS was studied in~\cite{AHJKS22}, which gave integer time $\Os(N^{2/5})$ and classical modular time $\Os(N^{1/2})$. Near-binary structure was introduced in~\cite{JW24}; the strongest general classical integer bound is $\Os(N^{1/3})$~\cite{JWZ25}. The recent quantum $7$-SUM method gives modular time $\Os(N^{2\log_2 3/7})$ with coherent read/write quantum memory~\cite{CKLM26}. Stronger classical results for subexponential weights and a quarter-exponent average-case result~\cite{BDJRW26} concern different promises from arbitrary PESS. For power-of-two moduli, recent classical algorithms give subexponential bounds for modular systems and power-of-two boxes at growing density~\cite{CDSW26}. Dimension-based classical lattice algorithms for bounded-coefficient balancing can be faster for large equal digit sizes~\cite{GFHP26}; our guarantee is uniform in the product population.
 
-\subsection{Overview of the approach}
-\paragraph*{Excess.}
-The excess counts surplus subsets after one representative is retained for each sum:
+The relevant integer quantum comparison is stronger than the older $2/5$ exponent. Reconstructing the classical reductions with quantum collision search and the $7$-SUM method yields
 \[
-F=2^n-\#\{\text{distinct subset sums}\},
+ \gamma=\frac{3\log_2 3}{7\log_2 6}=0.262777\ldots,
+ \qquad N^\gamma\longrightarrow N^{1/4}.
 \]
-The PESS promise gives $F\ge1$. For example, $(1,2,4,5)$ has $16$ subsets but only the $13$ sums $0,\ldots,12$, so $F=3$; sums $5,6,7$ each occur twice. A larger excess supplies more collisions to search for. The theorem quantifies this advantage even when the surplus is a small power of the number of subsets.
+This reconstruction permits a coherently writable quantum dictionary; \Cref{sec:comparison} derives it from earlier tools. It is not a separately published PESS theorem. Our improvement combines excess-sensitive Fourier sampling with an excess-preserving padding reduction and uses fixed classical tables throughout. The standard primitives are amplitude amplification, the quantum Fourier transform, and the sample-and-search collision method of~\cite{BHT98}; the residue-counting tables come from~\cite{AHJKS22}. The short padding restores access to collision-preserving modular bins, the bottleneck identified in~\cite[Section~6.2]{AHJKS22}, using ordinary integer tables.
 
-\paragraph*{The trade-off behind the exponent.}
-The algorithm tries each guess $k=0,\ldots,n-1$ for $2^k\le F<2^{k+1}$. Lemma~\ref{lem:reduction} produces polynomially many lists of length $k$ or $k+1$. For the correct guess, one list retains excess at least $2^{2k-n}/q(n)$, where $q(n)=200n^5$. Two solvers are available:
-\begin{itemize}
-\item the short-list solver (Lemma~\ref{lem:short}) ignores the excess and costs $3^{2k/7}\approx2^{0.453k}$, which is small when $k$ is small;
-\item the excess solver (Theorem~\ref{thm:ess}) costs $\max\{2^{n/4},2^{(3n-2k)/7}\}$ up to polynomial factors, which is small when $k$ is large, because then the list has many repeated sums.
-\end{itemize}
-\input{figures/balance-caption}
-Use the cheaper solver for each guess. The largest cost occurs near $k=3n/(2\log_2 6)\approx0.5803n$, where the two bounds meet at $2^{\alpha n}$ (Figure~\ref{fig:balance}). Switching at $k_0=\lfloor11n/19\rfloor$ instead gives Theorem~\ref{thm:main}.
+\paragraph*{Why the two exponents arise.}
+The modular algorithm splits at excess $\Delta=N/S$. Below it, Fourier sampling and witness recovery cost $\Os(\sqrt{N/S})$. Above it, the dense algorithm costs $\Os(S+N/(S\sqrt\Delta))$. The combined bound $\Os(S+\sqrt{N/S})$ is minimized at $S=N^{1/3}$.
 
-\paragraph*{Why the sparse regime is decisive.}
-At this balancing point, a reduced list has $N=2^{k+O(1)}$ subsets, but the reduction guarantees only
-\[
-\Delta=\frac{N^{\rho}}{\poly(n)},\qquad
-\rho=2-\frac{2\log_2 6}{3}=0.276691\ldots.
-\]
-This is below the $\Delta\ge\sqrt N$ prerequisite of the earlier classical excess algorithm~\cite[Lemma 5]{jinwu}, restated in~\cite[Lemma 6]{jwz}. Uniformity below that threshold is therefore essential to our optimized analysis. This describes the lower bound supplied by the reduction, not a hardness claim or an upper bound on the actual excess. The joint small-and-useful-bin estimate (Lemma~\ref{lem:many-bins}) provides that uniformity.
-
-\paragraph*{How the excess solver works.}
-Hash subset sums modulo a random prime $p\approx P$ (Figure~\ref{fig:bins}). Equal sums share a bin. A counting table of size about $mP$ gives coherent access to each bin, and an element-distinctness walk~\cite{ambainis,mnrs} searches it faster when it has more repeats. Small bins are cheap to search; useful bins contain enough repeats. Controlling these properties jointly for one prime ensures many bins have both. We can therefore fix the table and amplify only the bin search. Balancing the table cost against the amplified search gives Theorem~\ref{thm:ess}.
-
-\subsection{Related work}
-Jin and Wu~\cite{jinwu} exploited the near-binary structure of normalized PESS, and Jin, Williams, and Zhang~\cite{jwz} used it to produce shorter instances. We retain that reduction and its transfer of excess. Their published small-excess routine is optional: it gives Corollary~\ref{cor:published}, while the main algorithm uses 7-SUM instead. Allcock et al.~\cite{allcock} developed coherent modular counting tables; their sparse-bin algorithm amplifies table construction together with search. Our joint estimate permits a single fixed table outside amplification. This contrasts the published constructions, not the possible power of variable-time amplification. The element-distinctness walk~\cite{ambainis,mnrs}, modular unranking and amplitude amplification~\cite{bhmt} are credited tools. Chukhin et al.~\cite{cklm} supply worst-case quantum 7-SUM: its direct ternary application costs $\Os(3^{2n/7})=\Os(2^{0.453n})$, so it becomes effective here only after structural reduction and combination with the excess solver.
-
-Bhati et al.~\cite{bhati,bhati-weak} announced PESS results for weights bounded by $M$: a deterministic $\poly(n)M^{o(1)}$ algorithm for $M=2^{o(n)}$, an average-case $\poly(n)M^{1/4}$ algorithm and a conditional lattice-based lower bound~\cite{dutta-talk}. Our worst-case bound permits exponentially large weights. Their full manuscripts were not available to us, so technical overlap remains unassessed; our explicit benchmark is the published bound of~\cite{jwz}.
-
-\subsection{Model and conventions}\label{sec:model}
-\paragraph*{Computational model.}
-We use the QRAQM model of~\cite{allcock,cklm}: quantum data can be read and written at addresses in superposition, at polylogarithmic cost per access. We charge for every gate and memory access, building and loading data, and every stored bit and qubit. The memory bound is exponential in $n$.
-
-\paragraph*{Quantum tools.}
-Our quantum tools are amplitude amplification~\cite{bhmt}, quantum-walk search~\cite{ambainis,mnrs} and 7-SUM~\cite{cklm}. Amplification turns a coherently implemented trial of verifiable success probability $\rho$ into constant success using $O(1/\sqrt\rho)$ calls to the trial and its inverse. Other subset-sum computations are classical, executed coherently where needed.
-
-\paragraph*{Promises and fixed budgets.}
-We do not test promises such as a correct excess guess. Every call stops within a budget fixed by its parameters and accepts only exactly verified distinct equal-sum subsets. False promises can cause failure, but never a wrong witness or a budget overrun. Only one correctly promised call needs to succeed. Running-time bounds ``on every input'' use this convention; Appendix~\ref{app:implementation} gives coherent implementation details.
-
-\paragraph*{Organization.}
-Section~\ref{sec:algorithm} proves the headline bounds. Sections~\ref{sec:walk}--\ref{sec:excess} prove the uniform excess theorem. Section~\ref{sec:conclusion} proves the standalone, modular and $3/11$ consequences. Appendices~\ref{app:reduction} and~\ref{app:implementation} give the structural reduction and implementation details.
+For integer PESS, a visible ordered deviation satisfies $A<34F$. Small $A$ gives a modular kernel with $O(A)$ inputs. Large $A$ gives a short list of adjacent-block instances: one has population $M=O(A)$ and excess $\Omega(M^2/N)$. At $S=N^{1/4}$, both routes take $\Os(N^{1/4})$ time. Sections~\ref{sec:sampling}--\ref{sec:reductions} prove these bounds; \Cref{sec:polyspace} gives the space refinement. The constructions and proofs were developed with substantive assistance from OpenAI ChatGPT; the methodology statement below describes its scope.

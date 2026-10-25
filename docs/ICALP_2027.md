@@ -1,25 +1,17 @@
 # ICALP 2027, Track A
 
-Active target: Track A, Algorithms, Complexity and Games. This is preparation, not a completed submission or certification against a final call.
+The active target remains Track A, Algorithms, Complexity and Games. Selecting a file named `PESS_STOC_Expanded.pdf` changes the paper's content; it does not establish a venue switch. This is preparation, not a submission or final policy certification.
 
-## Policy record
+## Current paper
 
-The earlier check on **14 October 2026** recorded Kraków, Poland, 5–9 July 2027; a February 2027 Track A deadline without its exact day; anonymous submissions; and one Track A round. This framing revision does not claim a fresh policy lookup. Recheck all live requirements before submission.
+The restored title is **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum**. The complete [expanded author PDF](../reference/PESS_STOC_Expanded.pdf) is reconstructed in the official, unmodified `lipics-v2021` class, with anonymous metadata and the official `plainurl` bibliography style. [Template provenance](../manuscript/template/UPSTREAM.json) records the exact assets.
 
-Sources in that record: [EATCS conference listing](https://eatcs.org/index.php/future-icalps), [2027 announcement](https://lists.seas.upenn.edu/pipermail/types-announce/2026/012640.html), [conference website](https://icalp.uj.edu.pl/home/).
+The current paper has a dedicated title/abstract page, all six scientific sections, and a separate reference page. It contains no figures or appendices, matching the selected content. Current pagination and abstract length are recorded in [validation](../checks/submission_revision.json). The supplied full abstract is retained; the earlier 250-word editorial cap is superseded by that selection. No font or margin compression is used.
 
-The earlier `/track-a/` request returned HTTP 404. The available [Track B guidelines](https://icalp.uj.edu.pl/track-b/) described a separate title/abstract page, contributions within the next ten pages, no total limit and recommended LIPIcs formatting. These are Track B rules and a provisional design reference, not verified Track A requirements. They do not establish the present manuscript's eligibility or page compliance.
+## Policy boundary
 
-## Current project choices
+The 14 October 2026 policy lookup recorded Kraków, 5–9 July 2027, a February 2027 Track A deadline without its exact day, anonymous submissions and one Track A round. This adoption does not claim a fresh policy lookup. Sources then consulted were the [EATCS listing](https://eatcs.org/index.php/future-icalps), [2027 announcement](https://lists.seas.upenn.edu/pipermail/types-announce/2026/012640.html) and [conference website](https://icalp.uj.edu.pl/home/).
 
-- One anonymous reading/review PDF, `build/PESS_Complete_Paper.pdf`.
-- Official, unmodified `lipics-v2021` class and `plainurl` style; [provenance](../manuscript/template/UPSTREAM.json). No custom margins or font compression.
-- The selected [supplied ICALP PDF](../reference/PESS_ICALP_submission.pdf) is preserved as the content baseline before stronger framing. The current title is **Breaking the 2^(n/3) Barrier for Pigeonhole Equal Subset Sum with Quantum Walks**. The revision adds a modularity theorem and published-ingredients corollary, retaining the figures and appendices; it is not a fidelity reconstruction of that PDF. Actual rebuilt counts belong to [validation](../checks/submission_revision.json). The 250-word abstract cap is an editorial choice.
-- Theorem 1 gives `5/19`; Corollary 2 gives `α≈0.262777368`; Theorem 5 is the uniform excess result. Theorem 8 gives the `2/7` baseline and complete short-solver transfer; Corollary 9 recovers `3/11` with published ingredients. The earlier exclusive `3/11`, no-graphics and twelve-page selections are historical choices.
-- The paper is being prepared for Track A; its expanded length must be reconciled with the final call before submission. The framing revision does not silently compress scientific content to an unverified limit.
-- No invented submission ID, DOI, volume, publication license or acceptance status.
-- The AI disclosure remains; it establishes neither independent human sign-off nor end-to-end Lean verification.
+The Track A page was unavailable at that check. Track B's separate title page and ten-page contribution window were only a provisional design reference; they are not verified Track A requirements. Recheck the final Track A call, page counting, anonymity, AI disclosure and artifact requirements before upload. Current editorial length checks do not establish eligibility.
 
-Use the [checklist](SUBMISSION_CHECKLIST.md) at freeze and the [private worksheet](SUBMISSION_METADATA.md) for actual author information. The named private repository is separate from the anonymous PDF/source archive. Build the ZIP with `make package` and reproduce it in a fresh directory.
-
-No conference upload, arXiv posting or public repository change is included. STOC's former video/public-version workflow is not an ICALP instruction. The final Track A length, anonymity, AI and artifact policies require a live check.
+Use the [checklist](SUBMISSION_CHECKLIST.md) and [private metadata worksheet](SUBMISSION_METADATA.md) at freeze. The private repository names the author; the paper and source ZIP are anonymous. No submission identifier, DOI, acceptance, publication license, conference upload or public posting is assigned by this preparation.

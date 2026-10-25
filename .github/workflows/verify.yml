@@ -34,7 +34,7 @@ jobs:
         run: |
           python3 -m pip install -r requirements.txt
           python3 checks/test_submission_safety.py
-      - name: Reproduce finite examples and unified-binning sanity checks
+      - name: Reproduce historical component regression checks
         run: |
           python3 checks/check_examples.py
           python3 checks/check_unified_binning.py

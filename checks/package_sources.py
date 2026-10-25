@@ -10,7 +10,7 @@ import hashlib
 import json
 import re
 import zipfile
-from document_utils import (ROOT, SUPPLIED_PDF_SHA256, SUPPLIED_PDF_PATH,
+from document_utils import (ROOT, SOURCE_KIND, SUPPLIED_PDF_SHA256, SUPPLIED_PDF_PATH,
                             PRESERVED_REFERENCE_PDFS, current_sources,
                             manuscript_asset, anonymity_findings,
                             template_integrity, TEMPLATE_ASSETS,
@@ -93,7 +93,7 @@ def main():
         'files': {name: hashlib.sha256(data).hexdigest() for name, data in sorted(files.items())},
         'verified_template_assets': verified,
         'bibliography_kind': 'BibTeX database, plainurl style and built main.bbl',
-        'source_kind': 'Anonymous LIPIcs framing revision developed from the selected 19-page author ICALP PDF; adds solver transfer and published-ingredients corollaries.',
+        'source_kind': SOURCE_KIND,
         'preserved_reference_pdf': SUPPLIED_PDF_PATH,
         'preserved_reference_pdf_sha256': SUPPLIED_PDF_SHA256,
         'local_review_pdf_sha256': hashlib.sha256(pdf.read_bytes()).hexdigest(),
@@ -102,7 +102,7 @@ def main():
         'conference_submitted': False,
         'track_a_final_submission_compliance': 'PENDING_FINAL_CALL_VERIFICATION',
         'supplied_pdf_byte_identity_claimed': False,
-        'scope': 'Active TeX/bibliography plus three explicitly allowlisted figure PDFs, official template assets and license. No historical paper, author PDF, private repository records, logs or proof binaries.',
+        'scope': 'Active TeX/bibliography plus explicitly allowlisted figure PDFs, official template assets and license. No historical paper, author PDF, private repository records, logs or proof binaries.',
     }
     (ROOT/'checks/source_package.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps({k: v for k, v in report.items() if k not in ('files', 'verified_template_assets')}, indent=2))

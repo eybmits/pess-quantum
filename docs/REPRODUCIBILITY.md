@@ -1,8 +1,8 @@
 # Reproduction
 
-The [current source](../manuscript/PESS_Complete_Paper.tex) targets an anonymous ICALP 2027 Track A draft in the official LIPIcs class. The [current PDF](../build/PESS_Complete_Paper.pdf) is the single active paper. The immutable [supplied PDF](../reference/PESS_ICALP_submission.pdf) is the baseline before stronger framing; the reconstruction at `7205604` and preceding validation records remain in history.
+The [current source](../manuscript/PESS_Complete_Paper.tex) reconstructs the author's [expanded 16-page PDF](../reference/PESS_STOC_Expanded.pdf), retaining the title **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum** and the anonymous official LIPIcs wrapper for ICALP 2027 Track A. The [current PDF](../build/PESS_Complete_Paper.pdf) is the single active reading copy. All six sections are retained; this version has no figures or appendices. Current pagination, source identifiers and build results are recorded in [validation](../checks/submission_revision.json).
 
-Actual build results are in [current validation](../checks/submission_revision.json), with the stronger framing and added transfer/corollary statements described in the [framing audit](../audits/stronger_framing_2026-10-14.md). The manuscript retains six sections, two appendices and three figures. Reproduction compares the packaged sources against the current reading PDF, not against the supplied PDF: the current text intentionally adds to that baseline. Equal extracted text does not imply PDF byte identity.
+The supplied PDF stays byte-identical. The reconstructed paper deliberately changes its title and venue formatting. Source-package reproduction compares against the current reading copy; correspondence with the supplied PDF is a separate content check. Equal extracted text does not imply PDF byte identity.
 
 ## Paper and source package
 
@@ -14,7 +14,7 @@ make paper
 make package
 ```
 
-`make paper` builds and checks `build/PESS_Complete_Paper.pdf`. `make package` writes `dist/PESS_ICALP_sources.zip` and its inventory in `checks/source_package.json`. The archive includes the anonymous manuscript, figures, bibliography and required official template dependencies. It excludes author worksheets, reference/historical PDFs, Git metadata, audits and Lean sources.
+`make paper` builds and checks `build/PESS_Complete_Paper.pdf`. `make package` writes `dist/PESS_ICALP_sources.zip` and its inventory in `checks/source_package.json`. The archive contains the anonymous manuscript, bibliography and required official template dependencies. It excludes author worksheets, supplied/historical PDFs, Git metadata, audits and Lean sources.
 
 Extract the ZIP into a fresh directory and run:
 
@@ -22,17 +22,19 @@ Extract the ZIP into a fresh directory and run:
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-Inspect all pages and metadata, then compare against the current reading copy. `checks/source_reproduction.json` identifies the exact checked files and result. PDF metadata can cause byte differences even when page content agrees. Render previews remain outside Git.
+Inspect the pages and metadata, then compare against the current reading copy. [Source reproduction](../checks/source_reproduction.json) identifies the exact checked files and result. PDF metadata can cause byte differences despite equal page content. Render previews remain outside Git.
 
-This is a local build, not conference submission or arXiv processing. Check the [final Track A rules](ICALP_2027.md) before upload. The old `make arxiv` workflow is historical.
+This prepares a local artifact; it does not submit to a conference or arXiv. Final ICALP Track A rules remain to be checked in [venue preparation](ICALP_2027.md). A STOC filename on the supplied PDF does not change the active venue.
 
-## Finite checks and integrity
+## Integrity and finite checks
 
 ```sh
 make check
 ```
 
-This checks package hashes, local links, retained Lean evidence and finite arithmetic/examples. Older sampling/coloring checks concern historical proof components; their continued success does not establish that those components occur in the current direct-walk proof. Finite tests are not quantum simulations or proofs of general asymptotic claims. After intentional changes and validation refreshes, `make manifest` updates package hashes only.
+This checks package hashes, local links, retained Lean evidence and finite arithmetic/examples. The retained direct-walk, binning, sampling and budget suites concern earlier proof components. Their success does not establish the new Fourier sampler, mixed-radix reductions or quarter-exponent theorem. Finite checks are neither quantum simulations nor general asymptotic proofs. After intentional edits and validation refreshes, `make manifest` updates package hashes only.
+
+The preceding paper at commit `112af6a` is [archived](../history/2026-10-25-before-expanded/PESS_Complete_Paper.pdf); earlier reports continue to refer to their original versions.
 
 ## Fresh Lean checking
 
@@ -46,9 +48,9 @@ bash verify.sh
 python3 verification/check_current.py
 ```
 
-The toolchain is Lean 4.19.0 and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. Historical and supplemental inventories contain 236 and 104 statements. Positive and expected-rejection controls distinguish kernel checking from environment failure. See [Lean status](../lean/CURRENT_STATUS.md).
+The toolchain is Lean 4.19.0 with mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The 236 historical and 104 supplemental statements are unchanged. Positive and expected-rejection controls distinguish kernel checks from environment failures. See [Lean status](../lean/CURRENT_STATUS.md).
 
-`python3 lean/verification/check_release.py` checks retained source hashes, maps and logs without rerunning Lean. The existing package does not prove the complete current algorithm, the 7-SUM/direct-walk instantiation or the newly added transfer and published-ingredients corollary. Earlier toolchain procedures remain in [TOOLCHAIN_REPORT.md](../lean/verification/TOOLCHAIN_REPORT.md).
+`python3 lean/verification/check_release.py` checks preserved hashes, maps and logs without rerunning Lean. A fresh kernel run would recheck those retained inputs, not certify the new algorithm. See [verification scope](VERIFICATION.md) and [toolchain provenance](../lean/verification/TOOLCHAIN_REPORT.md).
 
 ## Hosted checks
 

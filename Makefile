@@ -2,6 +2,8 @@ PYTHON ?= python3
 
 .PHONY: check paper lean package manifest
 
+# The finite suites below exercise historical components, not the expanded
+# Fourier/dense/stability algorithms. See docs/VERIFICATION.md.
 check:
 	$(PYTHON) checks/check_repository.py
 	$(PYTHON) checks/test_submission_safety.py

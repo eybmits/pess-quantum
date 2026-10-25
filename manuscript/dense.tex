@@ -1,0 +1,139 @@
+\section{Dense excess with fixed tables}\label{sec:dense}
+The guiding dichotomy is simple. Concentrated collisions create many equal pairs, which direct quantum search can find. Otherwise their excess is spread over many small bins, where a fixed random sample provides a collision partner. Pair-count dichotomies and second moments already occur in~\cite[Section~3.2]{AHJKS22}; we apply them to excess weights and preserve those weights under the modular reduction.
+
+We use capped quantum search on a domain of size at most $B$: $O(\sqrt{B/K})$ predicate calls suffice with constant success when at least $K>0$ positions are marked~\cite{BBHT98,BHMT02}. False positions pad the domain to a power of two. A failed lower-bound promise affects success only: the running-time cap remains valid, and each output is checked exactly.
+
+\begin{lemma}[Sampling inside one bin]\label{lem:bin-sampling}
+Suppose a bin has polynomial-time key evaluation and reversible unranking, at most $B$ elements, and excess at least $K>0$. For an integer $s$ with $sK\ge8B$, a fixed-table collision procedure takes time $\Os(s+B/\sqrt{sK})$ and $\Os(s)$ records, with constant success probability.
+\end{lemma}
+\begin{proof}
+Write $b$ for the exact bin size. If $b\le2s$, enumerate and sort the bin. Otherwise choose a uniform $s$-subset of its ranks and sort the corresponding keys. Return a collision within the sample if one exists; otherwise hold this dictionary fixed and search for a different mask with a sampled key. This is the sample-and-search method of~\cite{BHT98}.
+
+Let $U$ be all bin elements in nonsingleton fibers; then $|U|\ge K$. The number $Z$ of sampled elements in $U$ has $\mu=s|U|/b\ge8$ and $\operatorname{Var}Z\le\mu$. Chebyshev gives $\Pr[Z\ge\mu/2]\ge1/2$. On this event, either the sample already collides or its $Z$ nonsingleton elements lie in distinct fibers. Each then has a distinct partner outside the sample. Thus at least $sK/(2b)$ positions are marked, and the search costs $O(b/\sqrt{sK})\le O(B/\sqrt{sK})$. The variance bound is used before conditioning on sample collisions.
+
+For a strict sampling cap, draw padded random ranks and reject invalid or previously chosen ones. Since $b>2s$, each draw succeeds with probability greater than $1/4$. A cap of $O(\log(s+2))$ draws per selection makes the total abort probability at most $1/32$. Coupling with ideal sampling without replacement loses at most this probability and keeps construction time $\Os(s)$.
+\end{proof}
+
+\begin{lemma}[Dense excess]\label{lem:dense}
+Let a bounded-digit sum map have population $M$ and keys in $\mathbb Z_q$, or bit-additive keys in $\mathbb Z$. Given $1\le S\le M$ and $M/S\le\Delta<M$, there is a capped collision procedure with time
+\[
+\Os\left(S+\frac{M}{S\sqrt\Delta}\right),
+\]
+$\Os(S)$ records, and constant success probability if $F\ge\Delta$.
+\end{lemma}
+\begin{proof}
+We first handle bit-additive integer keys $g$, and then reduce cyclic sums to that case. The algorithm never needs $F$ or $C_2$: it runs two capped procedures, and their analyses cover complementary cases. If $S=M$, enumerate and sort all inputs. The numerical range for $\Delta$ is empty at $S=1$, so henceforth $1<S<M$.
+
+\paragraph*{1. A direct search when there are many pairs.}
+Build the compact left dictionary from Section~\ref{sec:sampling}, with $R\in(S/2,S]$ entries and a right domain of size $O(M/R)$. An internal repeated key already gives a valid collision by setting all right digits to zero. Otherwise every left key is unique.
+
+Search the domain of pairs $(x,y_R)$, where $x$ is a full valid input and $y_R$ is a right tuple. Look up the unique left key $g(x)-g(y_R)$, if it exists. Mark the position precisely when the resulting tuple $y$ passes the split-digit boundary test, differs from $x$, and satisfies $g(y)=g(x)$. Every ordered collision pair $(x,y)$ gives exactly one marked position, and every mark gives such a pair. Thus the domain has $O(M^2/R)$ positions and exactly $C_2$ marks. Under the sufficient condition $C_2\ge\Delta^2/S$, capped search costs
+\[
+O\left(\sqrt{\frac{M^2/R}{\Delta^2/S}}\right)=O(M/\Delta)=O(S),
+\]
+where the last inequality uses $\Delta\ge M/S$. Run this search with that cap regardless of whether its sufficient condition holds, and verify every returned pair.
+
+\paragraph*{2. Jointly random integer bins when there are fewer pairs.}
+For the rest of the success analysis assume $F\ge\Delta$ and $C_2<\Delta^2/S$. For each occupied integer key $v$, put $w_v=f_v-1$. These nonnegative weights count the representations beyond the first, and satisfy
+\begin{equation}\label{eq:excess-weights}
+\sum_v w_v=F,\qquad\sum_v w_v^2=C_2-F<F^2/S.
+\end{equation}
+Choose a positive integer $L$, polynomial in the input length, with $2^L>1+2\sum_{i,j}|c_{ij}|$. This bounds the absolute value of every nonzero difference of integer keys. Let $J$ be the least power of two at least $SL$, and let $P$ be the least power of two at least the $J$th prime. The standard bound on the $J$th prime gives $P=O(J\log(J+2))=\Os(S)$; the list is generated by a sieve in $\Os(S)$ time and records.
+
+A trial chooses a prime $p$ uniformly from this list and, independently, a label $t$ uniformly from $\{0,\ldots,P-1\}$. Both choices use an exact, fixed number of random bits. For $t<p$ define
+\[
+b_{p,t}=\sum_{v\equiv t\pmod p}f_v,\qquad
+Y_{p,t}=\sum_{v\equiv t\pmod p}w_v;
+\]
+for $t\ge p$ set both quantities to zero. A fiber is the set of all inputs with the same integer key. Such a fiber lies wholly in one bin, so $Y_{p,t}$ is exactly that bin's collision excess. For every prime, $\sum_t b_{p,t}=M$ and $\sum_tY_{p,t}=F$.
+
+If $u\ne v$, their nonzero difference has fewer than $L$ distinct prime divisors. Hence
+\begin{equation}\label{eq:prime-collision}
+\Pr_p[u\equiv v\pmod p]\le L/J\le1/S.
+\end{equation}
+All expectations below are over the joint prime--label choice; we do not first condition on a favorable prime. Summing over the $P$ possible labels gives
+\[
+\begin{aligned}
+\mathbb E_{p,t}Y_{p,t}^2
+&=\frac1P\left(\sum_v w_v^2+\sum_{u\ne v}w_uw_v\Pr_p[u\equiv v\pmod p]\right)\\
+&\le\frac1P\left(\frac{F^2}{S}+\frac{F^2}{S}\right).
+\end{aligned}
+\]
+The distinct-key sum is over ordered pairs. Together with the two exact first moments, this proves
+\begin{equation}\label{eq:joint-moments}
+\mathbb E b_{p,t}=M/P,\qquad
+\mathbb E Y_{p,t}=F/P,\qquad
+\mathbb E Y_{p,t}^2\le2F^2/(SP).
+\end{equation}
+
+\paragraph*{3. Small bins carrying enough excess.}
+Set the computable thresholds
+\[
+B=32M/S,\qquad K=\Delta/(4P),\qquad s=1024P.
+\]
+Write $b=b_{p,t}$ and $Y=Y_{p,t}$. The excess weight lost to oversized bins is bounded by Cauchy--Schwarz followed by Markov:
+\[
+\mathbb E[Y\mathbf1_{b>B}]
+\le\sqrt{\mathbb E Y^2\Pr(b>B)}
+\le\sqrt{\frac{2F^2}{SP}\frac{M}{PB}}
+=\frac{F}{4P}.
+\]
+The weight on bins with insufficient excess obeys $\mathbb E[Y\mathbf1_{Y<K}]\le K\le F/(4P)$. Therefore the event $G=\{b\le B,Y\ge K\}$ retains $\mathbb E[Y\mathbf1_G]\ge F/(2P)$. Applying Cauchy--Schwarz again, this time to $Y\mathbf1_G$, gives
+\begin{equation}\label{eq:good-bin-probability}
+\Pr(G)\ge\frac{\mathbb E[Y\mathbf1_G]^2}{\mathbb E Y^2}\ge\frac{S}{8P}.
+\end{equation}
+No independence between bin size and bin excess was used.
+
+On $G$, the chosen sample size meets Lemma~\ref{lem:bin-sampling}'s condition because
+\[
+\frac{sK}{B}=\frac{8S\Delta}{M}\ge8.
+\]
+That lemma either enumerates a bin of size at most $2s$, or constructs a fixed sample and searches for an outside partner. Its time is
+\[
+\Os\left(s+\frac{B}{\sqrt{sK}}\right)=\Os\left(S+\frac{M}{S\sqrt\Delta}\right).
+\]
+The algorithm does not test $Y\ge K$. It rejects dummy labels, computes the exact size of a genuine bin, rejects sizes greater than $B$, and otherwise runs this same capped procedure. Thus a good bin is never rejected, while a bad bin cannot invalidate the time bound.
+
+\paragraph*{4. Exact counts, reversible unranking, and the trial schedule.}
+Here is the complete access interface used above. List the $\ell$ binary places, most significant first within each digit. A two-state comparison automaton records whether the current digit prefix equals the corresponding prefix of $d_i-1$, or is already smaller. Forbid a larger prefix: from equality, an equal bit keeps that state and a smaller bit switches to the smaller state; from the smaller state, either bit is permitted. Reset to equality at the next digit. Let $T_j(a,b)$ denote its permitted transition at bit position $j$, and let $c_j$ be that place's integer key increment.
+
+For state $a$ and residue $r$, let $C_j(a,r)$ count the valid suffixes from position $j$ whose remaining key is $r$ modulo $p$. The exact recurrence is
+\[
+C_j(a,r)=\sum_{\substack{b\in\{0,1\}:\\T_j(a,b)\text{ permitted}}}
+C_{j+1}\bigl(T_j(a,b),(r-bc_j)\bmod p\bigr),
+\qquad C_{\ell+1}(a,r)=\mathbf1_{r=0}.
+\]
+This is the residue-counting method of~\cite{AHJKS22}, augmented only by the digit-bound state. It has $O(p\ell)$ records, each of $O(\log M)$ bits: every count is at most $2^\ell$, and $\ell\le2\log_2M$. The exact bin size is $b_{p,t}=C_1(\mathrm{equal},t)$. It is built exactly by backward dynamic programming in $\Os(p)$ time.
+
+To unrank $z\in\{0,\ldots,b_{p,t}-1\}$, compare $z$ with the zero-transition suffix count. Choose zero if it lies in that block; otherwise choose one and subtract the zero count. Update the state and required residue and continue. Each valid tuple has one bit encoding, so this procedure is a bijection from ranks to bin elements. It makes $O(\ell)$ fixed-table reads. Saving the polynomial-length branch information, followed by computation, copying, and uncomputation, implements the access reversibly with polynomial workspace. Invalid padded ranks are rejected before unranking.
+
+Generate the prime list once. After the direct pair search, perform a predetermined sufficiently large constant times $P/S$ independent trials. In each trial, choose $(p,t)$, build its count table when the label is genuine, and execute the size test and capped bin procedure. By~\eqref{eq:good-bin-probability} and Lemma~\ref{lem:bin-sampling}, each trial succeeds with probability at least a fixed constant times $S/P$ in the few-pairs case. The prescribed number of trials therefore gives constant total success. Since $P/S$ is polynomial in the input length, the total time still has the displayed $\Os$ bound. Prime lists, count tables, and sampled dictionaries all fit in $\Os(S)$ records; tables are rebuilt classically between trials and stay fixed during each quantum search. Space is reused. Every output is checked exactly, and the caps remain valid even if $F<\Delta$. The many-pairs and few-pairs analyses together prove the integer case. Quantum calls use the precision budget of Section~\ref{sec:sampling} for the complete capped attempt.
+
+\paragraph*{5. Cyclic sums without large carries.}
+For $q=1$, any two distinct inputs collide. Suppose $q\ge2$. Replace each binary place increment $2^ja_i$ by its canonical residue in $\{0,\ldots,q-1\}$. The resulting bit-additive integer key $g(x)$ satisfies
+\[
+0\le g(x)<\ell q,\qquad g(x)\equiv\sigma(x)\pmod q.
+\]
+The number of carries is controlled by the number of bits, even when a numerical digit bound is enormous. Choose a power of two $H\in[2\ell,4\ell)$ and append binary increments $q,2q,\ldots,(H/2)q$. They encode a unique auxiliary integer $h\in\{0,\ldots,H-1\}$, giving the augmented key $g(x)+hq$.
+
+Fix a residue $v\in\{0,\ldots,q-1\}$ and a level $\ell-1\le u<H$. Every original input in that residue fiber has $g(x)=v+kq$ with $0\le k\le\ell-1$. Exactly one auxiliary value, $h=u-k\in[0,H)$, places it at $v+uq$. Conversely every augmented representation of $v+uq$ arises this way. Thus each such central level contains the complete original fiber, of exactly size $f_v$. Different residue--level pairs are different integer keys, so
+\[
+M'=HM,\qquad F'\ge(H-\ell+1)F.
+\]
+Every augmented collision projects to distinct original inputs: if the original inputs were equal, equality of augmented keys would force equal auxiliary integers and hence equal auxiliary bit strings. Their original sums agree modulo $q$ by construction.
+
+Apply the integer procedure with $S'=2S$ and $\Delta'=(H-\ell+1)\Delta$. These are legal parameters: $S'\le M'$, $\Delta'<M'$, and
+\[
+\Delta'\ge(H-\ell+1)M/S\ge HM/(2S)=M'/S'.
+\]
+If $F\ge\Delta$, then $F'\ge\Delta'$. The running time is
+\[
+\Os\left(S+\frac{HM}{S\sqrt{(H-\ell+1)\Delta}}\right)
+=\Os\left(S+\frac{\sqrt H\,M}{S\sqrt\Delta}\right),
+\]
+with $\Os(S)$ records. Finally $H=O(\ell)$ is polynomial in the encoded input length. This proves the cyclic bound without a numerical digit-size factor, for every modulus.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:modular}]
+Put $M=N$ and $\Delta=\lceil M/S\rceil$; enumerate if $S\ge M$. Build the left dictionary once, returning any internal collision. Try dyadic sampler bounds through the first power of two at least $\Delta$, and use two witness searches after each flagged residue. If $F\le\Delta$, one guess satisfies $F\le B<2F$. The sampler costs sum to $\Os(\sqrt\Delta)$; the $O(\log M)$ witness searches cost $\Os(\sqrt{M/S})$ in total. If $F>\Delta$, then $\Delta<M$ and Lemma~\ref{lem:dense} applies, with $M/(S\sqrt\Delta)\le\sqrt{M/S}$. At $S=1$ only the sampler route is needed. Both cases take $\Os(S+\sqrt{M/S})$ time and $\Os(S)$ records. Constant repetition gives success at least $2/3$.
+\end{proof}
