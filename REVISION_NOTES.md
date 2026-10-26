@@ -1,3 +1,9 @@
+# Minimal Lean note — 26 October 2026
+
+Add one short formal-verification paragraph explaining the supplied integer/binary specifications, success and the model's operation/storage counters, with the operational-refinement boundary explicit. The title, abstract, six scientific sections, mathematical statements/proofs, bibliography entries and AI methodology remain byte-identical. Allow the references to follow naturally on the final page; keep sixteen pages in unmodified LIPIcs typography.
+
+Preserve all 1,166 supplied Lean files at [formalization/verified](formalization/verified/) and keep the old 340-component package unchanged. Verify the new file hashes, compiler records and axiom audit without claiming a fresh Lean kernel run. Preserve the exact pre-note manuscript identified by the certificate in [history](history/2026-10-26-before-lean-note/). See [source review](audits/lean_certificate_2026-10-26.md), [scope](docs/VERIFICATION.md) and [file guide](docs/LEAN_DATEIEN.md). No public release, tag, license or DOI was created.
+
 # Expanded paper and restored title — 25 October 2026
 
 Adopt the complete `PESS_STOC_Expanded.pdf` and restore **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum**. Reconstruct all six scientific sections, the full abstract, AI methodology and twelve references. Retain the existing anonymous official LIPIcs wrapper for ICALP preparation. The selected manuscript has no figures or appendices. The new principal result is the quarter exponent with fixed classical coherent-read tables, alongside arbitrary bounded digits, a modular tradeoff, mixed-radix stability and a separate polynomial-total-space algorithm. The former `0.262777…` result appears only as a reconstructed comparison.

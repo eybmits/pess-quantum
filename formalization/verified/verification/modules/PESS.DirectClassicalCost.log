@@ -1,0 +1,20 @@
+PESS/DirectClassicalCost.lean:198:46: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/DirectClassicalCost.lean:198:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PESS/DirectClassicalCost.lean:299:27: warning: This simp argument is unused:
+  FixedPredicateExecution.key_output
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [DenseAlgorithmDirect.key, id_eq, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/DirectClassicalCost.lean:299:96: warning: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [FixedPredicateExecution.key_output, DenseAlgorithmDirect.key, id_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

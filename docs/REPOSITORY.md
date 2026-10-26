@@ -36,3 +36,5 @@ The private repository identifies the author. The anonymous review PDF/source ZI
 6. Commit relevant files, push normally, and verify the remote SHA and hosted checks. Preserve research evidence when cleaning generated files.
 
 `SHA256SUMS` covers versioned artifacts. The separate 35 Lean proof-input hashes preserve recorded scope; refreshing hashes creates no proof evidence. Caches, TeX intermediates, previews and generated ZIPs are ignored. The research has no selected public reuse license; vendored template files keep their own license. A push does not authorize public posting, conference submission or a license change.
+
+The new supplied certificate is preserved under [`formalization/verified/`](../formalization/verified/), with an integration wrapper at [`formalization/README.md`](../formalization/README.md). Its 1,166 delivered files are byte-identical to the author's ZIP. The legacy `lean/` tree and its recorded evidence remain separate. The [file guide](LEAN_DATEIEN.md) lists the local handoff archives.

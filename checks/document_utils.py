@@ -6,7 +6,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 TITLE = 'A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum'
-SOURCE_KIND = 'Editable reconstruction of the selected 16-page expanded author PDF, with restored title and anonymous official LIPIcs layout.'
+SOURCE_KIND = 'Editable reconstruction of the selected 16-page expanded author PDF, with restored title, anonymous official LIPIcs layout and a minimal scoped Lean note.'
 SUPPLIED_PDF_PATH = 'reference/PESS_STOC_Expanded.pdf'
 SUPPLIED_PDF_SHA256 = '743cd471ae2977865766cffe03724dfaf403638dcfbbb585cc454cd15ee3d901'
 SUPPLIED_PDF_PAGES = 16
@@ -17,7 +17,7 @@ PRESERVED_REFERENCE_PDFS = {
 }
 EDITORIAL_MAX_PAGES = 16
 EDITORIAL_MAX_REVIEW_PAGES = 16
-EDITORIAL_MAX_MAIN_PAGES = 14
+EDITORIAL_MAX_MAIN_PAGES = 15
 # Preserve the full abstract selected on 25 October; this is not a venue rule.
 EDITORIAL_MAX_ABSTRACT_WORDS = 325
 APPENDIX_TITLES = ()
@@ -173,8 +173,8 @@ def main_text_page_count(texts):
                        if re.search(r'(?m)^\s*References\s*\d*\s*$', text)), None)
     appendix = next((i for i, text in enumerate(texts)
                      if any(title in normalized(text) for title in APPENDIX_TITLES)), None)
-    # The expanded selection gives references their own page. All ranges are
-    # inclusive, but main text and references are disjoint in this profile.
+    # A minimal Lean note shares the final page with the references. Count
+    # that boundary page in both ranges; do not add them as disjoint lengths.
     review_end = len(texts) if appendix is None else appendix + 1
     return {'appendix_start_pdf_page': None if appendix is None else appendix + 1,
             'appendix_pages': 0 if appendix is None else len(texts) - appendix,
@@ -185,9 +185,9 @@ def main_text_page_count(texts):
             'reference_page_range_inclusive': None if references is None else [references + 1, review_end],
             'main_text_start_pdf_page': None if start is None else start + 1,
             'references_start_pdf_page': None if references is None else references + 1,
-            'main_text_pages': None if start is None or references is None else references - start,
-            'main_text_page_range_inclusive': None if start is None or references is None else [start + 1, references],
-            'page_count_convention': 'Inclusive disjoint ranges: dedicated title/abstract page, main text, then references on their own page.'}
+            'main_text_pages': None if start is None or references is None else references - start + 1,
+            'main_text_page_range_inclusive': None if start is None or references is None else [start + 1, references + 1],
+            'page_count_convention': 'Inclusive ranges: dedicated title/abstract page; the final main-text/reference boundary page is counted in both ranges.'}
 
 
 def main_section_positions(text):

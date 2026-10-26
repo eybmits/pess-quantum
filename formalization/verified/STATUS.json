@@ -1,0 +1,53 @@
+{
+  "status": "VERIFIED_MAIN_INTEGER_AND_BINARY_IN_DECLARED_HYBRID_MODEL",
+  "updated_utc": "2026-10-25T19:02:57.433614+00:00",
+  "main_endpoints": [
+    "PESS.NativeIntegerExecution.end_to_end",
+    "PESS.NativeBinaryExecution.run_specification"
+  ],
+  "integer_endpoint_compiled": true,
+  "binary_endpoint_compiled": true,
+  "project_module_count": 327,
+  "vendor_module_count": 245,
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "model": "Costed hybrid classical arithmetic, native quantum events, and fixed coherent-table reads; exact prescribed rotation/phase gates.",
+  "source_manuscript": "PESS_Complete_Paper(20261025-163643).pdf",
+  "manuscript_sha256": "7e2aae41656be406aeeddf1d731f32a845af7dfc4f09003657eaebc2642f3f12",
+  "scope_report": "PAPER_MAP.md",
+  "build_and_axiom_audit": "verification/audit.json",
+  "full_manuscript_all_claims_formalized": false,
+  "unconditional_classical_lower_bound_proved": false,
+  "end_to_end_algorithm_theorem_proved": true,
+  "fresh_source_and_axiom_audit_passed": true,
+  "audit_checked_utc": "2026-10-25T19:01:35.755648+00:00",
+  "validation_method": "direct Lean compilation in local import dependency order; no Lake build/replay",
+  "source_project_theorem_count": 3549,
+  "checked_declaration_count_including_private_and_generated": 22256,
+  "direct_compiler_targets": 573,
+  "source_project_lines": 57463,
+  "source_digests_stable": true,
+  "no_proof_holes": true,
+  "no_nonstandard_axiom_dependencies": true,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compiler_warning_summaries": 336,
+  "integer_work_bound": "10^100 * (I+100)^40 * sqrt(N)/S",
+  "integer_active_quantum_bits": "10^80 * (I+100)^40",
+  "integer_retained_classical_records": "10^100 * S * (I+100)^40",
+  "binary_budget": "2^(floor(n/4))",
+  "binary_work_bound": "4*10^100 * (n+11)^80 * 2^(floor(n/4))",
+  "binary_active_quantum_bits": "10^80 * (n+11)^80",
+  "binary_retained_classical_records": "10^100 * (n+11)^80 * 2^(floor(n/4))",
+  "model_boundaries": [
+    "Classical arithmetic-operation traces, not a full bit-level controller/compiler runtime theorem.",
+    "Fixed coherent-table reads are permitted model primitives.",
+    "Prescribed exact fixed-angle rotation and phase gates; no finite-universal synthesis or fault-tolerant implementation theorem.",
+    "No physical QRAM or Lean-host memory theorem.",
+    "The main integer/binary upper bound is verified; not every secondary manuscript claim or an unconditional classical lower bound."
+  ],
+  "audit_report_sha256": "1e7fa4ef74fda920ffb98c95e7e242e20dec8c3c23cf38a4c515e1d85099de16"
+}

@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "source_archive": "dist/PESS_ICALP_sources.zip",
+  "archive_sha256": "6108950320be2152faf0a0760c69601cfcab1af53e12295f061789c2e8763f85",
+  "review_pdf_sha256": "7e2aae41656be406aeeddf1d731f32a845af7dfc4f09003657eaebc2642f3f12",
+  "rebuilt_pdf_sha256": "b7460688adef5d67110b9e66d9547b70a789feb570f7d6ab36fabff49e31e7a6",
+  "clean_extraction_build": "PASS",
+  "pages": 16,
+  "appendix_start_pdf_page": null,
+  "appendix_pages": 0,
+  "appendix_page_range_inclusive": null,
+  "review_pages_including_title_and_references": 16,
+  "review_page_range_inclusive": [
+    1,
+    16
+  ],
+  "reference_pages": 1,
+  "reference_page_range_inclusive": [
+    16,
+    16
+  ],
+  "main_text_start_pdf_page": 2,
+  "references_start_pdf_page": 16,
+  "main_text_pages": 14,
+  "main_text_page_range_inclusive": [
+    2,
+    15
+  ],
+  "page_count_convention": "Inclusive disjoint ranges: dedicated title/abstract page, main text, then references on their own page.",
+  "latex_warnings": [],
+  "layout_notices": [],
+  "page_by_page_extracted_text_identical": true,
+  "anonymous_identifier_scan": "PASS",
+  "scope": "Fresh extraction and build of active anonymous source archive; matching page text and pagination, not PDF byte identity or proof verification."
+}

@@ -1,0 +1,1739 @@
+{
+  "project": "Lean-QuantumAlg",
+  "url": "https://github.com/QudeLeap/Lean-QuantumAlg",
+  "commit": "3d8829fe23d394173e2850e629b26e4f5cccf241",
+  "original_toolchain": "leanprover/lean4:v4.33.1",
+  "modules": [
+    "QuantumAlg.Components.BinaryLabelEncoding",
+    "QuantumAlg.Components.Encoded.BitGates.Basic",
+    "QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding",
+    "QuantumAlg.Components.Encoded.BitGates.Controlled.Borrowed",
+    "QuantumAlg.Components.Encoded.BitGates.Controlled.Product",
+    "QuantumAlg.Components.Encoded.BitGates.Controlled.Small",
+    "QuantumAlg.Components.Encoded.BitGates.Dirty.Control",
+    "QuantumAlg.Components.Encoded.BitGates.Dirty.Predicate",
+    "QuantumAlg.Components.Encoded.BitGates.FullPlacement.Gates",
+    "QuantumAlg.Components.Encoded.BitGates.FullPlacement",
+    "QuantumAlg.Components.Encoded.BitGates.GateSpec",
+    "QuantumAlg.Components.Encoded.BitGates.QubitPrimitive",
+    "QuantumAlg.Components.Encoded.BitGates.Realization",
+    "QuantumAlg.Components.Encoded.BitGates.Resources",
+    "QuantumAlg.Components.Encoded.BitGates.Swap",
+    "QuantumAlg.Components.Encoded.BitGates.WirePlacement",
+    "QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor",
+    "QuantumAlg.Components.Encoded.BitGates.Word.Controlled.Swap",
+    "QuantumAlg.Components.Encoded.BitGates.Word.Controlled.Xor",
+    "QuantumAlg.Components.Encoded.BitGates.Word.CyclicShift",
+    "QuantumAlg.Components.Encoded.BitGates.Word.Dirty.Conjunction.Cancellation",
+    "QuantumAlg.Components.Encoded.BitGates.Word.Dirty.Conjunction.Program",
+    "QuantumAlg.Components.Encoded.BitGates.Word.Dirty.Conjunction",
+    "QuantumAlg.Components.Encoded.BitGates.Word.Dirty.ZeroTest",
+    "QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Conjunction",
+    "QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Layout",
+    "QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.MultiControl",
+    "QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Resources",
+    "QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.SubLayouts",
+    "QuantumAlg.Components.Encoded.BitGates.Word.Xor",
+    "QuantumAlg.Components.Encoded.BitGates.Word.ZeroTest",
+    "QuantumAlg.Components.Encoded.Circuit",
+    "QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources",
+    "QuantumAlg.Components.GateModel.Algorithm.Adjoint",
+    "QuantumAlg.Components.GateModel.Algorithm.Permutation",
+    "QuantumAlg.Components.GateModel.Algorithm",
+    "QuantumAlg.Components.GateModel.Fourier",
+    "QuantumAlg.Components.Gates.Construction",
+    "QuantumAlg.Components.Gates.ControlledPhase.Construction",
+    "QuantumAlg.Components.Gates.ControlledPhase.Coordinates",
+    "QuantumAlg.Components.Gates.ControlledPhase.Operator",
+    "QuantumAlg.Components.Gates.ControlledPhase.Physical",
+    "QuantumAlg.Components.Gates.ControlledPhase.Placement",
+    "QuantumAlg.Components.Gates.ControlledPhase.QubitRegister",
+    "QuantumAlg.Components.Gates.ControlledPhase.Semantics",
+    "QuantumAlg.Components.Gates.Operator",
+    "QuantumAlg.Components.Gates.PhaseOperator",
+    "QuantumAlg.Components.Gates.SingleQubit.Entries",
+    "QuantumAlg.Components.Gates.Swap.Coordinates",
+    "QuantumAlg.Components.Gates.Swap.Label",
+    "QuantumAlg.Components.Gates.Swap.Operator",
+    "QuantumAlg.Components.Gates.Swap.Physical",
+    "QuantumAlg.Components.Gates.Swap.QubitRegister",
+    "QuantumAlg.Components.Gates.Swap",
+    "QuantumAlg.Components.Kets",
+    "QuantumAlg.Components.QubitPrimitive.Adjoint",
+    "QuantumAlg.Components.QubitPrimitive.Basis",
+    "QuantumAlg.Components.QubitPrimitive.Operator",
+    "QuantumAlg.Components.QubitPrimitive.Placement",
+    "QuantumAlg.Components.QubitPrimitive.Semantics",
+    "QuantumAlg.Components.QubitPrimitive.Word",
+    "QuantumAlg.Components.QubitPrimitive",
+    "QuantumAlg.Core.Base.Accounting.Event",
+    "QuantumAlg.Core.Base.Accounting.Kind",
+    "QuantumAlg.Core.Base.Accounting.ResourcePool",
+    "QuantumAlg.Core.Base.Accounting.Shape",
+    "QuantumAlg.Core.Base.Accounting.Support",
+    "QuantumAlg.Core.Base.Classical.Model",
+    "QuantumAlg.Core.Base.Classical.Oracle.Signature",
+    "QuantumAlg.Core.Base.Classical.Oracle",
+    "QuantumAlg.Core.Base.Classical.Value",
+    "QuantumAlg.Core.Base.Control.Operator",
+    "QuantumAlg.Core.Base.Depth.EventCount",
+    "QuantumAlg.Core.Base.Depth.Expr",
+    "QuantumAlg.Core.Base.Gate.Basic",
+    "QuantumAlg.Core.Base.Gate.Model",
+    "QuantumAlg.Core.Base.Gate.OperatorNorm",
+    "QuantumAlg.Core.Base.Gate.Placement.Canonical",
+    "QuantumAlg.Core.Base.Gate.Placement.Construction",
+    "QuantumAlg.Core.Base.Gate.Placement.Diagonal",
+    "QuantumAlg.Core.Base.Gate.Placement.Permutation",
+    "QuantumAlg.Core.Base.Gate.Placement",
+    "QuantumAlg.Core.Base.Gate.Unitary.Adjoint",
+    "QuantumAlg.Core.Base.Gate.Unitary.Permutation",
+    "QuantumAlg.Core.Base.Gate.Unitary.Reindex",
+    "QuantumAlg.Core.Base.Gate.Unitary",
+    "QuantumAlg.Core.Base.Layout.Quantum.Embedding.Adjoint",
+    "QuantumAlg.Core.Base.Layout.Quantum.Embedding.Composition",
+    "QuantumAlg.Core.Base.Layout.Quantum.Embedding.Diagonal",
+    "QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator",
+    "QuantumAlg.Core.Base.Layout.Quantum.Embedding",
+    "QuantumAlg.Core.Base.Layout.Quantum.Relabeling",
+    "QuantumAlg.Core.Base.Layout.Quantum.Selection",
+    "QuantumAlg.Core.Base.Layout.Quantum",
+    "QuantumAlg.Core.Base.Layout.Qubit",
+    "QuantumAlg.Core.Base.Layout.Signature",
+    "QuantumAlg.Core.Base.Marginal",
+    "QuantumAlg.Core.Base.Model",
+    "QuantumAlg.Core.Base.Oracle.Model",
+    "QuantumAlg.Core.Base.Oracle.Placement",
+    "QuantumAlg.Core.Base.Register",
+    "QuantumAlg.Core.Base.State.Basic",
+    "QuantumAlg.Core.Base.State.Normalized",
+    "QuantumAlg.Core.Base.State.Pure",
+    "QuantumAlg.Core.Base.Tensor.Basic",
+    "QuantumAlg.Core.Base.Tensor.Certified",
+    "QuantumAlg.Core.Base.Tensor.Metadata",
+    "QuantumAlg.Core.Base.Tensor",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Adjoint.Depth",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Adjoint.Resources",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Adjoint",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Binary.Middle.Matrix",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Binary.Middle",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Binary.Width",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Binary",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Construction",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Leaf",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Physical",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Placement.Diagonal",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Placement.Macros",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Placement",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Realization.Native",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Realization.Placement",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Realization",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Refinement.Resources",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Refinement",
+    "QuantumAlg.Core.Base.UnitaryCircuit.Sequence",
+    "QuantumAlg.Core.Base.UnitaryCircuit",
+    "QuantumAlg.Core.Base.WireAddress",
+    "QuantumAlg.Init",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.BiFlip",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison.Arithmetic",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison.Gates",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison.Resources",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.Complement",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.Layout",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.ModularOffset",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.Native.Alphabet",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.Native.Resources",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.PivotFlip",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.Resources",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.Small.BiFlip",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.Small.Gates",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.Small.Offset",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.Small",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.BorrowedIncrement",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Bridge.Layout",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Bridge.Program",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Bridge.Resources",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Bridge",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Placement",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Resources",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Step",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Carry.WorkLayout",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Carry",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Complement",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Controlled.BorrowedIncrement.Resources",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Controlled.BorrowedIncrement",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Controlled.Complement",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.DirtyControl",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.IncrementPlacement",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.JoinPlacement",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Base",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Gates",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Resources",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.RecurrenceBound",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Recursive.Arithmetic",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Recursive.Gates",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Recursive.Placement",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Recursive.Step",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.Split",
+    "QuantumAlg.Primitives.MAU.Addition.HRS.WordArithmetic",
+    "QuantumAlg.Primitives.MAU.Addition.TTK.Carry",
+    "QuantumAlg.Primitives.MAU.Addition.TTK.Correctness",
+    "QuantumAlg.Primitives.MAU.Addition.TTK.Gates",
+    "QuantumAlg.Primitives.MAU.Addition.TTK.Layout",
+    "QuantumAlg.Primitives.MAU.Addition.TTK.LocalAction",
+    "QuantumAlg.Primitives.MAU.Addition.TTK.Overflow.Readout",
+    "QuantumAlg.Primitives.MAU.Addition.TTK.Overflow",
+    "QuantumAlg.Primitives.MAU.Addition.TTK.Readout",
+    "QuantumAlg.Primitives.MAU.Addition.TTK.Resources",
+    "QuantumAlg.Primitives.MAU.Addition.TTK.Subtraction",
+    "QuantumAlg.Primitives.MAU.Addition.TTK.Uncompute",
+    "QuantumAlg.Primitives.MAU.Addition.TTK.Xor.Chain",
+    "QuantumAlg.Primitives.MAU.Addition.TTK.Xor.Stages",
+    "QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.CanonicalStage",
+    "QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Carrier",
+    "QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.ControlPushdown",
+    "QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Registers",
+    "QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.SmallStage",
+    "QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.SourceLayout",
+    "QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Stage.Placement",
+    "QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Stage",
+    "QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Stages",
+    "QuantumAlg.Primitives.QFT.Lowering.Resources",
+    "QuantumAlg.Primitives.QFT.Lowering",
+    "QuantumAlg.Primitives.QFT.Mathematics.BitReverse",
+    "QuantumAlg.Primitives.QFT.Mathematics.PhaseFactors",
+    "QuantumAlg.Primitives.QFT.Mathematics",
+    "QuantumAlg.Primitives.QFT.Native.FourierMatrix",
+    "QuantumAlg.Primitives.QFT.Native.Inverse.FourierMatrix",
+    "QuantumAlg.Primitives.QFT.Native.Inverse.Matrix",
+    "QuantumAlg.Primitives.QFT.Native.Inverse.Resources",
+    "QuantumAlg.Primitives.QFT.Native.Inverse",
+    "QuantumAlg.Primitives.QFT.Native.Matrix",
+    "QuantumAlg.Primitives.QFT.Native.Resources",
+    "QuantumAlg.Primitives.QFT.Native",
+    "QuantumAlg.Primitives.QFT.Primitive",
+    "QuantumAlg.Primitives.QFT.Source.BinaryEntries",
+    "QuantumAlg.Primitives.QFT.Source.FourierMatrix",
+    "QuantumAlg.Primitives.QFT.Source.LeadingEntries",
+    "QuantumAlg.Primitives.QFT.Source.Matrix",
+    "QuantumAlg.Primitives.QFT.Source.NoSwapMatrix",
+    "QuantumAlg.Primitives.QFT.Source.PhaseMatrix",
+    "QuantumAlg.Primitives.QFT.Source.Primitive",
+    "QuantumAlg.Primitives.QFT.Source.Recurrence",
+    "QuantumAlg.Primitives.QFT.Source.Resources",
+    "QuantumAlg.Primitives.QFT.Source.Reverse.Layout",
+    "QuantumAlg.Primitives.QFT.Source.Reverse.Matrix",
+    "QuantumAlg.Primitives.QFT.Source.Reverse",
+    "QuantumAlg.Primitives.QFT.Source.TailEntries",
+    "QuantumAlg.Primitives.QFT.Source",
+    "QuantumAlg.Util.Bool.DirtyConjunction",
+    "QuantumAlg.Util.Classical.Arithmetic",
+    "QuantumAlg.Util.Complex",
+    "QuantumAlg.Util.FinPow.BinaryBasis.Append",
+    "QuantumAlg.Util.FinPow.BinaryBasis.Pair",
+    "QuantumAlg.Util.FinPow.BinaryBasis",
+    "QuantumAlg.Util.FinPow.BitReverse",
+    "QuantumAlg.Util.FinPow.WirePermutation",
+    "QuantumAlg.Util.FinPow",
+    "QuantumAlg.Util.Nat.Binary.Arithmetic",
+    "QuantumAlg.Util.Nat.FixedWidth.Modular.Accumulate",
+    "QuantumAlg.Util.Nat.FixedWidth.Modular.Word.Accumulate",
+    "QuantumAlg.Util.Nat.FixedWidth.Pivot.Flip",
+    "QuantumAlg.Util.Nat.FixedWidth.Pivot.Word",
+    "QuantumAlg.Util.Nat.FixedWidth",
+    "QuantumAlg.Util.ResidueEncoding"
+  ],
+  "license": "Apache-2.0",
+  "port_target": "leanprover/lean4:v4.35.0",
+  "files": [
+    {
+      "path": "QuantumAlg/Components/BinaryLabelEncoding.lean",
+      "upstream_sha256": "52b953063d67144462ab2f39528b4ebdfecdde76f570ce08a8b0e45468380988",
+      "ported_sha256": "52b953063d67144462ab2f39528b4ebdfecdde76f570ce08a8b0e45468380988",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Basic.lean",
+      "upstream_sha256": "1055039fb097b132ab1e981091b83645d7c4d865c99d0ea07919bd8831934698",
+      "ported_sha256": "ac0bfae9996bb99bd6ac2a2639243c2293966825765a22653dc39ef3eac10efc",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/BinaryLabelEncoding.lean",
+      "upstream_sha256": "7f2617c4b6d457cb935ac6952983054b4d5a4dfde307c05094e46a73c27a5158",
+      "ported_sha256": "7f2617c4b6d457cb935ac6952983054b4d5a4dfde307c05094e46a73c27a5158",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Controlled/Borrowed.lean",
+      "upstream_sha256": "dbf3a8379f9f004150b6417a74d47b2f7fa80c1ee868c61f20e31d4e52f930a6",
+      "ported_sha256": "dbf3a8379f9f004150b6417a74d47b2f7fa80c1ee868c61f20e31d4e52f930a6",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Controlled/Product.lean",
+      "upstream_sha256": "39ade68b3651f1bef5f8ffcfea126b92901fc908819bbe4f1e142f91331456e7",
+      "ported_sha256": "39ade68b3651f1bef5f8ffcfea126b92901fc908819bbe4f1e142f91331456e7",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Controlled/Small.lean",
+      "upstream_sha256": "e54cdfba03649e7322c3090570b20a20b3836710da92fc9d6654cca72e50f9ca",
+      "ported_sha256": "e54cdfba03649e7322c3090570b20a20b3836710da92fc9d6654cca72e50f9ca",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Dirty/Control.lean",
+      "upstream_sha256": "55b847922aa6fe69316beaf6516181975b7dcb05b1f89ab46eda3c71929b2239",
+      "ported_sha256": "1919f585c2af99293019fa8a9f1d842f1d24576ad7f81bab8a40950ee3ad6e5a",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Dirty/Predicate.lean",
+      "upstream_sha256": "55af735295c0583f979ed1f41c6555f061264c7f8a8842d2ed69dd2dc225ec95",
+      "ported_sha256": "55af735295c0583f979ed1f41c6555f061264c7f8a8842d2ed69dd2dc225ec95",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/FullPlacement/Gates.lean",
+      "upstream_sha256": "049541406c43274375ea64c39c609c01032a5b2a1d19c9b0a2c95ae4b19742b8",
+      "ported_sha256": "049541406c43274375ea64c39c609c01032a5b2a1d19c9b0a2c95ae4b19742b8",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/FullPlacement.lean",
+      "upstream_sha256": "a441ca82fff3324b70cac11751fcfc2be6f427dd58f2844da340cc3ee9c5eac2",
+      "ported_sha256": "a441ca82fff3324b70cac11751fcfc2be6f427dd58f2844da340cc3ee9c5eac2",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/GateSpec.lean",
+      "upstream_sha256": "ba503f8e691c1a8dd587ca7b119a4e6b8a6f7dbbc43b4e91ce906307bf5d5334",
+      "ported_sha256": "a2abbab1590d4f7c22b0daf9201f5c4f04e128756fb6191cd1e9877611f28424",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/QubitPrimitive.lean",
+      "upstream_sha256": "0275f51b9e4ffe422e2dc192ba166a00bb4297bf63f0e22d5bd0b56af691f043",
+      "ported_sha256": "0275f51b9e4ffe422e2dc192ba166a00bb4297bf63f0e22d5bd0b56af691f043",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Realization.lean",
+      "upstream_sha256": "83bcec5ccbcf9deffe4aba8c8c85b1c04cc2d6182673102f9ebb3350d93f4275",
+      "ported_sha256": "83bcec5ccbcf9deffe4aba8c8c85b1c04cc2d6182673102f9ebb3350d93f4275",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Resources.lean",
+      "upstream_sha256": "2c8bfb69875ca1808e2e0157500fce55b86d62ceb6e8c765667278b82b45d894",
+      "ported_sha256": "2c8bfb69875ca1808e2e0157500fce55b86d62ceb6e8c765667278b82b45d894",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Swap.lean",
+      "upstream_sha256": "e892ccf72df27d76ceb0406843d0f7b8f540b66ed7906ef77465021c2812de07",
+      "ported_sha256": "e892ccf72df27d76ceb0406843d0f7b8f540b66ed7906ef77465021c2812de07",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/WirePlacement.lean",
+      "upstream_sha256": "7a23f3da40369465ce4039492456e5f13cd335505007ac00d4b76848826b8b64",
+      "ported_sha256": "110491fdfefc7fb009fe6cc0b0eee2ef8d132857f108d518e82513a17c341d19",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/ConstantXor.lean",
+      "upstream_sha256": "424de8b88a5642aab3e59cf235841eed2f70d1f3ca5924e8fbf06d3428734dc4",
+      "ported_sha256": "57a4ffc66662f9cba1de1b0b9110109fa24c89d96248f1e105b2882ae3e00e8a",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/Controlled/Swap.lean",
+      "upstream_sha256": "490923afefe0cfa5f42a49408f22cf7365e0ce00aa0268668e02f746814419a6",
+      "ported_sha256": "490923afefe0cfa5f42a49408f22cf7365e0ce00aa0268668e02f746814419a6",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/Controlled/Xor.lean",
+      "upstream_sha256": "8c62d964010b213986082e510f717fc3b41fb6c92bac979325ec4ef47a913133",
+      "ported_sha256": "8c62d964010b213986082e510f717fc3b41fb6c92bac979325ec4ef47a913133",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/CyclicShift.lean",
+      "upstream_sha256": "e00485abaab6b1c73604a5a4511afc97565565a24810cb951777c7d58de9bfe0",
+      "ported_sha256": "e00485abaab6b1c73604a5a4511afc97565565a24810cb951777c7d58de9bfe0",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/Dirty/Conjunction/Cancellation.lean",
+      "upstream_sha256": "cb78ae6ae7b840ffeb67da837476379562475d22fecd8097c3ad1319dc4839ac",
+      "ported_sha256": "cb78ae6ae7b840ffeb67da837476379562475d22fecd8097c3ad1319dc4839ac",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/Dirty/Conjunction/Program.lean",
+      "upstream_sha256": "3fe986843fcaa8da3ea26ad536bbd1eaa368c65b2be248fbab8dd3d543102503",
+      "ported_sha256": "3fe986843fcaa8da3ea26ad536bbd1eaa368c65b2be248fbab8dd3d543102503",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/Dirty/Conjunction.lean",
+      "upstream_sha256": "da1b554c6d54b11955dab3b6333d801eb5c0cb1183c8d70993a00ce257e8cc1b",
+      "ported_sha256": "da1b554c6d54b11955dab3b6333d801eb5c0cb1183c8d70993a00ce257e8cc1b",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/Dirty/ZeroTest.lean",
+      "upstream_sha256": "958a376f2ef5d0ca81e05e910e76cba47bf669ef21dee9df8bcd5c61e9beedd4",
+      "ported_sha256": "e8fe8fea490f238b5bbf8946ccb6b3cc0a2b711fe0d07aa06eebfa2685c4f9cc",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/OneDirty/Conjunction.lean",
+      "upstream_sha256": "d51a939d42572cee7e6e4db89c40a3569ec2851b4bb1e1b7084fa249dc691457",
+      "ported_sha256": "80e3d906d7e4c71fa121b3146d978dab9667609a1587be3abaadcc73c381a5c4",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/OneDirty/Layout.lean",
+      "upstream_sha256": "3886fe08223c9b61b88f3ccbc57e193b7af8a3919cd25f6fd783ffc416621a04",
+      "ported_sha256": "3886fe08223c9b61b88f3ccbc57e193b7af8a3919cd25f6fd783ffc416621a04",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/OneDirty/MultiControl.lean",
+      "upstream_sha256": "7b4f1e69b0ad7b79e7e733a8722405a171831135ebaac9675c738e0cb0e5eaa4",
+      "ported_sha256": "2ad62a6a59500648b62b08e091616e8a34a88a647e0810164a540091ea39a665",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/OneDirty/Resources.lean",
+      "upstream_sha256": "60ba70fc914150841c61eb6278127d548d9b601f2c82941e097c84a8c2f87b82",
+      "ported_sha256": "176d80fc7746ed401f749700b6626a819b3be3ccb2d774c06db880b31d08ee3d",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/OneDirty/SubLayouts.lean",
+      "upstream_sha256": "318aee38c1e2f39ca2534aab9a11868e7f3ed91920d9a444234638be515d347c",
+      "ported_sha256": "318aee38c1e2f39ca2534aab9a11868e7f3ed91920d9a444234638be515d347c",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/Xor.lean",
+      "upstream_sha256": "c989e4d6206f8317b2edff2ae0c0ac631264dc66808d09db18a2a7f2d5a50a32",
+      "ported_sha256": "c989e4d6206f8317b2edff2ae0c0ac631264dc66808d09db18a2a7f2d5a50a32",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/BitGates/Word/ZeroTest.lean",
+      "upstream_sha256": "ce382463d66a0748085d78051d228dae06e4be12558019187bdc0d63526f07c6",
+      "ported_sha256": "bcbe96fb633d613031b97ef7c3eaa207ed96a027ee433d4e3104049cec53f19a",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Components/Encoded/Circuit.lean",
+      "upstream_sha256": "b7bf7f0c10812a34cb8f66c6d471094d40c0608e08cadb761c3e21dfde496c3e",
+      "ported_sha256": "b7bf7f0c10812a34cb8f66c6d471094d40c0608e08cadb761c3e21dfde496c3e",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/GateModel/Algorithm/Adjoint/Resources.lean",
+      "upstream_sha256": "30e1538e11304fd4c070c09330e58681e23ac0d6f503fe7abe9829f9f056c81e",
+      "ported_sha256": "30e1538e11304fd4c070c09330e58681e23ac0d6f503fe7abe9829f9f056c81e",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/GateModel/Algorithm/Adjoint.lean",
+      "upstream_sha256": "05b51316a206f639da782d6f7dcf6dff949066e6f8bc145ee4f733a15b08ecb7",
+      "ported_sha256": "05b51316a206f639da782d6f7dcf6dff949066e6f8bc145ee4f733a15b08ecb7",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/GateModel/Algorithm/Permutation.lean",
+      "upstream_sha256": "691265c27b323b69f38f9b898277290b5c44768877896a3859f773c79b45a830",
+      "ported_sha256": "691265c27b323b69f38f9b898277290b5c44768877896a3859f773c79b45a830",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/GateModel/Algorithm.lean",
+      "upstream_sha256": "d7b4d9630b40c5d898e07b943f26bfb2382eb517203d39c511fcf4c14582d607",
+      "ported_sha256": "d7b4d9630b40c5d898e07b943f26bfb2382eb517203d39c511fcf4c14582d607",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/GateModel/Fourier.lean",
+      "upstream_sha256": "e11cbec916b4ad16999d292c5ec95c41e5d296357d7c9db00b8b27e04022c774",
+      "ported_sha256": "e11cbec916b4ad16999d292c5ec95c41e5d296357d7c9db00b8b27e04022c774",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/Construction.lean",
+      "upstream_sha256": "0831b53a42d5b01e3a20477528b7043166d759f280219b398f0f3e51f2c0ced9",
+      "ported_sha256": "0831b53a42d5b01e3a20477528b7043166d759f280219b398f0f3e51f2c0ced9",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/ControlledPhase/Construction.lean",
+      "upstream_sha256": "63a84137a9164aab39a7ef90702905399890cbd6c6ac6da7173d589d49fd73aa",
+      "ported_sha256": "63a84137a9164aab39a7ef90702905399890cbd6c6ac6da7173d589d49fd73aa",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/ControlledPhase/Coordinates.lean",
+      "upstream_sha256": "cf657f831983728a1ab9f598fda6fac437e58c5ae22a73e3e9d7d1db6e873ab1",
+      "ported_sha256": "46311df152c2155ff4872be7cb7a96b8e5c90c90b3d75aede4a33d2590f56b7d",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/ControlledPhase/Operator.lean",
+      "upstream_sha256": "949f1c37a983f9471d803ab724c01b9bea55bd730f02c0dbc3f1cc93fee66732",
+      "ported_sha256": "2570e24e3ddbe5a8dcb65929f3c96c8285d80735dbd1ac4117b994ca0dc13739",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/ControlledPhase/Physical.lean",
+      "upstream_sha256": "957973269ea0e0290240381a4c44fe9f688c742be93c4cc0d15500b6fe87ff62",
+      "ported_sha256": "957973269ea0e0290240381a4c44fe9f688c742be93c4cc0d15500b6fe87ff62",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/ControlledPhase/Placement.lean",
+      "upstream_sha256": "62db77082a75af3b5078a6eed033e00af97a6162276d632802f2c8fef6f7641f",
+      "ported_sha256": "62db77082a75af3b5078a6eed033e00af97a6162276d632802f2c8fef6f7641f",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/ControlledPhase/QubitRegister.lean",
+      "upstream_sha256": "fc2e7b4f74c059572e98ab12ec74e17bb2168407d2794dc7b95a8652850106ee",
+      "ported_sha256": "fc2e7b4f74c059572e98ab12ec74e17bb2168407d2794dc7b95a8652850106ee",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/ControlledPhase/Semantics.lean",
+      "upstream_sha256": "ae7180348c8c69b411746272033f0319309e687bfaa851437d0447b161e89561",
+      "ported_sha256": "ae7180348c8c69b411746272033f0319309e687bfaa851437d0447b161e89561",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/Operator.lean",
+      "upstream_sha256": "3f462e746059d61b62a058c955eb1eaf0fe59725fefcdd9edca4e2401a77616a",
+      "ported_sha256": "3f462e746059d61b62a058c955eb1eaf0fe59725fefcdd9edca4e2401a77616a",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/PhaseOperator.lean",
+      "upstream_sha256": "824c4909f8743461766aa4fe59a9ab43156f6444cd7111f4a7eb687ee69d7b9f",
+      "ported_sha256": "824c4909f8743461766aa4fe59a9ab43156f6444cd7111f4a7eb687ee69d7b9f",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/SingleQubit/Entries.lean",
+      "upstream_sha256": "b0ceaeaafd59605c6fb644e04fa77e769459d29e1e3089e2da0ab15611d37f62",
+      "ported_sha256": "b0ceaeaafd59605c6fb644e04fa77e769459d29e1e3089e2da0ab15611d37f62",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/Swap/Coordinates.lean",
+      "upstream_sha256": "3add26f5b55a4b6229059776d82cbcbd410969abea990c1b85746e578935e4e9",
+      "ported_sha256": "3add26f5b55a4b6229059776d82cbcbd410969abea990c1b85746e578935e4e9",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/Swap/Label.lean",
+      "upstream_sha256": "e391c223419daece6067d3495ad4bbb17ce3883a9155b3bf810ccfe81345d031",
+      "ported_sha256": "e391c223419daece6067d3495ad4bbb17ce3883a9155b3bf810ccfe81345d031",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/Swap/Operator.lean",
+      "upstream_sha256": "f6bc2baebd38f24d400c10ce0b18b610ff76d57bc920f8dee61e0b97da45dc04",
+      "ported_sha256": "f6bc2baebd38f24d400c10ce0b18b610ff76d57bc920f8dee61e0b97da45dc04",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/Swap/Physical.lean",
+      "upstream_sha256": "e3e9f69ad870eb6bc7e1de14314cb0e55768948f36fbfe5595dd6f6ea97154ff",
+      "ported_sha256": "e3e9f69ad870eb6bc7e1de14314cb0e55768948f36fbfe5595dd6f6ea97154ff",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/Swap/QubitRegister.lean",
+      "upstream_sha256": "3f4546fe09913cf9b694bb162ab7b0573ac2d1873a3e33f0928adb4d2f3b480d",
+      "ported_sha256": "fafd49d69923ad0584254638efc9bee086ab653994b5e506d3ff13edee334d54",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Components/Gates/Swap.lean",
+      "upstream_sha256": "ff2bc2d884132e52b8fd8d43fdebc91ec6bfae63a782e34f5a3418d117028ccf",
+      "ported_sha256": "ff2bc2d884132e52b8fd8d43fdebc91ec6bfae63a782e34f5a3418d117028ccf",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/Kets.lean",
+      "upstream_sha256": "6123350bf5e7899248f37a00952ee277f4947aefd99787aa4a7d0099eceaa9fd",
+      "ported_sha256": "a56d4a40210d1afeebb6aefea0eea05cbe04815a0c46346619ed47ef9421d993",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Components/QubitPrimitive/Adjoint.lean",
+      "upstream_sha256": "103e71190a92f6cdebf8031380021b9f8198fa7662ace5320b58cdd4c9ed73da",
+      "ported_sha256": "103e71190a92f6cdebf8031380021b9f8198fa7662ace5320b58cdd4c9ed73da",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/QubitPrimitive/Basis.lean",
+      "upstream_sha256": "167119700eb28dfbe0131372e17127b490ea0ca07f3c02a0906874b45da40e1c",
+      "ported_sha256": "167119700eb28dfbe0131372e17127b490ea0ca07f3c02a0906874b45da40e1c",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/QubitPrimitive/Operator.lean",
+      "upstream_sha256": "db9b778b7015ec836fb6004a6e974d56f9a10216d785a1234f3a8dc3dcf18075",
+      "ported_sha256": "db9b778b7015ec836fb6004a6e974d56f9a10216d785a1234f3a8dc3dcf18075",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/QubitPrimitive/Placement.lean",
+      "upstream_sha256": "cdb2188969a6272c86a46225246d8d50e7b73d954dde32728e0c5b400d6e46f8",
+      "ported_sha256": "cdb2188969a6272c86a46225246d8d50e7b73d954dde32728e0c5b400d6e46f8",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/QubitPrimitive/Semantics.lean",
+      "upstream_sha256": "f5c3f38520e32cc975e8f37355d057e070fbcc61f6a074ea41e82604962eeebe",
+      "ported_sha256": "f5c3f38520e32cc975e8f37355d057e070fbcc61f6a074ea41e82604962eeebe",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/QubitPrimitive/Word.lean",
+      "upstream_sha256": "ef29685d6d861c7ded0cf749327b937225e9eb199fd07f2eeb6a59c18bf23bc0",
+      "ported_sha256": "ef29685d6d861c7ded0cf749327b937225e9eb199fd07f2eeb6a59c18bf23bc0",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Components/QubitPrimitive.lean",
+      "upstream_sha256": "5c7c6d02642683d1e4f52f8b110dd5c93014328989fc681149455d244d27674b",
+      "ported_sha256": "5c7c6d02642683d1e4f52f8b110dd5c93014328989fc681149455d244d27674b",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Accounting/Event.lean",
+      "upstream_sha256": "ba65ab3e1208bf5baefb1ec8aef9b00a7de727e062261fffe24ef789f329540b",
+      "ported_sha256": "ba65ab3e1208bf5baefb1ec8aef9b00a7de727e062261fffe24ef789f329540b",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Accounting/Kind.lean",
+      "upstream_sha256": "a55c0999bc898c2f90895d6637e184649db719a5d56284720bb5e1de7de76837",
+      "ported_sha256": "a55c0999bc898c2f90895d6637e184649db719a5d56284720bb5e1de7de76837",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Accounting/ResourcePool.lean",
+      "upstream_sha256": "107ec73ca840e6074f38ab9e4d23b734fbe7e4c603f4d96c677fb454ae5871e6",
+      "ported_sha256": "36600823b8de3473684ffec5acdf23b5382f872326d928cb9f5254df1108f74b",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Accounting/Shape.lean",
+      "upstream_sha256": "8f0791af93cc8a2977065bcb20330b573bb03ec245549e34388ec4515fb8e5f1",
+      "ported_sha256": "8f0791af93cc8a2977065bcb20330b573bb03ec245549e34388ec4515fb8e5f1",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Accounting/Support.lean",
+      "upstream_sha256": "e43d3baaaabe13efe31a75d214d5c740ed071ba6db89b4c77ab15fe1a4d47781",
+      "ported_sha256": "e43d3baaaabe13efe31a75d214d5c740ed071ba6db89b4c77ab15fe1a4d47781",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Classical/Model.lean",
+      "upstream_sha256": "33c036543ab563761532baaaa2bc1b6e1564f78bc7d51a211ba3cdb36d932ea1",
+      "ported_sha256": "33c036543ab563761532baaaa2bc1b6e1564f78bc7d51a211ba3cdb36d932ea1",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Classical/Oracle/Signature.lean",
+      "upstream_sha256": "dc8036b7c9a5edca19909e0b9838b7b22d8644604617a719c0ca8fb33b90a197",
+      "ported_sha256": "dc8036b7c9a5edca19909e0b9838b7b22d8644604617a719c0ca8fb33b90a197",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Classical/Oracle.lean",
+      "upstream_sha256": "0802b1a87b1e469d23bd6e95d7b6b7bde542bd26a87e22d60f7824f68f044f64",
+      "ported_sha256": "0802b1a87b1e469d23bd6e95d7b6b7bde542bd26a87e22d60f7824f68f044f64",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Classical/Value.lean",
+      "upstream_sha256": "bb0404cfd8b6c8c04685e38c2748de0db80ae46d8500921bf782a67176dfe398",
+      "ported_sha256": "bb0404cfd8b6c8c04685e38c2748de0db80ae46d8500921bf782a67176dfe398",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Control/Operator.lean",
+      "upstream_sha256": "1b984151eded620d5c5333adc6e55a3c7782e29b2650dea691ee0d2c8fb939ca",
+      "ported_sha256": "1b984151eded620d5c5333adc6e55a3c7782e29b2650dea691ee0d2c8fb939ca",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Depth/EventCount.lean",
+      "upstream_sha256": "6b5920e65c3da8b569252cc0955ca1e823f82882eefaf65c1cb2a62938f2f720",
+      "ported_sha256": "6b5920e65c3da8b569252cc0955ca1e823f82882eefaf65c1cb2a62938f2f720",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Depth/Expr.lean",
+      "upstream_sha256": "76786af012cbac1eec22e16c2f48167ebda0da981225f1e9fbdddd36ae4e3d52",
+      "ported_sha256": "76786af012cbac1eec22e16c2f48167ebda0da981225f1e9fbdddd36ae4e3d52",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Gate/Basic.lean",
+      "upstream_sha256": "fab927b713f839ba3961fdf680b49ee368a288ec77d9469e0248a0e54733b2b7",
+      "ported_sha256": "fab927b713f839ba3961fdf680b49ee368a288ec77d9469e0248a0e54733b2b7",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Gate/Model.lean",
+      "upstream_sha256": "d6f448a947906d5bdfecf5dcd670c7d74ff96768626059e095139e1390f255cf",
+      "ported_sha256": "d6f448a947906d5bdfecf5dcd670c7d74ff96768626059e095139e1390f255cf",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Gate/OperatorNorm.lean",
+      "upstream_sha256": "8a9660d8431f0511bfa8eff45a662213b682227e2ae56c8f50ac9913129fd3b4",
+      "ported_sha256": "8a9660d8431f0511bfa8eff45a662213b682227e2ae56c8f50ac9913129fd3b4",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Gate/Placement/Canonical.lean",
+      "upstream_sha256": "dcd843a70741363c97d1c94ac582fa773b8402c54532852c6b37968b4e86fc78",
+      "ported_sha256": "dcd843a70741363c97d1c94ac582fa773b8402c54532852c6b37968b4e86fc78",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Gate/Placement/Construction.lean",
+      "upstream_sha256": "08357720505289b93b0715773fcf58247b599691a9f687836a00c293cc0b695a",
+      "ported_sha256": "08357720505289b93b0715773fcf58247b599691a9f687836a00c293cc0b695a",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Gate/Placement/Diagonal.lean",
+      "upstream_sha256": "0d8796f4f270f7696c702c3547e3472f017d70ac2e903a1bd896d50e611f0c42",
+      "ported_sha256": "0d8796f4f270f7696c702c3547e3472f017d70ac2e903a1bd896d50e611f0c42",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Gate/Placement/Permutation.lean",
+      "upstream_sha256": "be04ab0b8a1051d8ae05e66d6398977b91f021fc8b753fd51c8cae4887ea620a",
+      "ported_sha256": "e2e7e168fa6ebd32ec2a00e9464a21b739e0b242f357aaae9bde2d31baad4017",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Gate/Placement.lean",
+      "upstream_sha256": "ed69a5971b37d82de5ca0669deb323d626955bde7d4bd5082d359b61c60f3fc5",
+      "ported_sha256": "ed69a5971b37d82de5ca0669deb323d626955bde7d4bd5082d359b61c60f3fc5",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Gate/Unitary/Adjoint.lean",
+      "upstream_sha256": "ab77bca4ecabe51b4a5c4da90eb77c399d817c02576da7cd2723291aa20a207a",
+      "ported_sha256": "ab77bca4ecabe51b4a5c4da90eb77c399d817c02576da7cd2723291aa20a207a",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Gate/Unitary/Permutation.lean",
+      "upstream_sha256": "e06c2b8c638538dc741a80c2460d628c6dd872aa3ef3061b2c2a926c79558b92",
+      "ported_sha256": "e06c2b8c638538dc741a80c2460d628c6dd872aa3ef3061b2c2a926c79558b92",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Gate/Unitary/Reindex.lean",
+      "upstream_sha256": "3dc76704d3f8a07af96bcc1d966426afdc2b3e8683365fa3957aab21973cd0b0",
+      "ported_sha256": "3dc76704d3f8a07af96bcc1d966426afdc2b3e8683365fa3957aab21973cd0b0",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Gate/Unitary.lean",
+      "upstream_sha256": "90860a27cc3f105a7f75126446a3f7bf928ffb159388c202b700275d3ef3559c",
+      "ported_sha256": "0e41c2997da8121004ea2eec7672fe4a14dce3e4db3744d914aa9dee7528c4a3",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Layout/Quantum/Embedding/Adjoint.lean",
+      "upstream_sha256": "5902ba2d9e97ea478bbe90e667542526e477f980e49682d40e7fb37f9a2e73a6",
+      "ported_sha256": "5902ba2d9e97ea478bbe90e667542526e477f980e49682d40e7fb37f9a2e73a6",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Layout/Quantum/Embedding/Composition.lean",
+      "upstream_sha256": "79e03edac74b843c5a681151a29d788f3ea7df79438292d6cbe62a81c6e9ab50",
+      "ported_sha256": "90c95559cc9179f681228de74d1d762e1d05a58186028dee336509f5ae0bea47",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Layout/Quantum/Embedding/Diagonal.lean",
+      "upstream_sha256": "90b1954c17339cb7606ce09f5ada38710d51957ac03cc2afc2838dbad225e5b5",
+      "ported_sha256": "90b1954c17339cb7606ce09f5ada38710d51957ac03cc2afc2838dbad225e5b5",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Layout/Quantum/Embedding/Operator.lean",
+      "upstream_sha256": "ede8930933245247b3139de7b9c6cae8e079b8e0c8bf4a59bbd7f40e153056b2",
+      "ported_sha256": "35c6896180e2fcc2d3eb1eb3b141cdab2c4c1139208b371ed5f27751e84aedd5",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Layout/Quantum/Embedding.lean",
+      "upstream_sha256": "d0b5d5bdb94d2e775188ae99b495d8096079206cf7373da11087fd644e876f03",
+      "ported_sha256": "d0b5d5bdb94d2e775188ae99b495d8096079206cf7373da11087fd644e876f03",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Layout/Quantum/Relabeling.lean",
+      "upstream_sha256": "e432163ba7064782f3fdfae7a8741176960a0bb732cf60ffcbd6bc0e9cde697c",
+      "ported_sha256": "e432163ba7064782f3fdfae7a8741176960a0bb732cf60ffcbd6bc0e9cde697c",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Layout/Quantum/Selection.lean",
+      "upstream_sha256": "2ad316bc3e599de24c82b99ac19ac562de33defbe1f5cf04bb580e9f1e82c9c2",
+      "ported_sha256": "4d8f4830d8d413d433987ae44d7c0ea9fdfc17ce4070192809ddd8a49f833a56",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Layout/Quantum.lean",
+      "upstream_sha256": "3981f97ab5578265f941eba3b9897696e35faa3b12758c3cd8c7e9bbfdeb4ff9",
+      "ported_sha256": "3981f97ab5578265f941eba3b9897696e35faa3b12758c3cd8c7e9bbfdeb4ff9",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Layout/Qubit.lean",
+      "upstream_sha256": "7793fc70d150d3ca16f381ac04474dd7c5fdd681edd0de063d8925626a0d9850",
+      "ported_sha256": "7793fc70d150d3ca16f381ac04474dd7c5fdd681edd0de063d8925626a0d9850",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Layout/Signature.lean",
+      "upstream_sha256": "dad91422ff52527dc91f7057f9b3bc09e7438eebc4ecf091afd22b84efc6912a",
+      "ported_sha256": "dad91422ff52527dc91f7057f9b3bc09e7438eebc4ecf091afd22b84efc6912a",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Marginal.lean",
+      "upstream_sha256": "5a95b1787b5c7227d9cf025ed705554dac0c69a49d860b126facfc6ab48a922f",
+      "ported_sha256": "81208a136e64c1252fec533d60115d6395adfa9013a9532311ae8444b45e777a",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Model.lean",
+      "upstream_sha256": "d47ce92bc8e8fb0bbbbed0134d3ab7a7eb41989fe2f75bdd5bc818b3571537b3",
+      "ported_sha256": "d47ce92bc8e8fb0bbbbed0134d3ab7a7eb41989fe2f75bdd5bc818b3571537b3",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Oracle/Model.lean",
+      "upstream_sha256": "84b02920ba281835103d86180a2bf2b953e37509fcacd4f97268d5f67e8a8424",
+      "ported_sha256": "84b02920ba281835103d86180a2bf2b953e37509fcacd4f97268d5f67e8a8424",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Oracle/Placement.lean",
+      "upstream_sha256": "060ed7047efd209479249dd37891e86adeef0aaf139b1230f7a78b0ad5bcb505",
+      "ported_sha256": "060ed7047efd209479249dd37891e86adeef0aaf139b1230f7a78b0ad5bcb505",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Register.lean",
+      "upstream_sha256": "6e7386707314cdd53307580f2b77b2b8b34335ce2bc0af86b449e189c1c6fc3b",
+      "ported_sha256": "6e7386707314cdd53307580f2b77b2b8b34335ce2bc0af86b449e189c1c6fc3b",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/State/Basic.lean",
+      "upstream_sha256": "5d471deafc186f15a8af1faa790e94514b5467afecea9428db36ae12a021b904",
+      "ported_sha256": "5d471deafc186f15a8af1faa790e94514b5467afecea9428db36ae12a021b904",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/State/Normalized.lean",
+      "upstream_sha256": "cc0656242e27044759020882197c19d11e6a5a650073fece170f0d94305c45ba",
+      "ported_sha256": "5c04532e7e3809b650aa60ce43245f8e55b1078acd00207d2197d6b5153888aa",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Core/Base/State/Pure.lean",
+      "upstream_sha256": "16b8bd531cf6b17b458bd384cc9b467f36d27438a8d799bdc8493c7c4ad15780",
+      "ported_sha256": "16b8bd531cf6b17b458bd384cc9b467f36d27438a8d799bdc8493c7c4ad15780",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Tensor/Basic.lean",
+      "upstream_sha256": "682c0d5575953b02ba8c3f612b55ca0a8403790e85e08b91e3238a9add586916",
+      "ported_sha256": "682c0d5575953b02ba8c3f612b55ca0a8403790e85e08b91e3238a9add586916",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Tensor/Certified.lean",
+      "upstream_sha256": "c2e2e7c0923b93b0239c3583f71b23fd738eb44849f78a8be63dcc2c969d5363",
+      "ported_sha256": "55d66b0718b9959481f45f5922cd356f2b377615d7f7bfd22a59126002054498",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Tensor/Metadata.lean",
+      "upstream_sha256": "72ded231a64ebb438c57794453151e4aa1c01a2e26b2bfb9faef9a176ee788aa",
+      "ported_sha256": "72ded231a64ebb438c57794453151e4aa1c01a2e26b2bfb9faef9a176ee788aa",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/Tensor.lean",
+      "upstream_sha256": "37f33a5be1d931faefe9a24678d56683d588e46976fe736df79d5e69b19efe08",
+      "ported_sha256": "37f33a5be1d931faefe9a24678d56683d588e46976fe736df79d5e69b19efe08",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Adjoint/Depth.lean",
+      "upstream_sha256": "6f63b7948b28d299e9b2462482ce22ef6f47e3c03df869744dd5a7ec43fac9cb",
+      "ported_sha256": "6f63b7948b28d299e9b2462482ce22ef6f47e3c03df869744dd5a7ec43fac9cb",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Adjoint/Resources.lean",
+      "upstream_sha256": "08d38eb85e418a332fd2afa88f2938a0822b61ce240009a61067dd597bdcb1ee",
+      "ported_sha256": "08d38eb85e418a332fd2afa88f2938a0822b61ce240009a61067dd597bdcb1ee",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Adjoint.lean",
+      "upstream_sha256": "73b2258c41115053af507d509e2038be940d616880d2272b1216b71c4bbbcfe9",
+      "ported_sha256": "73b2258c41115053af507d509e2038be940d616880d2272b1216b71c4bbbcfe9",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Binary/Middle/Matrix.lean",
+      "upstream_sha256": "1ae474e96d5d96f69d60ffa8b9c03cab94c3c1d9647c4dbdc7de6c2808e1b90a",
+      "ported_sha256": "8f653890d76af165f6fe01ed286a8cae1f1fc6822caa730150ce105c9c99f309",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Binary/Middle.lean",
+      "upstream_sha256": "62ca8bb1e3a785edee826dec786f71bab9bd2b6ec98e120a1d426f7aabcf7c08",
+      "ported_sha256": "62ca8bb1e3a785edee826dec786f71bab9bd2b6ec98e120a1d426f7aabcf7c08",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Binary/Prefix/Matrix.lean",
+      "upstream_sha256": "763be8e4c67119887b7f3665fdcb52fac5446562e69590cb30ac092b1bb1cbdb",
+      "ported_sha256": "763be8e4c67119887b7f3665fdcb52fac5446562e69590cb30ac092b1bb1cbdb",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Binary/Prefix.lean",
+      "upstream_sha256": "c741b55a33f405d812aef63a82f46d9041ce1ff53a728864e131e09e51dbd487",
+      "ported_sha256": "c741b55a33f405d812aef63a82f46d9041ce1ff53a728864e131e09e51dbd487",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Binary/Suffix/Matrix.lean",
+      "upstream_sha256": "b225050d64b52ad7a95be62cd5b3c3f865cd024cf4dc2acd0be5d78f377699f5",
+      "ported_sha256": "b225050d64b52ad7a95be62cd5b3c3f865cd024cf4dc2acd0be5d78f377699f5",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Binary/Suffix.lean",
+      "upstream_sha256": "ff05e61b5b1e2010629cfbf3eca5483f8f822b8161837da9e94bea3a58fdb0a0",
+      "ported_sha256": "ff05e61b5b1e2010629cfbf3eca5483f8f822b8161837da9e94bea3a58fdb0a0",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Binary/Width.lean",
+      "upstream_sha256": "1cd39731f30e3feb44f5d9a390437ac18920f838ea8386a517146423604a5674",
+      "ported_sha256": "1cd39731f30e3feb44f5d9a390437ac18920f838ea8386a517146423604a5674",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Binary.lean",
+      "upstream_sha256": "e3e0b8f0239db98798f5d2b757540ef9820892c5841fe57dfa3ae26b0ce310f5",
+      "ported_sha256": "e3e0b8f0239db98798f5d2b757540ef9820892c5841fe57dfa3ae26b0ce310f5",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Construction.lean",
+      "upstream_sha256": "86a671fccb012e340b4e8e1d1042544d1d6865331291435ef2c9b34c2c01bbc9",
+      "ported_sha256": "86a671fccb012e340b4e8e1d1042544d1d6865331291435ef2c9b34c2c01bbc9",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Leaf.lean",
+      "upstream_sha256": "d2a1bd1cd7ef6cd815e2898571ab17a47ac2b1b69f33a761e74d985e41f79f31",
+      "ported_sha256": "d2a1bd1cd7ef6cd815e2898571ab17a47ac2b1b69f33a761e74d985e41f79f31",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Physical.lean",
+      "upstream_sha256": "55628b8c844782c8c538e904fefac7c776330ad20237e47c3108d933f019cca9",
+      "ported_sha256": "55628b8c844782c8c538e904fefac7c776330ad20237e47c3108d933f019cca9",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Placement/Diagonal.lean",
+      "upstream_sha256": "a199108845663bfcdd467a95f50c3518e6fbd3bd90ce539a38d9a834dfe3be4b",
+      "ported_sha256": "a199108845663bfcdd467a95f50c3518e6fbd3bd90ce539a38d9a834dfe3be4b",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Placement/Entries.lean",
+      "upstream_sha256": "6f0e0bb912c860e57699080f70b79d0ed11507ed08df4b5f2710e52d05fc1f20",
+      "ported_sha256": "80c1301e2bf57fbd16f52246adc70f16bfde6d22b83384fcbe6b26379acfec79",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Placement/Macros.lean",
+      "upstream_sha256": "b8363ab916cd15bf3a5f062dc7f750338dac8df8f6eae116f919c0cdd61ad9ac",
+      "ported_sha256": "b8363ab916cd15bf3a5f062dc7f750338dac8df8f6eae116f919c0cdd61ad9ac",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Placement.lean",
+      "upstream_sha256": "b8c1ed29f96dde57a86c6713620b728729a0a7f4b19a43db73b61ece05442689",
+      "ported_sha256": "b8c1ed29f96dde57a86c6713620b728729a0a7f4b19a43db73b61ece05442689",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Realization/Native.lean",
+      "upstream_sha256": "8ef2e4d9638f14388d55a9ffd0d6b31fb6544c3f20d1fca1e92e50d5738da4c2",
+      "ported_sha256": "8ef2e4d9638f14388d55a9ffd0d6b31fb6544c3f20d1fca1e92e50d5738da4c2",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Realization/Placement.lean",
+      "upstream_sha256": "ad70af27aba9d8b71bd4c48ea486f46ec578c175d1dab205512e6d32c9fd2bd4",
+      "ported_sha256": "ad70af27aba9d8b71bd4c48ea486f46ec578c175d1dab205512e6d32c9fd2bd4",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Realization.lean",
+      "upstream_sha256": "bf66057a47a9fe058ae24f0e670dd8d381e3357ea48734862d4cf829837a510a",
+      "ported_sha256": "bf66057a47a9fe058ae24f0e670dd8d381e3357ea48734862d4cf829837a510a",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Refinement/Resources.lean",
+      "upstream_sha256": "0d4fc7239cc93505140d56ba8640a2078429418f30661b5b749b9fc17edf8b1b",
+      "ported_sha256": "0d4fc7239cc93505140d56ba8640a2078429418f30661b5b749b9fc17edf8b1b",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Refinement.lean",
+      "upstream_sha256": "02ad78264ad1b8e97cf08b0c193c200732ec22996db56ab2afee784440cd8286",
+      "ported_sha256": "02ad78264ad1b8e97cf08b0c193c200732ec22996db56ab2afee784440cd8286",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit/Sequence.lean",
+      "upstream_sha256": "cfd2f98cf918153dc368b11a1f78ed92d90d418d497ce645edbeffcd757e7b8e",
+      "ported_sha256": "cfd2f98cf918153dc368b11a1f78ed92d90d418d497ce645edbeffcd757e7b8e",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/UnitaryCircuit.lean",
+      "upstream_sha256": "6eaed8a01dd7395ea76a1619f6ae907d186a044784faf2ceb1b402cc1bc6f89e",
+      "ported_sha256": "6eaed8a01dd7395ea76a1619f6ae907d186a044784faf2ceb1b402cc1bc6f89e",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Core/Base/WireAddress.lean",
+      "upstream_sha256": "d883d6cd440abb4e388b7f1916bbdbfd8193450e3b1d88322a306268d7cfa32f",
+      "ported_sha256": "d7b1c8c4d12b57beb0f85563fe43de2ba4de4f0bab90d3fefb926a41b82f7b0d",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Init.lean",
+      "upstream_sha256": "9eeed5bdeac973788b22d9c5e128793bdb70f60136a6a9b15d8a564b078a84cc",
+      "ported_sha256": "9eeed5bdeac973788b22d9c5e128793bdb70f60136a6a9b15d8a564b078a84cc",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/BiFlip.lean",
+      "upstream_sha256": "df01bbf5c454af41e7fbe8069518a53424a4568ad733e9977e14f748fea33867",
+      "ported_sha256": "df01bbf5c454af41e7fbe8069518a53424a4568ad733e9977e14f748fea33867",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/Comparison/Arithmetic.lean",
+      "upstream_sha256": "6f2f493df0a530c711d9e4a879c55e428cbc63980428de90d155a1a0325c3621",
+      "ported_sha256": "6f2f493df0a530c711d9e4a879c55e428cbc63980428de90d155a1a0325c3621",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/Comparison/Gates.lean",
+      "upstream_sha256": "6a2e08c2c4f2ba916d469c6f393c24860af86e49e8f9a50f99e5f94f6cc7f09d",
+      "ported_sha256": "9e46ed2f3ea4dcb3fb191d9b77c10bcbf6ddb378de47181df3dc075b49d8be7b",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/Comparison/Resources.lean",
+      "upstream_sha256": "4ead4ff25d0b601ce71ff7bdd92e2ba151cb31d8a6ea648df77a3fb180bbe0d8",
+      "ported_sha256": "da13cf0f1763960db68dbb7c9b198b87c4213970575f0f213a6b7826b11320e2",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/Comparison.lean",
+      "upstream_sha256": "00f3d5fc15fe92b1f7caee2dd7d9dfe4f812127c17f422030ae5bec34ad00f52",
+      "ported_sha256": "685dd0510c1438fb81f46861b7655fc4ab2ac454b49feea52b1093ffb0aa6315",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/Complement.lean",
+      "upstream_sha256": "38b2a12a5f3c298553a2cfdff7fe38c481f888650fc60da1decccc410c8d4da7",
+      "ported_sha256": "38b2a12a5f3c298553a2cfdff7fe38c481f888650fc60da1decccc410c8d4da7",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/Layout.lean",
+      "upstream_sha256": "8464d6c9d75ed8eac1140f861ff3ad699447898641a00cc32408e4eb6b53c70d",
+      "ported_sha256": "8464d6c9d75ed8eac1140f861ff3ad699447898641a00cc32408e4eb6b53c70d",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/ModularOffset.lean",
+      "upstream_sha256": "2421b0054137fb72f433f8167a96957a05758f4df915badd1f711f9a4ae58837",
+      "ported_sha256": "2421b0054137fb72f433f8167a96957a05758f4df915badd1f711f9a4ae58837",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/Native/Alphabet.lean",
+      "upstream_sha256": "e296096059ee07234c4545ef4bda399374ab4a5e8d2e4e9571cde9aa8aa38a0a",
+      "ported_sha256": "e296096059ee07234c4545ef4bda399374ab4a5e8d2e4e9571cde9aa8aa38a0a",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/Native/Resources.lean",
+      "upstream_sha256": "a7b4d8799eaa19aa8e2e7a1d4839d930dcf56fbd95fbaaf17d2f90f21ba98d5c",
+      "ported_sha256": "a7b4d8799eaa19aa8e2e7a1d4839d930dcf56fbd95fbaaf17d2f90f21ba98d5c",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/PivotFlip.lean",
+      "upstream_sha256": "1000fbc24d492149060dc446935bcc82424ca1862a0f68f00c64b1e2a37e28cd",
+      "ported_sha256": "1000fbc24d492149060dc446935bcc82424ca1862a0f68f00c64b1e2a37e28cd",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/Resources.lean",
+      "upstream_sha256": "c3fd4ac5a695f7313dec900e6598c64b83ae9937ca901a6a988df5a5326d7740",
+      "ported_sha256": "c3fd4ac5a695f7313dec900e6598c64b83ae9937ca901a6a988df5a5326d7740",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/Small/BiFlip.lean",
+      "upstream_sha256": "58b8f6b6cadd4c5136f38a3e11da42c8a10b675595a9bbafff4bfc32fe0d7e9d",
+      "ported_sha256": "58b8f6b6cadd4c5136f38a3e11da42c8a10b675595a9bbafff4bfc32fe0d7e9d",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/Small/Gates.lean",
+      "upstream_sha256": "9434a94c0571e113bf5b586f777b22386e5eb881426970804fd1a1e17915abd0",
+      "ported_sha256": "9434a94c0571e113bf5b586f777b22386e5eb881426970804fd1a1e17915abd0",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/Small/Offset.lean",
+      "upstream_sha256": "b3cf5139e9eae00699cc7d8bcfd0d9fa2efaa7fafabf5481afb66aa24b9b0ad1",
+      "ported_sha256": "b3cf5139e9eae00699cc7d8bcfd0d9fa2efaa7fafabf5481afb66aa24b9b0ad1",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/Gidney/Small.lean",
+      "upstream_sha256": "f1c5a1d606dac0ef8172cc93bf3765529a2cc6fb9ead356a8d45d2c78fee1424",
+      "ported_sha256": "f1c5a1d606dac0ef8172cc93bf3765529a2cc6fb9ead356a8d45d2c78fee1424",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/BorrowedIncrement.lean",
+      "upstream_sha256": "face364e62c3a7ab65499b17a31847f13550fc25069fa7b0941c32b117dae01e",
+      "ported_sha256": "face364e62c3a7ab65499b17a31847f13550fc25069fa7b0941c32b117dae01e",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Bridge/Layout.lean",
+      "upstream_sha256": "35b8f3e809141e9cedc8b72108db40db7491cc9d5d8348e956ecae15898f4b78",
+      "ported_sha256": "35b8f3e809141e9cedc8b72108db40db7491cc9d5d8348e956ecae15898f4b78",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Bridge/Program.lean",
+      "upstream_sha256": "a32c231682b99c02785380b82a46bf5e9eb45fc2dcfb0e7d26d8ddd8bf900a65",
+      "ported_sha256": "a32c231682b99c02785380b82a46bf5e9eb45fc2dcfb0e7d26d8ddd8bf900a65",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Bridge/Resources.lean",
+      "upstream_sha256": "e3809ed9758b091616dc56026be5dfcdf69a7a65654dc8eda5d868d2d56a4ac4",
+      "ported_sha256": "e3809ed9758b091616dc56026be5dfcdf69a7a65654dc8eda5d868d2d56a4ac4",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Carry/Bridge.lean",
+      "upstream_sha256": "17bff8fc7775a57a850b399137f8462ef40f57415d11d78ebe849ebd4c1e9e7b",
+      "ported_sha256": "17bff8fc7775a57a850b399137f8462ef40f57415d11d78ebe849ebd4c1e9e7b",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Carry/Placement.lean",
+      "upstream_sha256": "6315adfbd26510274a2dc8e6598fbd96da50ec301f0a2de21104132e343c8a25",
+      "ported_sha256": "6315adfbd26510274a2dc8e6598fbd96da50ec301f0a2de21104132e343c8a25",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Carry/Resources.lean",
+      "upstream_sha256": "7d66be746cc4e34a1999e6ba86de527bd117ff8f337fce582058ccbe700ff55e",
+      "ported_sha256": "8ddc0e551dbf23eefd96fe81097d45e31bc1358e1c65a4ef818c7e0878928013",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Carry/Step.lean",
+      "upstream_sha256": "81e6908643b55723e6c92d99fafe53d415daf5e4d892c59f9ca51f912c2b7d6b",
+      "ported_sha256": "294258c237eacba40e13878eada2c01df5d53a788c75f7776f0ecdcf1c9d2ef3",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Carry/WorkLayout.lean",
+      "upstream_sha256": "c912374f91e98f3281fd768c6a8abc445503dd4a5f79723a674aa11ceb21b177",
+      "ported_sha256": "c912374f91e98f3281fd768c6a8abc445503dd4a5f79723a674aa11ceb21b177",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Carry.lean",
+      "upstream_sha256": "a7a5c1a4e06994a40f60b5da358a5df4099d418a7b9ec349af5582f97af988aa",
+      "ported_sha256": "a7a5c1a4e06994a40f60b5da358a5df4099d418a7b9ec349af5582f97af988aa",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Complement.lean",
+      "upstream_sha256": "b4f1e0be8a6fed2ae2722402745394a9de9f176d74da308a05327b3f95dd6896",
+      "ported_sha256": "b4f1e0be8a6fed2ae2722402745394a9de9f176d74da308a05327b3f95dd6896",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Controlled/BorrowedIncrement/Resources.lean",
+      "upstream_sha256": "22d218192944b6c9ad3cff7d625b866773b726c7c89c0bed867f97b0ca6a177c",
+      "ported_sha256": "22d218192944b6c9ad3cff7d625b866773b726c7c89c0bed867f97b0ca6a177c",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Controlled/BorrowedIncrement.lean",
+      "upstream_sha256": "f31266ffc634f997f3635990d49195d9b927c91904c24e64a2492b682aa28170",
+      "ported_sha256": "f31266ffc634f997f3635990d49195d9b927c91904c24e64a2492b682aa28170",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Controlled/Complement.lean",
+      "upstream_sha256": "35d320aedbef9650a73642eb8005ef50fe6953420b5883e57e57b954fd1ddd52",
+      "ported_sha256": "ccf61d802ed4c3b39d4d76b79ac2c1e612d1f70a168afc5c3c5c4402fe07d36d",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/DirtyControl.lean",
+      "upstream_sha256": "74aecd5c77dbf7588059658a43c0a786010d8eb96d9d85459c7183313ba36ff8",
+      "ported_sha256": "74aecd5c77dbf7588059658a43c0a786010d8eb96d9d85459c7183313ba36ff8",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/IncrementPlacement.lean",
+      "upstream_sha256": "73e34568f3192f1b1a99a46b2e3034077be367b2b99110ef293c1d8ce92cd002",
+      "ported_sha256": "73e34568f3192f1b1a99a46b2e3034077be367b2b99110ef293c1d8ce92cd002",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/JoinPlacement.lean",
+      "upstream_sha256": "530fbf6e76363a58b6d56f68261e1565341d6e94a9b3cf98d03ca56e37497dea",
+      "ported_sha256": "530fbf6e76363a58b6d56f68261e1565341d6e94a9b3cf98d03ca56e37497dea",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/OneDirty/Base.lean",
+      "upstream_sha256": "bd14be9398173a437c75ec202334b3eb639275d84f630cd9f5f265bfef56e948",
+      "ported_sha256": "bd14be9398173a437c75ec202334b3eb639275d84f630cd9f5f265bfef56e948",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/OneDirty/Gates.lean",
+      "upstream_sha256": "d221498dc4d1585bec3d7d74eab938961d1b2426dbd9da6a27d0f0fd3d064226",
+      "ported_sha256": "9083681d5079147696d0ca934078a4e889dbcb0aaf66ccf1ac1f164c6633a2dd",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/OneDirty/Resources.lean",
+      "upstream_sha256": "acc01c556316af7482858bc35eeed2dafc6f08d76462eb7bc15044f8fc7dc2f2",
+      "ported_sha256": "2e00546c0e725e5b876687e20b84d05f46b0d3a9188092d8c6f0e0ccffb4b554",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/OneDirty.lean",
+      "upstream_sha256": "8613fb9be5aeffd682c2d1b9eb9a520b0ac37c6678f303a55c1aa2a0185203bd",
+      "ported_sha256": "ee3a5efe09cf66d25e551810a86bf2c6e9cbdf9fa2a72c51fc37fdedada9f6c1",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/RecurrenceBound.lean",
+      "upstream_sha256": "58e6cff4eeab3cac2f85bb33352bec303322129bd2a7e302799a9115d2e3911f",
+      "ported_sha256": "58e6cff4eeab3cac2f85bb33352bec303322129bd2a7e302799a9115d2e3911f",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Recursive/Arithmetic.lean",
+      "upstream_sha256": "c7e3de7e17fadbfd6b48f6c182f4e4999723f04f4a7b290d65ff4d893afee3e5",
+      "ported_sha256": "c7e3de7e17fadbfd6b48f6c182f4e4999723f04f4a7b290d65ff4d893afee3e5",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Recursive/Gates.lean",
+      "upstream_sha256": "ab9a6ebea3073d2cab5072864c77f8420d7a1e01b515ebad48a1e7fb45680934",
+      "ported_sha256": "ab9a6ebea3073d2cab5072864c77f8420d7a1e01b515ebad48a1e7fb45680934",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Recursive/Placement.lean",
+      "upstream_sha256": "d4f94929e8e22f11f594705efe21026015792162659574cbc326642451fd51c6",
+      "ported_sha256": "d4f94929e8e22f11f594705efe21026015792162659574cbc326642451fd51c6",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Recursive/Step.lean",
+      "upstream_sha256": "13187b730bf6ed033c8222ee539488e06b54351b24d6513ec2eb4a9afe6e1698",
+      "ported_sha256": "13187b730bf6ed033c8222ee539488e06b54351b24d6513ec2eb4a9afe6e1698",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/Split.lean",
+      "upstream_sha256": "e3f4c2ffd054e0c77a07eb5ab07c5a2bf7162f06f5d8292b1c64cae1ee57f29f",
+      "ported_sha256": "e3f4c2ffd054e0c77a07eb5ab07c5a2bf7162f06f5d8292b1c64cae1ee57f29f",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/HRS/WordArithmetic.lean",
+      "upstream_sha256": "4f693566d8547fb7926e16f44086cc8ec1210a81dc212a52fac6a35a39669c04",
+      "ported_sha256": "4f693566d8547fb7926e16f44086cc8ec1210a81dc212a52fac6a35a39669c04",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/TTK/Carry.lean",
+      "upstream_sha256": "8d4723d07437cd8e4cb71e9d071e398d20e91b0089afe8438cd2db444a5334bb",
+      "ported_sha256": "1156be45b371317661efba72944f1cb0b7073194c00d87a5b0f05a604863cfc6",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/TTK/Correctness.lean",
+      "upstream_sha256": "5f4ad65b912d888330ba8aaebd4d8193fcbfbfd6d981b7616f2b5eba9ba23f2a",
+      "ported_sha256": "5f4ad65b912d888330ba8aaebd4d8193fcbfbfd6d981b7616f2b5eba9ba23f2a",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/TTK/Gates.lean",
+      "upstream_sha256": "13ac0634fdd1cc011aad90bc5185fb9a780b7ff4b0490a0541c1e9b71f96384c",
+      "ported_sha256": "13ac0634fdd1cc011aad90bc5185fb9a780b7ff4b0490a0541c1e9b71f96384c",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/TTK/Layout.lean",
+      "upstream_sha256": "7cee3d81f9f3fe15bbe7b6523a3faef6e06220c13b71976ade614927faf1d90f",
+      "ported_sha256": "7cee3d81f9f3fe15bbe7b6523a3faef6e06220c13b71976ade614927faf1d90f",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/TTK/LocalAction.lean",
+      "upstream_sha256": "0a22e1ac9cb7ae3bdf95e86656c816742764bfa3a036e1310d1992deace602b8",
+      "ported_sha256": "0a22e1ac9cb7ae3bdf95e86656c816742764bfa3a036e1310d1992deace602b8",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/TTK/Overflow/Readout.lean",
+      "upstream_sha256": "a75ed391b24fe2acb112fa8360059e29b0c4b2e509af2d3abe9a6914a8ef4c5e",
+      "ported_sha256": "a75ed391b24fe2acb112fa8360059e29b0c4b2e509af2d3abe9a6914a8ef4c5e",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/TTK/Overflow.lean",
+      "upstream_sha256": "39433d33c22e4c3d0b829df8b9a8bafb4f3c22471bd34d8b3f336a97e69e4599",
+      "ported_sha256": "22394e77e88cfb3b7df143ae7d8cf3d9c7b53b93c7c426986cf297fa41448bc8",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/TTK/Readout.lean",
+      "upstream_sha256": "42aeb8d68cf22a6b57525af5c84044afd5d0e1e7c942f18f9255ec6f5ada9fa0",
+      "ported_sha256": "8be02a422cd942da1bf45f98f128ccc70c1d272e12c4261703258921757eb863",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/TTK/Resources.lean",
+      "upstream_sha256": "2e9c0ee66011a28712847ed8d930ca345d5881198603ce522900f13857e95212",
+      "ported_sha256": "4e5599f4a1671cdf02545b8f7e0b90d3a614017c9976653ee24cbc6d922ee7af",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/TTK/Subtraction.lean",
+      "upstream_sha256": "03103449954a76354d2fb316612c4dbe252020b8edcc97676e2d76d6ffa45700",
+      "ported_sha256": "03103449954a76354d2fb316612c4dbe252020b8edcc97676e2d76d6ffa45700",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/TTK/Uncompute.lean",
+      "upstream_sha256": "4dedf6ae0c207a9869193924e2750020585c4eaa982c7e30ef84fb9f1f3eb716",
+      "ported_sha256": "896099523ec56f20e4582347658ae48a3e5f9994d914edd4e83003f76a4d56aa",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/TTK/Xor/Chain.lean",
+      "upstream_sha256": "8e53ca7c03a3f87b10591d9772f8b825a80bc7e2f5c42497e5f2f5e55bbeed1c",
+      "ported_sha256": "fe041c24ac693cc2ea12583fa8dc31217ed1b7c5718912ba9b14a2e2989caf77",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Addition/TTK/Xor/Stages.lean",
+      "upstream_sha256": "e2ccedc115fe39019bd80437dd2c804da53cf11d1d143eafeb9cbf3adf2b243d",
+      "ported_sha256": "7bb6bc04c136b8996ed86e3ef96ec885e9a1e09e4c6b7199626300ae4d96ac17",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Multiplication/Accumulate/Gidney/CanonicalStage.lean",
+      "upstream_sha256": "bc206a2158958ec0e7d2cc42696239ec09895375a17e5f821809c1356716be49",
+      "ported_sha256": "bc206a2158958ec0e7d2cc42696239ec09895375a17e5f821809c1356716be49",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Multiplication/Accumulate/Gidney/Carrier.lean",
+      "upstream_sha256": "c5100d2a9a2f0c1c2c9dfbeb5d31e7a653c59aa978ab637710a34f034c389736",
+      "ported_sha256": "c5100d2a9a2f0c1c2c9dfbeb5d31e7a653c59aa978ab637710a34f034c389736",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Multiplication/Accumulate/Gidney/ControlPushdown.lean",
+      "upstream_sha256": "75b6d7eb079e7c2ff243bc980976f3db424f7afa88c9783801e33dd3e97dfb97",
+      "ported_sha256": "a0ccf7ee88093813fd34bf8d3c4caacce7f14e74fff3db9f2fe85cd399619998",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Multiplication/Accumulate/Gidney/Registers.lean",
+      "upstream_sha256": "71f6cc4dc8f15cdb52625edda581ce63a14f370965728b6d0eb874c77c1affcb",
+      "ported_sha256": "71f6cc4dc8f15cdb52625edda581ce63a14f370965728b6d0eb874c77c1affcb",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Multiplication/Accumulate/Gidney/SmallStage.lean",
+      "upstream_sha256": "094a0adb4f31fcf8b22e805f18e5b8daa21561b211b1c633c08da31b54e33e77",
+      "ported_sha256": "094a0adb4f31fcf8b22e805f18e5b8daa21561b211b1c633c08da31b54e33e77",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Multiplication/Accumulate/Gidney/SourceLayout.lean",
+      "upstream_sha256": "49823735fa38a32cd96ce80221c490b48e2a7e00e187078547e9dcd70ab39f03",
+      "ported_sha256": "49823735fa38a32cd96ce80221c490b48e2a7e00e187078547e9dcd70ab39f03",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Multiplication/Accumulate/Gidney/Stage/Placement.lean",
+      "upstream_sha256": "5c7be00696db75733c46af4147f800004c20dc5d75a8c15bfcc29cb90f6e6097",
+      "ported_sha256": "7f624fc74bb7fd5eb37599763e3c43a875bc937db5147700f5c13d5ef86c3d83",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Multiplication/Accumulate/Gidney/Stage.lean",
+      "upstream_sha256": "692e6e16c0d0aa9350a311f55a9c97a15ec78ec63f1a97e0e38635531f21ddaa",
+      "ported_sha256": "692e6e16c0d0aa9350a311f55a9c97a15ec78ec63f1a97e0e38635531f21ddaa",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/MAU/Multiplication/Accumulate/Gidney/Stages.lean",
+      "upstream_sha256": "6706eb17f587864a8fd06af4cc735f00ff2d5dc00f0fbd107e04d3dbfca0d574",
+      "ported_sha256": "537e785942729078ae0ab7928f7e73078faf792b3b67c88a6ee84ccf59d3c058",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Lowering/Resources.lean",
+      "upstream_sha256": "71bea23150efb745fbacd630115622de955924cac297cc359970062e1db99071",
+      "ported_sha256": "71bea23150efb745fbacd630115622de955924cac297cc359970062e1db99071",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Lowering.lean",
+      "upstream_sha256": "0e9e91d432466f7f9706dc64a556867e51927b284dc197f8a2dfceaa6e324d85",
+      "ported_sha256": "0e9e91d432466f7f9706dc64a556867e51927b284dc197f8a2dfceaa6e324d85",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Mathematics/BitReverse.lean",
+      "upstream_sha256": "41bf307b433923b9b034f4172a56f09906e6071b4f0e904cadb3f5603a1dfd1a",
+      "ported_sha256": "41bf307b433923b9b034f4172a56f09906e6071b4f0e904cadb3f5603a1dfd1a",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Mathematics/PhaseFactors.lean",
+      "upstream_sha256": "3f970361dff922e2152da4206988f2a66aa41d142294f343424de7c7c692d40f",
+      "ported_sha256": "e888f22efb63f45406dac52c954170e018e7c3619ec872d3ff20708d5de7374c",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Mathematics.lean",
+      "upstream_sha256": "c34c44619e33d5d52a02670e6aa2b2c36fc681d686e567a8bcd8c9412e54e5a3",
+      "ported_sha256": "63f41964b39779401783564635d9231141e5a0c53c8993c9b7eaf836f77e8460",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Native/FourierMatrix.lean",
+      "upstream_sha256": "33b4f06557a92d5a59bee8374eeb9411556b2a951f1dd41d4cb859c41559a5e0",
+      "ported_sha256": "33b4f06557a92d5a59bee8374eeb9411556b2a951f1dd41d4cb859c41559a5e0",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Native/Inverse/FourierMatrix.lean",
+      "upstream_sha256": "62b601d6996504aa186d42b0adabcef1e53e90b45ea0557eafb64d0a0811611b",
+      "ported_sha256": "62b601d6996504aa186d42b0adabcef1e53e90b45ea0557eafb64d0a0811611b",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Native/Inverse/Matrix.lean",
+      "upstream_sha256": "29a8cce5b802508ae71f111604fafa69f725ad4e53d2a19f8b3c7a7bd1631d4a",
+      "ported_sha256": "29a8cce5b802508ae71f111604fafa69f725ad4e53d2a19f8b3c7a7bd1631d4a",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Native/Inverse/Resources.lean",
+      "upstream_sha256": "ecebff3c9f594fd82eb3cdb7f313ec6078861ffa5798ca2c31e31789ad465b21",
+      "ported_sha256": "ecebff3c9f594fd82eb3cdb7f313ec6078861ffa5798ca2c31e31789ad465b21",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Native/Inverse.lean",
+      "upstream_sha256": "74eb2a299de49563a243550f5e083fa25b86527653d36ca95516eab313e2a6a7",
+      "ported_sha256": "74eb2a299de49563a243550f5e083fa25b86527653d36ca95516eab313e2a6a7",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Native/Matrix.lean",
+      "upstream_sha256": "e8690cc6131c0b87cbd1ae7d92aebea7bc8534904d540d4c634208e4d4d61620",
+      "ported_sha256": "e8690cc6131c0b87cbd1ae7d92aebea7bc8534904d540d4c634208e4d4d61620",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Native/Resources.lean",
+      "upstream_sha256": "b6a5aa2c2909e663a02e7658f0daf894d2db9bb30a46a078248577b79f7213f9",
+      "ported_sha256": "b6a5aa2c2909e663a02e7658f0daf894d2db9bb30a46a078248577b79f7213f9",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Native.lean",
+      "upstream_sha256": "1103ad2f502c7113dd6c163c21b9dcbc1cb5ab28e907a16d2a5fd2bf8c968d5c",
+      "ported_sha256": "1103ad2f502c7113dd6c163c21b9dcbc1cb5ab28e907a16d2a5fd2bf8c968d5c",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Primitive.lean",
+      "upstream_sha256": "3602de942220de2412dadd1a6249cec24084bc2124883dfef0a5969f69de43fe",
+      "ported_sha256": "3602de942220de2412dadd1a6249cec24084bc2124883dfef0a5969f69de43fe",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Source/BinaryEntries.lean",
+      "upstream_sha256": "c0606503534fc4c0619284a35bda17e154ea1b1cb9dba3f4c41fa8b41466b25f",
+      "ported_sha256": "c90180febd516b5d4f16c6bc33410aad02f5d2d7da41e2db57af12518353c76d",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Source/FourierMatrix.lean",
+      "upstream_sha256": "8ecc7e399e1c8728a4cfd8dc03452ae22201161d90eee8e935df77d34d061383",
+      "ported_sha256": "8ecc7e399e1c8728a4cfd8dc03452ae22201161d90eee8e935df77d34d061383",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Source/LeadingEntries.lean",
+      "upstream_sha256": "2e4f6194f81313e4a0bac03bd8832ae63bc1e4b956a894eeea36b4cfd786403e",
+      "ported_sha256": "42b17863b0dfa0a6116947104cf54b9d08bab4e77ae20a88fb1bb5fdfdf99ea7",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Source/Matrix.lean",
+      "upstream_sha256": "63fdf02f8b040012b8ffd5b187ea857006ec1d19d8d9affb7c8bcb86d1548e3a",
+      "ported_sha256": "63fdf02f8b040012b8ffd5b187ea857006ec1d19d8d9affb7c8bcb86d1548e3a",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Source/NoSwapMatrix.lean",
+      "upstream_sha256": "b5928f6034e796f06dafd0fc3e92cec574716a529e14c6631fe6120f2fa74ceb",
+      "ported_sha256": "b5928f6034e796f06dafd0fc3e92cec574716a529e14c6631fe6120f2fa74ceb",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Source/PhaseMatrix.lean",
+      "upstream_sha256": "0b45ec1752cbb963c9a4da7a78fd5b16f5866a3774211b08e24348aacc2bc703",
+      "ported_sha256": "f4ab096888a155c40bab771416b0a194c1a48fe456ed68f54c03bae0810b8784",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Source/Primitive.lean",
+      "upstream_sha256": "57037274de24ec6098d4ee39597004f702cb76a481f7e2fb4efbeb7cf6582fdb",
+      "ported_sha256": "57037274de24ec6098d4ee39597004f702cb76a481f7e2fb4efbeb7cf6582fdb",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Source/Recurrence.lean",
+      "upstream_sha256": "b880aff7eb272863ce93e85cfa18dca433c36bd5062ee4914c5e7cefb106e247",
+      "ported_sha256": "b880aff7eb272863ce93e85cfa18dca433c36bd5062ee4914c5e7cefb106e247",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Source/Resources.lean",
+      "upstream_sha256": "d52d80eb36a3c474ea8ccd106bfeae2d1da8524a060780aba02c6c4132cef922",
+      "ported_sha256": "d52d80eb36a3c474ea8ccd106bfeae2d1da8524a060780aba02c6c4132cef922",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Source/Reverse/Layout.lean",
+      "upstream_sha256": "3c9f40d399bd869053ef9349a65e654fd608a805d13df3a922fdef134cb5278e",
+      "ported_sha256": "3c9f40d399bd869053ef9349a65e654fd608a805d13df3a922fdef134cb5278e",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Source/Reverse/Matrix.lean",
+      "upstream_sha256": "eae5feee0e06c66a007a7bb024ac87a0f21bbc88fe118ddcad4e487e4780fe2d",
+      "ported_sha256": "eae5feee0e06c66a007a7bb024ac87a0f21bbc88fe118ddcad4e487e4780fe2d",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Source/Reverse.lean",
+      "upstream_sha256": "3f2cb89c1bad9226c2364601c13dadb6c9165e05ae60bc2e445c72a1987cfdc8",
+      "ported_sha256": "3f2cb89c1bad9226c2364601c13dadb6c9165e05ae60bc2e445c72a1987cfdc8",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Source/TailEntries.lean",
+      "upstream_sha256": "8149398d293722a0c952892355258629b90a4bc45a47d7958abe60ed11935656",
+      "ported_sha256": "2dc8620be50305fa8f8f6961be2986143b6d7b9eef3cf84626410c73a55a73f8",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Primitives/QFT/Source.lean",
+      "upstream_sha256": "a21727ed42d7e8bb1b6c8b869ce8cecfaf332e7344b52c75b9b8af36f5151e2a",
+      "ported_sha256": "a21727ed42d7e8bb1b6c8b869ce8cecfaf332e7344b52c75b9b8af36f5151e2a",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Util/Bool/DirtyConjunction.lean",
+      "upstream_sha256": "c97a6e17893739975116e6079eb3f298bf74d4331aa55de2cf2ac49044807a7b",
+      "ported_sha256": "c97a6e17893739975116e6079eb3f298bf74d4331aa55de2cf2ac49044807a7b",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Util/Classical/Arithmetic.lean",
+      "upstream_sha256": "dd3d254c7fdbb6adcaf29beda1347def22322bfbaaa1159601ca7f530f7efbe9",
+      "ported_sha256": "4890a51e722d8723f57812240231f17fc2fe4d5591245b1b461ab12e1a0128ce",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Util/Complex.lean",
+      "upstream_sha256": "2ac0018d2dc29b17bb1dbf4d7d985021b003aa98492f2bf146e0aee95edba0f8",
+      "ported_sha256": "a490aab1e05c056d1c5045c15d34ae836702aa56c8fc3fa889893dc694f5d81e",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Util/FinPow/BinaryBasis/Append.lean",
+      "upstream_sha256": "9afa6149abf0d665e8746b92aeceb1803b15ff19554f699a011902ffe787f551",
+      "ported_sha256": "9afa6149abf0d665e8746b92aeceb1803b15ff19554f699a011902ffe787f551",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Util/FinPow/BinaryBasis/Pair.lean",
+      "upstream_sha256": "64742e8b30cb7ff1f7103e43991ffaa3bc63e69a9d990774df4fb7074fde0742",
+      "ported_sha256": "64742e8b30cb7ff1f7103e43991ffaa3bc63e69a9d990774df4fb7074fde0742",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Util/FinPow/BinaryBasis.lean",
+      "upstream_sha256": "78fd71c19f3dc653a9cbba06428ff1779716d3bdf6c8dd178dcfaa3119a519ea",
+      "ported_sha256": "78fd71c19f3dc653a9cbba06428ff1779716d3bdf6c8dd178dcfaa3119a519ea",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Util/FinPow/BitReverse.lean",
+      "upstream_sha256": "23b5ba5d6ce0e9c399ffffe0770ceb53a8b52151b0387b878c5e4465d64cc3ca",
+      "ported_sha256": "23b5ba5d6ce0e9c399ffffe0770ceb53a8b52151b0387b878c5e4465d64cc3ca",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Util/FinPow/WirePermutation.lean",
+      "upstream_sha256": "aa17f3c7fdf3083f5d0f91ec505b4f2a4fd131866db7294222a88e75e01f842e",
+      "ported_sha256": "bb887dee7827b9b36700819dd2cf8cd6d43ffe76795f3260c8112c8ed5268a56",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Util/FinPow.lean",
+      "upstream_sha256": "99e2f1740914b13b23aea324aee9a55fc41d14b31dcce728f7dcb12669c1b674",
+      "ported_sha256": "99e2f1740914b13b23aea324aee9a55fc41d14b31dcce728f7dcb12669c1b674",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Util/Nat/Binary/Arithmetic.lean",
+      "upstream_sha256": "6e0c5f01e767639bac2c3749834ee582960b89a9f370b1b65cba844fc47ba1bd",
+      "ported_sha256": "6e0c5f01e767639bac2c3749834ee582960b89a9f370b1b65cba844fc47ba1bd",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Util/Nat/FixedWidth/Modular/Accumulate.lean",
+      "upstream_sha256": "68345d628aae79b4724b0d54c0cb7ad5c14d04ed1efb0fafff71956efddb2549",
+      "ported_sha256": "68345d628aae79b4724b0d54c0cb7ad5c14d04ed1efb0fafff71956efddb2549",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Util/Nat/FixedWidth/Modular/Word/Accumulate.lean",
+      "upstream_sha256": "23d575cd6513300857b236da82484765c9f13c4118fda3c3053cf81818c46a01",
+      "ported_sha256": "878b8d0b35f63852f840e5cc422da3b0c7a44abca0163699a80db81d824ee2bf",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Util/Nat/FixedWidth/Pivot/Flip.lean",
+      "upstream_sha256": "70c554fdb0d70da5ba356b011a3b9319404054e73e23b913da6b783a3d7005c7",
+      "ported_sha256": "608e4f9d0d6fb94873d4764183e8988bc5be4af0e19960ebf988e4d805979d81",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Util/Nat/FixedWidth/Pivot/Word.lean",
+      "upstream_sha256": "7783b884d326371d3c3abe822bb024215dd4bfcd97d85e28ebd95a956ebb852b",
+      "ported_sha256": "4a624d9a0ad756a4dcfa4546b72dfdb90a8657751b8dceebf9d494555dbfb499",
+      "modified": true
+    },
+    {
+      "path": "QuantumAlg/Util/Nat/FixedWidth.lean",
+      "upstream_sha256": "42fc63d44b403ba322b19c0e521e78d9afbc5d2a20209da7f5817e272f81568b",
+      "ported_sha256": "42fc63d44b403ba322b19c0e521e78d9afbc5d2a20209da7f5817e272f81568b",
+      "modified": false
+    },
+    {
+      "path": "QuantumAlg/Util/ResidueEncoding.lean",
+      "upstream_sha256": "c0ae47171cbf212fc9c7f8080b0f28889a09097ceb5d2d4719073f1b37fe450d",
+      "ported_sha256": "c0ae47171cbf212fc9c7f8080b0f28889a09097ceb5d2d4719073f1b37fe450d",
+      "modified": false
+    }
+  ],
+  "port_notes": [
+    "Replaced deprecated Lean/mathlib conditional rewrite names and two deprecated import paths.",
+    "Made the explicit XOR cancellation proof robust to newer simplification rules.",
+    "Added the direct convex-trigonometric theorem import required by newer module visibility.",
+    "No theorem statements weakened, no proof holes/custom axioms/native_decide added."
+  ],
+  "extended_roots": [
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.ModularOffset",
+    "QuantumAlg.Primitives.MAU.Addition.Gidney.Native.Resources"
+  ],
+  "provenance_check": "All upstream hashes read from the exact pinned Git commit, not from working-tree files.",
+  "verification": "Every included module is covered by scripts/audit.py; consult verification/audit.json for the final result."
+}

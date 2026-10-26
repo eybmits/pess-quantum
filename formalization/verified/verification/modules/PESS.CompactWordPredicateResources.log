@@ -1,0 +1,18 @@
+PESS/CompactWordPredicateResources.lean:41:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordPredicateResources.code_records`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactWordPredicateResources.lean:52:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordPredicateResources.querySize_pos`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactWordPredicateResources.lean:128:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordPredicateResources.width_from_population_bound`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

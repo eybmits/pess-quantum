@@ -1,0 +1,16 @@
+PESS/QuantumAngleCircuit.lean:65:57: warning: This simp argument is unused:
+  Bool.false_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [phaseCode, execute, applyGate, hadamardData, cnotData, phaseData, hx, Bool.false_eq_true,
+    Bool.not_false, Bool.not_true, Bool.true_and, Bool.false_eq_true, Bool.and_false, Bool.and_true, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/QuantumAngleCircuit.lean:65:73: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [phaseCode, execute, applyGate, hadamardData, cnotData, phaseData, hx, Bool.false_eq_true,
+    Bool.not_false, Bool.not_true, Bool.false_and, Bool.false_eq_true, Bool.and_false, Bool.and_true, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

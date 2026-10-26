@@ -1,0 +1,36 @@
+PESS/CompactSearchExecution.lean:76:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/CompactSearchExecution.lean:105:51: warning: This simp argument is unused:
+  Option.noConfusion
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bindLaw, Fintype.sum_option, pureLaw, ↓reduceIte, mul_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactSearchExecution.lean:106:4: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bindLaw, Fintype.sum_option, pureLaw, Option.noConfusion, mul_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactSearchExecution.lean:106:16: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bindLaw, Fintype.sum_option, pureLaw, Option.noConfusion, ↓reduceIte, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactSearchExecution.lean:106:26: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bindLaw, Fintype.sum_option, pureLaw, Option.noConfusion, ↓reduceIte, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

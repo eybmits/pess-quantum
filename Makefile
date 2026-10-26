@@ -1,11 +1,12 @@
 PYTHON ?= python3
 
-.PHONY: check paper lean package manifest
+.PHONY: check paper lean certificate package manifest
 
 # The finite suites below exercise historical components, not the expanded
 # Fourier/dense/stability algorithms. See docs/VERIFICATION.md.
 check:
 	$(PYTHON) checks/check_repository.py
+	$(PYTHON) checks/check_lean_certificate.py
 	$(PYTHON) checks/test_submission_safety.py
 	$(PYTHON) lean/verification/check_release.py
 	$(PYTHON) checks/check_examples.py
@@ -27,3 +28,7 @@ package:
 
 manifest:
 	$(PYTHON) checks/check_repository.py --write-manifest
+
+# Check the supplied Lean 4.35 evidence without recompiling or changing it.
+certificate:
+	$(PYTHON) checks/check_lean_certificate.py

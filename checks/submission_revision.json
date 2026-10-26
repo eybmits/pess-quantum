@@ -1,10 +1,10 @@
 {
-  "revision": "2026-10-25-expanded-selection-restored-title",
-  "date": "2026-10-25",
-  "baseline_commit": "112af6a2958773e642f9257af669c2600738cd37",
-  "scope": "Adopt the supplied expanded manuscript and restore the earlier title. Preserve all scientific content in the existing anonymous LIPIcs wrapper.",
+  "revision": "2026-10-26-minimal-scoped-lean-note",
+  "date": "2026-10-26",
+  "baseline_commit": "c32dc33548858a0eea6784ebbcf99398b78754fa",
+  "scope": "One formal-specification paragraph; mathematical sources unchanged. Preserve supplied Lean sources/evidence and identify resource-model boundary.",
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "7e2aae41656be406aeeddf1d731f32a845af7dfc4f09003657eaebc2642f3f12"
+    "PESS_Complete_Paper.pdf": "f14579a08763445501791500bf77e7469219d1e689213a098cb7aaa56187a5f1"
   },
   "pages": {
     "PESS_Complete_Paper.pdf": 16
@@ -24,28 +24,21 @@
   ],
   "main_text_start_pdf_page": 2,
   "references_start_pdf_page": 16,
-  "main_text_pages": 14,
+  "main_text_pages": 15,
   "main_text_page_range_inclusive": [
     2,
-    15
+    16
   ],
-  "page_count_convention": "Inclusive disjoint ranges: dedicated title/abstract page, main text, then references on their own page.",
+  "page_count_convention": "Inclusive ranges: dedicated title/abstract page; the final main-text/reference boundary page is counted in both ranges.",
   "abstract_words_formula_as_one": 261,
-  "source_document": {
-    "path": "reference/PESS_STOC_Expanded.pdf",
-    "sha256": "743cd471ae2977865766cffe03724dfaf403638dcfbbb585cc454cd15ee3d901",
-    "pages": 16,
-    "bytes_unchanged": true,
-    "latex_supplied": false
-  },
   "title": "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum",
   "source_fidelity": {
-    "status": "RECONSTRUCTED_AND_REVIEWED",
+    "status": "MINIMAL_NOTE_WITH_SCIENTIFIC_SOURCES_UNCHANGED",
     "record": "checks/selected_source_fidelity.json"
   },
   "visual_review": {
     "status": "PASS",
-    "pages_inspected": [
+    "unchanged_pixel_identical_pages": [
       1,
       2,
       3,
@@ -59,31 +52,13 @@
       11,
       12,
       13,
-      14,
+      14
+    ],
+    "changed_pages_inspected": [
       15,
       16
     ],
-    "primary_agent_pages": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
-    ],
-    "separate_agent_pages": [
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16
-    ],
-    "scope": "All rendered pages inspected for clipping, overlap, equation rendering, headings and references."
+    "scope": "Existing first14 rendered pages identical; changed closing pages visually checked for clipping, headings, equations and bibliography."
   },
   "latex_build": {
     "status": "PASS",
@@ -95,16 +70,12 @@
     "status": "PASS",
     "record": "checks/submission_preflight.json"
   },
-  "document_checks": {
-    "status": "PASS",
-    "record": "checks/document_checks.json"
-  },
   "source_package_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_ICALP_sources.zip",
-    "archive_sha256": "6108950320be2152faf0a0760c69601cfcab1af53e12295f061789c2e8763f85",
-    "review_pdf_sha256": "7e2aae41656be406aeeddf1d731f32a845af7dfc4f09003657eaebc2642f3f12",
-    "rebuilt_pdf_sha256": "b7460688adef5d67110b9e66d9547b70a789feb570f7d6ab36fabff49e31e7a6",
+    "archive_sha256": "e2eb63cf4b7495f2985bec1f686780eb5c8eb139170ec3d6574c3e83170dd998",
+    "review_pdf_sha256": "f14579a08763445501791500bf77e7469219d1e689213a098cb7aaa56187a5f1",
+    "rebuilt_pdf_sha256": "b01f8e7710cdb290d6e83d180b4f6aa99870bc80ab239182996b743b70326795",
     "clean_extraction_build": "PASS",
     "pages": 16,
     "appendix_start_pdf_page": null,
@@ -122,52 +93,52 @@
     ],
     "main_text_start_pdf_page": 2,
     "references_start_pdf_page": 16,
-    "main_text_pages": 14,
+    "main_text_pages": 15,
     "main_text_page_range_inclusive": [
       2,
-      15
+      16
     ],
-    "page_count_convention": "Inclusive disjoint ranges: dedicated title/abstract page, main text, then references on their own page.",
+    "page_count_convention": "Inclusive ranges: dedicated title/abstract page; the final main-text/reference boundary page is counted in both ranges.",
     "latex_warnings": [],
     "layout_notices": [],
     "page_by_page_extracted_text_identical": true,
     "anonymous_identifier_scan": "PASS",
-    "scope": "Fresh extraction and build of active anonymous source archive; matching page text and pagination, not PDF byte identity or proof verification."
+    "scope": "Fresh LaTeX archive build; no Lean kernel run. Matching page text and pagination, not byte identity."
   },
-  "proof_evidence_consistency": {
+  "formalization": {
+    "record": "checks/lean_certificate.json",
+    "supplied_evidence_consistency": "PASS",
+    "all_1166_supplied_files_unchanged": true,
     "new_kernel_run": false,
-    "end_to_end_algorithm_verified": false,
-    "record": "lean/logs/release_check.json"
+    "formal_integer_binary_specifications_and_counter_bounds": true,
+    "complete_operational_implementation_cost_refinement": false,
+    "all_manuscript_results_formalized": false,
+    "historical_340_component_evidence_unchanged": true
   },
-  "mathematical_review": {
-    "record": "audits/expanded_selection_2026-10-25.md",
+  "scientific_scope_review": {
+    "record": "audits/lean_certificate_2026-10-26.md",
     "independent_human_review": false,
-    "scope": "Faithful reconstruction and bounded source/algebra checks; no new complete proof audit."
+    "scope": "Bounded source/model review and recorded certificate consistency."
   },
   "venue_policy": {
     "record": "docs/ICALP_2027.md",
     "official_class_unmodified": true,
     "anonymous": true,
-    "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
-    "length_targets_are_editorial": true
+    "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION"
   },
   "administrative_state": {
     "conference_submitted": false,
-    "arxiv_posted": false,
-    "external_messages_sent": false,
-    "new_manuscript_license_selected": false
+    "public_release_created": false,
+    "license_selected": false,
+    "doi_created": false
   },
   "repository_check_suite": {
     "status": "PASS",
     "command": "make check",
+    "new_certificate_consistency_check": "PASS",
+    "anonymous_source_negative_controls": 11,
+    "legacy_recorded_evidence_and_finite_suites": "PASS",
     "fresh_lean_kernel_run": false,
-    "privacy_negative_controls": 11,
-    "historical_finite_suites": [
-      "checks/check_examples.py",
-      "checks/check_unified_binning.py",
-      "checks/check_simplification.py",
-      "checks/check_direct_walk.py"
-    ],
-    "scope": "Artifact integrity, anonymous-package controls, recorded Lean evidence and historical finite regressions. Does not test or certify the new Fourier/dense/stability algorithms."
+    "scope": "Artifact checks and supplied audit consistency; historical finite suites are not tests of the new algorithm."
   }
 }

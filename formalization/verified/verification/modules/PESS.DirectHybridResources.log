@@ -1,0 +1,24 @@
+PESS/DirectHybridResources.lean:26:0: warning: automatically included section variable(s) unused in theorem `PESS.DirectHybridResources.querySize_pos`:
+  [Nonempty (Right (radix program) i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right (radix program) i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DirectHybridResources.lean:28:0: warning: automatically included section variable(s) unused in theorem `PESS.DirectHybridResources.code_steps_le`:
+  [Nonempty (Right (radix program) i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right (radix program) i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DirectHybridResources.lean:70:0: warning: automatically included section variable(s) unused in theorem `PESS.DirectHybridResources.code_records`:
+  [Nonempty (Right (radix program) i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right (radix program) i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DirectHybridResources.lean:109:0: warning: automatically included section variable(s) unused in theorem `PESS.DirectHybridResources.querySize_from_population`:
+  [Nonempty (Right (radix program) i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right (radix program) i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

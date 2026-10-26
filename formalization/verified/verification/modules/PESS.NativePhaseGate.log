@@ -1,0 +1,12 @@
+PESS/NativePhaseGate.lean:159:47: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/NativePhaseGate.lean:209:2: warning: Unused tactic linter: `change
+  (if BooleanCompiler.read i (classicalEquiv code y) then -(embedState e v) y else (embedState e v) y) =
+    _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

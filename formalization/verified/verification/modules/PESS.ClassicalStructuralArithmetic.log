@@ -1,0 +1,7 @@
+PESS/ClassicalStructuralArithmetic.lean:275:81: warning: This simp argument is unused:
+  CorePartition.macroRadix
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [blockCountRun, population_value, collect, CorePartition.blockCount]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,6 +1,6 @@
 # Manuscript-to-Lean crosswalk — 25 October 2026
 
-**There is no formal mapping from a retained component to a proved theorem of the expanded paper.** All 340 recorded statements are historical components or background. The active paper uses a Fourier excess sampler, fixed classical tables, mixed-radix reductions and a quarter-exponent bound; none of that pipeline is verified end to end in Lean.
+**There is no formal mapping from a retained component to a proved theorem of the expanded paper.** All 340 recorded statements are historical components or background. This map describes only the legacy package in `lean/`. The separately supplied [new formalization](../formalization/README.md) has its own [manuscript map](../formalization/verified/PAPER_MAP.md) and formal integer/binary specifications, subject to the documented operation/storage-counter boundary.
 
 The [JSON companion](manuscript_map.json) preserves the original paths, source hashes, declarations, statement counts, historical labels and historical manuscript commit. Its 18 modules and 236 statements now have role `historical_alternative_component` and empty `related_manuscript_labels`. The other 104 statements remain separately inventoried in [coverage_current.json](coverage_current.json); that filename refers to the earlier formalization round. This update changes metadata only and records no new kernel run.
 

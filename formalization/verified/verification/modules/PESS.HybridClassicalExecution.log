@@ -1,0 +1,38 @@
+PESS/HybridClassicalExecution.lean:35:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.processed_workBound`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridClassicalExecution.lean:45:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.processed_space`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridClassicalExecution.lean:53:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.prepend_workBound`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridClassicalExecution.lean:61:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.workBound_mono`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridClassicalExecution.lean:64:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.prepend_space`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridClassicalExecution.lean:70:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.space_mono`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

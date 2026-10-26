@@ -1,9 +1,9 @@
 {
   "status": "PASS",
   "source_archive": "dist/PESS_ICALP_sources.zip",
-  "archive_sha256": "6108950320be2152faf0a0760c69601cfcab1af53e12295f061789c2e8763f85",
-  "review_pdf_sha256": "7e2aae41656be406aeeddf1d731f32a845af7dfc4f09003657eaebc2642f3f12",
-  "rebuilt_pdf_sha256": "b7460688adef5d67110b9e66d9547b70a789feb570f7d6ab36fabff49e31e7a6",
+  "archive_sha256": "e2eb63cf4b7495f2985bec1f686780eb5c8eb139170ec3d6574c3e83170dd998",
+  "review_pdf_sha256": "f14579a08763445501791500bf77e7469219d1e689213a098cb7aaa56187a5f1",
+  "rebuilt_pdf_sha256": "b01f8e7710cdb290d6e83d180b4f6aa99870bc80ab239182996b743b70326795",
   "clean_extraction_build": "PASS",
   "pages": 16,
   "appendix_start_pdf_page": null,
@@ -21,15 +21,15 @@
   ],
   "main_text_start_pdf_page": 2,
   "references_start_pdf_page": 16,
-  "main_text_pages": 14,
+  "main_text_pages": 15,
   "main_text_page_range_inclusive": [
     2,
-    15
+    16
   ],
-  "page_count_convention": "Inclusive disjoint ranges: dedicated title/abstract page, main text, then references on their own page.",
+  "page_count_convention": "Inclusive ranges: dedicated title/abstract page; the final main-text/reference boundary page is counted in both ranges.",
   "latex_warnings": [],
   "layout_notices": [],
   "page_by_page_extracted_text_identical": true,
   "anonymous_identifier_scan": "PASS",
-  "scope": "Fresh extraction and build of active anonymous source archive; matching page text and pagination, not PDF byte identity or proof verification."
+  "scope": "Fresh LaTeX archive build; no Lean kernel run. Matching page text and pagination, not byte identity."
 }

@@ -1,0 +1,28 @@
+PESS/SequentialPairLaw.lean:29:60: warning: This simp argument is unused:
+  Option.noConfusion
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairLaw, bindLaw, Fintype.sum_option, pureLaw, ↓reduceIte, mul_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/SequentialPairLaw.lean:30:4: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairLaw, bindLaw, Fintype.sum_option, pureLaw, Option.noConfusion, mul_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/SequentialPairLaw.lean:30:16: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairLaw, bindLaw, Fintype.sum_option, pureLaw, Option.noConfusion, ↓reduceIte, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/SequentialPairLaw.lean:30:26: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairLaw, bindLaw, Fintype.sum_option, pureLaw, Option.noConfusion, ↓reduceIte, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

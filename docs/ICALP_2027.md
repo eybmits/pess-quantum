@@ -6,7 +6,7 @@ The active target remains Track A, Algorithms, Complexity and Games. Selecting a
 
 The restored title is **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum**. The complete [expanded author PDF](../reference/PESS_STOC_Expanded.pdf) is reconstructed in the official, unmodified `lipics-v2021` class, with anonymous metadata and the official `plainurl` bibliography style. [Template provenance](../manuscript/template/UPSTREAM.json) records the exact assets.
 
-The current paper has a dedicated title/abstract page, all six scientific sections, and a separate reference page. It contains no figures or appendices, matching the selected content. Current pagination and abstract length are recorded in [validation](../checks/submission_revision.json). The supplied full abstract is retained; the earlier 250-word editorial cap is superseded by that selection. No font or margin compression is used.
+The current paper has a dedicated title/abstract page, all six scientific sections, and references. A short formal-verification note was added on 26 October; the bibliography now follows naturally on the final page. It contains no figures or appendices, matching the selected content. Current pagination and abstract length are recorded in [validation](../checks/submission_revision.json). The supplied full abstract is retained; the earlier 250-word editorial cap is superseded by that selection. No font or margin compression is used.
 
 ## Policy boundary
 

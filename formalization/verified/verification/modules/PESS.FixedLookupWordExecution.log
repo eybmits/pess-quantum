@@ -1,0 +1,28 @@
+PESS/FixedLookupWordExecution.lean:113:23: warning: This simp argument is unused:
+  Fin.lastCases
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [initialCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, fresh, Fin.snoc, Fin.castLT]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/FixedLookupWordExecution.lean:115:23: warning: This simp argument is unused:
+  Fin.lastCases
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [initialCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, fresh, Fin.snoc, Fin.castLT]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/FixedLookupWordExecution.lean:117:23: warning: This simp argument is unused:
+  Fin.lastCases
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [initialCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, fresh, Fin.snoc, Fin.castLT]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/FixedLookupWordExecution.lean:117:38: warning: This simp argument is unused:
+  Fin.castLT
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [initialCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, fresh, Fin.snoc, Fin.lastCases]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

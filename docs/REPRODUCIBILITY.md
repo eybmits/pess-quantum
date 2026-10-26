@@ -55,3 +55,7 @@ The toolchain is Lean 4.19.0 with mathlib commit `c44e0c8ee63ca166450922a373c740
 ## Hosted checks
 
 [GitHub Actions](https://github.com/eybmits/pess-quantum/actions) runs lightweight checks on pushes and pull requests, with document and fresh Lean jobs available by manual dispatch. Inspect the run for the actual pushed commit; local success does not establish hosted success.
+
+## New supplied Lean certificate
+
+The package under [formalization/verified](../formalization/verified/) is independent of the historical Lean companion described above. `make certificate` checks its original manifest, source snapshots, build records and transitive-axiom log without running Lean. A fresh proof build requires its pinned Lean 4.35.0 and mathlib environment, and should run in a disposable copy to preserve the original logs. See [reproduction instructions](../formalization/README.md) and [the integration report](../checks/lean_certificate.json). Its resource conclusions concern the formal cost/storage ledger; no full implementation refinement is claimed.

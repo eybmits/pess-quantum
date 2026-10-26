@@ -1,0 +1,19 @@
+PESS/TableWordQuantum.lean:150:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordQuantum.native_coordinates`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/TableWordQuantum.lean:198:5: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PESS/TableWordQuantum.lean:215:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordQuantum.read_block_fixedMemory`:
+  [NeZero w]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

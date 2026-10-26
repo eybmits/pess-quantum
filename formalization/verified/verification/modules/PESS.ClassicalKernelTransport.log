@@ -1,0 +1,38 @@
+PESS/ClassicalKernelTransport.lean:128:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalKernelTransport.cyclicToWeighted_value`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/ClassicalKernelTransport.lean:132:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalKernelTransport.cyclicToWeighted_cost`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/ClassicalKernelTransport.lean:149:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalKernelTransport.cyclicDecode_value`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/ClassicalKernelTransport.lean:154:27: warning: This simp argument is unused:
+  fromWeightedRun_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cyclicDecode, cyclicToWeighted_value]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalKernelTransport.lean:154:50: warning: This simp argument is unused:
+  cyclicToWeighted_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cyclicDecode, fromWeightedRun_value]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalKernelTransport.lean:169:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalKernelTransport.digits_length`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

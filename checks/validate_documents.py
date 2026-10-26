@@ -37,7 +37,7 @@ assert SECTION_TITLES[0] in normalized(texts[1]), 'Main text must start on page 
 positions = main_section_positions('\n'.join(texts))
 assert all(p >= 0 for p in positions) and positions == sorted(positions), 'Missing or reordered main section'
 for anchor in ('Theorem 1', 'Theorem 2', 'Lemma 3', 'Lemma 4', 'Lemma 5',
-               'Lemma 6', 'Lemma 7', 'Corollary 8', 'Proof of Theorem 1', 'AI methodology', 'References'):
+               'Lemma 6', 'Lemma 7', 'Corollary 8', 'Proof of Theorem 1', 'Formal verification', 'AI methodology', 'References'):
     assert anchor in text, ('missing content anchor', anchor)
 assert text.rfind('AI methodology') < text.rfind('References'), 'Final disclosure/reference order'
 assert 'quarter exponent' in text and 'Fourier' in text and 'polynomial active quantum workspace' in text, 'Missing current method or resource statement'

@@ -1,0 +1,18 @@
+PESS/CompactWordWidth.lean:24:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordWidth.parameter_pos`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactWordWidth.lean:50:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordWidth.base_bounds`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactWordWidth.lean:71:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordWidth.base_power_le`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

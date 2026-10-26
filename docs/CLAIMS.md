@@ -26,6 +26,10 @@ Section 6 reconstructs the quantum exponent `γ = 3 log₂(3)/(7 log₂(6)) ≈ 
 
 ## Review boundaries
 
-The supplied manuscript's claims are conventional mathematical arguments subject to scientific review. This adoption does not certify them formally or establish independent expert approval. The old Lean components and finite checks do not prove the new Fourier, padding or mixed-radix arguments.
+The supplied manuscript's claims are conventional mathematical arguments subject to scientific review. The supplied formalization described below covers the integer/binary specifications and their defined counters; it does not establish a complete implementation refinement or independent expert approval. The old Lean components and finite checks remain historical.
 
 The related FOCS work now has [full text](https://arxiv.org/abs/2610.31056). Current comparisons must use the inspected statements and their promises, rather than earlier unavailability notes. Results for restricted weight ranges, growing density, average-case instances or large equal digit sizes are not automatically guarantees for arbitrary promised PESS. See [citation dependencies](CITATION_AUDIT.md) and [verification scope](VERIFICATION.md).
+
+## Supplied Lean companion — 26 October 2026
+
+The [new companion](../formalization/README.md) formalizes the integer and binary specifications, including validity, success and the defined hybrid execution's operation/storage counters. It does not establish a complete operational refinement of every implementation cost, or cover every secondary paper result. The [integration check](../checks/lean_certificate.json) verifies supplied file/audit consistency; it is not a fresh kernel compilation. The older 340-component scope above remains historical. See the [bounded source review](../audits/lean_certificate_2026-10-26.md).

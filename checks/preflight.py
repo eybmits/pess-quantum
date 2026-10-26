@@ -87,7 +87,7 @@ positions = main_section_positions(all_text)
 check('complete_six_section_story', all(p >= 0 for p in positions) and
       positions == sorted(positions), {s: s in text for s in SECTION_TITLES})
 anchors = ['Theorem 1', 'Theorem 2', 'Lemma 3', 'Lemma 4', 'Lemma 5',
-           'Lemma 6', 'Lemma 7', 'Corollary 8', 'Proof of Theorem 1', 'collision energy']
+           'Lemma 6', 'Lemma 7', 'Corollary 8', 'Proof of Theorem 1', 'collision energy', 'Formal verification']
 check('theorem_and_proof_anchors', all(s in text for s in anchors),
       {s: s in text for s in anchors})
 sources = current_sources()

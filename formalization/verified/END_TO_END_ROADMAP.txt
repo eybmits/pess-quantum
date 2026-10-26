@@ -1,0 +1,84 @@
+END-TO-END FORMALIZATION SCOPE AND EXTENSIONS
+
+MAIN ENDPOINTS
+
+  PESS.NativeIntegerExecution.end_to_end
+  PESS.NativeBinaryExecution.run_specification
+
+The exact validation status is in STATUS.json and verification/audit.json.
+These endpoints replace the earlier partial eight-module milestone.
+
+COMPOSED MAIN PROOF CHAIN
+
+1. Finite excess identities, product Fourier formulas, squared-excess
+   collision law, stability, deterministic ordering, and small-kernel or
+   bounded-core-family reduction.
+
+2. Actual counted ordering, visible branch decision, structural arithmetic,
+   kernel/core constructors, coordinate encodings, and witness lifts.
+
+3. Exact compact enumeration, sorted dictionaries with computed keys,
+   suffix counting tables, guarded rank decoding, coherent table programs,
+   collision validation, and exclusion of the first witness.
+
+4. Finite-precision coefficient computation and angle preparation, signed
+   word safety, native reversible arithmetic, clean state semantics,
+   Hadamard preparation and reflections, actual quantum measurement laws,
+   and all capped amplitude amplification and search schedules.
+
+5. Prime-family and bin routines, counted independent fair-bit sources,
+   rejection caps, dense collision search, cyclic padding, and complete
+   adaptive control flow. Failed attempts and wrong guesses are retained
+   in the finite execution histories and resource bounds.
+
+6. Complete original-input kernel and core executions, exact output-law
+   identification, at least 2/3 success, zero probability for invalid
+   witnesses, and one worst-case same-history work/live-storage bound.
+
+7. Binary budget S=2^(floor(n/4)), exact integer rounding inequalities,
+   and the resulting O*(2^(n/4)) modeled work bound.
+
+The main integer promise is W+1<N, d_i>=2, a_i>0, 1<=S, S^4<=N.
+The work metric counts classical arithmetic, native quantum events, and
+coherent fixed-table reads. See README.txt and PAPER_MAP.md for its exact
+meaning and the deliberately loose uniform constants.
+
+SEPARATE PAPER CLAIMS AND MODEL REFINEMENTS STILL OUTSIDE THIS RELEASE
+
+A. Arbitrary modular input: a separate complete native resource theorem
+   for the general modular API, including its optimized O*(q^(1/3))
+   corollary. Functional modular correctness and restriction are proved;
+   the integer kernel endpoint alone does not establish that full API.
+
+B. The W+2 truncation optimization and adaptive min{A^(1/3),N^(1/4)} /
+   min{F^(1/3),N^(1/4)} optimizations. Their final counted adaptive-budget
+   implementations are not asserted by the fixed legal-budget endpoint.
+
+C. Corollary 8's polynomial-total-space expected-time algorithm. Remaining
+   endpoints include the rank-interval search, adaptive time and scale
+   schedules, final-stage repetition, geometric tail, and dovetailing.
+
+D. The Section 6 prior-tools comparison, including the Johnson walk,
+   writable quantum dictionary, seven-list reduction, and the quoted
+   0.262777... exponent. No unconditional classical lower bound or
+   complexity separation is claimed.
+
+E. Physical coherent memory and finite universal gate synthesis. Exact
+   fixed rotations and coherent reads remain declared model primitives.
+   Clifford+T, fault tolerance, hardware error correction, and practical
+   resource estimates require separate refinements.
+
+F. Compilation of every classical arithmetic operation to a Boolean
+   machine with a bit-time/bit-space theorem. The present classical model
+   is a counted arithmetic trace model, with separate data-width lemmas;
+   it is not a theorem about Lean evaluation, heap use, or garbage collection.
+
+RELEASE CRITERIA
+
+The native integer and binary endpoints must compile, the full generated
+import must freshly rebuild, all project/vendor declarations must pass
+the transitive axiom audit, and source digests must remain unchanged
+during verification. Exact counts, warnings, timestamps, and hashes belong
+in the generated audit report; they must not be inferred from an earlier
+component build. The endpoint and computational-model scope must remain
+explicit in any paper claim of formal verification.

@@ -1,0 +1,35 @@
+PESS/ClassicalOrdering.lean:59:37: warning: This simp argument is unused:
+  List.length_flatten
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [identity, collect, Run.cost, List.map_ofFn, List.sum_ofFn, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalOrdering.lean:59:58: warning: This simp argument is unused:
+  List.map_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [identity, collect, Run.cost, List.length_flatten, List.sum_ofFn, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalOrdering.lean:60:4: warning: This simp argument is unused:
+  List.sum_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [identity, collect, Run.cost, List.length_flatten, List.map_ofFn, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalOrdering.lean:76:56: warning: This simp argument is unused:
+  List.map_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [append, collect, Run.cost, List.length_flatten, List.sum_ofFn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalOrdering.lean:76:71: warning: This simp argument is unused:
+  List.sum_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [append, collect, Run.cost, List.length_flatten, List.map_ofFn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

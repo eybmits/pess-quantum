@@ -1,0 +1,171 @@
+FINAL STATEMENT AND MODEL AUDIT
+25 October 2026
+
+Targets: PESS.NativeIntegerExecution.end_to_end and
+PESS.NativeBinaryExecution.run_specification.
+
+Status: PASS. Both final endpoints passed direct compilation and their
+independent axiom/type probe. The final fresh dependency-ordered source
+build also passed for all 327 PESS and 245 vendored QuantumAlg modules.
+The full import-all traversal checked 22256 declarations, including
+private and generated helpers, with only propext, Classical.choice, and
+Quot.sound as axiom dependencies. Source hashes were stable throughout.
+See audit.json, build.log, axioms.log and endpoint_probe.log. This statement
+review supplements those checks. Earlier eight-module audits are obsolete.
+
+1. EXACT ADVERTISED STATEMENTS
+
+Write N = product_i d_i, W = sum_i (d_i - 1)*a_i, and
+I = m + sum_i size(d_i) + sum_i size(a_i) + 1, where size is binary length.
+NativeIntegerExecution.end_to_end assumes precisely
+  d_i >= 2, a_i > 0, W+1 < N, 1 <= S, and S^4 <= N.
+It names one execution E = NativeIntegerExecution.run ... and proves:
+  * every invalid returned pair has probability zero;
+  * the probability of returning a pair is at least 2/3;
+  * every history has work <= 10^100*(I+100)^40*sqrt(N)/S;
+  * every history has active bits <= 10^80*(I+100)^40 and retained records
+    <= 10^100*S*(I+100)^40.
+An invalid pair means either equal box elements or unequal original
+weighted sums. The finite box bounds are enforced by the output type.
+The strict promise is the manuscript's strict pigeonhole promise, not an
+assumption about a preselected collision. S^4 <= N is needed for this time
+bound; the corresponding space theorem does not require it.
+
+The binary specialization takes positive a_i with sum_i a_i+1 < 2^n and
+uses S = 2^(n/4), with natural-number division in n/4. The independently
+compiled NativeBinaryParameters proves I <= n^2+3n+1 and
+(I+100)^40 <= (n+11)^80. The compiled final binary theorem gives work at most
+4*10^100*(n+11)^80*2^(n/4), active bits at most 10^80*(n+11)^80, and records
+at most 10^100*(n+11)^80*2^(n/4), together with the same support and success
+claims. Integer rounding is covered by BinaryResourceBounds.budget_fourth
+and quarter_scale; no assumption that 4 divides n is present.
+
+No defect, excess, dense-core index, oracle-efficiency certificate, safe
+word-width certificate, precision-efficiency hypothesis, or successful
+random outcome occurs as an extra premise of either final statement.
+
+2. SAME-EXECUTION LINKAGE
+
+NativeIntegerExecution.run_output identifies the complete execution's
+output with IntegerAlgorithm.solverLaw. The correctness theorem then uses
+the already proved support/success theorem for that exact law. WorkBound
+and SpaceBound quantify over the usage of this same run and its histories;
+end_to_end does not conjoin a cheap unrelated run with a correct law.
+
+The branch is computed by ClassicalOrdering's finite minimum-score scan,
+actual copied ordered inputs, and counted deviation/population arithmetic.
+Both dispatch cases are implemented:
+  * NativeKernelExecution constructs and materializes the actual kernel,
+    enumerates small domains, or performs the native numerical/compact
+    stage followed on failure by the cyclic dense stage, then executes
+    counted kernel recovery and inverse permutation;
+  * NativeCoreExecution constructs the actual plan and finite tag list,
+    sequentially executes each enumerated/skipped/dense candidate, and
+    executes description decoding plus family lifting and reordering.
+The tag list contains at most m+1 candidates. No existentially good core is
+selected as a cost-free algorithmic operation.
+
+CoreResourceExecution/CoreResourceWidths and their native specializations
+bound the actual constructed descriptions in the original input length.
+The kernel dense-stage cost includes cyclic padding; it is not omitted
+when the small-excess search fails. Both branches include actual table
+enumeration, key comparisons in sorting, retained descriptors, and output
+transport. NativeKernelDense uses a counted processed decoder rather than
+relying solely on the older cyclicRun's uncharged semantic relabeling.
+
+3. NATIVE LEAVES, RANDOMNESS, AND ENCODINGS
+
+NativeLoaderState and NativeLoaderInverse lift compiled frequency-to-angle
+arithmetic into clean quantum subspaces. NativeNumericSource executes the
+actual preparation/inverse/reflection instruction list. Its exact equality
+to the analyzed finite-precision source propagates to measured residue
+laws. NumericSamplerResources bounds precision for every executed guess;
+the source arithmetic safety/width premises are proved, not exported to
+the final theorem's caller.
+
+Compact, direct, and bin predicates are concrete finite word programs with
+captured finite tables. TableWordQuantumCompute, TableWordPhase, and
+NativeSearchReflection prove their clean compute/phase/diffusion behavior.
+TableWordSearch invokes the supplied concrete phase at every iteration;
+its Born law is then identified with the analyzed search law. Mixed-radix
+rank maps replace arbitrary finite-domain encodings for the compact and
+direct searches. Captured data are finite key/rank/count arrays, not a
+precomputed truth table of the exponentially large input domain.
+
+Random choices are finite capped distributions. The following charges and
+bridges were inspected:
+  * NativeSamplerTrace.ticketLaw_fairBits (NativeSamplerFairBits.lean)
+    identifies source tickets with exactly log2(16*(sqrt(B)+1)) fair bits;
+    NativeSmallExecution.sampleUsage charges that number.
+  * CompactSearchExecution.ticketLaw_fairBits gives the corresponding
+    compact-ticket bridge; queryUsage includes its ticket generation.
+  * DenseHybridPrime charges the prime-label and residue-label bit counts.
+    The prime list is constructed once and retained, not supplied freely.
+  * DenseSamplerCoins bounds consumed lazy rejection-sampler bits by the
+    sampled trace; only reached draws are generated. HybridBinExecution
+    includes these consumed bits explicitly, without materializing the
+    enormous unused suffix of the mathematical probability tape.
+  * DirectHybridBackend charges Q.log2+1 for every direct-search ticket.
+    DenseTicketCoins charges the bin-search ticket in each selected-prime
+    prefix. Those finite ticket domains are powers of two.
+  * Final measured ranks are decoded by actual classical routines. The
+    bin pair decoder's work is bounded by 50*descriptionSize^2, reserved
+    for sampled/enumerated lists including early collisions; empty output
+    costs zero. BinMeasuredResources.preparation_and_decode,
+    collision_reserved, and query_recovery_and_decode explicitly prove
+    this reservation covers the actual final decoder, jointly with the
+    query's other recovery work. Actual compact/direct/kernel/core
+    transport is also represented by counted routines.
+
+Retry and followed semantics stop after success. Work counters add; reused
+workspace uses maxima. Retain adds enclosing live tables rather than
+mistaking all nested stages for disjoint memory. Bounds hold for every
+finite history, not only for histories with favorable random choices.
+
+4. THE PRECISE MODEL BOUNDARY
+
+HybridExecution.Usage.work is classicalOps + nativeEvents + tableReads.
+It is not a count solely of elementary quantum gates. Classical arithmetic
+is charged in the specified word-operation model. ClassicalCoordinates.Run
+contains a value and its literal operation trace; the final theorem is not
+a full Boolean compilation of the classical controller, a Lean-runtime
+complexity claim, or a global machine interpreter whose type alone forces
+all usage fields to be exact. The concrete programs, semantic refinement
+lemmas, and counter inequalities justify the supplied hybrid accounting.
+
+Quantum arithmetic is lowered to finite reversible/native operations;
+fixed classical-table coherent XOR reads remain permitted primitives.
+The record count covers the modeled live tables and temporary structures,
+not implementation-specific Lean heap allocation. It does not prove a
+physical QRAM construction or its gate cost. Literal fixed-angle rotations
+are permitted; finite-universal-gate synthesis, fault-tolerant overhead,
+and noise robustness are not included in the final displayed constants.
+
+The exported objects are semantic finite executions and circuit functions,
+many marked noncomputable because they use exact complex amplitudes and
+finite probability laws. This is a formal implementation/refinement in the
+declared model, not a delivered hardware executable.
+
+5. RESULT OF REVIEW AND PAPER SCOPE
+
+No extra hypothesis, unintended output weakening, or missing whole branch
+was found in the inspected final statements. The endpoint's interpretation
+is an original-input quantum-algorithm upper bound in the declared hybrid
+arithmetic/coherent-read model. It is not a formal classical lower bound,
+an unconditional quantum/classical separation, or a novelty verification.
+
+The primary release target is manuscript Theorem 1 and its binary quarter
+exponent specialization. Modular mathematical/functional results exist,
+but the separately advertised optimized arbitrary-modular native endpoint
+is not this theorem. The W+2 restriction optimization, all adaptive
+min(A^(1/3),N^(1/4)) variants, Corollary 8's polynomial-total-space expected
+time algorithm, and Section 6's writable-memory Johnson-walk/7-SUM result
+must not be described as covered by these two final endpoints. PAPER_MAP.md
+gives the theorem-level coverage map.
+
+Independent #print axioms checks for NativeIntegerExecution.end_to_end,
+NativeBinaryExecution.run_specification, and the sampler fair-bit bridge
+contain exactly propext, Classical.choice, and Quot.sound; no sorryAx or
+project-specific axiom occurs. See endpoint_probe.log for the checked types
+and dependencies. The release's fresh full-source build/axiom/hash records
+identify the exact final snapshot; this statement review is supplementary.

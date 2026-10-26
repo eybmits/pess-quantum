@@ -28,6 +28,8 @@ jobs:
           persist-credentials: false
       - name: Check repository integrity and documentation links
         run: python3 checks/check_repository.py
+      - name: Check supplied Lean certificate consistency
+        run: python3 checks/check_lean_certificate.py
       - name: Check recorded source and proof evidence
         run: python3 lean/verification/check_release.py
       - name: Check anonymous-source packaging controls

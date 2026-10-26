@@ -1,0 +1,24 @@
+PESS/CountingBitAdditive.lean:56:0: warning: automatically included section variable(s) unused in theorem `PESS.CountingBitAdditive.boxEquiv_toList`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CountingBitAdditive.lean:70:0: warning: automatically included section variable(s) unused in theorem `PESS.CountingBitAdditive.numericKey_reduce`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CountingBitAdditive.lean:110:0: warning: automatically included section variable(s) unused in theorem `PESS.CountingBitAdditive.residueFiber_eq_bin`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CountingBitAdditive.lean:118:0: warning: automatically included section variable(s) unused in theorem `PESS.CountingBitAdditive.padded_bin_empty`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

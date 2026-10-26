@@ -1,0 +1,7 @@
+PESS/FixedLookupLoop.lean:68:19: warning: This simp argument is unused:
+  hlt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [heq, run_empty, encodedIndex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

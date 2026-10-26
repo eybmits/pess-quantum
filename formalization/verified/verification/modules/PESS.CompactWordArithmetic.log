@@ -1,0 +1,48 @@
+PESS/CompactWordArithmetic.lean:44:45: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 1)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [digitCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, digitResult,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 2), snoc_fresh (n := n) (k := 0), snoc_fresh (n := n) (k := 1),
+    snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3), old_zero, Nat.reduceLT, ↓reduceDIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactWordArithmetic.lean:45:4: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 2)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [digitCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, digitResult,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 1), snoc_fresh (n := n) (k := 0), snoc_fresh (n := n) (k := 1),
+    snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3), old_zero, Nat.reduceLT, ↓reduceDIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactWordArithmetic.lean:154:46: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 1)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [targetCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, targetResult,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 2), snoc_old (n := n) (k := 3), snoc_fresh (n := n) (k := 0),
+    snoc_fresh (n := n) (k := 1), snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3),
+    snoc_fresh (n := n) (k := 4), old_zero, Nat.reduceLT, ↓reduceDIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactWordArithmetic.lean:155:4: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 2)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [targetCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, targetResult,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 1), snoc_old (n := n) (k := 3), snoc_fresh (n := n) (k := 0),
+    snoc_fresh (n := n) (k := 1), snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3),
+    snoc_fresh (n := n) (k := 4), old_zero, Nat.reduceLT, ↓reduceDIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactWordArithmetic.lean:155:32: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 3)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [targetCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, targetResult,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 1), snoc_old (n := n) (k := 2), snoc_fresh (n := n) (k := 0),
+    snoc_fresh (n := n) (k := 1), snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3),
+    snoc_fresh (n := n) (k := 4), old_zero, Nat.reduceLT, ↓reduceDIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

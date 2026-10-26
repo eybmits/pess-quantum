@@ -20,14 +20,14 @@
     ],
     "main_text_start_pdf_page": 2,
     "references_start_pdf_page": 16,
-    "main_text_pages": 14,
+    "main_text_pages": 15,
     "main_text_page_range_inclusive": [
       2,
-      15
+      16
     ],
-    "page_count_convention": "Inclusive disjoint ranges: dedicated title/abstract page, main text, then references on their own page.",
+    "page_count_convention": "Inclusive ranges: dedicated title/abstract page; the final main-text/reference boundary page is counted in both ranges.",
     "editorial_max_pages": 16,
-    "editorial_max_main_text_pages": 14,
+    "editorial_max_main_text_pages": 15,
     "editorial_max_review_pages": 16,
     "technical_appendices": 0,
     "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
@@ -35,7 +35,7 @@
     "six_sections_present_in_order": true,
     "theorem_corollary_and_lemma_anchors_present": true,
     "allowlisted_figure_assets": [],
-    "source_kind": "Editable reconstruction of the selected 16-page expanded author PDF, with restored title and anonymous official LIPIcs layout."
+    "source_kind": "Editable reconstruction of the selected 16-page expanded author PDF, with restored title, anonymous official LIPIcs layout and a minimal scoped Lean note."
   },
   "abstract_words_formula_as_one": 261,
   "manuscript_labels": [

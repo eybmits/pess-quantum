@@ -1,0 +1,14 @@
+PESS/HybridSequential.lean:29:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.bind_workBound`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridSequential.lean:39:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.bind_space`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

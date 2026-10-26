@@ -1,0 +1,14 @@
+PESS/RawLoaderSafeTrace.lean:50:37: warning: This simp argument is unused:
+  source
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [RawLoaderProgram.alpha, Build.append, safe_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/RawLoaderSafeTrace.lean:73:36: warning: This simp argument is unused:
+  source
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [RawLoaderProgram.beta, Build.append, safe_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

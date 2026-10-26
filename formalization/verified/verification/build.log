@@ -1,0 +1,2672 @@
+Direct source build: 573 modules; 3 workers; 2 Lean threads per worker; Lake build cache bypassed.
+Compiled [1/573] PESS.CarryCore (2.373s)
+Compiled [2/573] PESS.CountingAutomaton (3.589s)
+Compiled [3/573] PESS.AmplitudeLoading (4.421s)
+Compiled [4/573] PESS.CoreFamily (2.276s)
+Compiled [5/573] PESS.CountingDigits (3.805s)
+Compiled [6/573] PESS.DenseBin (3.565s)
+Compiled [7/573] PESS.CyclicPadding (4.615s)
+Compiled [8/573] PESS.CountingEncoding (3.728s)
+Compiled [9/573] PESS.ExcessFourier (4.107s)
+Compiled [10/573] PESS.CyclicReduction (3.468s)
+Compiled [11/573] PESS.CountingCost (3.425s)
+Compiled [12/573] PESS.ExcessProfile (3.389s)
+Compiled [13/573] PESS.FixedLookup (3.597s)
+Compiled [14/573] PESS.GeometricEvaluation (3.014s)
+Compiled [15/573] PESS.HashMoments (2.285s)
+PESS/FixedLookupLoop.lean:68:19: warning: This simp argument is unused:
+  hlt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [heq, run_empty, encodedIndex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [16/573] PESS.FixedLookupLoop (2.912s)
+Compiled [17/573] PESS.FourierEvaluation (2.894s)
+Compiled [18/573] PESS.IdealSampler (3.082s)
+Compiled [19/573] PESS.KernelLifting (3.261s)
+Compiled [20/573] PESS.FourierBounds (3.411s)
+Compiled [21/573] PESS.NumericSeries (4.087s)
+Compiled [22/573] PESS.PartialDigitSplit (3.151s)
+Compiled [23/573] PESS.PrimeHash (3.446s)
+Compiled [24/573] PESS.PrimeHashSieve (3.492s)
+Compiled [25/573] PESS.ProbabilisticControl (3.072s)
+Compiled [26/573] PESS.QuantumAIGCost (2.983s)
+Compiled [27/573] PESS.PrimeHashList (3.92s)
+Compiled [28/573] PESS.QuantumAmplification (4.474s)
+Compiled [29/573] PESS.QuantumAIGVectorCost (4.37s)
+PESS/DenseAlgorithmFibers.lean:89:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseAlgorithmFibers.binDomain_card`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DenseAlgorithmFibers.lean:101:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseAlgorithmFibers.binDomain_excess`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [30/573] PESS.DenseAlgorithmFibers (3.464s)
+Compiled [31/573] PESS.FixedMemory (2.982s)
+Compiled [32/573] PESS.PrimeHashCost (3.332s)
+Compiled [33/573] PESS.QuantumError (2.759s)
+Compiled [34/573] PESS.QuantumAIGArithmeticCost (3.331s)
+Compiled [35/573] PESS.RankWindow (2.005s)
+Compiled [36/573] PESS.QuantumPreparation (3.406s)
+Compiled [37/573] PESS.MixedRadix (1.878s)
+Compiled [38/573] PESS.QuantumExcessExecution (4.488s)
+Compiled [39/573] PESS.QuantumHadamard (3.427s)
+Compiled [40/573] PESS.QuantumStateMetric (3.089s)
+Compiled [41/573] PESS.QuantumPaddedExecution (4.246s)
+Compiled [42/573] PESS.RationalComplex (3.197s)
+Compiled [43/573] PESS.QuantumApproximateExecution (3.472s)
+Compiled [44/573] PESS.QuantumLoaderError (3.95s)
+Compiled [45/573] PESS.NormalizedGeometric (3.094s)
+Compiled [46/573] PESS.NumericRoots (5.572s)
+Compiled [47/573] PESS.NumericSquareRoot (3.546s)
+Compiled [48/573] PESS.QuantumQFT (3.618s)
+Compiled [49/573] PESS.QuantumFourierMeasurement (3.37s)
+Compiled [50/573] PESS.RoundedGeometric (4.046s)
+Compiled [51/573] PESS.QuantumRotationDecomposition (5.389s)
+Compiled [52/573] PESS.NumericCoefficient (3.681s)
+Compiled [53/573] PESS.QuantumPhaseBounds (4.244s)
+Compiled [54/573] PESS.QuantumRotationExecution (3.95s)
+Compiled [55/573] PESS.SamplePartners (3.413s)
+Compiled [56/573] PESS.QuantumSourceCircuit (4.669s)
+Compiled [57/573] PESS.NumericStorage (5.258s)
+Compiled [58/573] PESS.NumericClipping (23.466s)
+PESS/SearchExecution.lean:225:0: warning: automatically included section variable(s) unused in theorem `PESS.SearchExecution.searchCap_pos`:
+  [Nonempty X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [59/573] PESS.SearchExecution (23.678s)
+Compiled [60/573] PESS.DenseAlgorithmSampling (25.162s)
+Compiled [61/573] PESS.QuantumCollisionCorrectness (3.723s)
+Compiled [62/573] PESS.DenseAlgorithmRejection (4.05s)
+Compiled [63/573] PESS.NumericAngles (5.687s)
+Compiled [64/573] PESS.QuantumUniformSolver (3.913s)
+Compiled [65/573] PESS.NumericArithmeticCost (3.74s)
+Compiled [66/573] PESS.DenseAlgorithmDistinct (4.643s)
+Compiled [67/573] PESS.IntegerIdealSolver (3.253s)
+Compiled [68/573] PESS.NumericOperandBounds (4.15s)
+Compiled [69/573] PESS.QuantumNumericLoader (3.446s)
+Compiled [70/573] PESS.SearchBudget (5.047s)
+Compiled [71/573] PESS.NumericAngleBounds (3.57s)
+PESS/QuantumAngleCircuit.lean:65:57: warning: This simp argument is unused:
+  Bool.false_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [phaseCode, execute, applyGate, hadamardData, cnotData, phaseData, hx, Bool.false_eq_true,
+    Bool.not_false, Bool.not_true, Bool.true_and, Bool.false_eq_true, Bool.and_false, Bool.and_true, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/QuantumAngleCircuit.lean:65:73: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [phaseCode, execute, applyGate, hadamardData, cnotData, phaseData, hx, Bool.false_eq_true,
+    Bool.not_false, Bool.not_true, Bool.false_and, Bool.false_eq_true, Bool.and_false, Bool.and_true, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [72/573] PESS.QuantumAngleCircuit (4.03s)
+Compiled [73/573] PESS.DenseAlgorithmLaw (3.22s)
+PESS/QuantumNumericSource.lean:27:0: warning: automatically included section variable(s) unused in theorem `PESS.QuantumNumericSource.padded_rational_bound`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [74/573] PESS.QuantumNumericSource (3.846s)
+PESS/QuantumAngleEncoding.lean:46:23: warning: This simp argument is unused:
+  Nat.cast_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [offset, Nat.cast_ofNat, pow_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/QuantumAngleEncoding.lean:46:37: warning: This simp argument is unused:
+  Nat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [offset, Nat.cast_pow, pow_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [75/573] PESS.QuantumAngleEncoding (4.194s)
+Compiled [76/573] PESS.AlgorithmComposition (6.521s)
+Compiled [77/573] PESS.DenseAlgorithmForward (26.818s)
+PESS/QuantumAngleWorkspace.lean:41:0: warning: automatically included section variable(s) unused in theorem `PESS.QuantumAngleWorkspace.computeBasis_involutive`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/QuantumAngleWorkspace.lean:81:0: warning: automatically included section variable(s) unused in theorem `PESS.QuantumAngleWorkspace.runAngle_zero`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [78/573] PESS.QuantumAngleWorkspace (27.626s)
+Compiled [79/573] PESS.RawNumeric (24.754s)
+Compiled [80/573] PESS.AngleCircuitInverse (3.173s)
+Compiled [81/573] PESS.SearchTrace (5.003s)
+Compiled [82/573] PESS.RawNumericCoefficient (3.646s)
+Compiled [83/573] PESS.SortedDictionary (2.982s)
+Compiled [84/573] PESS.SearchReindex (3.088s)
+Compiled [85/573] PESS.RawNumericAngles (3.606s)
+Compiled [86/573] PESS.CompactDictionary (3.309s)
+Compiled [87/573] PESS.DenseAlgorithmBin (4.064s)
+Compiled [88/573] PESS.RawNumericBounds (3.596s)
+Compiled [89/573] PESS.CompactBitSplit (3.14s)
+PESS/DenseAlgorithmRanked.lean:59:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseAlgorithmRanked.Ranked.validRanks_card`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DenseAlgorithmRanked.lean:71:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseAlgorithmRanked.Ranked.index_valid`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DenseAlgorithmRanked.lean:74:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseAlgorithmRanked.Ranked.decode_index`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DenseAlgorithmRanked.lean:77:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseAlgorithmRanked.Ranked.rankKey_index`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [90/573] PESS.DenseAlgorithmRanked (3.231s)
+Compiled [91/573] PESS.QuantumCompactAccess (3.164s)
+Compiled [92/573] PESS.CompactBudget (3.751s)
+PESS/CountingBox.lean:73:0: warning: automatically included section variable(s) unused in theorem `PESS.CountingBox.toList_digit_valid`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [93/573] PESS.CountingBox (3.161s)
+PESS/DenseAlgorithmDirect.lean:67:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseAlgorithmDirect.recoverPair_valid`:
+  [DecidableEq K]
+  [Fintype X]
+  [Nonempty X]
+  [Fintype R]
+  [Nonempty R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [Fintype X] [Nonempty X] [Fintype R] [Nonempty R] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DenseAlgorithmDirect.lean:78:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseAlgorithmDirect.recoverPair_predicate`:
+  [DecidableEq K]
+  [Fintype X]
+  [Nonempty X]
+  [Fintype R]
+  [Nonempty R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [Fintype X] [Nonempty X] [Fintype R] [Nonempty R] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DenseAlgorithmDirect.lean:110:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseAlgorithmDirect.capturedRecoverPair_refines`:
+  [DecidableEq K]
+  [Fintype X]
+  [Nonempty X]
+  [Fintype R]
+  [Nonempty R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [Fintype X] [Nonempty X] [Fintype R] [Nonempty R] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DenseAlgorithmDirect.lean:179:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseAlgorithmDirect.directCap_budget`:
+  [Nonempty X]
+  [DecidableEq X]
+  [Nonempty R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty X] [DecidableEq X] [Nonempty R] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [94/573] PESS.DenseAlgorithmDirect (3.645s)
+Compiled [95/573] PESS.CountingBoxAppend (2.999s)
+Compiled [96/573] PESS.DenseAlgorithmMixture (3.57s)
+Compiled [97/573] PESS.DenseAlgorithmTrie (3.618s)
+PESS/CountingWeighted.lean:52:0: warning: automatically included section variable(s) unused in theorem `PESS.CountingWeighted.boxEquiv_toList`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CountingWeighted.lean:127:0: warning: automatically included section variable(s) unused in theorem `PESS.CountingWeighted.residueFiber_eq_bin`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CountingWeighted.lean:135:0: warning: automatically included section variable(s) unused in theorem `PESS.CountingWeighted.padded_bin_empty`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [98/573] PESS.CountingWeighted (3.429s)
+Compiled [99/573] PESS.SortCost (3.878s)
+Compiled [100/573] PESS.DenseAlgorithmFull (3.542s)
+PESS/CountingBitAdditive.lean:56:0: warning: automatically included section variable(s) unused in theorem `PESS.CountingBitAdditive.boxEquiv_toList`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CountingBitAdditive.lean:70:0: warning: automatically included section variable(s) unused in theorem `PESS.CountingBitAdditive.numericKey_reduce`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CountingBitAdditive.lean:110:0: warning: automatically included section variable(s) unused in theorem `PESS.CountingBitAdditive.residueFiber_eq_bin`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CountingBitAdditive.lean:118:0: warning: automatically included section variable(s) unused in theorem `PESS.CountingBitAdditive.padded_bin_empty`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [101/573] PESS.CountingBitAdditive (3.518s)
+Compiled [102/573] PESS.DenseAlgorithmTape (3.428s)
+Compiled [103/573] PESS.CountingResource (3.647s)
+PESS/CountingCyclic.lean:112:0: warning: automatically included section variable(s) unused in theorem `PESS.CountingCyclic.representative_toList`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CountingCyclic.lean:193:0: warning: automatically included section variable(s) unused in theorem `PESS.CountingCyclic.augmentedProgram_bounds`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [104/573] PESS.CountingCyclic (4.24s)
+Compiled [105/573] PESS.StabilityFourier (6.084s)
+Compiled [106/573] PESS.CountingRankerCost (3.335s)
+Compiled [107/573] PESS.DenseAlgorithmParameters (4.591s)
+Compiled [108/573] PESS.DenseAlgorithmSampleExecution (3.762s)
+PESS/SequentialPairLaw.lean:29:60: warning: This simp argument is unused:
+  Option.noConfusion
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairLaw, bindLaw, Fintype.sum_option, pureLaw, ↓reduceIte, mul_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/SequentialPairLaw.lean:30:4: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairLaw, bindLaw, Fintype.sum_option, pureLaw, Option.noConfusion, mul_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/SequentialPairLaw.lean:30:16: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairLaw, bindLaw, Fintype.sum_option, pureLaw, Option.noConfusion, ↓reduceIte, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/SequentialPairLaw.lean:30:26: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairLaw, bindLaw, Fintype.sum_option, pureLaw, Option.noConfusion, ↓reduceIte, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [109/573] PESS.SequentialPairLaw (2.949s)
+Compiled [110/573] PESS.StabilityPeeling (2.91s)
+Compiled [111/573] PESS.DenseAlgorithmRankOracle (2.816s)
+Compiled [112/573] PESS.DenseSamplerCoins (2.698s)
+Compiled [113/573] QuantumAlg.Init (1.314s)
+Compiled [114/573] PESS.DenseAlgorithmDictionaryCost (2.924s)
+Compiled [115/573] PESS.StabilityProfile (3.729s)
+Compiled [116/573] QuantumAlg.Core.Base.Accounting.Kind (2.036s)
+Compiled [117/573] PESS.CountedDictionaryCost (4.506s)
+Compiled [118/573] PESS.DenseAlgorithmBinTrace (4.102s)
+Compiled [119/573] PESS.StabilityOrdering (4.997s)
+Compiled [120/573] QuantumAlg.Core.Base.Accounting.Shape (2.016s)
+Compiled [121/573] QuantumAlg.Core.Base.Classical.Value (2.002s)
+Compiled [122/573] PESS.DenseAlgorithmBinPhysical (3.856s)
+Compiled [123/573] QuantumAlg.Core.Base.Classical.Model (2.607s)
+Compiled [124/573] PESS.KernelStructure (7.189s)
+Compiled [125/573] PESS.DenseAlgorithmExecution (3.972s)
+Compiled [126/573] PESS.KernelDomain (3.319s)
+PESS/HybridExecution.lean:100:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.workBound_native`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:106:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.workBound_reads`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:112:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.overhead_workBound`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:140:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.retain_flow`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:145:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.retain_overhead`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:148:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.retain_space`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:156:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.mapped_usage`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:159:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.mapped_overhead`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:169:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.prepend_usage`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:172:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.prepend_overhead`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:190:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.mixed_usage`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:193:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.mixed_overhead`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:197:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.mixed_workBound`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:200:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.mixed_space`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:218:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.repeated_usage`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:221:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.repeated_overhead`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:236:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.repeated_workBound`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:257:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.repeated_space`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:281:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.followed_overhead`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:293:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.followed_workBound`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridExecution.lean:305:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.followed_space`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [127/573] PESS.HybridExecution (3.335s)
+Compiled [128/573] PESS.CompactBoxSplit (3.624s)
+PESS/HybridSequential.lean:29:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.bind_workBound`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridSequential.lean:39:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.bind_space`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [129/573] PESS.HybridSequential (2.826s)
+Compiled [130/573] PESS.CountingBitBridge (2.856s)
+Compiled [131/573] PESS.KernelConstruction (3.21s)
+Compiled [132/573] PESS.CountingBitSplit (3.25s)
+Compiled [133/573] PESS.MixedRadixCarry (3.1s)
+Compiled [134/573] PESS.DenseAlgorithmCyclic (3.942s)
+Compiled [135/573] PESS.CorePartition (5.57s)
+PESS/DenseAlgorithmCost.lean:123:53: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/DenseAlgorithmCost.lean:123:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Compiled [136/573] PESS.DenseAlgorithmCost (33.643s)
+Compiled [137/573] QuantumAlg.Core.Base.Classical.Oracle.Signature (26.162s)
+Compiled [138/573] PESS.CorePartitionStep (28.117s)
+Compiled [139/573] PESS.DenseAlgorithmBinExecution (19.295s)
+Compiled [140/573] PESS.DenseAlgorithmPreprocessCost (5.751s)
+PESS/DenseAlgorithmRankExecution.lean:75:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseAlgorithmRankExecution.run_bounded`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [141/573] PESS.DenseAlgorithmRankExecution (3.025s)
+Compiled [142/573] PESS.CorePartitionChain (3.904s)
+PESS/DenseAlgorithmEndToEnd.lean:56:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseAlgorithmEndToEnd.direct_output`:
+  [DecidableEq K]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DenseAlgorithmEndToEnd.lean:68:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseAlgorithmEndToEnd.direct_bounded`:
+  [DecidableEq K]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [143/573] PESS.DenseAlgorithmEndToEnd (3.482s)
+Compiled [144/573] PESS.CoreEdge (3.31s)
+PESS/FixedPredicateExecution.lean:206:48: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PESS/FixedPredicateExecution.lean:206:60: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PESS/FixedPredicateExecution.lean:224:23: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Compiled [145/573] PESS.FixedPredicateExecution (6.147s)
+PESS/HybridBinExecution.lean:133:41: warning: Variable name `hf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PESS/HybridBinExecution.lean:236:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/HybridBinExecution.lean:255:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [146/573] PESS.HybridBinExecution (3.591s)
+Compiled [147/573] PESS.CoreFamilyConstruction (4.251s)
+PESS/DenseWholeCost.lean:232:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/DenseWholeCost.lean:351:23: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/DenseWholeCost.lean:351:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PESS/DenseWholeCost.lean:373:50: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/DenseWholeCost.lean:373:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Compiled [148/573] PESS.DenseWholeCost (5.529s)
+Compiled [149/573] QuantumAlg.Core.Base.Classical.Oracle (2.489s)
+Compiled [150/573] QuantumAlg.Core.Base.Depth.Expr (2.013s)
+Compiled [151/573] PESS.CoreFamilyUniform (3.409s)
+Compiled [152/573] QuantumAlg.Core.Base.Register (1.894s)
+Compiled [153/573] QuantumAlg.Core.Base.WireAddress (1.707s)
+Compiled [154/573] QuantumAlg.Core.Base.Layout.Quantum (1.94s)
+Compiled [155/573] PESS.StabilityReductions (2.847s)
+Compiled [156/573] QuantumAlg.Core.Base.State.Basic (2.067s)
+Compiled [157/573] QuantumAlg.Core.Base.Layout.Quantum.Relabeling (1.636s)
+Compiled [158/573] QuantumAlg.Core.Base.Layout.Quantum.Selection (1.606s)
+Compiled [159/573] QuantumAlg.Core.Base.Layout.Quantum.Embedding (1.777s)
+Compiled [160/573] QuantumAlg.Core.Base.State.Normalized (2.552s)
+Compiled [161/573] PESS.StabilityBranchBudget (4.33s)
+Compiled [162/573] QuantumAlg.Util.Bool.DirtyConjunction (1.605s)
+Compiled [163/573] QuantumAlg.Core.Base.Gate.Basic (2.754s)
+Compiled [164/573] PESS.StabilityDispatch (2.735s)
+Compiled [165/573] QuantumAlg.Core.Base.State.Pure (2.288s)
+Compiled [166/573] QuantumAlg.Core.Base.Gate.Unitary (2.658s)
+Compiled [167/573] PESS.CoreProductEncoding (3.138s)
+Compiled [168/573] QuantumAlg.Core.Base.Control.Operator (2.441s)
+Compiled [169/573] QuantumAlg.Util.Complex (4.168s)
+Compiled [170/573] PESS.CoreCountingTransport (3.065s)
+Compiled [171/573] QuantumAlg.Core.Base.Gate.OperatorNorm (2.945s)
+Compiled [172/573] QuantumAlg.Components.Gates.PhaseOperator (2.957s)
+Compiled [173/573] PESS.CountingOrdinaryBridge (3.27s)
+Compiled [174/573] QuantumAlg.Core.Base.Gate.Unitary.Permutation (2.386s)
+Compiled [175/573] QuantumAlg.Core.Base.Gate.Unitary.Reindex (2.458s)
+Compiled [176/573] QuantumAlg.Util.FinPow (2.145s)
+Compiled [177/573] QuantumAlg.Util.Nat.Binary.Arithmetic (1.954s)
+Compiled [178/573] PESS.CoreAlgorithmLaw (3.374s)
+Compiled [179/573] QuantumAlg.Primitives.MAU.Addition.HRS.Split (2.964s)
+Compiled [180/573] QuantumAlg.Core.Base.Tensor.Basic (3.438s)
+Compiled [181/573] PESS.IntegerCoreSchedule (3.787s)
+Compiled [182/573] QuantumAlg.Primitives.MAU.Addition.HRS.RecurrenceBound (1.93s)
+Compiled [183/573] QuantumAlg.Core.Base.Tensor.Certified (2.762s)
+Compiled [184/573] QuantumAlg.Util.FinPow.BinaryBasis (1.792s)
+Compiled [185/573] QuantumAlg.Util.Nat.FixedWidth (2.998s)
+Compiled [186/573] QuantumAlg.Core.Base.Gate.Unitary.Adjoint (2.391s)
+Compiled [187/573] QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator (2.522s)
+Compiled [188/573] QuantumAlg.Core.Base.Layout.Signature (1.695s)
+Compiled [189/573] QuantumAlg.Core.Base.Tensor.Metadata (2.353s)
+Compiled [190/573] QuantumAlg.Core.Base.Layout.Quantum.Embedding.Adjoint (2.186s)
+Compiled [191/573] QuantumAlg.Core.Base.Gate.Model (2.31s)
+Compiled [192/573] QuantumAlg.Core.Base.Layout.Quantum.Embedding.Diagonal (2.239s)
+Compiled [193/573] QuantumAlg.Core.Base.Layout.Quantum.Embedding.Composition (2.568s)
+Compiled [194/573] QuantumAlg.Core.Base.Gate.Placement (2.445s)
+Compiled [195/573] QuantumAlg.Core.Base.Layout.Qubit (1.737s)
+Compiled [196/573] QuantumAlg.Core.Base.Oracle.Model (2.392s)
+Compiled [197/573] QuantumAlg.Core.Base.Gate.Placement.Canonical (2.231s)
+Compiled [198/573] QuantumAlg.Core.Base.Gate.Placement.Construction (2.114s)
+Compiled [199/573] QuantumAlg.Core.Base.Gate.Placement.Permutation (2.358s)
+Compiled [200/573] QuantumAlg.Core.Base.Model (2.378s)
+Compiled [201/573] QuantumAlg.Core.Base.Oracle.Placement (2.594s)
+Compiled [202/573] QuantumAlg.Core.Base.Gate.Placement.Diagonal (2.314s)
+Compiled [203/573] QuantumAlg.Core.Base.Accounting.Event (2.703s)
+Compiled [204/573] QuantumAlg.Core.Base.Tensor (2.189s)
+Compiled [205/573] QuantumAlg.Util.Classical.Arithmetic (3.32s)
+Compiled [206/573] QuantumAlg.Core.Base.Marginal (2.697s)
+Compiled [207/573] QuantumAlg.Core.Base.Accounting.ResourcePool (3.181s)
+Compiled [208/573] QuantumAlg.Core.Base.UnitaryCircuit.Leaf (2.894s)
+Compiled [209/573] QuantumAlg.Core.Base.Accounting.Support (2.955s)
+Compiled [210/573] QuantumAlg.Components.Kets (3.486s)
+Compiled [211/573] QuantumAlg.Core.Base.Depth.EventCount (3.14s)
+Compiled [212/573] QuantumAlg.Util.FinPow.BinaryBasis.Append (2.276s)
+Compiled [213/573] QuantumAlg.Primitives.QFT.Mathematics (4.162s)
+Compiled [214/573] QuantumAlg.Core.Base.UnitaryCircuit.Sequence (4.57s)
+Compiled [215/573] QuantumAlg.Util.FinPow.WirePermutation (2.363s)
+Compiled [216/573] QuantumAlg.Util.FinPow.BitReverse (2.573s)
+Compiled [217/573] QuantumAlg.Core.Base.UnitaryCircuit.Construction (3.999s)
+Compiled [218/573] QuantumAlg.Util.FinPow.BinaryBasis.Pair (2.901s)
+Compiled [219/573] QuantumAlg.Util.Nat.FixedWidth.Modular.Accumulate (5.569s)
+Compiled [220/573] QuantumAlg.Core.Base.UnitaryCircuit (5.299s)
+Compiled [221/573] QuantumAlg.Util.Nat.FixedWidth.Pivot.Flip (4.813s)
+Compiled [222/573] QuantumAlg.Util.ResidueEncoding (12.888s)
+Compiled [223/573] QuantumAlg.Core.Base.UnitaryCircuit.Binary (12.792s)
+Compiled [224/573] QuantumAlg.Components.BinaryLabelEncoding (2.696s)
+Compiled [225/573] QuantumAlg.Core.Base.UnitaryCircuit.Physical (13.488s)
+Compiled [226/573] QuantumAlg.Core.Base.UnitaryCircuit.Binary.Width (3.371s)
+Compiled [227/573] QuantumAlg.Components.Encoded.Circuit (2.746s)
+Compiled [228/573] QuantumAlg.Components.Gates.ControlledPhase.Operator (2.644s)
+Compiled [229/573] QuantumAlg.Components.QubitPrimitive.Operator (2.536s)
+Compiled [230/573] QuantumAlg.Core.Base.UnitaryCircuit.Binary.Middle (2.55s)
+Compiled [231/573] QuantumAlg.Components.Gates.ControlledPhase.Coordinates (2.564s)
+Compiled [232/573] QuantumAlg.Components.Gates.Swap.Operator (2.431s)
+Compiled [233/573] QuantumAlg.Components.QubitPrimitive.Adjoint (2.455s)
+Compiled [234/573] QuantumAlg.Components.Gates.Operator (3.683s)
+Compiled [235/573] QuantumAlg.Components.Gates.Swap.Label (3.149s)
+Compiled [236/573] QuantumAlg.Core.Base.UnitaryCircuit.Binary.Middle.Matrix (3.541s)
+Compiled [237/573] QuantumAlg.Components.GateModel.Algorithm (3.242s)
+Compiled [238/573] QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix (26.601s)
+Compiled [239/573] QuantumAlg.Components.Gates.Swap.Coordinates (27.227s)
+Compiled [240/573] QuantumAlg.Components.GateModel.Algorithm.Permutation (26.825s)
+Compiled [241/573] QuantumAlg.Components.QubitPrimitive.Placement (3.217s)
+Compiled [242/573] QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix (3.115s)
+Compiled [243/573] QuantumAlg.Components.Gates.Construction (3.684s)
+Compiled [244/573] QuantumAlg.Components.QubitPrimitive.Semantics (2.393s)
+Compiled [245/573] QuantumAlg.Components.Gates.ControlledPhase.Construction (2.463s)
+Compiled [246/573] QuantumAlg.Core.Base.UnitaryCircuit.Realization (2.966s)
+Compiled [247/573] QuantumAlg.Components.Gates.SingleQubit.Entries (2.591s)
+Compiled [248/573] QuantumAlg.Components.Gates.ControlledPhase.Placement (2.567s)
+Compiled [249/573] QuantumAlg.Components.Gates.Swap (2.785s)
+Compiled [250/573] QuantumAlg.Components.QubitPrimitive.Basis (2.589s)
+Compiled [251/573] QuantumAlg.Components.Gates.ControlledPhase.Semantics (2.768s)
+Compiled [252/573] QuantumAlg.Components.GateModel.Fourier (2.384s)
+Compiled [253/573] QuantumAlg.Components.QubitPrimitive.Word (2.737s)
+Compiled [254/573] QuantumAlg.Core.Base.UnitaryCircuit.Realization.Placement (3.016s)
+Compiled [255/573] QuantumAlg.Primitives.QFT.Mathematics.BitReverse (3.166s)
+Compiled [256/573] QuantumAlg.Components.QubitPrimitive (2.664s)
+Compiled [257/573] QuantumAlg.Core.Base.UnitaryCircuit.Adjoint (3.029s)
+Compiled [258/573] QuantumAlg.Core.Base.UnitaryCircuit.Placement (2.808s)
+Compiled [259/573] QuantumAlg.Components.Encoded.BitGates.Basic (2.931s)
+Compiled [260/573] QuantumAlg.Core.Base.UnitaryCircuit.Adjoint.Depth (2.741s)
+Compiled [261/573] QuantumAlg.Components.GateModel.Algorithm.Adjoint (2.89s)
+Compiled [262/573] QuantumAlg.Components.Encoded.BitGates.Dirty.Predicate (2.538s)
+Compiled [263/573] QuantumAlg.Core.Base.UnitaryCircuit.Adjoint.Resources (2.624s)
+Compiled [264/573] QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries (2.538s)
+Compiled [265/573] QuantumAlg.Components.Encoded.BitGates.GateSpec (4.755s)
+Compiled [266/573] QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources (2.549s)
+Compiled [267/573] QuantumAlg.Components.Gates.ControlledPhase.Physical (2.676s)
+Compiled [268/573] QuantumAlg.Components.Encoded.BitGates.Resources (2.511s)
+Compiled [269/573] QuantumAlg.Components.Encoded.BitGates.Swap (2.884s)
+Compiled [270/573] QuantumAlg.Components.Gates.Swap.Physical (2.622s)
+Compiled [271/573] QuantumAlg.Core.Base.UnitaryCircuit.Placement.Diagonal (2.506s)
+Compiled [272/573] QuantumAlg.Components.Encoded.BitGates.Word.Xor (2.891s)
+Compiled [273/573] QuantumAlg.Components.Gates.Swap.QubitRegister (2.698s)
+Compiled [274/573] QuantumAlg.Components.Gates.ControlledPhase.QubitRegister (2.512s)
+Compiled [275/573] QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding (2.873s)
+Compiled [276/573] QuantumAlg.Components.Encoded.BitGates.Word.Controlled.Swap (3.059s)
+Compiled [277/573] QuantumAlg.Components.Encoded.BitGates.Word.Controlled.Xor (2.816s)
+Compiled [278/573] QuantumAlg.Components.Encoded.BitGates.Word.CyclicShift (4.056s)
+Compiled [279/573] QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor (5.065s)
+Compiled [280/573] QuantumAlg.Components.Encoded.BitGates.Word.ZeroTest (5.46s)
+Compiled [281/573] QuantumAlg.Components.Encoded.BitGates.QubitPrimitive (3.752s)
+Compiled [282/573] QuantumAlg.Core.Base.UnitaryCircuit.Placement.Macros (2.481s)
+Compiled [283/573] QuantumAlg.Components.Encoded.BitGates.Word.Dirty.Conjunction (2.807s)
+Compiled [284/573] QuantumAlg.Components.Encoded.BitGates.Controlled.Small (2.638s)
+Compiled [285/573] QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix (2.55s)
+Compiled [286/573] QuantumAlg.Components.Encoded.BitGates.Word.Dirty.Conjunction.Cancellation (3.274s)
+Compiled [287/573] QuantumAlg.Core.Base.UnitaryCircuit.Realization.Native (2.516s)
+Compiled [288/573] QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix (2.536s)
+Compiled [289/573] QuantumAlg.Components.Encoded.BitGates.Word.Dirty.Conjunction.Program (2.856s)
+Compiled [290/573] QuantumAlg.Core.Base.UnitaryCircuit.Refinement (2.52s)
+Compiled [291/573] QuantumAlg.Components.Encoded.BitGates.Realization (3.193s)
+Compiled [292/573] QuantumAlg.Components.Encoded.BitGates.Word.Dirty.ZeroTest (2.923s)
+Compiled [293/573] QuantumAlg.Core.Base.UnitaryCircuit.Refinement.Resources (3.156s)
+Compiled [294/573] QuantumAlg.Components.Encoded.BitGates.FullPlacement (2.644s)
+Compiled [295/573] QuantumAlg.Primitives.MAU.Addition.Gidney.Native.Alphabet (2.28s)
+Compiled [296/573] QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Layout (3.279s)
+Compiled [297/573] QuantumAlg.Components.Encoded.BitGates.FullPlacement.Gates (3.121s)
+Compiled [298/573] QuantumAlg.Components.Encoded.BitGates.WirePlacement (3.288s)
+Compiled [299/573] QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.SubLayouts (3.374s)
+Compiled [300/573] QuantumAlg.Primitives.MAU.Addition.TTK.Layout (2.882s)
+Compiled [301/573] QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Step (4.592s)
+Compiled [302/573] QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Conjunction (3.406s)
+Compiled [303/573] QuantumAlg.Primitives.MAU.Addition.TTK.Gates (2.864s)
+Compiled [304/573] QuantumAlg.Primitives.MAU.Addition.HRS.Carry (3.975s)
+Compiled [305/573] QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.MultiControl (2.913s)
+Compiled [306/573] QuantumAlg.Primitives.MAU.Addition.HRS.DirtyControl (3.211s)
+Compiled [307/573] QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Resources (3.235s)
+Compiled [308/573] QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Resources (3.292s)
+Compiled [309/573] QuantumAlg.Primitives.MAU.Addition.HRS.Carry.WorkLayout (3.04s)
+Compiled [310/573] QuantumAlg.Primitives.MAU.Addition.TTK.LocalAction (2.624s)
+Compiled [311/573] QuantumAlg.Components.Encoded.BitGates.Dirty.Control (4.683s)
+Compiled [312/573] QuantumAlg.Primitives.MAU.Addition.TTK.Overflow.Readout (2.756s)
+Compiled [313/573] QuantumAlg.Primitives.MAU.Addition.TTK.Resources (3.982s)
+Compiled [314/573] QuantumAlg.Components.Encoded.BitGates.Controlled.Borrowed (2.988s)
+Compiled [315/573] QuantumAlg.Primitives.MAU.Addition.TTK.Readout (2.711s)
+Compiled [316/573] QuantumAlg.Primitives.QFT.Mathematics.PhaseFactors (2.58s)
+Compiled [317/573] QuantumAlg.Components.Encoded.BitGates.Controlled.Product (2.999s)
+Compiled [318/573] QuantumAlg.Primitives.MAU.Addition.TTK.Uncompute (3.103s)
+Compiled [319/573] QuantumAlg.Primitives.MAU.Addition.TTK.Carry (3.155s)
+Compiled [320/573] QuantumAlg.Primitives.QFT.Primitive (2.6s)
+Compiled [321/573] QuantumAlg.Primitives.MAU.Addition.TTK.Xor.Stages (2.896s)
+Compiled [322/573] QuantumAlg.Primitives.MAU.Addition.TTK.Xor.Chain (3.504s)
+Compiled [323/573] QuantumAlg.Util.Nat.FixedWidth.Pivot.Word (2.023s)
+Compiled [324/573] QuantumAlg.Primitives.QFT.Source.Primitive (2.73s)
+Compiled [325/573] QuantumAlg.Primitives.MAU.Addition.TTK.Correctness (3.0s)
+Compiled [326/573] QuantumAlg.Primitives.MAU.Addition.Gidney.Small (3.584s)
+Compiled [327/573] QuantumAlg.Primitives.QFT.Source.Reverse.Layout (3.346s)
+Compiled [328/573] QuantumAlg.Primitives.MAU.Addition.TTK.Overflow (3.353s)
+Compiled [329/573] QuantumAlg.Primitives.MAU.Addition.Gidney.Small.Offset (3.019s)
+Compiled [330/573] QuantumAlg.Primitives.MAU.Addition.Gidney.Small.BiFlip (3.314s)
+Compiled [331/573] QuantumAlg.Primitives.MAU.Addition.TTK.Subtraction (3.399s)
+Compiled [332/573] QuantumAlg.Primitives.MAU.Addition.Gidney.Small.Gates (2.955s)
+Compiled [333/573] QuantumAlg.Primitives.QFT.Source.Reverse (3.097s)
+Compiled [334/573] QuantumAlg.Primitives.MAU.Addition.HRS.Complement (3.041s)
+Compiled [335/573] QuantumAlg.Util.Nat.FixedWidth.Modular.Word.Accumulate (2.604s)
+Compiled [336/573] QuantumAlg.Primitives.QFT.Source (2.484s)
+Compiled [337/573] QuantumAlg.Primitives.MAU.Addition.Gidney.Complement (3.009s)
+Compiled [338/573] QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Registers (2.471s)
+Compiled [339/573] QuantumAlg.Primitives.MAU.Addition.HRS.BorrowedIncrement (3.521s)
+Compiled [340/573] QuantumAlg.Primitives.QFT.Lowering (2.457s)
+Compiled [341/573] QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.SmallStage (3.582s)
+Compiled [342/573] QuantumAlg.Primitives.QFT.Lowering.Resources (3.17s)
+Compiled [343/573] QuantumAlg.Primitives.MAU.Addition.HRS.Controlled.BorrowedIncrement (3.592s)
+Compiled [344/573] QuantumAlg.Primitives.QFT.Native (2.414s)
+Compiled [345/573] QuantumAlg.Primitives.QFT.Source.LeadingEntries (2.638s)
+Compiled [346/573] QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Bridge (3.328s)
+Compiled [347/573] QuantumAlg.Primitives.QFT.Native.Inverse (2.409s)
+Compiled [348/573] QuantumAlg.Primitives.MAU.Addition.HRS.Controlled.BorrowedIncrement.Resources (3.682s)
+Compiled [349/573] QuantumAlg.Primitives.MAU.Addition.HRS.Bridge.Layout (3.193s)
+Compiled [350/573] QuantumAlg.Primitives.QFT.Native.Inverse.Matrix (2.523s)
+Compiled [351/573] QuantumAlg.Primitives.MAU.Addition.HRS.WordArithmetic (3.726s)
+Compiled [352/573] QuantumAlg.Primitives.MAU.Addition.HRS.Controlled.Complement (3.14s)
+Compiled [353/573] QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Placement (6.581s)
+Compiled [354/573] QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Base (3.45s)
+Compiled [355/573] QuantumAlg.Primitives.MAU.Addition.HRS.IncrementPlacement (5.961s)
+Compiled [356/573] QuantumAlg.Primitives.MAU.Addition.HRS.Recursive.Arithmetic (3.342s)
+Compiled [357/573] QuantumAlg.Primitives.MAU.Addition.HRS.JoinPlacement (3.121s)
+Compiled [358/573] QuantumAlg.Primitives.MAU.Addition.HRS.Bridge.Program (4.058s)
+Compiled [359/573] QuantumAlg.Primitives.MAU.Addition.HRS.Recursive.Placement (3.255s)
+Compiled [360/573] QuantumAlg.Primitives.QFT.Native.Matrix (2.76s)
+Compiled [361/573] QuantumAlg.Primitives.MAU.Addition.HRS.Bridge.Resources (3.65s)
+Compiled [362/573] QuantumAlg.Primitives.MAU.Addition.HRS.Recursive.Step (3.345s)
+Compiled [363/573] QuantumAlg.Primitives.MAU.Addition.HRS.Recursive.Gates (4.107s)
+Compiled [364/573] QuantumAlg.Primitives.QFT.Source.Matrix (8.996s)
+Compiled [365/573] QuantumAlg.Primitives.QFT.Source.Resources (8.092s)
+Compiled [366/573] QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty (26.199s)
+Compiled [367/573] QuantumAlg.Primitives.QFT.Native.Resources (20.914s)
+Compiled [368/573] QuantumAlg.Primitives.QFT.Source.PhaseMatrix (21.479s)
+Compiled [369/573] QuantumAlg.Primitives.QFT.Source.Reverse.Matrix (2.565s)
+Compiled [370/573] QuantumAlg.Primitives.QFT.Native.Inverse.Resources (2.674s)
+Compiled [371/573] QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Resources (6.246s)
+Compiled [372/573] QuantumAlg.Primitives.QFT.Source.TailEntries (2.59s)
+Compiled [373/573] QuantumAlg.Primitives.MAU.Addition.Gidney.Layout (3.445s)
+Compiled [374/573] QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Gates (3.688s)
+Compiled [375/573] QuantumAlg.Primitives.QFT.Source.BinaryEntries (2.604s)
+Compiled [376/573] QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison.Arithmetic (3.385s)
+Compiled [377/573] QuantumAlg.Primitives.QFT.Source.Recurrence (2.859s)
+Compiled [378/573] QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison (2.899s)
+Compiled [379/573] QuantumAlg.Primitives.QFT.Source.NoSwapMatrix (2.753s)
+Compiled [380/573] QuantumAlg.Primitives.QFT.Source.FourierMatrix (2.461s)
+Compiled [381/573] QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison.Resources (3.14s)
+Compiled [382/573] QuantumAlg.Primitives.QFT.Native.FourierMatrix (2.409s)
+Compiled [383/573] QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison.Gates (3.399s)
+Compiled [384/573] QuantumAlg.Primitives.QFT.Native.Inverse.FourierMatrix (2.282s)
+Compiled [385/573] QuantumAlg.Primitives.MAU.Addition.Gidney.BiFlip (4.169s)
+Compiled [386/573] PESS.QuantumNativeQFT (3.153s)
+Compiled [387/573] QuantumAlg.Primitives.MAU.Addition.Gidney.PivotFlip (3.452s)
+Compiled [388/573] PESS.BooleanCompiler (3.448s)
+Compiled [389/573] PESS.QuantumShiftCircuit (3.451s)
+Compiled [390/573] PESS.QuantumCleanCircuit (2.911s)
+Compiled [391/573] PESS.BooleanCleanup (3.331s)
+Compiled [392/573] QuantumAlg.Primitives.MAU.Addition.Gidney.ModularOffset (3.616s)
+Compiled [393/573] PESS.CleanBitEmbedding (2.847s)
+PESS/NativePhaseGate.lean:159:47: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/NativePhaseGate.lean:209:2: warning: Unused tactic linter: `change
+  (if BooleanCompiler.read i (classicalEquiv code y) then -(embedState e v) y else (embedState e v) y) =
+    _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Compiled [394/573] PESS.NativePhaseGate (3.376s)
+Compiled [395/573] PESS.AIGNative (4.382s)
+Compiled [396/573] QuantumAlg.Primitives.MAU.Addition.Gidney.Resources (3.633s)
+PESS/NativeHadamard.lean:63:10: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Gate.HOp, UnitaryOperator.ofMatrix, finTwoEquiv, QuantumHadamard.hadamardOp, QuantumHadamard.hscale,
+    NormalizedVector.invSqrt2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/NativeHadamard.lean:111:4: warning: Unused tactic linter: `change QuantumHadamard.hadamardOp _ b = QuantumHadamard.hadamardOp _ b` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Compiled [397/573] PESS.NativeHadamard (3.808s)
+Compiled [398/573] PESS.AIGArithmetic (4.854s)
+Compiled [399/573] QuantumAlg.Primitives.MAU.Addition.Gidney.Native.Resources (3.608s)
+PESS/NativeFairBits.lean:113:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [400/573] PESS.NativeFairBits (2.838s)
+Compiled [401/573] PESS.NativeIndexUniform (2.773s)
+Compiled [402/573] PESS.SignedWord (3.13s)
+Compiled [403/573] QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Carrier (3.536s)
+Compiled [404/573] PESS.RawProgram (3.112s)
+Compiled [405/573] PESS.WordArithmeticProgram (11.346s)
+Compiled [406/573] QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.ControlPushdown (8.059s)
+Compiled [407/573] PESS.WordArithmeticSSA (3.609s)
+Compiled [408/573] QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.CanonicalStage (3.851s)
+Compiled [409/573] PESS.SignedWordProgram (3.077s)
+Compiled [410/573] PESS.WordArithmeticNative (3.095s)
+Compiled [411/573] PESS.RawNumericProgram (16.399s)
+Compiled [412/573] QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.SourceLayout (4.264s)
+Compiled [413/573] PESS.RawWordLowering (3.345s)
+Compiled [414/573] PESS.RawCharacterProgram (4.097s)
+Compiled [415/573] PESS.RawAngleProgram (4.241s)
+Compiled [416/573] PESS.RawWordNative (3.104s)
+PESS/RawGeometricProgram.lean:110:5: warning: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PESS/RawGeometricProgram.lean:133:71: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PESS/RawGeometricProgram.lean:135:45: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PESS/RawGeometricProgram.lean:154:23: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PESS/RawGeometricProgram.lean:163:45: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PESS/RawGeometricProgram.lean:165:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PESS/RawGeometricProgram.lean:165:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PESS/RawGeometricProgram.lean:168:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PESS/RawGeometricProgram.lean:168:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Compiled [417/573] PESS.RawGeometricProgram (3.474s)
+Compiled [418/573] PESS.TableWordProgram (3.734s)
+Compiled [419/573] PESS.NumericSafeTrace (6.211s)
+PESS/CompactWordArithmetic.lean:44:45: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 1)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [digitCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, digitResult,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 2), snoc_fresh (n := n) (k := 0), snoc_fresh (n := n) (k := 1),
+    snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3), old_zero, Nat.reduceLT, ↓reduceDIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactWordArithmetic.lean:45:4: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 2)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [digitCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, digitResult,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 1), snoc_fresh (n := n) (k := 0), snoc_fresh (n := n) (k := 1),
+    snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3), old_zero, Nat.reduceLT, ↓reduceDIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactWordArithmetic.lean:154:46: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 1)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [targetCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, targetResult,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 2), snoc_old (n := n) (k := 3), snoc_fresh (n := n) (k := 0),
+    snoc_fresh (n := n) (k := 1), snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3),
+    snoc_fresh (n := n) (k := 4), old_zero, Nat.reduceLT, ↓reduceDIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactWordArithmetic.lean:155:4: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 2)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [targetCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, targetResult,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 1), snoc_old (n := n) (k := 3), snoc_fresh (n := n) (k := 0),
+    snoc_fresh (n := n) (k := 1), snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3),
+    snoc_fresh (n := n) (k := 4), old_zero, Nat.reduceLT, ↓reduceDIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactWordArithmetic.lean:155:32: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 3)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [targetCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, targetResult,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 1), snoc_old (n := n) (k := 2), snoc_fresh (n := n) (k := 0),
+    snoc_fresh (n := n) (k := 1), snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3),
+    snoc_fresh (n := n) (k := 4), old_zero, Nat.reduceLT, ↓reduceDIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [420/573] PESS.CompactWordArithmetic (3.337s)
+Compiled [421/573] PESS.CoefficientSafeTrace (4.424s)
+PESS/FixedLookupWordProgram.lean:65:43: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [preCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, preValues,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 1), snoc_old (n := n) (k := 2), snoc_old (n := n) (k := 3),
+    snoc_old (n := n) (k := 4), snoc_old (n := n) (k := 5), snoc_old (n := n) (k := 6), snoc_fresh (n := n) (k := 0),
+    snoc_fresh (n := n) (k := 1), snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3),
+    snoc_fresh (n := n) (k := 4), snoc_fresh (n := n) (k := 5), snoc_fresh (n := n) (k := 6),
+    snoc_fresh (n := n) (k := 7), old_zero, Nat.reduceLT, ↓reduceDIte, Matrix.cons_val_succ, Fin.isValue]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/FixedLookupWordProgram.lean:65:65: warning: This simp argument is unused:
+  Matrix.cons_val_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [preCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, preValues,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 1), snoc_old (n := n) (k := 2), snoc_old (n := n) (k := 3),
+    snoc_old (n := n) (k := 4), snoc_old (n := n) (k := 5), snoc_old (n := n) (k := 6), snoc_fresh (n := n) (k := 0),
+    snoc_fresh (n := n) (k := 1), snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3),
+    snoc_fresh (n := n) (k := 4), snoc_fresh (n := n) (k := 5), snoc_fresh (n := n) (k := 6),
+    snoc_fresh (n := n) (k := 7), old_zero, Nat.reduceLT, ↓reduceDIte, Matrix.cons_val_zero, Fin.isValue]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/FixedLookupWordProgram.lean:66:6: warning: This simp argument is unused:
+  Fin.isValue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [preCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, preValues,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 1), snoc_old (n := n) (k := 2), snoc_old (n := n) (k := 3),
+    snoc_old (n := n) (k := 4), snoc_old (n := n) (k := 5), snoc_old (n := n) (k := 6), snoc_fresh (n := n) (k := 0),
+    snoc_fresh (n := n) (k := 1), snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3),
+    snoc_fresh (n := n) (k := 4), snoc_fresh (n := n) (k := 5), snoc_fresh (n := n) (k := 6),
+    snoc_fresh (n := n) (k := 7), old_zero, Nat.reduceLT, ↓reduceDIte, Matrix.cons_val_zero, Matrix.cons_val_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/FixedLookupWordProgram.lean:66:19: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/FixedLookupWordProgram.lean:66:23: warning: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/FixedLookupWordProgram.lean:66:23: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+PESS/FixedLookupWordProgram.lean:224:33: warning: This simp argument is unused:
+  hactive
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wordStep, encode, hz, Nat.lt_irrefl, decide_false, Bool.false_eq_true, ↓reduceIte,
+    PESS.FixedLookupLoop.step]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/FixedLookupWordProgram.lean:224:46: warning: This simp argument is unused:
+  Nat.lt_irrefl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wordStep, encode, hactive, hz, decide_false, Bool.false_eq_true, ↓reduceIte,
+    PESS.FixedLookupLoop.step]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/FixedLookupWordProgram.lean:224:61: warning: This simp argument is unused:
+  decide_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wordStep, encode, hactive, hz, Nat.lt_irrefl, Bool.false_eq_true, ↓reduceIte,
+    PESS.FixedLookupLoop.step]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/FixedLookupWordProgram.lean:224:75: warning: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wordStep, encode, hactive, hz, Nat.lt_irrefl, decide_false, ↓reduceIte, PESS.FixedLookupLoop.step]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [422/573] PESS.FixedLookupWordProgram (4.079s)
+PESS/FixedLookupWordExecution.lean:113:23: warning: This simp argument is unused:
+  Fin.lastCases
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [initialCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, fresh, Fin.snoc, Fin.castLT]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/FixedLookupWordExecution.lean:115:23: warning: This simp argument is unused:
+  Fin.lastCases
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [initialCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, fresh, Fin.snoc, Fin.castLT]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/FixedLookupWordExecution.lean:117:23: warning: This simp argument is unused:
+  Fin.lastCases
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [initialCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, fresh, Fin.snoc, Fin.castLT]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/FixedLookupWordExecution.lean:117:38: warning: This simp argument is unused:
+  Fin.castLT
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [initialCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, fresh, Fin.snoc, Fin.lastCases]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [423/573] PESS.FixedLookupWordExecution (3.571s)
+Compiled [424/573] PESS.NativeNumericExecution (3.696s)
+PESS/RawCoefficientProgram.lean:37:22: warning: This simp argument is unused:
+  Int.natCast_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := omega) [residue, Program.eval, Op.eval, extend, new, lift, hj, Int.natCast_emod]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [425/573] PESS.RawCoefficientProgram (11.495s)
+Compiled [426/573] PESS.SignedBitCoordinateWord (3.289s)
+PESS/RankRecoveryWordProgram.lean:59:60: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 8)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [code, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, result,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 1), snoc_old (n := n) (k := 2), snoc_old (n := n) (k := 3),
+    snoc_old (n := n) (k := 4), snoc_old (n := n) (k := 5), snoc_old (n := n) (k := 6), snoc_old (n := n) (k := 7),
+    snoc_fresh (n := n) (k := 0), snoc_fresh (n := n) (k := 1), snoc_fresh (n := n) (k := 2),
+    snoc_fresh (n := n) (k := 3), snoc_fresh (n := n) (k := 4), snoc_fresh (n := n) (k := 5),
+    snoc_fresh (n := n) (k := 6), snoc_fresh (n := n) (k := 7), snoc_fresh (n := n) (k := 8),
+    snoc_fresh (n := n) (k := 9), old_zero, Nat.reduceLT, ↓reduceDIte, booleanWord_lsb hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [427/573] PESS.RankRecoveryWordProgram (3.882s)
+Compiled [428/573] PESS.RawLoaderProgram (3.605s)
+PESS/CompactBoundaryWord.lean:44:32: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 7)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [code, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, result,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 1), snoc_old (n := n) (k := 2), snoc_old (n := n) (k := 3),
+    snoc_old (n := n) (k := 4), snoc_old (n := n) (k := 5), snoc_old (n := n) (k := 6), snoc_fresh (n := n) (k := 0),
+    snoc_fresh (n := n) (k := 1), snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3),
+    snoc_fresh (n := n) (k := 4), snoc_fresh (n := n) (k := 5), snoc_fresh (n := n) (k := 6),
+    snoc_fresh (n := n) (k := 7), snoc_fresh (n := n) (k := 8), old_zero, Nat.reduceLT, ↓reduceDIte, booleanWord_lsb hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactBoundaryWord.lean:71:12: warning: This simp argument is unused:
+  Nat.add_eq_zero_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PESS.FixedLookupLoop.encodedIndex, Option.map_some, Option.getD_some, he, Nat.succ_ne_zero,
+    and_false, decide_false, Bool.not_false, Bool.true_and, ← BitVec.ofNat_mul, ← BitVec.ofNat_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactBoundaryWord.lean:71:51: warning: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PESS.FixedLookupLoop.encodedIndex, Option.map_some, Option.getD_some, he, Nat.add_eq_zero_iff,
+    Nat.succ_ne_zero, decide_false, Bool.not_false, Bool.true_and, ← BitVec.ofNat_mul, ← BitVec.ofNat_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactBoundaryWord.lean:105:60: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 8)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [guardCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, guardResult,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 1), snoc_old (n := n) (k := 2), snoc_old (n := n) (k := 3),
+    snoc_old (n := n) (k := 4), snoc_old (n := n) (k := 5), snoc_old (n := n) (k := 6), snoc_old (n := n) (k := 7),
+    snoc_old (n := n) (k := 9), snoc_fresh (n := n) (k := 0), snoc_fresh (n := n) (k := 1),
+    snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3), snoc_fresh (n := n) (k := 4),
+    snoc_fresh (n := n) (k := 5), snoc_fresh (n := n) (k := 6), snoc_fresh (n := n) (k := 7),
+    snoc_fresh (n := n) (k := 8), snoc_fresh (n := n) (k := 9), snoc_fresh (n := n) (k := 10), old_zero, Nat.reduceLT,
+    ↓reduceDIte, booleanWord_lsb hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactBoundaryWord.lean:106:4: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 9)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [guardCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, guardResult,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 1), snoc_old (n := n) (k := 2), snoc_old (n := n) (k := 3),
+    snoc_old (n := n) (k := 4), snoc_old (n := n) (k := 5), snoc_old (n := n) (k := 6), snoc_old (n := n) (k := 7),
+    snoc_old (n := n) (k := 8), snoc_fresh (n := n) (k := 0), snoc_fresh (n := n) (k := 1),
+    snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3), snoc_fresh (n := n) (k := 4),
+    snoc_fresh (n := n) (k := 5), snoc_fresh (n := n) (k := 6), snoc_fresh (n := n) (k := 7),
+    snoc_fresh (n := n) (k := 8), snoc_fresh (n := n) (k := 9), snoc_fresh (n := n) (k := 10), old_zero, Nat.reduceLT,
+    ↓reduceDIte, booleanWord_lsb hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [429/573] PESS.CompactBoundaryWord (3.743s)
+Compiled [430/573] PESS.UnrankWordProgram (3.187s)
+Compiled [431/573] PESS.RawCoefficientCost (3.91s)
+PESS/WordArithmeticQuantum.lean:71:31: warning: Variable name `outputs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _outputs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PESS/WordArithmeticQuantum.lean:97:0: warning: automatically included section variable(s) unused in theorem `PESS.WordArithmeticQuantum.basis_involutive`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [432/573] PESS.WordArithmeticQuantum (3.394s)
+PESS/UnrankWordExecution.lean:78:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PESS/UnrankWordExecution.lean:86:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PESS/UnrankWordExecution.lean:168:6: warning: Unused tactic linter: `change (!decide (z < leftCount t row s)) :: _ = _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Compiled [433/573] PESS.UnrankWordExecution (3.572s)
+Compiled [434/573] PESS.NativeFlagTagPhase (3.546s)
+Compiled [435/573] PESS.NativeZeroReflection (4.715s)
+PESS/TableWordQuantum.lean:150:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordQuantum.native_coordinates`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/TableWordQuantum.lean:198:5: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PESS/TableWordQuantum.lean:215:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordQuantum.read_block_fixedMemory`:
+  [NeZero w]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [436/573] PESS.TableWordQuantum (3.907s)
+Compiled [437/573] PESS.NativeSearchReflection (3.543s)
+PESS/TableWordQuantumCompute.lean:17:17: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PESS/TableWordQuantumCompute.lean:195:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordQuantum.computeEquiv_symm`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/TableWordQuantumCompute.lean:234:34: warning: `Fin.coe_castLE` has been deprecated: Use `Fin.val_castLE` instead
+
+Hint: Replace the deprecated name:
+  F̵i̵n̵.̵c̵o̵e̵_̵c̵a̵s̵t̵L̵E̵F̲i̲n̲.̲v̲a̲l̲_̲c̲a̲s̲t̲L̲E̲
+PESS/TableWordQuantumCompute.lean:227:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordQuantum.embed_injective`:
+  [NeZero w]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/TableWordQuantumCompute.lean:236:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordQuantum.compute_basis`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [438/573] PESS.TableWordQuantumCompute (3.722s)
+PESS/UnrankWordFinished.lean:61:60: warning: This simp argument is unused:
+  snoc_old (n := n) (k := 2)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [finishCode, Program.eval, Op.eval, PESS.WordArithmeticProgram.Op.eval, flagResult,
+    snoc_old (n := n) (k := 0), snoc_old (n := n) (k := 1), snoc_fresh (n := n) (k := 0), snoc_fresh (n := n) (k := 1),
+    snoc_fresh (n := n) (k := 2), snoc_fresh (n := n) (k := 3), old_zero, Nat.reduceLT, ↓reduceDIte, booleanWord_lsb hw,
+    ht, hr, hzword]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/UnrankWordFinished.lean:66:10: warning: This simp argument is unused:
+  hz0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [PESS.WordArithmeticProgram.booleanWord, hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [439/573] PESS.UnrankWordFinished (3.269s)
+PESS/TableWordPhase.lean:30:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordPhase.resultWord_bit`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/TableWordPhase.lean:42:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordPhase.flagRun_correct`:
+  [NeZero w]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/TableWordPhase.lean:54:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordPhase.taggedRun_correct`:
+  [NeZero w]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/TableWordPhase.lean:61:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordPhase.compute_symmetry`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [440/573] PESS.TableWordPhase (3.027s)
+PESS/BinWordDecoder.lean:30:0: warning: automatically included section variable(s) unused in theorem `PESS.BinWordDecoder.width_pos`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/BinWordDecoder.lean:34:0: warning: automatically included section variable(s) unused in theorem `PESS.BinWordDecoder.states_fit`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [441/573] PESS.BinWordDecoder (3.11s)
+Compiled [442/573] PESS.SignedKeyWordProgram (3.075s)
+PESS/TableWordQuantumResources.lean:47:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordQuantum.forward_tableReads`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/TableWordQuantumResources.lean:54:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordQuantum.forward_captured`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/TableWordQuantumResources.lean:106:36: warning: Variable name `outputs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _outputs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Compiled [443/573] PESS.TableWordQuantumResources (4.427s)
+Compiled [444/573] PESS.BinWordKey (3.141s)
+Compiled [445/573] PESS.TableWordPhaseResources (5.425s)
+Compiled [446/573] PESS.BinWordPredicate (3.83s)
+PESS/TableWordSearch.lean:36:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordSearch.runWith_eq`:
+  [Nonempty X]
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty X] [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/TableWordSearch.lean:103:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordSearch.program_phase_correct`:
+  [Nonempty X]
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty X] [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/TableWordSearch.lean:113:0: warning: automatically included section variable(s) unused in theorem `PESS.TableWordSearch.tagged_program_phase_correct`:
+  [Nonempty X]
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty X] [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [447/573] PESS.TableWordSearch (3.04s)
+Compiled [448/573] PESS.BinWordPredicateResources (3.938s)
+Compiled [449/573] PESS.CoefficientProgramSafe (44.339s)
+PESS/BinHybridSearch.lean:37:27: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sourceDimension, hl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/BinHybridSearch.lean:98:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Compiled [450/573] PESS.BinHybridSearch (3.015s)
+Compiled [451/573] QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Stage.Placement (6.157s)
+Compiled [452/573] PESS.BinHybridResources (2.999s)
+Compiled [453/573] QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Stage (3.617s)
+PESS/RawLoaderSafeTrace.lean:50:37: warning: This simp argument is unused:
+  source
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [RawLoaderProgram.alpha, Build.append, safe_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/RawLoaderSafeTrace.lean:73:36: warning: This simp argument is unused:
+  source
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [RawLoaderProgram.beta, Build.append, safe_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [454/573] PESS.RawLoaderSafeTrace (7.211s)
+Compiled [455/573] QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Stages (3.289s)
+Compiled [456/573] PESS.NativeLoaderExecution (3.892s)
+Compiled [457/573] PESS.NativeLoaderState (3.534s)
+PESS/QuantumNativeShift.lean:84:0: warning: automatically included section variable(s) unused in theorem `PESS.QuantumNativeShift.backward_forward`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/QuantumNativeShift.lean:88:0: warning: automatically included section variable(s) unused in theorem `PESS.QuantumNativeShift.forward_backward`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [458/573] PESS.QuantumNativeShift (4.806s)
+Compiled [459/573] PESS.QuantumNativeMeasurement (2.64s)
+Compiled [460/573] PESS.NativeLoaderInverse (2.757s)
+Compiled [461/573] PESS.QuantumMeasuredCollision (3.619s)
+Compiled [462/573] PESS.QuantumMeasuredSolver (2.968s)
+Compiled [463/573] PESS.QuantumCompactSampler (3.686s)
+PESS/QuantumMeasurementError.lean:29:0: warning: automatically included section variable(s) unused in theorem `PESS.QuantumMeasurementError.extract_mass`:
+  [NeZero R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/QuantumMeasurementError.lean:39:0: warning: automatically included section variable(s) unused in theorem `PESS.QuantumMeasurementError.extract_sub`:
+  [NeZero R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/QuantumMeasurementError.lean:49:0: warning: automatically included section variable(s) unused in theorem `PESS.QuantumMeasurementError.initial_sub`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/QuantumMeasurementError.lean:92:94: warning: This simp argument is unused:
+  mass
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [joint, QuantumNativeMeasurement.executionCircuit_refines, phaseCircuit_executes]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [464/573] PESS.QuantumMeasurementError (3.145s)
+PESS/CompactRightRank.lean:61:27: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactRightRank.lean:103:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactRightRank.rightPairLaw_refines`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [465/573] PESS.CompactRightRank (2.91s)
+PESS/LoaderWidthBound.lean:76:57: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PESS/LoaderWidthBound.lean:116:73: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/LoaderWidthBound.lean:116:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Compiled [466/573] PESS.LoaderWidthBound (22.161s)
+Compiled [467/573] PESS.DirectBitRank (3.009s)
+Compiled [468/573] PESS.ModularCompactSchedule (3.735s)
+Compiled [469/573] PESS.NativeLoaderResources (3.52s)
+PESS/QuantumNumericSampler.lean:49:0: warning: automatically included section variable(s) unused in theorem `PESS.QuantumNumericSampler.amplified_mass`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [470/573] PESS.QuantumNumericSampler (3.563s)
+Compiled [471/573] PESS.ModularBoxSchedule (5.456s)
+PESS/QuantumNumericCompact.lean:29:0: warning: automatically included section variable(s) unused in theorem `PESS.QuantumNumericCompact.multiplicity_equiv`:
+  [NeZero q]
+  [DecidableEq X]
+  [Fintype R]
+  [Nonempty R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] [DecidableEq X] [Fintype R] [Nonempty R] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [472/573] PESS.QuantumNumericCompact (3.222s)
+PESS/CompactWordKey.lean:21:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordKey.items_length`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactWordKey.lean:24:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordKey.sumValue_eq`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactWordKey.lean:63:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordKey.keys_eq`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [473/573] PESS.CompactWordKey (3.59s)
+PESS/QuantumNumericSchedule.lean:129:0: warning: automatically included section variable(s) unused in theorem `PESS.QuantumNumericSchedule.iterationBudget_twice`:
+  [Nonempty R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [474/573] PESS.QuantumNumericSchedule (3.2s)
+PESS/NativeNumericSource.lean:75:0: warning: automatically included section variable(s) unused in theorem `PESS.NativeNumericSource.nativeZero_correct`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/NativeNumericSource.lean:93:0: warning: automatically included section variable(s) unused in theorem `PESS.NativeNumericSource.nativeFlag_correct`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [475/573] PESS.NativeNumericSource (3.421s)
+PESS/QuantumNumericBoxSchedule.lean:27:0: warning: automatically included section variable(s) unused in theorem `PESS.QuantumNumericBoxSchedule.boxKey_equiv`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [476/573] PESS.QuantumNumericBoxSchedule (2.796s)
+Compiled [477/573] PESS.NativeSamplerTrace (2.857s)
+Compiled [478/573] PESS.NativeNumericSchedule (2.867s)
+Compiled [479/573] PESS.NativeSamplerFairBits (2.782s)
+PESS/ModularProductSolver.lean:113:0: warning: automatically included section variable(s) unused in theorem `PESS.ModularProductSolver.cyclic_card`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [480/573] PESS.ModularProductSolver (3.394s)
+Compiled [481/573] PESS.ModularAlgorithm (3.175s)
+Compiled [482/573] PESS.IntegerAlgorithm (3.18s)
+Compiled [483/573] PESS.BinarySubsetWitness (3.014s)
+Compiled [484/573] PESS.MainResourceBounds (3.303s)
+Compiled [485/573] PESS.CoreResourceWidths (3.915s)
+Compiled [486/573] PESS.ClassicalCoordinates (4.138s)
+PESS/CompactWordWidth.lean:24:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordWidth.parameter_pos`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactWordWidth.lean:50:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordWidth.base_bounds`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactWordWidth.lean:71:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordWidth.base_power_le`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [487/573] PESS.CompactWordWidth (7.65s)
+PESS/CoreResourceExecution.lean:93:0: warning: automatically included section variable(s) unused in theorem `PESS.CoreResourceExecution.runSchedule_bounded`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [488/573] PESS.CoreResourceExecution (4.421s)
+PESS/ClassicalFixedLookup.lean:54:36: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PESS/ClassicalFixedLookup.lean:54:48: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PESS/ClassicalFixedLookup.lean:75:16: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Compiled [489/573] PESS.ClassicalFixedLookup (4.892s)
+Compiled [490/573] PESS.BinaryResourceBounds (2.941s)
+Compiled [491/573] PESS.ClassicalSort (4.553s)
+Compiled [492/573] PESS.ClassicalRecovery (6.024s)
+Compiled [493/573] PESS.CompactWordPredicate (4.101s)
+PESS/HybridClassicalExecution.lean:35:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.processed_workBound`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridClassicalExecution.lean:45:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.processed_space`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridClassicalExecution.lean:53:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.prepend_workBound`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridClassicalExecution.lean:61:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.workBound_mono`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridClassicalExecution.lean:64:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.prepend_space`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridClassicalExecution.lean:70:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.space_mono`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [494/573] PESS.HybridClassicalExecution (2.749s)
+Compiled [495/573] PESS.ClassicalCoreCandidates (3.565s)
+PESS/ClassicalDescriptionTransport.lean:127:55: warning: This simp argument is unused:
+  fromWeightedRun_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [familyCountingDecode, familyDecode_value]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalDescriptionTransport.lean:150:48: warning: This simp argument is unused:
+  List.map_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [copyBox, Run.cost, List.length_flatten, List.sum_ofFn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalDescriptionTransport.lean:150:63: warning: This simp argument is unused:
+  List.sum_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [copyBox, Run.cost, List.length_flatten, List.map_ofFn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalDescriptionTransport.lean:179:63: warning: This simp argument is unused:
+  ordinaryToWeighted_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [familyOrdinaryDecode, familyCountingDecode_value]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [496/573] PESS.ClassicalDescriptionTransport (3.517s)
+PESS/ClassicalCompactPostprocess.lean:65:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalCompactPostprocess.modularValue_cost`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/ClassicalCompactPostprocess.lean:83:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalCompactPostprocess.rightWeightsRun_cost`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/ClassicalCompactPostprocess.lean:285:40: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/ClassicalCompactPostprocess.lean:285:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PESS/ClassicalCompactPostprocess.lean:308:32: warning: Unused tactic linter: `skip` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Compiled [497/573] PESS.ClassicalCompactPostprocess (7.033s)
+Compiled [498/573] PESS.BinMeasuredDecode (3.746s)
+PESS/ClassicalOrdering.lean:59:37: warning: This simp argument is unused:
+  List.length_flatten
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [identity, collect, Run.cost, List.map_ofFn, List.sum_ofFn, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalOrdering.lean:59:58: warning: This simp argument is unused:
+  List.map_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [identity, collect, Run.cost, List.length_flatten, List.sum_ofFn, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalOrdering.lean:60:4: warning: This simp argument is unused:
+  List.sum_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [identity, collect, Run.cost, List.length_flatten, List.map_ofFn, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalOrdering.lean:76:56: warning: This simp argument is unused:
+  List.map_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [append, collect, Run.cost, List.length_flatten, List.sum_ofFn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalOrdering.lean:76:71: warning: This simp argument is unused:
+  List.sum_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [append, collect, Run.cost, List.length_flatten, List.map_ofFn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [499/573] PESS.ClassicalOrdering (4.714s)
+Compiled [500/573] PESS.ClassicalCoreData (5.211s)
+Compiled [501/573] PESS.ClassicalFamilyRecovery (3.323s)
+Compiled [502/573] PESS.BinHybridBackend (3.512s)
+PESS/ClassicalEnumeration.lean:31:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalEnumeration.entry_value`:
+  [Fintype X]
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/ClassicalEnumeration.lean:36:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalEnumeration.entry_cost`:
+  [Fintype X]
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [503/573] PESS.ClassicalEnumeration (3.34s)
+PESS/ClassicalKernelTransport.lean:128:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalKernelTransport.cyclicToWeighted_value`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/ClassicalKernelTransport.lean:132:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalKernelTransport.cyclicToWeighted_cost`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/ClassicalKernelTransport.lean:149:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalKernelTransport.cyclicDecode_value`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/ClassicalKernelTransport.lean:154:27: warning: This simp argument is unused:
+  fromWeightedRun_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cyclicDecode, cyclicToWeighted_value]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalKernelTransport.lean:154:50: warning: This simp argument is unused:
+  cyclicToWeighted_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cyclicDecode, fromWeightedRun_value]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalKernelTransport.lean:169:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalKernelTransport.digits_length`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [504/573] PESS.ClassicalKernelTransport (3.56s)
+Compiled [505/573] PESS.BinMeasuredResources (3.255s)
+Compiled [506/573] PESS.ClassicalKernelRecovery (3.903s)
+PESS/CompactWordSearch.lean:42:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordSearch.marker_rank`:
+  [Nonempty (Right d i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right d i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactWordSearch.lean:57:63: warning: This simp argument is unused:
+  Bool.and_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [excludedRanks, domainPredicate, he, Bool.and_comm, Bool.and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactWordSearch.lean:57:83: warning: This simp argument is unused:
+  Bool.and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [excludedRanks, domainPredicate, he, Bool.and_comm, Bool.and_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactWordSearch.lean:94:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordSearch.domainPredicate_first`:
+  [NeZero q]
+  [Nonempty (Right d i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] [Nonempty (Right d i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactWordSearch.lean:100:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordSearch.domainPredicate_second`:
+  [NeZero q]
+  [Nonempty (Right d i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] [Nonempty (Right d i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [507/573] PESS.CompactWordSearch (3.87s)
+Compiled [508/573] PESS.BinHybridBackendResources (11.767s)
+PESS/ClassicalStructuralArithmetic.lean:275:81: warning: This simp argument is unused:
+  CorePartition.macroRadix
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [blockCountRun, population_value, collect, CorePartition.blockCount]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [509/573] PESS.ClassicalStructuralArithmetic (8.631s)
+PESS/CompactHybridPhase.lean:34:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactHybridPhase.tag_fits`:
+  [Nonempty (Right d i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right d i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [510/573] PESS.CompactHybridPhase (3.299s)
+Compiled [511/573] PESS.DenseTicketCoins (3.433s)
+Compiled [512/573] PESS.ClassicalCompactChoice (5.64s)
+PESS/ClassicalCoreConstruction.lean:83:27: warning: This simp argument is unused:
+  Scale.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalCoreConstruction.lean:104:26: warning: This simp argument is unused:
+  blockCountRun_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [firstCrossingRun_value d (8 * (A d a).toNat) hN, prefix_value, ceilDivide_value, id, scale,
+    crossingDigits, deviation_value]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalCoreConstruction.lean:104:47: warning: This simp argument is unused:
+  id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [firstCrossingRun_value d (8 * (A d a).toNat) hN, prefix_value, ceilDivide_value,
+    blockCountRun_value, scale, crossingDigits, deviation_value]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalCoreConstruction.lean:106:71: warning: This simp argument is unused:
+  macroRadix
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [blockCountRun, population_value, collect, blockCount]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalCoreConstruction.lean:107:45: warning: This simp argument is unused:
+  macroRadix
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [planCode, deviation_value, firstCrossingRun_value d (8 * (A d a).toNat) hN]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalCoreConstruction.lean:133:6: warning: This simp argument is unused:
+  id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Run.cost, List.length_append, List.length_cons, List.length_nil, scale, E, i] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalCoreConstruction.lean:133:10: warning: This simp argument is unused:
+  scale
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Run.cost, List.length_append, List.length_cons, List.length_nil, id, E, i] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalCoreConstruction.lean:134:34: warning: Unused tactic linter: `skip` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/ClassicalCoreConstruction.lean:134:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Compiled [513/573] PESS.ClassicalCoreConstruction (7.51s)
+Compiled [514/573] PESS.ClassicalOrdinaryProgram (3.25s)
+Compiled [515/573] PESS.CompactHybridSearch (3.299s)
+Compiled [516/573] PESS.DirectWordProgram (5.003s)
+PESS/HybridBinSpace.lean:18:0: warning: automatically included section variable(s) unused in theorem `PESS.HybridExecution.Execution.prepend_space_first`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/HybridBinSpace.lean:72:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [517/573] PESS.HybridBinSpace (4.403s)
+PESS/ClassicalKernelConstruction.lean:201:22: warning: This simp argument is unused:
+  id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dite_eq_right hs, firstCrossingRun_value d (8 * (A d a).toNat) hN, etaRun_value]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalKernelConstruction.lean:207:79: warning: This simp argument is unused:
+  id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [show ¬eta d a (firstCrossing d (8 * (A d a).toNat) hN) < 0 from hneg, dite_false, prefix_value,
+    ceilDivide_value, truncatedSlackRun_value, crossingDigits]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalKernelConstruction.lean:233:49: warning: This simp argument is unused:
+  id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [show
+        ¬truncatedSlack d a (firstCrossing d (8 * (A d a).toNat) hN)
+              (8 * (A d a).toNat ⌈/⌉ place d (firstCrossing d (8 * (A d a).toNat) hN)) <
+            0
+        from hu,
+    dite_false, hnext, carryRun, selector_value, carryData]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/ClassicalKernelConstruction.lean:263:61: warning: This simp argument is unused:
+  id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fullRun, noWrapRun, prefixRun, carryRun, Run.cost, List.length_append, List.length_cons,
+    List.length_nil, E, i, t, j] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [518/573] PESS.ClassicalKernelConstruction (16.948s)
+Compiled [519/573] PESS.DirectWordSemantics (5.839s)
+Compiled [520/573] PESS.LiveTableResources (4.544s)
+Compiled [521/573] PESS.NativeBinaryParameters (3.916s)
+PESS/NativeCompactSchedule.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/NativeCompactSchedule.lean:82:17: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [NativeNumericSchedule.smallLaw,
+    show
+        (CompactDictionary.prepared (split d a c.index c.lowSize c.positive) ModularBoxSchedule.code
+              (leftInputs d c.index c.lowSize)).collision =
+          none
+        from hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/NativeCompactSchedule.lean:87:17: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [NativeNumericSchedule.smallLaw,
+    show
+        (CompactDictionary.prepared (split d a c.index c.lowSize c.positive) ModularBoxSchedule.code
+              (leftInputs d c.index c.lowSize)).collision =
+          some lr
+        from hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [522/573] PESS.NativeCompactSchedule (6.974s)
+PESS/NumericSamplerResources.lean:211:0: warning: automatically included section variable(s) unused in theorem `PESS.NumericSamplerResources.sourceCallBudget_le_iterations`:
+  [Nonempty R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/NumericSamplerResources.lean:241:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PESS/NumericSamplerResources.lean:321:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/NumericSamplerResources.lean:356:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/NumericSamplerResources.lean:411:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [523/573] PESS.NumericSamplerResources (8.011s)
+PESS/RankedHybridTransport.lean:16:0: warning: automatically included section variable(s) unused in theorem `PESS.RankedHybridTransport.run_castDomain`:
+  [Fintype X]
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/RankedHybridTransport.lean:23:0: warning: automatically included section variable(s) unused in theorem `PESS.RankedHybridTransport.decodePadded_map`:
+  [Fintype X]
+  [Fintype Y]
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [524/573] PESS.RankedHybridTransport (9.138s)
+PESS/NativeSourceSolver.lean:73:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [525/573] PESS.NativeSourceSolver (20.816s)
+PESS/CyclicResourceWidths.lean:103:0: warning: automatically included section variable(s) unused in theorem `PESS.CyclicResourceWidths.description_bits`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CyclicResourceWidths.lean:107:50: warning: This simp argument is unused:
+  List.map_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ModularProductSolver.digits, CountingWeighted.digits, CountingWeighted.reducedInput,
+    CoreCountingTransport.descriptionInput, CoreCountingTransport.input, ordinaryBox, ordinaryDigit_length, bitLength,
+    List.map_ofFn, List.sum_ofFn, Function.comp_def, encodeBits_length]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [526/573] PESS.CyclicResourceWidths (16.797s)
+PESS/CompactWordPredicateResources.lean:41:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordPredicateResources.code_records`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactWordPredicateResources.lean:52:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordPredicateResources.querySize_pos`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactWordPredicateResources.lean:128:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactWordPredicateResources.width_from_population_bound`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [527/573] PESS.CompactWordPredicateResources (20.502s)
+PESS/CompactHybridResources.lean:33:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactHybridResources.nativeEvents_bound`:
+  [Nonempty (Right d i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right d i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactHybridResources.lean:42:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactHybridResources.tableReads_bound`:
+  [Nonempty (Right d i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right d i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactHybridResources.lean:47:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactHybridResources.activeBits_bound`:
+  [Nonempty (Right d i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right d i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [528/573] PESS.CompactHybridResources (3.346s)
+PESS/ClassicalCyclicProgram.lean:24:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalCyclicProgram.reduceDigit_value`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/ClassicalCyclicProgram.lean:30:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalCyclicProgram.reduceDigit_cost`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/ClassicalCyclicProgram.lean:52:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalCyclicProgram.ordinary_reduce`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/ClassicalCyclicProgram.lean:94:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalCyclicProgram.representativeDigit_value`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/ClassicalCyclicProgram.lean:100:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalCyclicProgram.representativeDigit_cost`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/ClassicalCyclicProgram.lean:153:0: warning: automatically included section variable(s) unused in theorem `PESS.ClassicalCyclicProgram.digits_length`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [529/573] PESS.ClassicalCyclicProgram (4.472s)
+PESS/DenseHybridPrime.lean:74:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseHybridPrime.zero_trace`:
+  [Fintype X]
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DenseHybridPrime.lean:83:47: warning: Variable name `hz` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PESS/DenseHybridPrime.lean:88:0: warning: automatically included section variable(s) unused in theorem `PESS.DenseHybridPrime.zeroRun_overhead`:
+  [Fintype X]
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DenseHybridPrime.lean:113:10: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PESS/DenseHybridPrime.lean:126:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/DenseHybridPrime.lean:132:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Compiled [530/573] PESS.DenseHybridPrime (5.171s)
+PESS/CompactSearchExecution.lean:76:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/CompactSearchExecution.lean:105:51: warning: This simp argument is unused:
+  Option.noConfusion
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bindLaw, Fintype.sum_option, pureLaw, ↓reduceIte, mul_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactSearchExecution.lean:106:4: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bindLaw, Fintype.sum_option, pureLaw, Option.noConfusion, mul_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactSearchExecution.lean:106:16: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bindLaw, Fintype.sum_option, pureLaw, Option.noConfusion, ↓reduceIte, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/CompactSearchExecution.lean:106:26: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bindLaw, Fintype.sum_option, pureLaw, Option.noConfusion, ↓reduceIte, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [531/573] PESS.CompactSearchExecution (3.24s)
+Compiled [532/573] PESS.DirectBitBounds (3.352s)
+PESS/DenseHybridPrimeResources.lean:99:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [533/573] PESS.DenseHybridPrimeResources (3.397s)
+Compiled [534/573] PESS.CompactExecutionBounds (3.309s)
+PESS/DirectClassicalCost.lean:198:46: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/DirectClassicalCost.lean:198:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PESS/DirectClassicalCost.lean:299:27: warning: This simp argument is unused:
+  FixedPredicateExecution.key_output
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [DenseAlgorithmDirect.key, id_eq, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PESS/DirectClassicalCost.lean:299:96: warning: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [FixedPredicateExecution.key_output, DenseAlgorithmDirect.key, id_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [535/573] PESS.DirectClassicalCost (5.171s)
+PESS/CompactMeasuredExecution.lean:35:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactMeasuredExecution.decodeMeasured_value`:
+  [Nonempty (Right d i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right d i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactMeasuredExecution.lean:39:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactMeasuredExecution.decodeMeasured_cost`:
+  [Nonempty (Right d i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right d i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/CompactMeasuredExecution.lean:72:0: warning: automatically included section variable(s) unused in theorem `PESS.CompactMeasuredExecution.postprocessCap_le_workScale`:
+  [Nonempty (Right d i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right d i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [536/573] PESS.CompactMeasuredExecution (3.619s)
+PESS/CompactEnumerationCost.lean:147:56: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/CompactEnumerationCost.lean:147:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Compiled [537/573] PESS.CompactEnumerationCost (3.652s)
+PESS/KernelDenseResources.lean:87:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [538/573] PESS.KernelDenseResources (3.574s)
+Compiled [539/573] PESS.DirectWordWidth (10.199s)
+Compiled [540/573] PESS.CompactPreprocessing (3.979s)
+PESS/NativeCompactCost.lean:38:0: warning: automatically included section variable(s) unused in theorem `PESS.NativeCompactCost.chosenTable_size`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/NativeCompactCost.lean:75:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [541/573] PESS.NativeCompactCost (2.838s)
+PESS/DirectHybridSearch.lean:40:0: warning: automatically included section variable(s) unused in theorem `PESS.DirectHybridSearch.tag_fits`:
+  [Nonempty (Right (radix program) i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right (radix program) i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [542/573] PESS.DirectHybridSearch (2.916s)
+Compiled [543/573] PESS.NativeKernelData (3.245s)
+PESS/NativeSamplerCost.lean:38:0: warning: automatically included section variable(s) unused in theorem `PESS.NativeSamplerCost.preparationEvents_eq`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/NativeSamplerCost.lean:57:0: warning: automatically included section variable(s) unused in theorem `PESS.NativeSamplerCost.amplificationEvents_eq`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/NativeSamplerCost.lean:199:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/NativeSamplerCost.lean:229:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/NativeSamplerCost.lean:242:32: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/NativeSamplerCost.lean:242:32: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Compiled [544/573] PESS.NativeSamplerCost (4.024s)
+PESS/DirectHybridResources.lean:26:0: warning: automatically included section variable(s) unused in theorem `PESS.DirectHybridResources.querySize_pos`:
+  [Nonempty (Right (radix program) i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right (radix program) i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DirectHybridResources.lean:28:0: warning: automatically included section variable(s) unused in theorem `PESS.DirectHybridResources.code_steps_le`:
+  [Nonempty (Right (radix program) i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right (radix program) i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DirectHybridResources.lean:70:0: warning: automatically included section variable(s) unused in theorem `PESS.DirectHybridResources.code_records`:
+  [Nonempty (Right (radix program) i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right (radix program) i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DirectHybridResources.lean:109:0: warning: automatically included section variable(s) unused in theorem `PESS.DirectHybridResources.querySize_from_population`:
+  [Nonempty (Right (radix program) i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right (radix program) i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [545/573] PESS.DirectHybridResources (4.245s)
+Compiled [546/573] PESS.ResourceEnvelope (3.1s)
+PESS/KernelCompactExecutionBounds.lean:83:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/KernelCompactExecutionBounds.lean:85:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [547/573] PESS.KernelCompactExecutionBounds (3.258s)
+PESS/DirectHybridBackend.lean:45:0: warning: automatically included section variable(s) unused in theorem `PESS.DirectHybridBackend.recovery_within_budget`:
+  [Nonempty (Right (radix program) i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right (radix program) i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DirectHybridBackend.lean:69:67: warning: This simp argument is unused:
+  DirectHybridSearch.domainPredicate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [HybridExecution.Execution.mixed, HybridExecution.Execution.atom, DirectHybridSearch.law_eq,
+    DirectClassicalCost.recover_output]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [548/573] PESS.DirectHybridBackend (2.997s)
+PESS/NativeSamplerSpace.lean:73:8: warning: automatically included section variable(s) unused in theorem `_private.PESS.NativeSamplerSpace.0.PESS.NativeSamplerSpace.logical_le_preparation`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/NativeSamplerSpace.lean:127:0: warning: automatically included section variable(s) unused in theorem `PESS.NativeSamplerSpace.activeBits_of_bounds`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/NativeSamplerSpace.lean:193:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [549/573] PESS.NativeSamplerSpace (3.558s)
+Compiled [550/573] PESS.DirectCapturedSetup (3.066s)
+Compiled [551/573] PESS.NativeSmallExecution (3.291s)
+PESS/DirectHybridBackendResources.lean:34:0: warning: automatically included section variable(s) unused in theorem `PESS.DirectHybridBackendResources.searchBits_le`:
+  [Nonempty (Right (radix program) i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right (radix program) i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/DirectHybridBackendResources.lean:46:0: warning: automatically included section variable(s) unused in theorem `PESS.DirectHybridBackendResources.setup_work`:
+  [Nonempty (Right (radix program) i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right (radix program) i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [552/573] PESS.DirectHybridBackendResources (7.652s)
+PESS/NativeSmallBudget.lean:25:0: warning: automatically included section variable(s) unused in theorem `PESS.NativeSmallBudget.attemptWork_bound`:
+  [Nonempty (Right d i h)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty (Right d i h)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/NativeSmallBudget.lean:80:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/NativeSmallBudget.lean:82:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/NativeSmallBudget.lean:108:32: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/NativeSmallBudget.lean:108:32: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Compiled [553/573] PESS.NativeSmallBudget (3.472s)
+PESS/DenseHybridRun.lean:99:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/DenseHybridRun.lean:107:6: warning: This simp argument is unused:
+  DirectHybridBackend.direct_flow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [HybridExecution.Execution.followed, HybridExecution.Execution.repeated,
+    DenseHybridPrime.prime_flow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled [554/573] PESS.DenseHybridRun (3.942s)
+PESS/KernelNativeSmallSpace.lean:68:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/KernelNativeSmallSpace.lean:108:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/KernelNativeSmallSpace.lean:110:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [555/573] PESS.KernelNativeSmallSpace (3.271s)
+PESS/NativeSmallBoxExecution.lean:122:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [556/573] PESS.NativeSmallBoxExecution (2.879s)
+PESS/DenseHybridResources.lean:139:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [557/573] PESS.DenseHybridResources (4.284s)
+PESS/NativeSmallBoxSpace.lean:27:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/NativeSmallBoxSpace.lean:65:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [558/573] PESS.NativeSmallBoxSpace (3.575s)
+PESS/KernelSmallBoxBounds.lean:42:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/KernelSmallBoxBounds.lean:92:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/KernelSmallBoxBounds.lean:94:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/KernelSmallBoxBounds.lean:137:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [559/573] PESS.KernelSmallBoxBounds (5.579s)
+Compiled [560/573] PESS.NativeCoreWidths (3.561s)
+Compiled [561/573] PESS.NativeKernelBranches (4.233s)
+PESS/DenseHybridSpace.lean:119:88: warning: Variable name `Δ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _Δ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PESS/DenseHybridSpace.lean:183:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/DenseHybridSpace.lean:334:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/DenseHybridSpace.lean:362:8: warning: Unused tactic linter: `change _ ≤ records program S` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Compiled [562/573] PESS.DenseHybridSpace (9.202s)
+PESS/NativeCoreCandidate.lean:137:15: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PESS/NativeCoreCandidate.lean:146:15: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PESS/NativeCoreCandidate.lean:146:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Compiled [563/573] PESS.NativeCoreCandidate (4.661s)
+PESS/NativeCoreExecution.lean:44:0: warning: automatically included section variable(s) unused in theorem `PESS.NativeCoreExecution.scheduleRun_workBound`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PESS/NativeCoreExecution.lean:54:0: warning: automatically included section variable(s) unused in theorem `PESS.NativeCoreExecution.scheduleRun_space`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled [564/573] PESS.NativeCoreExecution (4.859s)
+PESS/NativeCyclicResources.lean:65:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PESS/NativeCyclicResources.lean:99:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled [565/573] PESS.NativeCyclicResources (13.269s)
+PESS/NativeCoreResources.lean:61:53: warning: Unused tactic linter: `norm_num` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/NativeCoreResources.lean:69:6: warning: Unused tactic linter: `norm_num` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Compiled [566/573] PESS.NativeCoreResources (28.276s)
+Compiled [567/573] PESS.NativeCoreSpace (5.523s)
+Compiled [568/573] PESS.NativeKernelDense (31.813s)
+PESS/NativeKernelExecution.lean:105:14: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PESS/NativeKernelExecution.lean:105:62: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PESS/NativeKernelExecution.lean:109:14: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PESS/NativeKernelExecution.lean:109:62: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Compiled [569/573] PESS.NativeKernelExecution (3.53s)
+PESS/NativeKernelResources.lean:40:57: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PESS/NativeKernelResources.lean:40:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Compiled [570/573] PESS.NativeKernelResources (6.344s)
+Compiled [571/573] PESS.NativeIntegerExecution (8.163s)
+Compiled [572/573] PESS.NativeBinaryExecution (3.029s)
+Compiled [573/573] PESS (2.62s)
