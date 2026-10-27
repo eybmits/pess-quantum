@@ -1,6 +1,6 @@
 # Reproduction
 
-The [current source](../manuscript/PESS_Complete_Paper.tex) reconstructs the author's [expanded 16-page PDF](../reference/PESS_STOC_Expanded.pdf), retaining the title **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum** and the anonymous official LIPIcs wrapper for ICALP 2027 Track A. The [current PDF](../build/PESS_Complete_Paper.pdf) is the single active reading copy. All six sections are retained; this version has no figures or appendices. Current pagination, source identifiers and build results are recorded in [validation](../checks/submission_revision.json).
+The [current source](../manuscript/PESS_Complete_Paper.tex) reconstructs the author's [English full paper](../reference/PESS_ICALP_English_Full_Paper.pdf), retaining the title **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum** and the anonymous official LIPIcs wrapper for ICALP 2027 Track A. The [current PDF](../build/PESS_Complete_Paper.pdf) is the single active reading copy. All seven sections are retained; this version has no figures or appendices. Current pagination, source identifiers and build results are recorded in [validation](../checks/submission_revision.json).
 
 The supplied PDF stays byte-identical. The reconstructed paper deliberately changes its title and venue formatting. Source-package reproduction compares against the current reading copy; correspondence with the supplied PDF is a separate content check. Equal extracted text does not imply PDF byte identity.
 

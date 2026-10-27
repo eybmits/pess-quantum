@@ -1,15 +1,8 @@
-\section{Reconstructing the quantum comparison}\label{sec:comparison}
-For binary inputs, after proper-prefix preprocessing, the integer cores of~\cite[Lemmas~9--10]{JWZ25} have population $M=\Os(F)$; one has excess $\Delta=\Omega^*(\max\{1,F^2/N\})$. The quantum reconstruction uses the exact count tables and Johnson-walk framework of~\cite{AHJKS22} as follows. A dyadic class contains $L$ fibers of sizes in $[h,2h)$, with $h\ge2$ and $Lh=\Omega^*(\Delta)$. For primes of size $P$ and $h\le M/P$, let $Y_t$ count these fibers in a residue bin of size $b_t$. Expanding the moments gives
-\[
-\E\sum_tY_tb_t=\Os(LM/P),\qquad
-\E\sum_tY_t^2=\Os(L+L^2/P).
-\]
-With constant probability over the prime, a fraction $\Omega^*(\min\{1,L/P\})$ of bins has $\Os(M/P)$ records and $\Omega(\max\{1,L/P\})$ selected fibers, by Markov and Cauchy--Schwarz.
+\section{Scope, assumptions, and reproducibility}\label{sec:scope}
+The central difficulty is not the numerical balancing in \eqref{eq:small-balancing}--\eqref{eq:large-balancing}, but the bridges established by the proofs: constructive stability $A<34F$, a collision-preserving modular kernel of size $O(A)$, and small cores retaining excess $\Omega(A^2/N)$. The dense-excess procedure uses only fixed, coherently readable classical tables. In contrast, some quantum-walk algorithms employ a coherently writable quantum dictionary.
 
-For analysis, in a bin with $B$ records choose $h$ elements from each of $K$ distinct fibers. Enumerate $B\le3$; otherwise use a Johnson walk with $r=\max\{2,\lceil(B^2/(Kh^2))^{1/3}\rceil\}\le B/2$. If $Z$ counts sampled pairs within those chosen sets, its mean is $\mu=K\binom h2(r)_2/(B)_2$ and $\E Z^2\le\mu(1+2hr/B)+\mu^2$. At this $r$, $hr/B=O(1)$ and the marked fraction is $\Omega(1/r)$; the walk gap is also $\Omega(1/r)$. Choose the prime classically and build its table once. Coherent amplification over labels and the count table therefore cost
-\[
-\Os\!\left(P+\max\left\{(M^2/(PLh^2))^{1/3},(M^4/(PL^3h^4))^{1/6}\right\}\right).
-\]
-If $h>M/P$, use the whole-list walk in $\Os(P^{2/3})$. Choosing $P=\Theta^*(\max\{(M^2/\Delta)^{1/4},\allowbreak (M^4/\Delta^3)^{1/7}\})$ bounds the total by $\Os(P)$. All excess and multiplicity guesses are tried with fixed caps. The walk uses a coherently writable quantum dictionary.
+\paragraph*{Arithmetic and precision.}
+Every exact rank, residue, comparison, prime, and dynamic-programming operation uses integers with polynomially many bits. The QFT, complex Fourier arithmetic, and controlled flag rotations are approximated. The precision of each attempt is selected from its known running-time cap, not from the unknown $F$. The standard hybrid estimate then bounds implementation error by a small constant. Every returned pair is verified by direct integer or modular arithmetic; a failed attempt can reduce the success probability but cannot create an invalid output.
 
-The alternative signed seven-list solver~\cite{CKLM26} costs $\Os(F^\rho)$, where $\rho=2\log_2(3)/7$. Fix one ternary coordinate to $+1$ and try every coordinate to exclude the zero relation; negation ensures every nonzero relation is covered. Writing $F=N^\alpha$, the walk exponent for $\alpha\ge1/2$ is $\max\{1/4,(3-2\alpha)/7\}$. Its crossing with $\rho\alpha$ occurs at $\alpha=3/(7\rho+2)$, giving $\gamma=3\log_2(3)/(7\log_2 6)$. For $\alpha<1/2$ the seven-list solver is already faster. Trying all guessed scales with the common cap $\Os(N^\gamma)$ and verifying each witness removes the need to know $F$.
+\paragraph*{What is and is not claimed.}
+The algorithmic and structural statements underlying our main bounds are accompanied by proofs. We rely, as standard background, on quantum amplitude amplification, Grover search, approximate QFT, and elementary prime bounds, cited rather than reproved. This manuscript does not claim an independent gate-level formal verification. Whether the worst-case $\Os(N^{1/4})$ time bound can be obtained with only polynomial total space remains open.

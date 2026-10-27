@@ -8,7 +8,7 @@ The [verified/](verified/) subtree preserves all 1,166 files of the supplied `PE
 
 The formal model counts classical arithmetic, native quantum events and fixed-table coherent reads, allowing prescribed exact rotation and phase gates. Resource annotations are part of the defined execution: a complete operational refinement of all controller, compiler and live-allocation costs is not included. This is not an unqualified certification of every implementation cost, every manuscript theorem or physical coherent memory. See the [bounded source review](../audits/lean_certificate_2026-10-26.md).
 
-The final general modular resource theorem, additional adaptive optimizations, Corollary 8 and Section 6 are outside these main endpoints. The older 340-component package in [lean/](../lean/) is retained separately; it is not the source of this new certificate.
+The final general modular resource theorem, additional adaptive optimizations, the polynomial-space corollary (now Corollary 11) and the preceding comparison derivation are outside these main endpoints. The older 340-component package in [lean/](../lean/) is retained separately; it is not the source of this new certificate.
 
 ## Evidence checked during integration
 
@@ -37,6 +37,8 @@ Read the included audit script before running it: it removes generated local pro
 
 ## Paper and distribution
 
-The paper adds only [formal_verification.tex](../manuscript/formal_verification.tex). The mathematical body, abstract, title and bibliography are unchanged; the bibliography follows naturally on the final page to retain sixteen pages. The anonymous paper source ZIP excludes the named private repository and this full formalization bundle. The supplied Lean ZIP is delivered separately and should undergo its own anonymity check before any review upload.
+The current English reconstruction retains a scoped [formal_verification.tex](../manuscript/formal_verification.tex) paragraph. Its seven-section structure and current statement numbers differ from the certificate-bound expanded manuscript; the main integer/binary specification is retained. The anonymous paper source ZIP excludes the named private repository and this full formalization bundle. The supplied Lean ZIP is delivered separately and should undergo its own anonymity check before any review upload.
 
 The accompanying publication guide is a proposal, not an executed release procedure. No new repository, public release, tag, license choice, DOI or Zenodo deposition was created. This repository remains the private working repository.
+
+The English full-paper selection on 27 October reorganizes these results without changing the main integer/binary specification. Its current numbering does not modify the supplied certificate, its frozen manuscript hash, or its proof coverage. No new kernel run or exact-PDF certification is claimed for this reformatted version.

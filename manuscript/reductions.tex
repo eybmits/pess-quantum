@@ -1,166 +1,194 @@
-\section{From modular to integer sums}\label{sec:reductions}
-The reference mixed-radix weights $P_i=\prod_{h<i}d_h$ represent every integer in $[0,N-1]$ once. We find an order for which the actual weights are close to these place values, then cut the domain at a scale proportional to their deviation. A digit may be exponentially large; the cut is allowed to pass through it.
-
-\subsection{Stability by the first Fourier zero}
-A profile close to a filled interval has a Fourier zero close to the interval's first zero. The product formula then forces one digit period $d_i a_i$ close to the full span. Peeling that digit either preserves this closeness recursively or leaves a small remainder.
-
-For a profile of mass $P$, interval length $L$ and support size $R$, its defect from one is $P+L-2R$. In particular $|N-(W+1)|\le D$ and, under PESS,
+\section{The structure of integer sum profiles}\label{sec:reductions}
+Return to integer sums with positive weights. For every $v\in\{0,\ldots,W\}$ let $f_v$ be its frequency. The discrepancy between the counting profile and a completely filled interval is
+\begin{equation}\label{eq:defect}
+D=\sum_{v=0}^{W}|f_v-1|.
+\end{equation}
+Counting occupied and empty values separately yields
 \begin{equation}\label{eq:defect-excess}
-D=2F+W+1-N<2F.
+D=2F+W+1-N,\qquad |N-(W+1)|\le D.
 \end{equation}
-For any coordinate order, telescoping the reference span gives $A=\sum_i(d_i-1)|a_i-P_i|\le W+N-1$.
+Under the strict PESS promise, $D<2F$.
 
-\begin{lemma}[Stability]\label{lem:stability}
-A deterministic polynomial-time ordering satisfies $A\le17D$, without knowing $D$. Under PESS, $1\le A<34F$.
-\end{lemma}
-\begin{proof}
-The empty box has $A=D=0$. Put $L=W+1$. When $D>0$ and $L\ge8D$, some full digit period $d_i a_i$ is within $2D$ of $L$. Indeed the centered generating functions
-\[
-g(t)=e^{-\mathrm{i}Wt/2}\prod_i\sum_{j<d_i}e^{\mathrm{i}ja_it},
-\qquad
-u(t)=\frac{\sin(Lt/2)}{\sin(t/2)}
-\]
-are real and satisfy $|g-u|\le D$. At $t_\pm=2\pi/(L\mp2D)$, the interval transform has respectively value at most $-4D/\pi$ and at least $4D/\pi$. This follows from $\sin x\ge2x/\pi$ on $[0,\pi/2]$. So the product has a zero between them. A factor zero has $t=2\pi k/(d_i a_i)$, with $k\ge1$ and $d_i\nmid k$. If $k\ge2$, then $d_i a_i/k\le3W/4<L-2D$: for $d_i=2$, $k$ must be at least three; for $d_i\ge3$, use $d_i/[2(d_i-1)]\le3/4$. Hence $k=1$ and $|d_i a_i-L|<2D$. When $D=0$, the first root of the identical interval polynomial gives $d_i a_i=L$ by the same argument.
-
-The algorithm chooses $(a,d)$ minimizing the visible integer $|da-L|$. Let the outside box have population $P=N/d$, span $V$ and defect $D_0$. If $V<2a$, recursively order that box and append $(a,d)$. Only adjacent translates by $a$ overlap. If their support is $C$ and $I=|C\cap(C+a)|$, folding modulo $a$ merges exactly $I$ pairs; subtracting the support formulas gives
-\[
-D-D_0=(d-1)\bigl(P+a-2|C\bmod a|\bigr)\ge(d-1)|P-a|.
-\]
-Induction therefore pays for the added deviation within $17D$. Otherwise order the outside arbitrarily and append $(a,d)$. If $L<8D$, every order costs at most $2L+D-2<17D$. If $L\ge8D>0$, the chosen period satisfies $|da-L|<2D$, $|da-N|<3D$. Nonpeelability gives $a<2D$, $V<4D$, and $P=a+(N-da)/d<7D/2$. The outside costs at most $V+P-1<15D/2$ and the last digit costs $(d-1)|a-P|<3D$. For $D=0$, the chosen period equals $L=N$, so $a=P$, $V=a-1$, and recursion preserves zero defect. All decisions are exact integer arithmetic. Finally $A=0$ forces $W=N-1$, excluded by strict PESS.
-\end{proof}
-
-Near-binary structure originates in~\cite{JW24}. The first-zero argument supplies a uniform weighted version for arbitrary encoded digit sizes. Fix this order, put $\eta_i=a_i-P_i$, and set $C=34$. The visible certificate is $1\le A<CF$. For mixed-radix rank $r(x)=\sum_iP_ix_i$, equal sums imply
+For any coordinate ordering write $P_i=\prod_{h<i}d_h$ and $\eta_i=a_i-P_i$. The mixed-radix rank
+\begin{equation}\label{eq:rank}
+r(x)=\sum_iP_ix_i\in\{0,\ldots,N-1\}
+\end{equation}
+is a bijection between the box and this interval. If $\sigma(x)=\sigma(y)$, then
 \begin{equation}\label{eq:rank-localization}
-|r(x)-r(y)|=\left|\sum_i\eta_i(x_i-y_i)\right|\le A.
+|r(x)-r(y)|=\left|\sum_i\eta_i(y_i-x_i)\right|\le\sum_i(d_i-1)|\eta_i|=A.
 \end{equation}
+In particular, far-apart ranks cannot collide.
 
-\subsection{A small modular kernel}
-\begin{lemma}[Kernel]\label{lem:kernel}
-One can construct in polynomial time a modular PESS box of population less than $16A$, with a valid lift of every collision.
+\begin{lemma}[Constructive stability]\label{lem:stability}
+For every positive-weight box, even without the PESS promise, there is a deterministic polynomial-time ordering such that
+\begin{equation}\label{eq:stability}
+A=\sum_i(d_i-1)|a_i-P_i|\le17D.
+\end{equation}
+Under the strict PESS promise, this ordering satisfies $1\le A<34F$.
 \end{lemma}
 \begin{proof}
-If $N<8A$, use the original box modulo $W+1$. Otherwise let coordinate $i$ be the first completed prefix reaching $8A$; write $P=P_i<8A\le Pd_i$ and $W_{<}$ for its preceding span. If $\eta_i<0$, the preceding prefix has population $P>a_i$. Its span is at most $P-1+A$, while $(d_i-1)(P-a_i)\le A$. Therefore
-\[
-d_ia_i-W_{<}\ge(d_i-1)P-\frac{d_i}{d_i-1}A-A+1
-\ge d_iP/2-3A+1>0.
-\]
-Use this prefix modulo $a_i$. Every difference $ka_i$ has $|k|<d_i$ and is compensated by digit $i$.
+Induct on the number of coordinates; the empty box is immediate. Set $L=W+1$. For every ordering, the triangle inequality gives
+\begin{equation}\label{eq:crude-deviation}
+A\le\sum_i(d_i-1)(a_i+P_i)=W+N-1.
+\end{equation}
+The key observation is: if $L\ge8D$, some coordinate has a full digit period $d_i a_i$ within $2D$ of $L$.
 
-If $\eta_i\ge0$, put $t=\lceil8A/P\rceil\le d_i$, $L=Pt\in[8A,16A)$, and restrict digit $i$ to $[0,t)$. Call this box $U$, with span $W_U$ and slack $e_U=W_U-(L-1)$. For $e_U<0$, its modulus $W_U+1$ works. Otherwise the full-prefix slacks
-\[
+To prove the observation, introduce the centered generating function and the ideal interval transform
+\begin{align}
+G(\theta)&=e^{-\mathrm{i}W\theta/2}\sum_{v=0}^{W}f_ve^{\mathrm{i}v\theta}
+=\prod_i\left(\sum_{j<d_i}e^{\mathrm{i}(j-(d_i-1)/2)a_i\theta}\right),\label{eq:centered-profile}\\
+U(\theta)&=e^{-\mathrm{i}W\theta/2}\sum_{v=0}^{W}e^{\mathrm{i}v\theta}
+=\frac{\sin(L\theta/2)}{\sin(\theta/2)}.\label{eq:interval-transform}
+\end{align}
+Every factor of $G$ is real, since its terms form complex-conjugate pairs, and $|G-U|\le D$. For $D>0$ and $L\ge8D$, the values of $U$ at $\theta_-=2\pi/(L+2D)$ and $\theta_+=2\pi/(L-2D)$ have opposite signs, each with magnitude at least $4D/\pi>D$. This follows from $\sin z\ge2z/\pi$ for $0\le z\le\pi/2$ and $\sin z\le z$. Continuity therefore forces a zero of the real function $G$ between these points.
+
+A geometric factor of $G$ vanishes precisely at an angle
+\begin{equation}\label{eq:factor-root}
+\theta=\frac{2\pi k}{d_i a_i},\qquad k\ge1,\quad d_i\nmid k.
+\end{equation}
+But for $k\ge2$ one has $d_i a_i/k\le3W/4$: if $d_i\ge3$, use $d_i/[2(d_i-1)]\le3/4$; if $d_i=2$, $k$ must be odd and at least $3$. Since $L\ge8D$, $3W/4<L-2D$, contradicting the location of the zero. Thus $k=1$ and
+\begin{equation}\label{eq:near-period}
+|d_i a_i-L|<2D.
+\end{equation}
+When $D=0$, the first positive zero $2\pi/L$ of the identical functions $G=U$ likewise gives $d_i a_i=L$.
+
+\paragraph*{Recursive ordering.}
+Choose the coordinate $(a,d)$ minimizing the explicitly computable integer $|da-L|$ and place it last. The remaining box has population $P=N/d$, span $V=W-(d-1)a$, discrepancy $D_0$, and sum support $C_0$. There are two cases.
+
+\emph{(i) $V<2a$.} The $d$ translates $C_0,C_0+a,\ldots,C_0+(d-1)a$ only overlap between neighbors. Every adjacent intersection has size $I=|C_0\cap(C_0+a)|$; since $V<2a$, $|C_0\bmod a|=|C_0|-I$. Comparing the two discrepancy formulas yields
+\begin{equation}\label{eq:peeling-defect}
+D-D_0=(d-1)\bigl(P+a-2|C_0\bmod a|\bigr)\ge(d-1)|P-a|.
+\end{equation}
+By induction the remaining box has ordering cost at most $17D_0$. Appending $(a,d)$ costs $(d-1)|a-P|\le D-D_0$, and hence the total is at most $17D$.
+
+\emph{(ii) $V\ge2a$.} If $L<8D$, any ordering suffices: by \eqref{eq:defect-excess} and \eqref{eq:crude-deviation}, $A\le W+N-1\le2L+D-2<17D$. Otherwise $L\ge8D>0$. By \eqref{eq:near-period} and \eqref{eq:defect-excess}, $|da-L|<2D$ and $|da-N|<3D$. The nonpeelability condition $V\ge2a$ gives $L-da=V-a+1\ge a+1$, hence $a<2D$ and $V=L-da+a-1<4D$. Also $P=N/d=a+(N-da)/d<7D/2$. Order the other coordinates arbitrarily; by \eqref{eq:crude-deviation} their contribution is less than $V+P-1<15D/2$. The last digit costs $(d-1)|a-P|=(d-1)|da-N|/d<3D$. Thus $A<21D/2<17D$.
+
+Finally, if $D=0$, the observation forces $da=L=N$. Then $a=P$ and $V=a-1<2a$, so case (i) applies and the induction yields $A=0$. All choices use exact polynomial-bit integer arithmetic. Under strict PESS, $D<2F$, so $A<34F$. If $A=0$, then all $a_i=P_i$, implying $W=N-1$, contrary to the promise. Therefore $A\ge1$.
+\end{proof}
+
+\subsection{Small deviation: a modular kernel}
+\begin{lemma}[A kernel of size $O(A)$]\label{lem:kernel}
+Fix the ordering of Lemma~\ref{lem:stability}. In polynomial time one can construct a modular PESS box with fewer than $16A$ inputs. Every modular collision in this box lifts to a valid integer collision in the original box.
+\end{lemma}
+\begin{proof}
+If $N<8A$, use the full box modulo $W+1$. Since $W+1<N$ and all integer sums lie in $[0,W]$, modular equality is actual equality. The box already has $N<8A$ inputs.
+
+Otherwise choose the first coordinate $i$ at which the completed prefix reaches at least $8A$ inputs, and write
+\begin{equation}\label{eq:kernel-prefix}
+P=P_i<8A\le Pd_i,\qquad W_{<i}=\sum_{h<i}(d_h-1)a_h.
+\end{equation}
+We distinguish the sign of $\eta_i=a_i-P$.
+
+\paragraph*{Case $\eta_i<0$.}
+Here $a_i<P$. Consider the preceding prefix box, which has $P$ inputs, modulo $q=a_i<P$. Since $(d_i-1)(P-a_i)\le A$ and $W_{<i}\le P-1+A$,
+\begin{equation}\label{eq:negative-digit-span}
+\begin{aligned}
+d_i a_i-W_{<i}&\ge(d_i-1)P-\frac{d_i}{d_i-1}A-A+1\\
+&\ge\frac{d_iP}{2}-3A+1>0.
+\end{aligned}
+\end{equation}
+A modulo-$a_i$ prefix collision therefore has integer sum difference $ka_i$ with $|k|<d_i$. Compensate this difference using digit $i$: choose the two $i$th digits as $\max\{-k,0\}$ and $\max\{k,0\}$, with the orientation chosen to cancel the signed difference, and fix all higher digits to zero. The resulting original vectors are distinct and have equal integer sum.
+
+\paragraph*{Case $\eta_i\ge0$.}
+Restrict digit $i$ to $0\le x_i<t$, where
+\begin{equation}\label{eq:kernel-truncation}
+t=\lceil8A/P\rceil\le d_i,\qquad L=Pt\in[8A,16A).
+\end{equation}
+The resulting prefix box $U$ has $L$ inputs and span $W_U$. Let $e_U=W_U-(L-1)$ be its slack. If $e_U<0$, use $U$ modulo $W_U+1<L$; every modular collision is already an integer collision, lifted by zeroing all other coordinates.
+
+Now assume $e_U\ge0$. For each completed prefix through $j$ define
+\begin{equation}\label{eq:prefix-slack}
 e_j=\sum_{h\le j}(d_h-1)a_h-\left(\prod_{h\le j}d_h-1\right)
-\]
-obey $e_i=e_U+(d_i-t)\eta_i\ge e_U$, whereas $e_m<0$. Let $j>i$ first satisfy $e_j<e_U$, and put
-\[
-c=a_j-\sum_{i<h<j}(d_h-1)a_h-(d_i-t)a_i.
-\]
-Its reference value is $L$, and $c-L=\eta_j-(e_{j-1}-e_U)<0$. The deviation coefficients stay within the original capacities, so $L-A\le c<L$ and $W_U\le L-1+A<2c$. Thus $U$ modulo $c$ is PESS. A modular collision has difference $0$ or $\pm c$. For a nonzero difference, orient it as $\sigma(x)+c=\sigma(y)$ and use
-\[
-\sigma(x)+a_j=\sigma(y)+\sum_{i<h<j}(d_h-1)a_h+(d_i-t)a_i.
-\]
-The right crossing digit is at most $t-1+d_i-t=d_i-1$; coordinate $j$ distinguishes the two full vectors.
+=\sum_{h\le j}(d_h-1)\eta_h.
+\end{equation}
+We have $e_i=e_U+(d_i-t)\eta_i\ge e_U$, whereas $e_m=W-(N-1)<0$. Let $j>i$ be the first index with $e_j<e_U$. Then $e_{j-1}\ge e_U$ and $\eta_j<0$. Define
+\begin{equation}\label{eq:kernel-carry}
+B_j=(d_i-t)a_i+\sum_{i<h<j}(d_h-1)a_h,\qquad c=a_j-B_j.
+\end{equation}
+Telescoping the mixed-radix place values gives
+\begin{equation}\label{eq:kernel-modulus}
+c-L=\eta_j-(e_{j-1}-e_U)<0,\qquad |c-L|\le A.
+\end{equation}
+Consequently $L-A\le c<L$ and $c>0$. Also $W_U\le L-1+A<2c$ because $L\ge8A$. Thus $U$ modulo $q=c<L$ is a genuine modular PESS instance. Any collision has integer sum difference $0$ or $\pm c$. For zero difference, set the remaining digits to zero. Otherwise exchange the witnesses if needed to arrange $\sigma_U(x)+c=\sigma_U(y)$. As $c=a_j-B_j$,
+\begin{equation}\label{eq:kernel-lift}
+\sigma_U(x)+a_j=\sigma_U(y)+(d_i-t)a_i+\sum_{i<h<j}(d_h-1)a_h.
+\end{equation}
+Represent the left side using $x$ with $j$th digit $1$; represent the right side using $y$ with $i$th digit increased by $d_i-t$ and all intermediate digits $i<h<j$ maximal. Both points satisfy the digit bounds, as $y_i\le t-1$ implies $y_i+d_i-t\le d_i-1$. The $j$th digit makes them distinct. Every constructed modular box has fewer than $16A$ inputs.
 \end{proof}
 
-\subsection{Adjacent blocks supply dense cores}
-We now construct a polynomial-size family of smaller product domains. Every collision in a constructed domain lifts to a valid original collision, and one domain retains enough excess for Lemma~\ref{lem:dense}. The partition used to prove this guarantee may have exponentially many blocks; the algorithm constructs only the representative cores described below.
+\subsection{Large deviation: adjacent blocks preserve excess}
+\begin{lemma}[Small cores with guaranteed excess]\label{lem:cores}
+Given an ordered positive-weight integer PESS instance with $1\le A<CF$, $C=34$, one can construct in polynomial time a family of at most $m+1$ genuine positive-weight digit-box instances. Each has an explicit injective lifting map carrying any of its collisions to a collision of the original box. Every core has size $M<64A$, and at least one has excess
+\begin{equation}\label{eq:core-guarantee}
+F_{\mathrm{core}}>\frac{A^2}{C^2N}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $N<8A$, retain only the original box. Then $M=N<8A$ and $F>A/C>A^2/(C^2N)$, since $F<N$ and hence $A<CN$. From now on suppose $N\ge8A$ and take
+\begin{equation}\label{eq:core-prefix}
+P=P_i<8A\le Pd_i,\qquad t=\lceil8A/P\rceil,\qquad L=Pt\in[8A,16A).
+\end{equation}
+Write $d_i=kt+r$, where $0\le r<t$ and $k\ge1$, and set $s=t+r$, so $t\le s<2t$.
 
-First assume $N\ge8A$. Let $i$ be the first completed prefix reaching $8A$, and set
-\[
-P=P_i<8A\le Pd_i,\qquad t=\lceil8A/P\rceil\le d_i,
-\qquad L=Pt\in[8A,16A).
-\]
-These choices apply for either sign of $\eta_i$. Write $d_i=kt+r$, where $k\ge1$ and $0\le r<t$, and put $s=t+r$, so $t\le s<2t$. For each assignment to coordinates above $i$, partition digit $i$ into $k-1$ consecutive intervals of width $t$ and the final interval $[d_i-s,d_i)$ of width $s$. Each block also contains every assignment to the coordinates below $i$. If $k=1$, there is just the final interval, with $s=d_i$.
+\paragraph*{Step 1: A conceptual block partition.}
+For every fixed assignment to the coordinates above $i$, split digit $i$ into $k-1$ intervals of width $t$ and a final interval $[d_i-s,d_i)$ of width $s$. Lower digits are free in each block. This gives
+\begin{equation}\label{eq:block-count}
+K=k\prod_{h>i}d_h\le N/L
+\end{equation}
+consecutive mixed-radix rank intervals, each containing at least $L>A$ points. Equation~\eqref{eq:rank-localization} implies that nonadjacent blocks have disjoint sum supports: their ranks are separated by at least $L+1>A$, so their integer sums cannot agree.
 
-\paragraph*{Accounting for all excess.}
-In mixed-radix rank order these are consecutive intervals, each with at least $L>A$ inputs. A rank in a block and a rank in a nonadjacent block differ by at least $L+1>A$. Equation~\eqref{eq:rank-localization} therefore implies that nonadjacent blocks have disjoint sum supports. In particular no total belongs to three blocks. Let $K=k\prod_{h>i}d_h$ be the number of blocks, let $Z_B$ be the sum support of a block $B$, and write $F_B=|B|-|Z_B|$. For an adjacent edge $e=(B,B')$, put $I_e=|Z_B\cap Z_{B'}|$. Inclusion--exclusion is exact here, giving
-\[
+Write $Z_B$ for the sum support of block $B$ and $F_B=|B|-|Z_B|$. For an edge $e=(B,B')$ joining adjacent blocks, let $I_e=|Z_B\cap Z_{B'}|$. Since nonadjacent supports do not intersect, inclusion--exclusion is exact:
+\begin{equation}\label{eq:block-excess}
 F=\sum_BF_B+\sum_eI_e.
-\]
-The excess of the disjoint union of the two input blocks at $e$ is
-\[
-E_e=|B|+|B'|-|Z_B\cup Z_{B'}|=F_B+F_{B'}+I_e.
-\]
-If $K\ge2$, every block is incident to at least one edge, and hence $\sum_eE_e\ge F$. It remains to dominate every $E_e$ by the excess of one of only $m-i+1$ product cores. We use two elementary facts: translating every output by the same integer preserves excess, and adding inputs never decreases it. Indeed one added input increases the population by one and the support size by either zero or one.
+\end{equation}
+The disjoint union of the two input blocks at $e$ has excess $E_e=F_B+F_{B'}+I_e$. When $K\ge2$, every block is incident to at least one edge, giving
+\begin{equation}\label{eq:edge-excess}
+\sum_eE_e\ge F.
+\end{equation}
+We will dominate every one of these possibly exponentially many edges using only polynomially many explicitly constructible cores.
 
-\paragraph*{Edges within one higher-coordinate assignment.}
-When $k\ge2$, include the prefix core with the original coordinates below $i$ and crossing digit $0\le x_i<t+s$. It is a valid sub-box because $t+s=2t+r\le kt+r=d_i$, and its population is $P(t+s)<3L$. Two adjacent blocks in the same higher-coordinate assignment have combined crossing width $2t$, or $t+s$ if the second block is the final one. If the first interval starts at $u$, replace the crossing digit by $x_i-u$ and subtract $ua_i$ plus the fixed higher-coordinate sum from every output. This identifies the union with a sub-box of the core. Thus its excess is at least $E_e$ for every such edge. Every core input already embeds in the original box by setting the higher coordinates to zero.
+\paragraph*{Step 2: Edges within one higher-coordinate assignment.}
+If $k\ge2$, form an internal core by leaving the digits below $i$ unrestricted, restricting digit $i$ to $[0,t+s)$, and fixing all higher coordinates to zero. This is a genuine sub-box, because $t+s=2t+r\le kt+r=d_i$. It has size $P(t+s)<3L$.
 
-\paragraph*{A product core for each carry type.}
-A boundary between consecutive higher-coordinate assignments has a unique carry coordinate $j>i$: coordinates $i<h<j$ reset from $d_h-1$ to zero, coordinate $j$ increases by one, and higher coordinates stay fixed. Define the low box
-\[
-U_s=\prod_{h<i}\{0,\ldots,d_h-1\}\times\{0,\ldots,s-1\},
-\qquad \sigma_{\le i}(x)=\sum_{h\le i}a_hx_h,
-\]
-and set
-\[
-B_j=(d_i-s)a_i+\sum_{i<h<j}(d_h-1)a_h,
-\qquad c_j=a_j-B_j.
-\]
-The core for type $j$ is the genuine product domain $U_s\times\{0,1\}$ with sum map
-\[
-g_j(x,z)=\sigma_{\le i}(x)+zc_j.
-\]
-Its population is $2Ps<4L$. Although $c_j$ is written as a signed combination of weights, it is positive in this construction. Its reference value is $Ps$, and
-\[
-c_j-Ps=\eta_j-(d_i-s)\eta_i-\sum_{i<h<j}(d_h-1)\eta_h,
-\qquad |c_j-Ps|\le A.
-\]
-The inequality holds because every deviation coefficient stays within its original digit capacity. Thus $c_j\ge Ps-A\ge7A>0$.
+An internal edge joins two consecutive digit intervals of total width $2t$ or $t+s$. Subtracting the starting digit and the fixed higher-coordinate sum identifies the union of these two blocks with a subset of this core, up to a common output translation. Adding inputs cannot decrease collision excess: one new input increases population by one, while support size increases by at most one. Thus the internal core has excess at least $E_e$ for every internal edge. Its collision lifting simply sets all higher coordinates to zero.
 
-Here is an explicit lift of every core input. Define $\phi_j:U_s\times\{0,1\}\to\mathcal X$ by
+\paragraph*{Step 3: Edges corresponding to a carry.}
+At the boundary between two consecutive higher-coordinate assignments, a unique coordinate $j>i$ carries: its digit rises by one, while all digits strictly between $i$ and $j$ reset from $d_h-1$ to zero. Define the low box $U_s=\prod_{h<i}\{0,\ldots,d_h-1\}\times\{0,\ldots,s-1\}$, with $Ps$ inputs and sum map $\sigma_{\le i}$. Put
+\begin{equation}\label{eq:carry-weight}
+B_j=(d_i-s)a_i+\sum_{i<h<j}(d_h-1)a_h,\qquad c_j=a_j-B_j.
+\end{equation}
+The carry core of type $j$ is the product domain
+\begin{equation}\label{eq:carry-core}
+U_s\times\{0,1\},\qquad g_j(x,z)=\sigma_{\le i}(x)+zc_j.
+\end{equation}
+This is a genuine positive-weight box. Indeed the reference place value of $c_j$ is $Ps$, and telescoping shows
+\begin{equation}\label{eq:carry-deviation}
+c_j-Ps=\eta_j-(d_i-s)\eta_i-\sum_{i<h<j}(d_h-1)\eta_h,\qquad |c_j-Ps|\le A.
+\end{equation}
+Hence $c_j\ge Ps-A\ge L-A\ge7A>0$. Its size is $2Ps<4L<64A$.
+
+Each core input has a fixed injective lift $\phi_j$ into the original box:
 \begin{equation}\label{eq:core-lift}
-\bigl(\phi_j(x,z)\bigr)_h=
-\begin{cases}
-x_h,&h<i,\\
-x_i+(1-z)(d_i-s),&h=i,\\
-(1-z)(d_h-1),&i<h<j,\\
-z,&h=j,\\
-0,&h>j.
-\end{cases}
+\begin{aligned}
+(\phi_j(x,z))_h&=x_h,&&h<i,\\
+(\phi_j(x,z))_i&=x_i+(1-z)(d_i-s),\\
+(\phi_j(x,z))_h&=(1-z)(d_h-1),&&i<h<j,\\
+(\phi_j(x,z))_j&=z,\\
+(\phi_j(x,z))_h&=0,&&h>j.
+\end{aligned}
 \end{equation}
-All digit bounds hold: the largest possible crossing digit is $(s-1)+(d_i-s)=d_i-1$, the intermediate digits are either zero or their maxima, and $z<d_j$ since $d_j\ge2$. Coordinate $j$ determines $z$; the lower coordinates then determine $x$. Thus $\phi_j$ is injective. Direct substitution gives the common translation identity
+All bounds hold, and coordinate $j$ uniquely determines $z$. The crucial identity follows by direct substitution:
 \begin{equation}\label{eq:core-translation}
-\sigma(\phi_j(x,z))=\sigma_{\le i}(x)+(1-z)B_j+za_j
-=B_j+g_j(x,z).
+\sigma(\phi_j(x,z))=\sigma_{\le i}(x)+(1-z)B_j+za_j=B_j+g_j(x,z).
 \end{equation}
-Consequently two distinct core inputs with equal $g_j$-value lift to distinct original inputs with equal sum. The digit bounds, injectivity, and translation identity use no sign assumption on $c_j$: the same map works algebraically for arbitrary weights with $c_j=a_j-B_j$.
+Thus every equality of core outputs lifts to a genuine equality between different original inputs.
 
-We also need to show that this core contains the two blocks at any actual carry edge, up to translation. Let the $j$th digit before the carry be $b<d_j-1$, and let $u_h$ be the fixed digits for $h>j$. Put $T=ba_j+\sum_{h>j}u_ha_h$. The last block before the carry has crossing interval $[d_i-s,d_i)$, all intermediate digits maximal, and output values
-\[
-T+B_j+\sigma_{\le i}(x)=T+B_j+g_j(x,0),\qquad x\in U_s.
-\]
-The first block after the carry has crossing width $w=t$ if $k\ge2$, and $w=s$ if $k=1$. Its intermediate digits are zero and its output values are
-\[
-T+a_j+\sigma_{\le i}(x)=T+B_j+g_j(x,1),
-\qquad x\in U_s,\quad x_i<w.
-\]
-Since $w\le s$, these are disjoint subsets of the core's two selector layers. The input correspondence is injective and uses the same translation $T+B_j$ on both layers. Hence the core's excess is at least $E_e$ for every carry edge of type $j$. The edge-dependent translation is used only for this excess comparison. To lift a returned collision, the algorithm always uses the fixed map $\phi_j$ in~\eqref{eq:core-lift}; it never needs to know which edge supplied the guaranteed excess.
+To show that this core also dominates every carry edge of type $j$, fix a particular carry. Before it, let digit $j$ equal $b$ and let the higher digits $h>j$ have fixed values $u_h$. Put $T=ba_j+\sum_{h>j}u_ha_h$. In the last block before the carry, $x_i\in[d_i-s,d_i)$ and all intermediate digits are maximal. Its sums are exactly $T+B_j+g_j(x,0)$, $x\in U_s$. In the first block after the carry, $x_i<w\le s$, where $w=t$ if $k\ge2$ and $w=s$ if $k=1$; intermediate digits are zero, and digit $j$ becomes $b+1$. Its sums are $T+B_j+g_j(x,1)$, $x_i<w$. Both input blocks therefore embed disjointly in the two selector layers of the carry core with the same additive output translation. The core's excess is at least $E_e$. There is at most one internal core and one carry core for each $j>i$, hence at most $m-i+1$ cores in all.
 
-\paragraph*{Size and excess guarantee.}
-There is at most one internal-edge core and one carry core for each $j>i$. Their descriptions and lifts use polynomial-time integer arithmetic and do not require enumerating the $K$ blocks. If $K\ge2$, the preceding domination and averaging over its $K-1$ edges show that some core has excess at least
-\[
-\frac F{K-1}\ge\frac{FL}N>\frac{AL}{CN},
-\]
-where $K\le N/L$ and $A<CF$ were used. Every core has population $M<4L<64A$. Since $L\ge8A$ and $C=34$, the displayed lower bound is greater than $A^2/(C^2N)$.
-
-If $K=1$, there are no edges to average. In this case the original box itself has population $N=Ps<2L<32A$, and we use it as the sole core. We make the same original-box choice when $N<8A$. In both cases, $F>A/C>A^2/(C^2N)$ because $A<CF<CN$. Thus, in every case, we obtain a polynomial-size family of genuine product cores, each with an explicit injective collision lift, such that
-\[
-M<64A\quad\text{for every core},
-\qquad F_{\mathrm{core}}>\frac{A^2}{C^2N}\quad\text{for at least one core}.
-\]
-The construction uses the visible value $A$; it need not identify which core satisfies the excess guarantee.
-
-\subsection{The quarter exponent}
-\begin{proof}[Proof of Theorem~\ref{thm:integer}]
-Put $H=128C^2$. For $S\le N^{1/4}$, split at $A_0=HN/S$. If $A\le A_0$, the kernel has population $M<16A=O(N/S)$. The modular algorithm at budget $\min(S,M)$ costs $\Os(S+\sqrt{M/S})=\Os(\sqrt N/S)$.
-
-Otherwise call the dense lemma on all cores with $\Delta=\lceil A^2/(C^2N)\rceil$. Enumerate cores with $M\le S$ and skip those with $\Delta\ge M$; a promised core cannot be skipped, since its excess is below $M$. For every remaining call, $\Delta>128A/S>M/S$, and its capped running time is
-\[
-\Os\left(S+\frac M{S\sqrt\Delta}\right)
-\le\Os\left(S+\frac{64C\sqrt N}S\right)
-=\Os(\sqrt N/S).
-\]
-Sequential calls reuse $\Os(S)$ records. Verify every lifted witness, and repeat a constant number of times.
+\paragraph*{Step 4: One core has large excess.}
+For $K\ge2$, equation~\eqref{eq:edge-excess} implies that some edge satisfies $E_e\ge F/(K-1)>FL/N$. Its dominating core therefore has
+\begin{equation}\label{eq:core-averaging}
+F_{\mathrm{core}}>\frac{FL}N>\frac{AL}{CN}\ge\frac{8A^2}{CN}>\frac{A^2}{C^2N}.
+\end{equation}
+If $K=1$, then $k=1$ and there are no higher coordinates. The original box itself is the only core, with $N=Ps<2L<32A$. As at the start, $F>A/C>A^2/(C^2N)$. This establishes the family size, its construction and lifts, the population bound, and the required excess guarantee.
 \end{proof}
-
-The kernel also gives time and table size $\Os(\min\{A^{1/3},\allowbreak N^{1/4}\})$, hence $\Os(\min\{F^{1/3},\allowbreak N^{1/4}\})$ without knowing $F$.

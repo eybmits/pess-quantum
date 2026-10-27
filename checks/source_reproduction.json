@@ -1,23 +1,23 @@
 {
   "status": "PASS",
   "source_archive": "dist/PESS_ICALP_sources.zip",
-  "archive_sha256": "e2eb63cf4b7495f2985bec1f686780eb5c8eb139170ec3d6574c3e83170dd998",
-  "review_pdf_sha256": "f14579a08763445501791500bf77e7469219d1e689213a098cb7aaa56187a5f1",
-  "rebuilt_pdf_sha256": "b01f8e7710cdb290d6e83d180b4f6aa99870bc80ab239182996b743b70326795",
+  "archive_sha256": "a9525ba6ff82cf41add7b71c72f5d063372ae8bf10b899a73ddca46ebdf6c993",
+  "review_pdf_sha256": "82fd32064726e7f5f94daf9079e0f037729a3a8a15e238d7948cbbccaf5e3833",
+  "rebuilt_pdf_sha256": "5745aa2ccae3a6cc3a9bddfd1975844a198fc3629a775588348f6e720c4f1b8f",
   "clean_extraction_build": "PASS",
-  "pages": 16,
+  "pages": 17,
   "appendix_start_pdf_page": null,
   "appendix_pages": 0,
   "appendix_page_range_inclusive": null,
-  "review_pages_including_title_and_references": 16,
+  "review_pages_including_title_and_references": 17,
   "review_page_range_inclusive": [
     1,
-    16
+    17
   ],
-  "reference_pages": 1,
+  "reference_pages": 2,
   "reference_page_range_inclusive": [
     16,
-    16
+    17
   ],
   "main_text_start_pdf_page": 2,
   "references_start_pdf_page": 16,

@@ -1,4 +1,4 @@
-# Lean verification scope — updated 26 October 2026
+# Lean verification scope — updated 27 October 2026
 
 There are now **two distinct packages**. This `lean/` directory is the unchanged September companion with 340 historical component statements. The author's newly supplied 1,166-file package is preserved separately at [formalization/verified](../formalization/verified/), with its own Lean version, sources, dependency pins and recorded audit. See [the new package guide](../formalization/README.md), [local certificate report](../checks/lean_certificate.json), [consistency checker](../checks/check_lean_certificate.py) and [adoption audit](../audits/lean_certificate_2026-10-26.md).
 
@@ -10,7 +10,7 @@ The new package records an October 25 Lean 4.35.0 source-build and axiom-audit P
 
 The qualification **model's ledger** matters. Classical arithmetic, native quantum events and fixed-table coherent reads are charged categories; prescribed exact rotation and phase gates are primitives. Storage is partly caller-annotated: `ClassicalEnumeration.run_space` accepts arbitrary retained-record counts, and `HybridClassicalExecution.processed` accepts a scratch-record annotation without an operational footprint premise. The main callers supply explicit conservative values, but a complete operational refinement of every implementation cost and memory footprint is not proved. The formal predicates bound these assigned counters; they are not a Lean-runtime, hardware or full machine-resource certificate.
 
-The arbitrary-modular resource endpoint and cube-root optimization, `W+2` and adaptive minimum-bound refinements, Corollary 8's expected-time polynomial-space algorithm, and Section 6 comparison are outside the new package's final algorithmic endpoint coverage. Its specifications do not establish every manuscript claim or a classical lower bound. [Verification scope](../docs/VERIFICATION.md) gives the source pointers and limits.
+The arbitrary-modular resource endpoint and cube-root optimization, `W+2` and adaptive minimum-bound refinements, the polynomial-space corollary's (now Corollary 11) expected-time polynomial-space algorithm, and preceding comparison derivation are outside the new package's final algorithmic endpoint coverage. Its specifications do not establish every manuscript claim or a classical lower bound. [Verification scope](../docs/VERIFICATION.md) gives the source pointers and limits.
 
 ## This directory remains the historical companion
 
@@ -54,3 +54,5 @@ The recorded native run used official macOS ARM Lean 4.19.0 and the pinned mathl
 - [Pre-replacement scope documents](../history/2026-10-25-before-expanded/lean/).
 
 Earlier certificates, maps, obligation registers and audits retain their original dates and meanings. The [crosswalk](MANUSCRIPT_MAP.md) assigns no current theorem label to these legacy components; the new package has its own [manuscript map](../formalization/verified/PAPER_MAP.md). Accurate description: **340 unchanged historical Lean component statements, plus a separate supplied formalization of the current integer/binary specifications and their defined hybrid ledgers; no fresh kernel run or complete operational machine-cost certification is claimed by this integration.**
+
+The English full-paper selection on 27 October reorganizes these results without changing the main integer/binary specification. Its current numbering does not modify the supplied certificate, its frozen manuscript hash, or its proof coverage. No new kernel run or exact-PDF certification is claimed for this reformatted version.

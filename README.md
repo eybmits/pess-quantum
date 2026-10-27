@@ -2,7 +2,7 @@
 
 **[Read the current paper](build/PESS_Complete_Paper.pdf)** · [Editable LaTeX](manuscript/PESS_Complete_Paper.tex) · [ICALP preparation](docs/ICALP_2027.md)
 
-Private research repository of Markus Baumann, LMU Munich. The current paper reconstructs the author's new [expanded PDF](reference/PESS_STOC_Expanded.pdf), retaining the earlier title above. Its scientific content replaces the previous draft. The active venue remains **ICALP 2027, Track A: Algorithms, Complexity and Games**, using anonymous metadata and the official, unmodified LIPIcs class. The selected PDF's filename does not change that target. Actual pagination and build results are recorded in [current validation](checks/submission_revision.json); final Track A rules remain to be confirmed.
+Private research repository of Markus Baumann, LMU Munich. The current paper reconstructs the author's selected [English full paper](reference/PESS_ICALP_English_Full_Paper.pdf), retaining the earlier title above. Its scientific content replaces the previous draft. The active venue remains **ICALP 2027, Track A: Algorithms, Complexity and Games**, using anonymous metadata and the official, unmodified LIPIcs class. Actual pagination and build results are recorded in [current validation](checks/submission_revision.json); final Track A rules remain to be confirmed.
 
 ## Result and method
 
@@ -12,7 +12,7 @@ The proof combines Fourier sampling of excess, a dense-excess collision procedur
 
 Theorem 2 states modular time `O*(S + √(N/S))`, with optimized time and table size `O*(q^(1/3))` for modulus `q<N`. A separate polynomial-total-space algorithm has expected time `O*(min{√A, F/√C₂}) ≤ O*(√F)`, where `F` is collision excess and `C₂` counts ordered collision pairs. This space refinement does not establish the worst-case quarter exponent in polynomial total space.
 
-Section 6 reconstructs the earlier quantum benchmark `N^γ`, with `γ = 3 log₂(3)/(7 log₂(6)) ≈ 0.262777`. It is a comparison derived from prior tools, **not a separately published PESS theorem or the current main result**. See [claim boundaries](docs/CLAIMS.md) and [citation scope](docs/CITATION_AUDIT.md).
+The introduction mentions the earlier reconstructed benchmark `N^γ`, with `γ = 3 log₂(3)/(7 log₂(6)) ≈ 0.262777`; its full derivation is retained in the preceding manuscript's history, not repeated in this shorter selection. It is **not a separately published PESS theorem or the current main result**. See [claim boundaries](docs/CLAIMS.md) and [citation scope](docs/CITATION_AUDIT.md).
 
 ## Reproduction
 
@@ -27,7 +27,7 @@ PDF work needs `latexmk`, a TeX distribution and Poppler. Fresh Lean checking is
 
 ## Provenance and verification
 
-The selected 16-page PDF is preserved byte-for-byte. The editable reconstruction retains its six sections, with no figures or appendices; the restored title and ICALP wrapper are deliberate changes. A short verification-scope paragraph was added on 26 October without changing the mathematical text. The pre-note PDF at `c32dc33` is preserved and matches the supplied certificate. The preceding paper at commit `112af6a` is preserved in [history](history/2026-10-25-before-expanded/PESS_Complete_Paper.pdf), alongside earlier versions and dated evidence.
+The selected PDF contains **14 physical pages**, despite being described as twelve pages in the request. Its bytes are preserved unchanged. The reconstruction retains seven sections, eleven numbered statements and all proofs, with no figures or appendices. The previous title, official anonymous LIPIcs wrapper and narrowly scoped Lean paragraph are retained. Small interface clarifications are recorded in the [adoption audit](audits/english_full_2026-10-27.md). The preceding `609e1e2` paper and sources are [archived](history/2026-10-27-before-english-full/README.md). The original certificate-bound pre-note PDF at `c32dc33` remains unchanged; reformatting does not recertify the new PDF.
 
 The new [Lean companion](formalization/README.md) supplies formal integer and binary specifications: valid collisions, success at least `2/3`, and bounds on the same hybrid execution's operation/storage counters. Its recorded audit covers 327 PESS modules, 245 vendored modules and 22,256 declarations. Integration verified the supplied hashes and audit consistency; no fresh kernel run was performed. The resource counters do not establish a complete operational refinement of all implementation costs, and not every manuscript claim is covered. See [verification scope](docs/VERIFICATION.md) and the [source review](audits/lean_certificate_2026-10-26.md).
 

@@ -6,19 +6,20 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 TITLE = 'A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum'
-SOURCE_KIND = 'Editable reconstruction of the selected 16-page expanded author PDF, with restored title, anonymous official LIPIcs layout and a minimal scoped Lean note.'
-SUPPLIED_PDF_PATH = 'reference/PESS_STOC_Expanded.pdf'
-SUPPLIED_PDF_SHA256 = '743cd471ae2977865766cffe03724dfaf403638dcfbbb585cc454cd15ee3d901'
-SUPPLIED_PDF_PAGES = 16
+SOURCE_KIND = 'Editable reconstruction of the selected English full paper (14 supplied PDF pages), with retained title, anonymous official LIPIcs layout and scoped Lean note.'
+SUPPLIED_PDF_PATH = 'reference/PESS_ICALP_English_Full_Paper.pdf'
+SUPPLIED_PDF_SHA256 = 'f373afaca07b25bfaaf01c7cd8ed6e2d6c41e83b59b2aa16affd88a322425fc5'
+SUPPLIED_PDF_PAGES = 14
 PRESERVED_REFERENCE_PDFS = {
     SUPPLIED_PDF_PATH: SUPPLIED_PDF_SHA256,
+    'reference/PESS_STOC_Expanded.pdf': '743cd471ae2977865766cffe03724dfaf403638dcfbbb585cc454cd15ee3d901',
     'reference/PESS_ICALP_submission.pdf': 'e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618',
     'reference/PESS_STOC_accessible.pdf': '4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558',
 }
-EDITORIAL_MAX_PAGES = 16
-EDITORIAL_MAX_REVIEW_PAGES = 16
+EDITORIAL_MAX_PAGES = 17
+EDITORIAL_MAX_REVIEW_PAGES = 17
 EDITORIAL_MAX_MAIN_PAGES = 15
-# Preserve the full abstract selected on 25 October; this is not a venue rule.
+# Preserve the selected abstract; this is not a venue rule.
 EDITORIAL_MAX_ABSTRACT_WORDS = 325
 APPENDIX_TITLES = ()
 FIGURE_ASSETS = frozenset()
@@ -26,12 +27,13 @@ LIPICS_RELEASE = 'v2021.1.3'
 TEMPLATE_ASSETS = ('lipics-v2021.cls', 'plainurl.bst', 'cc-by.pdf',
                    'lipics-logo-bw.pdf', 'orcid.pdf')
 SECTION_TITLES = (
-    'Introduction',
-    'Sampling the excess representations',
-    'Dense excess with fixed tables',
-    'From modular to integer sums',
-    'Polynomial total space and collision energy',
-    'Reconstructing the quantum comparison',
+    'Introduction and statement of results',
+    'Quantum primitive I: sampling the excess',
+    'Quantum primitive II: collisions in small dense bins',
+    'The modular algorithm',
+    'The structure of integer sum profiles',
+    'The main theorem and a space-efficient variant',
+    'Scope, assumptions, and reproducibility',
 )
 
 

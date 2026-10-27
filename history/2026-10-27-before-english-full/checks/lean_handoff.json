@@ -1,0 +1,19 @@
+{
+  "source_zip": {
+    "filename": "PESS_ICALP_sources.zip",
+    "sha256": "e2eb63cf4b7495f2985bec1f686780eb5c8eb139170ec3d6574c3e83170dd998"
+  },
+  "original_lean_zip": {
+    "filename": "PESS_Lean_Formalization.zip",
+    "sha256": "ccbcc25e79451035c600989eceb1922f54e9e5fcbe2221d5024e8206aac35e2e"
+  },
+  "minimal_note_zip": {
+    "filename": "PESS_Lean_Paper_Ergaenzung.zip",
+    "sha256": "718bde047189f9534d6694520361333e796f83709645ba33d9cc2a18661755c3"
+  },
+  "paper": {
+    "filename": "PESS_Complete_Paper.pdf",
+    "sha256": "f14579a08763445501791500bf77e7469219d1e689213a098cb7aaa56187a5f1"
+  },
+  "scope": "Local delivery filenames and hashes, not a public release or conference submission."
+}

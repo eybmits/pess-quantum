@@ -1,3 +1,7 @@
+# English full paper in LIPIcs — 27 October 2026
+
+Adopt `PESS_ICALP_English_Full_Paper (1).pdf` as the active content source, preserving its original bytes under `reference/`. It contains fourteen physical Letter pages, despite the twelve-page description. Retain the title **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum** and official anonymous A4 LIPIcs class. Reconstruct seven sections, eleven statements and all proofs. Promote compact splitting, the core family and the small-span consequence to the selected explicit statements; retain the scoped Lean paragraph without changing the supplied formalization or its bound PDF. Archive the previous sources/PDF and validation. Record source-fidelity clarifications and actual pagination in the current audit and checks.
+
 # Minimal Lean note — 26 October 2026
 
 Add one short formal-verification paragraph explaining the supplied integer/binary specifications, success and the model's operation/storage counters, with the operational-refinement boundary explicit. The title, abstract, six scientific sections, mathematical statements/proofs, bibliography entries and AI methodology remain byte-identical. Allow the references to follow naturally on the final page; keep sixteen pages in unmodified LIPIcs typography.

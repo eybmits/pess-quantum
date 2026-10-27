@@ -84,10 +84,10 @@ check('no_unresolved_references', '??' not in all_text,
 check('no_blank_pages', all(len(t.strip())>100 for t in texts),
       'Every page has substantive extracted text; visual inspection is separate.')
 positions = main_section_positions(all_text)
-check('complete_six_section_story', all(p >= 0 for p in positions) and
+check('complete_seven_section_story', all(p >= 0 for p in positions) and
       positions == sorted(positions), {s: s in text for s in SECTION_TITLES})
 anchors = ['Theorem 1', 'Theorem 2', 'Lemma 3', 'Lemma 4', 'Lemma 5',
-           'Lemma 6', 'Lemma 7', 'Corollary 8', 'Proof of Theorem 1', 'collision energy', 'Formal verification']
+           'Lemma 6', 'Lemma 7', 'Lemma 8', 'Lemma 9', 'Corollary 10', 'Corollary 11', 'Completion of the proof of Theorem 1', 'Formal verification']
 check('theorem_and_proof_anchors', all(s in text for s in anchors),
       {s: s in text for s in anchors})
 sources = current_sources()
@@ -98,12 +98,12 @@ try:
            'figure_pdf_text_metadata_and_links': 'PASS'})
 except (OSError, ValueError) as error:
     check('allowlisted_anonymous_figures', False, str(error))
-check('selected_quarter_exponent_and_model', 'quarter exponent' in all_text and 'Fourier' in all_text and
+check('selected_quarter_exponent_and_model', ('quarter-exponent' in text or 'quarter exponent' in text) and 'Fourier' in all_text and
       'polynomial active quantum workspace' in text,
-      'Selected expanded paper: quarter exponent, Fourier sampling and fixed coherent-read tables.')
+      'Selected English full paper: quarter exponent, Fourier sampling and fixed coherent-read tables.')
 ai_pos, references_pos = all_text.rfind('AI methodology'), all_text.rfind('References')
 check('ai_disclosure_before_references', ai_pos > positions[-1] and references_pos > ai_pos,
-      'The closing AI disclosure follows Section 6 and precedes the references.')
+      'The closing AI disclosure follows Section 7 and precedes the references.')
 word_count = abstract_word_count()
 check('abstract_editorial_target', 0 < word_count <= EDITORIAL_MAX_ABSTRACT_WORDS,
       {'words_with_each_formula_counted_as_one': word_count, 'maximum_words': EDITORIAL_MAX_ABSTRACT_WORDS,

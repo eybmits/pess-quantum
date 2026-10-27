@@ -1,7 +1,7 @@
 {
   "source_zip": {
     "filename": "PESS_ICALP_sources.zip",
-    "sha256": "e2eb63cf4b7495f2985bec1f686780eb5c8eb139170ec3d6574c3e83170dd998"
+    "sha256": "a9525ba6ff82cf41add7b71c72f5d063372ae8bf10b899a73ddca46ebdf6c993"
   },
   "original_lean_zip": {
     "filename": "PESS_Lean_Formalization.zip",
@@ -13,7 +13,7 @@
   },
   "paper": {
     "filename": "PESS_Complete_Paper.pdf",
-    "sha256": "f14579a08763445501791500bf77e7469219d1e689213a098cb7aaa56187a5f1"
+    "sha256": "82fd32064726e7f5f94daf9079e0f037729a3a8a15e238d7948cbbccaf5e3833"
   },
-  "scope": "Local delivery filenames and hashes, not a public release or conference submission."
+  "scope": "Current paper/source ZIP plus unchanged original Lean artifacts delivered on 26 October; no new Lean run, public release or submission."
 }

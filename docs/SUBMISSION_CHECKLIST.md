@@ -1,6 +1,6 @@
 # ICALP Track A submission checklist
 
-Updated 25 October 2026 for the expanded quarter-exponent selection. A local build or private push is not a conference submission. [Validation](../checks/submission_revision.json) records artifact checks; [policy status](ICALP_2027.md) records their limits.
+Updated 27 October 2026 for the English full-paper selection. A local build or private push is not a conference submission. [Validation](../checks/submission_revision.json) records artifact checks; [policy status](ICALP_2027.md) records their limits.
 
 ## Scientific freeze
 
@@ -9,7 +9,7 @@ Updated 25 October 2026 for the expanded quarter-exponent selection. A local bui
 - [ ] Review the arbitrary-digit stability theorem, truncated modular kernel and adjacent-block product cores, including all boundaries and witness lifts.
 - [ ] Review the integer and modular time–space tradeoffs, fixed classical table model and polynomial active quantum workspace accounting.
 - [ ] Review the separate polynomial-total-space expected-time algorithm and its amplification/witness/tail analysis.
-- [ ] Review the reconstructed Section 6 comparator and full-text overlap with the now-available concurrent papers.
+- [ ] Review the introduction’s reconstructed comparator against its archived derivation and full-text overlap with the now-available concurrent papers.
 - [ ] Record independent human expert review if obtained, identifying the exact version and scope.
 - [ ] Keep all 340 historical Lean component statements separate from verification of the expanded algorithms.
 

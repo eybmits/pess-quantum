@@ -1,46 +1,53 @@
 {
-  "status": "MINIMAL_NOTE_WITH_SCIENTIFIC_SOURCES_UNCHANGED",
-  "date": "2026-10-26",
-  "baseline_commit": "c32dc33548858a0eea6784ebbcf99398b78754fa",
-  "selected_pdf_path": "reference/PESS_STOC_Expanded.pdf",
-  "selected_pdf_sha256": "743cd471ae2977865766cffe03724dfaf403638dcfbbb585cc454cd15ee3d901",
+  "status": "RECONSTRUCTED_WITH_EXPLICIT_INTERFACE_CLARIFICATIONS",
+  "date": "2026-10-27",
+  "baseline_commit": "609e1e25b8338a32c17cd8155e9e2e0a87cb6063",
+  "selected_pdf_path": "reference/PESS_ICALP_English_Full_Paper.pdf",
+  "selected_pdf_sha256": "f373afaca07b25bfaaf01c7cd8ed6e2d6c41e83b59b2aa16affd88a322425fc5",
   "selected_pdf_identical_to_preserved_reference": true,
+  "supplied_pdf_pages": 14,
+  "request_described_pages": 12,
+  "current_lipics_pdf_pages": 17,
   "certificate_input_manuscript": {
     "path": "history/2026-10-26-before-lean-note/PESS_Complete_Paper.pdf",
     "sha256": "7e2aae41656be406aeeddf1d731f32a845af7dfc4f09003657eaebc2642f3f12",
-    "matches_supplied_status": true
+    "matches_supplied_status": true,
+    "current_pdf_is_certificate_bound_snapshot": false
   },
-  "method": "Add only a short formal-specification scope paragraph; remove forced bibliography page break to retain sixteen pages. Abstract, scientific sections and bibliography content are byte-identical to baseline.",
+  "method": "Manual PDF-to-LaTeX reconstruction using prior sources, independently compared by section and equation inventory. Retain previous title, anonymous official LIPIcs layout, and scoped Lean paragraph. All main scientific statements and proofs retained. This is not byte/text identity to the supplied PDF.",
   "sections": {
     "manuscript/PESS_Complete_Paper.tex": {
       "current_sha256": "962d1f8c9d85d585d9cdec4eb5e9ea921ec6126647b8dc35af0d496dbae75bdf"
     },
     "manuscript/abstract.tex": {
-      "current_sha256": "318af2d006421c9ba21ad25d47b2840e26bc34806208e68981aa745f8246f55f"
+      "current_sha256": "fc9522ffb22c2776a781c5825f63a0e05e9068fc3715ed2f4bd2d5fc706c7d2a"
     },
     "manuscript/comparison.tex": {
-      "current_sha256": "61a1dd81e7aa0813cb46350d45bfc01eec27f11b9120a897ec5897d02092cc60"
+      "current_sha256": "54bcade429a3244c99131c5b3139f34dd39b4723452ad5d04d20f8824fc29cca"
     },
     "manuscript/dense.tex": {
-      "current_sha256": "1f667cd743891042cbcb92e1cb042f802efa828b46cc06a029a0f4794ccffb42"
+      "current_sha256": "988e4d26b991c05738bc16b8070a76ea3e87dfef4b737c488fb8925b439401f9"
     },
     "manuscript/disclosures.tex": {
-      "current_sha256": "690a3a409be35e4dbb438b1f07b1ac8c51ea17690fc5f34e38d5acc16aa8c409"
+      "current_sha256": "36b337f32828fd86d207e755d7ce23570f543a7930034a8a6cf9e31832d5e4b0"
     },
     "manuscript/formal_verification.tex": {
-      "current_sha256": "0d46aa925e0b7671e4117708818a5087a6793cf94a45660dc0cf2396bfb9a971"
+      "current_sha256": "cae900d6fb3910398b8db4bc8dd512d572d4142e3512ce84eaa958570b827524"
     },
     "manuscript/introduction.tex": {
-      "current_sha256": "87471b61f04ffbc5c6ffe7d90887b14be0ce7d1112f7b229d7d8b2fd78610f0c"
+      "current_sha256": "04068ce9cb77bfbcab58e18fc00d8710415b1ec64dae844e4fe435e0becf425d"
     },
     "manuscript/main_body.tex": {
-      "current_sha256": "396fcc83cd3330e368acce37432e95b644ef7df0eac50f72f3f0cbbf8531a216"
+      "current_sha256": "276bf5178e37c1b9b9ad48b3053380fc732e59cee5091f99d09daa474c77c0ef"
+    },
+    "manuscript/modular.tex": {
+      "current_sha256": "ef5633b7d014d8c454af2b99b92d18ee9667db12b7bde747c13fe216d6d92f2e"
     },
     "manuscript/preamble.tex": {
       "current_sha256": "9f11840b98e6def04a0c969004dfa35eb916361ffbc41d518b0098b41c58e4cc"
     },
     "manuscript/reductions.tex": {
-      "current_sha256": "984f5594a0e9b771230ae9c45de03890e62c5242f4be247b7ddc5a565647d72d"
+      "current_sha256": "89ac7f7061d05215d8a7a535f79a2a634e77171ae895d82f2565ab1415ec8f26"
     },
     "manuscript/references.bib": {
       "current_sha256": "083eae82f762d507ee596ac98f605efd10400eaed1db0e53180a9e185bd699e3"
@@ -49,35 +56,33 @@
       "current_sha256": "1ecda57d7764bb09eab765b4ad1e6a5bf524c97cf26e9267c82ca84fcf2bc06d"
     },
     "manuscript/sampling.tex": {
-      "current_sha256": "784d5d1e07e19d47af5f1df38926c566d9642b25357e1fa90433ec25fc30c52f"
+      "current_sha256": "1be1457f21c5fc4367e9ec418cf469f2b3a65bb53d438997cc7f17e94fcae21f"
     },
     "manuscript/space.tex": {
-      "current_sha256": "b5f0046cc2281207a339a15acb778b308591170c2a12319cf0491d08a5feec78"
+      "current_sha256": "1ed7a8b0e2952554aae06d52d4a82539880f61d9e9488122ac906a7014bfb5e2"
     }
   },
-  "unchanged_scientific_and_metadata_sources": {
-    "manuscript/abstract.tex": "318af2d006421c9ba21ad25d47b2840e26bc34806208e68981aa745f8246f55f",
-    "manuscript/comparison.tex": "61a1dd81e7aa0813cb46350d45bfc01eec27f11b9120a897ec5897d02092cc60",
-    "manuscript/dense.tex": "1f667cd743891042cbcb92e1cb042f802efa828b46cc06a029a0f4794ccffb42",
-    "manuscript/disclosures.tex": "690a3a409be35e4dbb438b1f07b1ac8c51ea17690fc5f34e38d5acc16aa8c409",
-    "manuscript/introduction.tex": "87471b61f04ffbc5c6ffe7d90887b14be0ce7d1112f7b229d7d8b2fd78610f0c",
-    "manuscript/main_body.tex": "396fcc83cd3330e368acce37432e95b644ef7df0eac50f72f3f0cbbf8531a216",
-    "manuscript/preamble.tex": "9f11840b98e6def04a0c969004dfa35eb916361ffbc41d518b0098b41c58e4cc",
-    "manuscript/reductions.tex": "984f5594a0e9b771230ae9c45de03890e62c5242f4be247b7ddc5a565647d72d",
-    "manuscript/references.bib": "083eae82f762d507ee596ac98f605efd10400eaed1db0e53180a9e185bd699e3",
-    "manuscript/sampling.tex": "784d5d1e07e19d47af5f1df38926c566d9642b25357e1fa90433ec25fc30c52f",
-    "manuscript/space.tex": "b5f0046cc2281207a339a15acb778b308591170c2a12319cf0491d08a5feec78"
-  },
-  "rendered_pages_1_through_14_pixel_identical": true,
+  "intentional_changes": [
+    "Retain existing title instead of supplied quarter-exponent title.",
+    "Official anonymous A4 LIPIcs and dedicated title/abstract page instead of Letter source layout.",
+    "Restrict sampler output-law claim explicitly to correct scale.",
+    "State polynomial-time key/size/unranking interface and exclude sampled points in partner search.",
+    "Qualify prior-work bound as binary and restore residue-DP attribution.",
+    "Narrow proof-coverage wording to ingredients underlying main bounds; archived comparator derivation is not reproduced.",
+    "Retain scoped Lean paragraph without extending certificate to new PDF.",
+    "Use direct AI-assistance disclosure rather than unverified German-intermediate provenance.",
+    "Use complete existing BibTeX records; eleven references cited."
+  ],
   "content_inventory": {
-    "main_sections": 6,
+    "main_sections": 7,
     "appendices": 0,
     "figures": 0,
     "tables": 0,
-    "numbered_statements": 8,
-    "numbered_equations": 12,
-    "references": 12,
-    "new_scoped_formalization_paragraphs": 1
+    "numbered_statements": 11,
+    "numbered_equations": 53,
+    "references": 11,
+    "scoped_formalization_paragraphs": 1
   },
-  "scope": "Artifact provenance and minimal-edit verification, not a complete operational implementation-cost certificate."
+  "review_record": "audits/english_full_2026-10-27.md",
+  "scope": "Reconstruction provenance and bounded review, not independent human proof verification or complete operational cost certification."
 }

@@ -1,26 +1,26 @@
 {
-  "revision": "2026-10-26-minimal-scoped-lean-note",
-  "date": "2026-10-26",
-  "baseline_commit": "c32dc33548858a0eea6784ebbcf99398b78754fa",
-  "scope": "One formal-specification paragraph; mathematical sources unchanged. Preserve supplied Lean sources/evidence and identify resource-model boundary.",
+  "revision": "2026-10-27-english-full-lipics",
+  "date": "2026-10-27",
+  "baseline_commit": "609e1e25b8338a32c17cd8155e9e2e0a87cb6063",
+  "scope": "Adopt selected English full-paper content in official anonymous LIPIcs; retain prior title and scoped Lean note.",
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "f14579a08763445501791500bf77e7469219d1e689213a098cb7aaa56187a5f1"
+    "PESS_Complete_Paper.pdf": "82fd32064726e7f5f94daf9079e0f037729a3a8a15e238d7948cbbccaf5e3833"
   },
   "pages": {
-    "PESS_Complete_Paper.pdf": 16
+    "PESS_Complete_Paper.pdf": 17
   },
   "appendix_start_pdf_page": null,
   "appendix_pages": 0,
   "appendix_page_range_inclusive": null,
-  "review_pages_including_title_and_references": 16,
+  "review_pages_including_title_and_references": 17,
   "review_page_range_inclusive": [
     1,
-    16
+    17
   ],
-  "reference_pages": 1,
+  "reference_pages": 2,
   "reference_page_range_inclusive": [
     16,
-    16
+    17
   ],
   "main_text_start_pdf_page": 2,
   "references_start_pdf_page": 16,
@@ -30,15 +30,15 @@
     16
   ],
   "page_count_convention": "Inclusive ranges: dedicated title/abstract page; the final main-text/reference boundary page is counted in both ranges.",
-  "abstract_words_formula_as_one": 261,
+  "abstract_words_formula_as_one": 199,
   "title": "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum",
   "source_fidelity": {
-    "status": "MINIMAL_NOTE_WITH_SCIENTIFIC_SOURCES_UNCHANGED",
+    "status": "RECONSTRUCTED_WITH_EXPLICIT_INTERFACE_CLARIFICATIONS",
     "record": "checks/selected_source_fidelity.json"
   },
   "visual_review": {
     "status": "PASS",
-    "unchanged_pixel_identical_pages": [
+    "pages_inspected": [
       1,
       2,
       3,
@@ -52,13 +52,12 @@
       11,
       12,
       13,
-      14
-    ],
-    "changed_pages_inspected": [
+      14,
       15,
-      16
+      16,
+      17
     ],
-    "scope": "Existing first14 rendered pages identical; changed closing pages visually checked for clipping, headings, equations and bibliography."
+    "scope": "All pages visually checked for clipping, equation layout, labels, references and readability; final textual tweaks re-rendered."
   },
   "latex_build": {
     "status": "PASS",
@@ -73,23 +72,23 @@
   "source_package_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_ICALP_sources.zip",
-    "archive_sha256": "e2eb63cf4b7495f2985bec1f686780eb5c8eb139170ec3d6574c3e83170dd998",
-    "review_pdf_sha256": "f14579a08763445501791500bf77e7469219d1e689213a098cb7aaa56187a5f1",
-    "rebuilt_pdf_sha256": "b01f8e7710cdb290d6e83d180b4f6aa99870bc80ab239182996b743b70326795",
+    "archive_sha256": "a9525ba6ff82cf41add7b71c72f5d063372ae8bf10b899a73ddca46ebdf6c993",
+    "review_pdf_sha256": "82fd32064726e7f5f94daf9079e0f037729a3a8a15e238d7948cbbccaf5e3833",
+    "rebuilt_pdf_sha256": "5745aa2ccae3a6cc3a9bddfd1975844a198fc3629a775588348f6e720c4f1b8f",
     "clean_extraction_build": "PASS",
-    "pages": 16,
+    "pages": 17,
     "appendix_start_pdf_page": null,
     "appendix_pages": 0,
     "appendix_page_range_inclusive": null,
-    "review_pages_including_title_and_references": 16,
+    "review_pages_including_title_and_references": 17,
     "review_page_range_inclusive": [
       1,
-      16
+      17
     ],
-    "reference_pages": 1,
+    "reference_pages": 2,
     "reference_page_range_inclusive": [
       16,
-      16
+      17
     ],
     "main_text_start_pdf_page": 2,
     "references_start_pdf_page": 16,
@@ -111,14 +110,15 @@
     "all_1166_supplied_files_unchanged": true,
     "new_kernel_run": false,
     "formal_integer_binary_specifications_and_counter_bounds": true,
+    "current_pdf_is_certificate_bound_snapshot": false,
     "complete_operational_implementation_cost_refinement": false,
     "all_manuscript_results_formalized": false,
     "historical_340_component_evidence_unchanged": true
   },
   "scientific_scope_review": {
-    "record": "audits/lean_certificate_2026-10-26.md",
+    "record": "audits/english_full_2026-10-27.md",
     "independent_human_review": false,
-    "scope": "Bounded source/model review and recorded certificate consistency."
+    "scope": "Bounded reconstruction and interface review, not a new end-to-end proof certification."
   },
   "venue_policy": {
     "record": "docs/ICALP_2027.md",
@@ -139,6 +139,6 @@
     "anonymous_source_negative_controls": 11,
     "legacy_recorded_evidence_and_finite_suites": "PASS",
     "fresh_lean_kernel_run": false,
-    "scope": "Artifact checks and supplied audit consistency; historical finite suites are not tests of the new algorithm."
+    "scope": "Artifact integrity and supplied audit consistency; historical finite suites are not tests of the new algorithm."
   }
 }

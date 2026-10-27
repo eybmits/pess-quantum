@@ -18,7 +18,7 @@ The formal model counts classical arithmetic operations, native quantum events a
 
 Accordingly, the paper describes formalized specifications and model-ledger bounds, not an unqualified end-to-end machine-resource certificate. Physical coherent memory, finite-universal-gate synthesis, fault-tolerant overheads, complete bit-level classical control, and Lean host runtime/heap use are outside this evidence. No independent human expert sign-off is recorded.
 
-The new package also does not provide final algorithmic endpoints for every secondary claim: the complete arbitrary-modular resource theorem and optimized cube-root consequence, the `W+2` and adaptive minimum-bound optimizations, Corollary 8's polynomial-total-space expected-time algorithm, and Section 6's reconstructed comparison remain outside that final endpoint coverage.
+The new package also does not provide final algorithmic endpoints for every secondary claim: the complete arbitrary-modular resource theorem and optimized cube-root consequence, the `W+2` and adaptive minimum-bound optimizations, the polynomial-space corollary's (now Corollary 11) polynomial-total-space expected-time algorithm, and the reconstructed comparison from the preceding paper remain outside that final endpoint coverage.
 
 | Evidence | What it establishes |
 | --- | --- |
@@ -42,3 +42,5 @@ The native Lean 4.19.0 runs on 20 September 2026 used pinned mathlib dependencie
 - [Statement-scope audit](../audits/lean_current_statement_scope.md) and [toolchain provenance](../lean/verification/TOOLCHAIN_REPORT.md).
 
 `make lean` concerns this legacy package. New-package reproduction and validation are described separately in [formalization/README.md](../formalization/README.md). Dated audits and PASS records retain the scope of their identified versions; changing documentation does not rerun or strengthen a proof.
+
+The English full-paper selection on 27 October reorganizes these results without changing the main integer/binary specification. Its current numbering does not modify the supplied certificate, its frozen manuscript hash, or its proof coverage. No new kernel run or exact-PDF certification is claimed for this reformatted version.

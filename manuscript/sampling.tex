@@ -1,37 +1,43 @@
-\section{Sampling the excess representations}\label{sec:sampling}
-Let $f_r$ count the $M=\prod_i d_i$ box sums modulo $q\le M$, assume $F>0$, and put $E_r=f_r-1$.
-Subtracting one removes singly represented residues. Holes receive amplitude $-1$, while multiply represented residues receive positive integer amplitudes. For example, weights $(1,2,3)$ modulo $7$ give
-\[
-f=(1,1,1,2,1,1,1),\qquad E=(0,0,0,1,0,0,0).
-\]
-In this example the excess state identifies total $3$ exactly. In general, let $H=q-|\operatorname{supp}f|=F-(M-q)\le F$. Then
+\section{Quantum primitive I: sampling the excess}\label{sec:sampling}
+Consider a box of size $M$ and its sums modulo $q\le M$. Let $E_r=f_r-1$ for every residue $r$, so an empty residue has $E_r=-1$. The number of holes is $H_0=q-|\operatorname{supp}f|=F-(M-q)\le F$. Direct counting gives
 \begin{equation}\label{eq:profile-energy}
-\|E\|_1=F+H\le2F,\qquad
+\|E\|_1=F+H_0\le2F,\qquad
 \mathcal E:=\|E\|_2^2=C_2-(M-q)\ge F,\qquad
-\sum_{E_r>0}E_r^2\ge\mathcal E/2.
+\sum_{E_r>0}E_r^2\ge\mathcal E/2,
 \end{equation}
-The last inequality follows because the holes contribute $H\le F$ to the squared norm, whereas positive integer entries contribute at least $F$. Also $C_2\ge2F\ge2(M-q)$, so $C_2/2\le\mathcal E\le C_2$.
+and $C_2/2\le\mathcal E\le C_2$. Indeed the holes contribute only $H_0\le F$ to the squared norm, whereas the positive integral excesses contribute at least $F$; moreover $C_2\ge2F\ge2(M-q)$.
 
-\begin{lemma}[Excess sampler]\label{lem:sampler}
-A guess $B\ge1$ defines a capped $\Os(\sqrt B)$-time procedure using polynomial total workspace. If $F\le B<2F$, it outputs a residue with at least two representations with constant probability. At this scale, conditioned on obtaining the success flag, the ideal target distribution is $E_r^2/\mathcal E$; it can also be obtained with constant success using a cap $\Os(F/\sqrt{\mathcal E})$.
+\begin{lemma}[Fourier excess sampler]\label{lem:sampler}
+For any integer guess $B\ge1$, there is a capped $\Os(\sqrt B)$-time quantum procedure using polynomial total workspace. If $F\le B<2F$, it outputs a residue with at least two preimages with constant probability. At this scale, conditioned on its preparation flag, the ideal output distribution is $E_r^2/\mathcal E$; this flagged distribution can also be prepared with constant success using cap $\Os(F/\sqrt{\mathcal E})$.
 \end{lemma}
 \begin{proof}
-The case $q=1$ is immediate. With $\omega=e^{2\pi i/q}$, the unnormalized Fourier transform of $E$ is
+Let $\omega=e^{2\pi i/q}$ and define the unnormalized Fourier transform $X_k=\sum_{r=0}^{q-1}E_r\omega^{kr}$. Subtracting one from every residue changes only the zero frequency:
 \begin{equation}\label{eq:fourier}
-X_0=M-q,\qquad X_k=\prod_{i=1}^m\sum_{j=0}^{d_i-1}\omega^{ka_i j}\quad(1\le k<q).
+X_0=M-q,\qquad
+X_k=\prod_{i=1}^m\left(\sum_{j=0}^{d_i-1}\omega^{ka_i j}\right)
+\quad(1\le k<q).
 \end{equation}
-Thus subtracting the uniform count changes only the zero frequency. Each geometric sum is evaluated by repeated doubling of $(z^t,\sum_{j<t}z^j)$, using $(P,U)(P',U')=(PP',U+PU')$. This takes polynomial time in $\log d_i$ without division near $z=1$. Thus the transform is computed coherently; input labels are never erased.
+Each geometric sum can be computed by repeated squaring, including when its ratio is near $1$, without division. Represent a length-$t$ sum by $(z^t,\sum_{j<t}z^j)$ and use the multiplication rule $(u,v)\cdot(u',v')=(uu',v+uv')$. Thus each Fourier amplitude is coherently evaluable in time polynomial in $\log d_i$ and the requested precision, with reversible uncomputation.
 
-Prepare a uniform index register of power-of-two size $R\in[q,2q)$. For $k<q$, radially clip $X_k$ to magnitude $2B$ and load the clipped value divided by $4B$ as a complex flag amplitude~\cite[Section~6]{Gro00}. Use zero on padded indices, then uncompute the arithmetic. This preparation is valid for every guess and has flag probability at most $1/4$. At the correct scale $|X_k|\le\|E\|_1\le2B$, so clipping does nothing. Parseval gives
+Choose a power of two $R\in[q,2q)$, prepare a uniform superposition over $k<R$, and use a zero flag amplitude for $k\ge q$. For $k<q$, radially clip $X_k$ at magnitude $2B$ and load the clipped complex value divided by $4B$ as the flag amplitude. Uncompute all arithmetic registers. The flag probability is at most $1/4$.
+
+At the correct scale $F\le B<2F$, clipping is inactive, because $|X_k|\le\|E\|_1\le2F\le2B$. Parseval gives
 \begin{equation}\label{eq:flag-probability}
-p=\frac{q\mathcal E}{16RB^2}\ge\max\left\{\frac{\mathcal E}{128F^2},\frac{1}{64B}\right\}.
+p=\frac{q\mathcal E}{16RB^2}\ge\max\left\{\frac{\mathcal E}{128F^2},\frac1{64B}\right\}.
 \end{equation}
-Capped amplitude amplification~\cite{BBHT98,BHMT02} succeeds with constant probability after $O(1/\sqrt p)$ iterations. A uniformly randomized iteration count handles unknown $p$; it changes the success probability but preserves the normalized flagged vector. That vector is proportional to $(X_k)_{k<q}$. An inverse QFT over $\mathbb Z_q$ therefore gives amplitude $E_r/\sqrt{\mathcal E}$. Equation~\eqref{eq:profile-energy} proves the claim.
+Randomized capped amplitude amplification produces the flag with constant probability in $\Os(1/\sqrt p)$ iterations~\cite{BBHT98,BHMT02}, without changing its normalized conditional state. This costs $\Os(\sqrt B)$, or $\Os(F/\sqrt{\mathcal E})$ using the first lower bound in~\eqref{eq:flag-probability}. The flagged state is proportional to $(X_k)_{k<q}$. An inverse QFT therefore yields amplitudes $E_r/\sqrt{\mathcal E}$. By~\eqref{eq:profile-energy}, at least half the measurement probability lies on positive excesses, i.e., truly colliding residues.
 
-Here and below the ideal distributions describe exact arithmetic. For implementation, all intermediate magnitudes and operation counts have logarithms polynomial in the input length; polynomially many guard bits therefore give any inverse-exponential absolute error. Radial clipping is nonexpansive. Complex amplitude loading is stable on $|z|\le1/2$, using the unitary with first column $(\sqrt{1-|z|^2},z)^T$; no phase at zero is required. An arbitrary-modulus QFT has size polynomial in $\log q+\log(1/\varepsilon)$ without factoring $q$~\cite[Section~7.1]{CW00}. For each capped attempt, choose per-use operator-norm error below a small constant divided by its operation bound, uniformly over its classical choices. Every cap used here is at most exponential in the input length, so polynomial precision suffices. A hybrid argument bounds the total change in its success probability by a small constant.
+Arbitrary-modulus QFTs and the required rotations admit $\poly(\log q,\log(1/\varepsilon))$-size approximations~\cite{CW00}. Every cap is at most exponential in the binary input length, so polynomially many precision bits suffice: choose per-operation error below a small constant divided by the known operation cap. Radial clipping is nonexpansive, and the flag rotation with first column $(\sqrt{1-|z|^2},z)^T$ is stable for $|z|\le1/2$. A standard hybrid estimate changes the overall success probability by only a small constant.
 \end{proof}
 
-\paragraph*{Compact domains and actual witnesses.}
-Write each digit in $\ell_i=\lceil\log_2d_i\rceil$ bits and put $\ell=\sum_i\ell_i$. We will also use bit-additive integer keys $g(x)=\sum_{i,j}c_{ij}\operatorname{bit}_j(x_i)$ with arbitrary integer increments and the same digit bounds. Global mixed-radix ranks give exactly the $M$ valid tuples.
+\subsection{Recovering two actual preimages}
+Encode digit $x_i$ using $\ell_i=\lceil\log_2d_i\rceil$ bits and set $\ell=\sum_i\ell_i\le2\log_2M$. We also allow bit-additive integer keys $g(x)=\sum_{i,j}c_{ij}\operatorname{bit}_j(x_i)$.
 
-For $S<M$, take a complete coordinate prefix of product $P\le S$ before the next digit size $d$ crosses $S$. Choose a power of two $h\le S/P<2h$ and write that digit uniquely as $x=y+hz$, where $0\le y<h$ and $0\le z<\lceil d/h\rceil$. The left side has $R=Ph\in(S/2,S]$ tuples; the right side has $O(M/S)$ tuples. Reject combinations with $y+hz\ge d$. The two sides use disjoint bit positions, so their keys add exactly. Enumerate the left keys in $\Os(S)$ time. An internal collision is a valid full collision with all right digits zero. Otherwise the left dictionary is injective: a target and a right tuple determine at most one left tuple, whose validity is checked. Thus two capped searches over the right side, excluding the first verified tuple on the second search, recover two target preimages in $\Os(\sqrt{M/S})$ time whenever they exist. If $S\ge M$, enumerate. All search domains are globally padded by less than a factor two.
+\begin{lemma}[Compact splitting and witness recovery]\label{lem:splitting}
+For $1\le S\le M$, a fixed dictionary with $\Os(S)$ records can be built in $\Os(S)$ time. It either already exposes a collision or permits two distinct preimages of any key having at least two preimages to be recovered in $\Os(\sqrt{M/S})$ quantum time. The claim holds for linear modular and bit-additive integer keys.
+\end{lemma}
+\begin{proof}
+When $S\ge M$, enumerate the box. Otherwise take the longest complete digit prefix of product $P\le S$ before the next digit of size $d$ would cross $S$. Let $h$ be the largest power of two not exceeding $S/P$ and write the crossing digit uniquely as $x_i=y+hz$, with $0\le y<h$ and $0\le z<\lceil d/h\rceil$. The left part, consisting of the prefix and $y$, has $R=Ph\in(S/2,S]$ choices. The right part, consisting of $z$ and subsequent digits, has $\Os(M/S)$ choices. Reject combinations for which $y+hz\ge d$. As $h$ is a power of two, the two parts occupy disjoint bit positions, and the keys add exactly.
+
+Store and sort all left keys. Two equal left keys yield a genuine collision by setting all right digits to zero. Otherwise the table is injective: given a right part $z$ and a target $v$, at most one left key equals $v-g_R(z)$. Its existence and digit validity can be checked coherently in polynomial time. Run two capped Grover searches on the right domain, excluding the first verified solution in the second search. If the target has at least two preimages, both are obtained in $\Os(\sqrt{M/S})$ time. Padded search domains increase in size by less than a factor of two.
+\end{proof}

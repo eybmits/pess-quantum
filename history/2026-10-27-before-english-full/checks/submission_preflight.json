@@ -1,0 +1,230 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "scope": "Mechanical anonymous LIPIcs preparation checks only; not scientific clearance, final ICALP Track A rules compliance, submission or acceptance.",
+  "pdf": "build/PESS_Complete_Paper.pdf",
+  "pdf_sha256": "f14579a08763445501791500bf77e7469219d1e689213a098cb7aaa56187a5f1",
+  "pages": 16,
+  "appendix_start_pdf_page": null,
+  "appendix_pages": 0,
+  "appendix_page_range_inclusive": null,
+  "review_pages_including_title_and_references": 16,
+  "review_page_range_inclusive": [
+    1,
+    16
+  ],
+  "reference_pages": 1,
+  "reference_page_range_inclusive": [
+    16,
+    16
+  ],
+  "main_text_start_pdf_page": 2,
+  "references_start_pdf_page": 16,
+  "main_text_pages": 15,
+  "main_text_page_range_inclusive": [
+    2,
+    16
+  ],
+  "page_count_convention": "Inclusive ranges: dedicated title/abstract page; the final main-text/reference boundary page is counted in both ranges.",
+  "target_venue": "ICALP 2027 Track A",
+  "source_kind": "Editable reconstruction of the selected 16-page expanded author PDF, with restored title, anonymous official LIPIcs layout and a minimal scoped Lean note.",
+  "conference_submitted": false,
+  "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
+  "release_placeholder_guard": true,
+  "explicit_pdf_comparison_performed": false,
+  "checks": {
+    "a4_paper": {
+      "passed": true,
+      "detail": "Every page must have native A4 dimensions."
+    },
+    "official_lipics_layout_source": {
+      "passed": true,
+      "detail": []
+    },
+    "upstream_template_assets": {
+      "passed": true,
+      "detail": {
+        "lipics-v2021.cls": "ecae53dfd29c7b22d02a9065327c104760fb726a028b146d556732021a5977f0",
+        "plainurl.bst": "3fed7ca6a2db55121e4856952f5d89655500e47e8a35af18a88f63752812f183",
+        "cc-by.pdf": "91ab98989270efcbd884dff88f0cb67e48e4a7b8368895d761a070b2c43cf58a",
+        "lipics-logo-bw.pdf": "23cf408069b707ff63ca2a92565197c7aa9c93a029f210fc7197e01bb37de5e0",
+        "orcid.pdf": "503580772e93ea803050d3a9db56736517ba78592010f486ba007e03e5a439cf",
+        "template/LICENSE.md": "27597ab18210ecf1285ec984cb153df71cf17119347a3fb5ca52b15eccba53f6"
+      }
+    },
+    "dedicated_title_abstract_page": {
+      "passed": true,
+      "detail": "Anonymous title/abstract page precedes the first content page; provisional submission profile."
+    },
+    "anonymous_pdf_text_metadata_and_links": {
+      "passed": true,
+      "detail": []
+    },
+    "anonymous_active_tex": {
+      "passed": true,
+      "detail": {}
+    },
+    "complete_paper_editorial_target": {
+      "passed": true,
+      "detail": {
+        "pages": 16,
+        "maximum_pages": 16,
+        "target_is_editorial_not_a_confirmed_track_a_rule": true
+      }
+    },
+    "main_text_editorial_target": {
+      "passed": true,
+      "detail": {
+        "appendix_start_pdf_page": null,
+        "appendix_pages": 0,
+        "appendix_page_range_inclusive": null,
+        "review_pages_including_title_and_references": 16,
+        "review_page_range_inclusive": [
+          1,
+          16
+        ],
+        "reference_pages": 1,
+        "reference_page_range_inclusive": [
+          16,
+          16
+        ],
+        "main_text_start_pdf_page": 2,
+        "references_start_pdf_page": 16,
+        "main_text_pages": 15,
+        "main_text_page_range_inclusive": [
+          2,
+          16
+        ],
+        "page_count_convention": "Inclusive ranges: dedicated title/abstract page; the final main-text/reference boundary page is counted in both ranges.",
+        "maximum_main_text_pages": 15,
+        "target_is_editorial_not_a_confirmed_track_a_rule": true
+      }
+    },
+    "review_section_editorial_target": {
+      "passed": true,
+      "detail": {
+        "appendix_start_pdf_page": null,
+        "appendix_pages": 0,
+        "appendix_page_range_inclusive": null,
+        "review_pages_including_title_and_references": 16,
+        "review_page_range_inclusive": [
+          1,
+          16
+        ],
+        "reference_pages": 1,
+        "reference_page_range_inclusive": [
+          16,
+          16
+        ],
+        "main_text_start_pdf_page": 2,
+        "references_start_pdf_page": 16,
+        "main_text_pages": 15,
+        "main_text_page_range_inclusive": [
+          2,
+          16
+        ],
+        "page_count_convention": "Inclusive ranges: dedicated title/abstract page; the final main-text/reference boundary page is counted in both ranges.",
+        "maximum_review_pages": 16
+      }
+    },
+    "selected_version_technical_appendices": {
+      "passed": true,
+      "detail": {
+        "appendix_titles": [],
+        "expected_count": 0
+      }
+    },
+    "title_metadata": {
+      "passed": true,
+      "detail": "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum"
+    },
+    "no_unresolved_references": {
+      "passed": true,
+      "detail": "No unresolved-reference markers in extracted PDF text."
+    },
+    "no_blank_pages": {
+      "passed": true,
+      "detail": "Every page has substantive extracted text; visual inspection is separate."
+    },
+    "complete_six_section_story": {
+      "passed": true,
+      "detail": {
+        "Introduction": true,
+        "Sampling the excess representations": true,
+        "Dense excess with fixed tables": true,
+        "From modular to integer sums": true,
+        "Polynomial total space and collision energy": true,
+        "Reconstructing the quantum comparison": true
+      }
+    },
+    "theorem_and_proof_anchors": {
+      "passed": true,
+      "detail": {
+        "Theorem 1": true,
+        "Theorem 2": true,
+        "Lemma 3": true,
+        "Lemma 4": true,
+        "Lemma 5": true,
+        "Lemma 6": true,
+        "Lemma 7": true,
+        "Corollary 8": true,
+        "Proof of Theorem 1": true,
+        "collision energy": true,
+        "Formal verification": true
+      }
+    },
+    "allowlisted_anonymous_figures": {
+      "passed": true,
+      "detail": {
+        "included": [],
+        "allowed": [],
+        "figure_pdf_text_metadata_and_links": "PASS"
+      }
+    },
+    "selected_quarter_exponent_and_model": {
+      "passed": true,
+      "detail": "Selected expanded paper: quarter exponent, Fourier sampling and fixed coherent-read tables."
+    },
+    "ai_disclosure_before_references": {
+      "passed": true,
+      "detail": "The closing AI disclosure follows Section 6 and precedes the references."
+    },
+    "abstract_editorial_target": {
+      "passed": true,
+      "detail": {
+        "words_with_each_formula_counted_as_one": 261,
+        "maximum_words": 325,
+        "target_is_editorial_not_a_conference_rule": true
+      }
+    },
+    "author_supplied_pdf_preserved": {
+      "passed": true,
+      "detail": {
+        "path": "reference/PESS_STOC_Expanded.pdf",
+        "expected_sha256": "743cd471ae2977865766cffe03724dfaf403638dcfbbb585cc454cd15ee3d901",
+        "restored_title_and_anonymous_lipics_layout": true,
+        "supplied_pdf_content_equivalence_claimed": false
+      }
+    },
+    "historical_reference_pdfs_preserved": {
+      "passed": true,
+      "detail": {
+        "reference/PESS_STOC_Expanded.pdf": "743cd471ae2977865766cffe03724dfaf403638dcfbbb585cc454cd15ee3d901",
+        "reference/PESS_ICALP_submission.pdf": "e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618",
+        "reference/PESS_STOC_accessible.pdf": "4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558"
+      }
+    },
+    "no_visible_drafting_placeholders": {
+      "passed": true,
+      "detail": []
+    },
+    "latex_log_clean": {
+      "passed": true,
+      "detail": []
+    },
+    "fonts_embedded": {
+      "passed": true,
+      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nJDVSCA+LMSans10-Bold                 Type 1            Custom           yes yes yes     48  0\nHKNAUO+LMSans8-Regular               Type 1            Custom           yes yes yes     49  0\nCZZPNM+LMRoman12-Bold                Type 1            Custom           yes yes yes     50  0\nHFJRJX+LMRoman9-Regular              Type 1            Custom           yes yes yes     51  0\nHFJRJX+LMRoman9-Regular              Type 1            Custom           yes yes yes     52  0\nXHSQHU+LMMathItalic6-Regular         Type 1            Custom           yes yes yes     53  0\nVJIOBC+LMMathSymbols9-Regular        Type 1            Custom           yes yes yes     54  0\nXECMLY+LMMathItalic9-Regular         Type 1            Custom           yes yes yes     55  0\nDTFCKV+LMMathSymbols6-Regular        Type 1            Custom           yes yes yes     56  0\nURPVMO+LMRoman6-Regular              Type 1            Custom           yes yes yes     57  0\nPCZVEJ+LMMathExtension10-Regular     Type 1            Custom           yes yes yes     58  0\nOPEMRO+LMRoman10-Regular             Type 1            Custom           yes yes yes     72  0\nOPEMRO+LMRoman10-Regular             Type 1            Custom           yes yes yes     73  0\nSRBFGI+LMMathItalic7-Regular         Type 1            Custom           yes yes yes     74  0\nXQLDIB+LMMathItalic10-Regular        Type 1            Custom           yes yes yes     75  0\nGODMWU+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes     76  0\nTEKUNU+LMRoman10-Italic              Type 1            Custom           yes yes yes     77  0\nUAYZVE+LMRoman7-Regular              Type 1            Custom           yes yes yes     78  0\nCIZIQW+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes     80  0\nNUGMPJ+MSAM10                        Type 1            Builtin          yes yes yes     82  0\nLDTHXJ+LMSans10-Regular              Type 1            Custom           yes yes yes     83  0\nCTNDWC+LMRoman5-Regular              Type 1            Custom           yes yes yes     98  0\nHLLOKW+LMMathItalic5-Regular         Type 1            Custom           yes yes yes    101  0\nYDRVPQ+MSBM10                        Type 1            Builtin          yes yes yes    122  0\nTDTMCA+LMRoman10-Bold                Type 1            Custom           yes yes yes    154  0\nUAYZVE+LMRoman7-Regular              Type 1            Custom           yes yes yes    166  0\nRRLDOQ+LMMathSymbols5-Regular        Type 1            Custom           yes yes yes    191  0\nQHSATK+LMRoman9-Italic               Type 1            Custom           yes yes yes    242  0\nECMIBC+LMMono9-Regular               Type 1            Custom           yes yes yes    243  0"
+    }
+  }
+}

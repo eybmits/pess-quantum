@@ -6,7 +6,7 @@ authors:
   - family-names: Baumann
     given-names: Markus
 abstract: >-
-  Editable reconstruction of the author's expanded Pigeonhole Equal Subset Sum
+  Editable reconstruction of the author's selected English Pigeonhole Equal Subset Sum
   manuscript, retaining the earlier title and an anonymous ICALP LIPIcs wrapper.
   The manuscript states quantum time O*(sqrt(N)/S) with O*(S) fixed classical
   records supporting coherent reads, for 1 <= S <= N^(1/4), giving the binary

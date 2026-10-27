@@ -37,10 +37,10 @@ assert SECTION_TITLES[0] in normalized(texts[1]), 'Main text must start on page 
 positions = main_section_positions('\n'.join(texts))
 assert all(p >= 0 for p in positions) and positions == sorted(positions), 'Missing or reordered main section'
 for anchor in ('Theorem 1', 'Theorem 2', 'Lemma 3', 'Lemma 4', 'Lemma 5',
-               'Lemma 6', 'Lemma 7', 'Corollary 8', 'Proof of Theorem 1', 'Formal verification', 'AI methodology', 'References'):
+               'Lemma 6', 'Lemma 7', 'Lemma 8', 'Lemma 9', 'Corollary 10', 'Corollary 11', 'Completion of the proof of Theorem 1', 'Formal verification', 'AI methodology', 'References'):
     assert anchor in text, ('missing content anchor', anchor)
 assert text.rfind('AI methodology') < text.rfind('References'), 'Final disclosure/reference order'
-assert 'quarter exponent' in text and 'Fourier' in text and 'polynomial active quantum workspace' in text, 'Missing current method or resource statement'
+assert ('quarter-exponent' in text or 'quarter exponent' in text) and 'Fourier' in text and 'polynomial active quantum workspace' in text, 'Missing current method or resource statement'
 
 supplied = ROOT / SUPPLIED_PDF_PATH
 supplied_hash = hashlib.sha256(supplied.read_bytes()).hexdigest()
@@ -63,7 +63,7 @@ report = {
         'editorial_max_review_pages': EDITORIAL_MAX_REVIEW_PAGES,
         'technical_appendices': len(APPENDIX_TITLES),
         'track_a_final_submission_compliance': 'PENDING_FINAL_CALL_VERIFICATION',
-        'dedicated_title_abstract_page': True, 'six_sections_present_in_order': True,
+        'dedicated_title_abstract_page': True, 'seven_sections_present_in_order': True,
         'theorem_corollary_and_lemma_anchors_present': True,
         'allowlisted_figure_assets': sorted(figures),
         'source_kind': SOURCE_KIND,

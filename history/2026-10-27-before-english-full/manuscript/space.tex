@@ -1,0 +1,28 @@
+\section{Polynomial total space and collision energy}\label{sec:polyspace}
+The mixed-radix reference also restricts possible witnesses to a short interval of ranks, eliminating lookup tables from an excess-sensitive algorithm.
+
+\begin{corollary}[Polynomial total space]\label{cor:polyspace}
+For positive integer PESS, an always-verified quantum algorithm has expected time $\Os(\min\{\sqrt A,F/\sqrt{C_2}\})\le\Os(\sqrt F)$ and polynomial total workspace, without coherent random-access memory. It needs neither $F$ nor $C_2$ as input. Given $F\le B$, bounded-error time $\Os(\sqrt B)$ also suffices.
+\end{corollary}
+
+\begin{proof}
+Use modulus $q=N$, so no integer sum wraps. Here $\mathcal E=\lVert f-1\rVert_2^2=C_2$ exactly. Put $e_-=\sum_{\eta_i<0}(d_i-1)\eta_i$ and $e_+=\sum_{\eta_i>0}(d_i-1)\eta_i$. Every preimage of target $t$ has mixed-radix rank in the visible interval
+\begin{equation}\label{eq:witness-interval}
+[t-e_+,t-e_-]\cap[0,N-1],
+\end{equation}
+whose size is at most $L=A+1\le35F$. Mixed-radix division decodes a rank in polynomial space without a table.
+
+At each dyadic time budget $T$, try every dyadic amplitude scale $B'$, through the first power of two at least $N$, capping flag amplification and each of two witness searches at $O(T)$ iterations. Exclude the first verified mask in the second search. At the scale $F\le B'<2F$, the sampler has flag probability at least $C_2/(128F^2)$ before amplification and conditional target law $E_t^2/C_2$. Thus amplification succeeds for $T\ge cF/\sqrt{C_2}$, with an absolute constant $c$.
+
+A target with $e=E_t>0$ allows both witness searches with constant success whenever $e\ge\kappa_0L/T^2$, for an absolute constant $\kappa_0$. The excluded positive targets have total probability at most
+\[
+\frac1{C_2}\sum_{0<E_t<\kappa_0L/T^2}E_t^2
+\le\frac{\kappa_0LF}{T^2C_2}
+\le\frac{35\kappa_0F^2}{T^2C_2}.
+\]
+Positive targets carry at least half the probability. Increasing $c$ therefore gives a constant chance of a verified collision whenever $T\ge cF/\sqrt{C_2}$.
+
+There are $O(\log N)$ scales, so a stage costs $\Os(T)$. Constant repetition makes failure at most $1/4$ above that threshold. Double $T$ up to a known $O(\sqrt N)$ ceiling and repeat the final stage if necessary. The expected tail costs $\Os(\sum_{j\ge0}4^{-j}2^jF/\sqrt{C_2})=\Os(F/\sqrt{C_2})$. The initial constant budget is absorbed since $2F\le C_2\le F^2+F\le2F^2$. Each capped attempt is freshly initialized; its precision is chosen from the known ceiling, as in Lemma~\ref{lem:sampler}. Work registers are reused. Separately, repeated kernel attempts with the modular algorithm at $S=1$ give expected time $\Os(\sqrt A)$ using polynomial total space: its dense branch is absent, and direct mixed-radix witness search needs no residue table. Dovetail the two verified solvers, giving each half the steps, to obtain the minimum. With $F\le B$ supplied, one sufficiently repeated stage at $T=O(\sqrt{\min(B,N)})$ proves the bounded-error claim.
+\end{proof}
+
+For binary inputs and $F\le\Delta\le N/(3n^2)$, the classical small-excess routines in~\cite[Lemmas~4 and~11]{JW24} take $\Os(\sqrt\Delta)$ time with meet-in-the-middle storage, or $\Os(\Delta)$ time with polynomial space. The corollary obtains square-root excess dependence in polynomial total space throughout the excess range, with a further gain for high multiplicity. Whether the worst-case quarter exponent can also be reached in polynomial total space remains open.

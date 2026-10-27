@@ -6,8 +6,9 @@ The canonical repository is [eybmits/pess-quantum](https://github.com/eybmits/pe
 | --- | --- |
 | `manuscript/PESS_Complete_Paper.tex` | Current anonymous ICALP Track A source |
 | `build/PESS_Complete_Paper.pdf` | Single active reading/review PDF |
-| `manuscript/` | Six main sections, bibliography and official LIPIcs dependencies; no figures or appendices in this selection |
-| `reference/PESS_STOC_Expanded.pdf` | Immutable selected 16-page expanded manuscript |
+| `manuscript/` | Seven main sections, bibliography and official LIPIcs dependencies; no figures or appendices in this selection |
+| `reference/PESS_ICALP_English_Full_Paper.pdf` | Immutable selected English full paper, 14 physical pages |
+| `reference/PESS_STOC_Expanded.pdf` | Preserved preceding expanded manuscript |
 | `reference/PESS_ICALP_submission.pdf` | Immutable earlier supplied 19-page PDF |
 | `reference/PESS_STOC_accessible.pdf` | Immutable earlier supplied PDF |
 | `history/2026-10-25-before-expanded/` | Prior `112af6a` paper and preservation records |
@@ -20,9 +21,9 @@ The canonical repository is [eybmits/pess-quantum](https://github.com/eybmits/pe
 | `docs/STOC_2027.md`, `docs/VIDEO_OUTLINE.md` | Historical notes, not active submission instructions |
 | `dist/`, `visual_review/` | Ignored generated archive and render previews |
 
-Keep one active paper titled **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum**. The selected expanded PDF replaces the prior scientific content, introducing the quarter-exponent result, Fourier excess sampling, mixed-radix reductions and a separate polynomial-space refinement. The earlier title and anonymous LIPIcs wrapper are intentional changes from the supplied PDF; the active venue remains ICALP 2027 Track A. Final Track A rules are still pending. Record actual pagination in [current validation](../checks/submission_revision.json), not in a guessed page-count claim.
+Keep one active paper titled **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum**. The selected English full paper reorganizes the quarter-exponent result, Fourier excess sampling, mixed-radix reductions and a separate polynomial-space refinement. The earlier title and anonymous LIPIcs wrapper are intentional changes from the supplied PDF; the active venue remains ICALP 2027 Track A. Final Track A rules are still pending. Record actual pagination in [current validation](../checks/submission_revision.json), not in a guessed page-count claim.
 
-Preserve supplied PDFs, historical papers and dated audits. The previous `0.262777…` result now appears as a reconstructed comparator in Section 6, not the main theorem or an independently published result. The original 340 Lean component statements and finite regression suites retain their earlier scope; see [verification](VERIFICATION.md).
+Preserve supplied PDFs, historical papers and dated audits. The previous `0.262777…` result appears as a reconstructed comparator in the introduction; its full derivation is archived, not the main theorem or an independently published result. The original 340 Lean component statements and finite regression suites retain their earlier scope; see [verification](VERIFICATION.md).
 
 The private repository identifies the author. The anonymous review PDF/source ZIP are separate artifacts; the ZIP excludes author worksheets, reference PDFs, history, Git metadata, audits and Lean files. The named repository is not an anonymized artifact.
 

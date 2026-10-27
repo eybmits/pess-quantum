@@ -7,6 +7,7 @@ from pathlib import Path
 import json
 import re
 import subprocess
+from checks.document_utils import SOURCE_KIND, SUPPLIED_PDF_PATH
 
 root = Path(__file__).resolve().parent
 build = root / 'build'
@@ -30,10 +31,10 @@ report = {
         'latex_warnings': bad,
         'layout_notices': re.findall(r'^.*Underfull.*$', log, re.M),
         'compiled': True,
-        'source_kind': 'Editable reconstruction of the selected 16-page expanded author PDF, with restored title, anonymous official LIPIcs layout and a minimal scoped Lean note.',
+        'source_kind': SOURCE_KIND,
         'target_venue': 'ICALP 2027 Track A',
         'final_track_a_compliance_verified': False,
-        'supplied_pdf': 'reference/PESS_STOC_Expanded.pdf',
+        'supplied_pdf': SUPPLIED_PDF_PATH,
         'supplied_pdf_byte_identity_claimed': False,
     }
 }
