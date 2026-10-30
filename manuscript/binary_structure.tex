@@ -1,0 +1,138 @@
+\section{Structure of few-collision instances}\label{sec:binary-structure}
+This section is entirely classical. Sorting identifies the approximate binary place values; a single carry construction then gives both the small modular kernel and the instances needed for dense search. The constants are explicit for checking the interfaces and are not optimized.
+
+\subsection{Sorted weights are close to binary place values}
+For positive weights $a_1\le\cdots\le a_n$, put $N=2^n$, $W=\sum_i a_i$, and
+\[
+\eta_i=a_i-2^{i-1},\qquad A=\sum_i|\eta_i|,\qquad
+D=\sum_{v=0}^{W}|f_v-1|.
+\]
+Here $f_v$ is the number of subsets of sum $v$. Counting occupied and empty sums separately gives
+\begin{equation}\label{b:eq:discrepancy}
+D=2F+W+1-N,\qquad |N-(W+1)|\le D.
+\end{equation}
+In particular, the PESS promise implies $D<2F$.
+
+\begin{lemma}[Sorted stability]\label{b:stability}
+For every positive integer list, sorting the weights gives $A\le17D$. Under the strict PESS promise, $1\le A<34F$.
+\end{lemma}
+\begin{proof}
+Induct on $n$, with the empty list as the base case. Set $J=W+1$. The elementary bound
+\[
+A\le W+N-1\le2J+D-2
+\]
+proves the claim whenever $J<8D$.
+
+Suppose first that $D>0$ and $J\ge8D$. Consider the two real functions
+\begin{align*}
+\Phi(\theta)&=e^{-\mathrm{i}W\theta/2}\sum_{v=0}^{W}f_v e^{\mathrm{i}v\theta}
+=\prod_{h=1}^{n}2\cos(a_h\theta/2),\\
+\Psi(\theta)&=e^{-\mathrm{i}W\theta/2}\sum_{v=0}^{W}e^{\mathrm{i}v\theta}
+=\frac{\sin(J\theta/2)}{\sin(\theta/2)}.
+\end{align*}
+Their difference has magnitude at most $D$. At
+$\theta_-=2\pi/(J+2D)$ and $\theta_+=2\pi/(J-2D)$, the values of $\Psi$ have opposite signs and magnitude at least $4D/\pi>D$. Indeed their numerator magnitudes are $\sin(2\pi D/(J\pm2D))$; use $\sin u\ge2u/\pi$ on $[0,\pi/2]$ and $\sin u\le u$ for the denominators. Consequently $\Phi$ has a zero between these angles.
+
+A zero of one cosine factor has the form $\theta=\pi k/a_h$ for a positive odd integer $k$. If $k\ge3$, then $2a_h/k\le2W/3<J-2D$, contradicting the location of the zero. Hence some weight satisfies $|2a_h-J|<2D$. The largest weight $a=a_n$ satisfies the same inequality: the lower bound follows from $a\ge a_h$; if $a>a_h$, the two distinct items satisfy $a+a_h\le W=J-1$, giving $2a<J+2D-2$. If $a=a_h$, the assertion is immediate. Thus $a>3J/8$, and the remaining span $V=W-a$ satisfies $V<2a$.
+
+If $D=0$, then $J=N$ and $\Phi=\Psi$. Their first positive zeros are respectively $\pi/a_n$ and $2\pi/J$, so $a_n=J/2$ and again $V=a_n-1<2a_n$.
+
+It remains to peel off this largest weight. The prefix of length $n-1$ has population $N/2$, discrepancy $D_0$ and sum support $\mathcal C_0$. Write $I=|\mathcal C_0\cap(\mathcal C_0+a)|$. Since $V<2a$, each residue modulo $a$ contains at most two prefix sums, and
+$|\mathcal C_0\bmod a|=|\mathcal C_0|-I$. The full support is
+$\mathcal C_0\cup(\mathcal C_0+a)$; applying \eqref{b:eq:discrepancy} to the list and its prefix therefore gives
+\begin{equation}\label{b:eq:peeling}
+D-D_0=N/2+a-2|\mathcal C_0\bmod a|\ge |N/2-a|,
+\end{equation}
+because $|\mathcal C_0\bmod a|\le\min\{N/2,a\}$. By induction, the sorted prefix has deviation at most $17D_0$. Appending its largest item adds $|a-N/2|$, so
+$A\le17D_0+D-D_0\le17D$.
+Under strict PESS, $A<34F$ follows from $D<2F$. Finally, $A=0$ would give $a_i=2^{i-1}$ for every $i$ and hence $W=N-1$, contrary to the promise.
+\end{proof}
+
+\subsection{Ranks and one shared carry construction}
+Read a subset $x\in\{0,1\}^n$ as its binary rank
+$r(x)=\sum_i2^{i-1}x_i$. This is a bijection onto $\{0,\ldots,N-1\}$, and
+\begin{equation}\label{b:eq:rank-localization}
+\sigma(x)=\sigma(y)\quad\Longrightarrow\quad
+|r(x)-r(y)|=\left|\sum_i\eta_i(y_i-x_i)\right|\le A.
+\end{equation}
+More precisely, $\sigma(x)-r(x)$ lies in the interval from
+$\sum_{\eta_i<0}\eta_i$ to $\sum_{\eta_i>0}\eta_i$, whose width is $A$.
+
+When $N\ge8A$, choose the least $i$ with
+\begin{equation}\label{b:eq:prefix-population}
+8A\le Q:=2^i<16A.
+\end{equation}
+Write $\sigma_i(x)=\sum_{h\le i}a_hx_h$. For $j>i$, define
+\begin{equation}\label{b:eq:carry-weight}
+b_j=\sum_{i<h<j}a_h,\qquad c_j=a_j-b_j.
+\end{equation}
+The item $c_j$ expresses exactly what changes when a binary counter carries into position $j$.
+
+\begin{lemma}[Carry weight and collision lift]\label{b:carry}
+For every $j>i$, $|c_j-Q|\le A$, and in particular $c_j>0$.
+The subset-sum instance $(a_1,\ldots,a_i,c_j)$ has population $2Q$ and an explicit injective map $\phi_j$ into the original subset domain such that
+\begin{equation}\label{b:eq:carry-lift}
+\sigma(\phi_j(x,z))=b_j+\sum_{h\le i}a_hx_h+zc_j,
+\qquad x\in\{0,1\}^i,\ z\in\{0,1\}.
+\end{equation}
+Consequently every collision of this instance lifts to an original collision.
+\end{lemma}
+\begin{proof}
+Telescoping binary place values gives
+$c_j-Q=\eta_j-\sum_{i<h<j}\eta_h$, so its magnitude is at most $A$ and $c_j\ge Q-A\ge7A>0$.
+Define $\phi_j(x,z)$ by retaining $x$ in positions $1,\ldots,i$, setting positions $i<h<j$ to $1-z$, position $j$ to $z$, and higher positions to zero. Position $j$ identifies $z$, and the first $i$ positions identify $x$, so the map is injective. Its sum is
+$\sum_{h\le i}a_hx_h+(1-z)b_j+za_j$, which is \eqref{b:eq:carry-lift}.
+\end{proof}
+
+\subsection{Small deviation gives a modular kernel}
+\begin{lemma}[Binary modular kernel]\label{b:kernel}
+For a sorted integer PESS instance, one can construct in polynomial time a modular subset-sum instance of population $M<16A$ and modulus $q<M$. Every modular collision lifts in polynomial time to an integer collision of the original instance.
+\end{lemma}
+\begin{proof}
+If $N<8A$, use the original list modulo $W+1<N$. Its sums are in $[0,W]$, so modular equality is integer equality. Otherwise choose $i,Q$ by \eqref{b:eq:prefix-population} and write $W_i=\sum_{h\le i}a_h$.
+
+If $a_i<Q/2$, use the prefix $(a_1,\ldots,a_{i-1})$ modulo $a_i$. Its population is $Q/2>a_i$, and
+\[
+2a_i-W_{i-1}\ge2(Q/2-A)-(Q/2-1+A)=Q/2-3A+1>0,
+\]
+since $Q/2\ge4A$. A modular collision therefore has integer difference $0$ or $\pm a_i$. In the latter case add item $i$ to the lighter subset; in the former case the two prefix subsets already collide.
+
+Now suppose $a_i\ge Q/2$. If $W_i<Q-1$, use the prefix $(a_1,\ldots,a_i)$ modulo $W_i+1<Q$. Again no sum wraps, and zeroing all later bits lifts the answer.
+
+In the remaining case put $e_h=\sum_{k\le h}\eta_k$. Then $e_i=W_i-(Q-1)\ge0$, whereas $e_n=W-(N-1)<0$. Let $j>i$ be the first index with $e_j<e_i$. Thus $e_{j-1}\ge e_i$ and $\eta_j<0$, giving
+\[
+c_j-Q=\eta_j-(e_{j-1}-e_i)<0.
+\]
+By Lemma~\ref{b:carry}, $Q-A\le c_j<Q$; moreover $W_i\le Q-1+A<2c_j$. Use the prefix of length $i$ modulo $c_j$. Its collisions have integer difference $0$ or $\pm c_j$. A zero difference is already an integer collision. Otherwise orient the pair so that $\sigma_i(x)+c_j=\sigma_i(y)$ and apply the shared lift \eqref{b:eq:carry-lift} to $(x,1)$ and $(y,0)$. Every constructed instance has population at most $Q<16A$.
+\end{proof}
+
+\subsection{Large deviation leaves a dense carry instance}
+\begin{lemma}[Binary carry cores]\label{b:cores}
+Let $C=34$. A sorted integer PESS instance admits a polynomial-time constructible family of at most $n+1$ positive-weight subset-sum instances, each with population $M<64A$ and an explicit injective collision lift. At least one has excess
+\begin{equation}\label{b:eq:core-guarantee}
+F_{\mathrm{core}}>\frac{A^2}{C^2N}.
+\end{equation}
+If $N\ge8A$ and the prefix in \eqref{b:eq:prefix-population} has $i<n$, the family consists only of $(a_1,\ldots,a_i,c_j)$ for $j>i$; one of them has the stronger excess bound $F_{\mathrm{core}}>FQ/N$.
+\end{lemma}
+\begin{proof}
+If $N<8A$, take the original instance. Since $A<CF<CN$, its excess satisfies $F>A/C>A^2/(C^2N)$. If $N\ge8A$, choose $i,Q$ as above. The case $i=n$ is handled by the same original-instance argument, with population $N=Q<16A$.
+
+It remains to consider $i<n$. Partition the rank interval into $K=N/Q\ge2$ consecutive blocks of $Q$ ranks. Each block fixes the bits above $i$ and leaves the lower $i$ bits free. Nonadjacent blocks have disjoint sum supports by \eqref{b:eq:rank-localization}, because their ranks are separated by at least $Q+1>A$.
+Write $F_\nu$ for the excess of block $\nu$, and $I_\nu$ for the intersection size of the sum supports of blocks $\nu$ and $\nu+1$. Exact inclusion--exclusion gives
+\begin{equation}\label{b:eq:block-excess}
+F=\sum_{\nu=1}^{K}F_\nu+\sum_{\nu=1}^{K-1}I_\nu.
+\end{equation}
+The union of the two input blocks at this boundary has excess
+$F_\nu+F_{\nu+1}+I_\nu$. Summing these boundary excesses counts every block excess at least once, so some boundary has excess at least $F/(K-1)>FQ/N$.
+
+At any boundary, a unique bit $j>i$ changes from zero to one, and all bits strictly between $i$ and $j$ change from one to zero. The bits above $j$ remain fixed, contributing a common sum $u$. The two blocks' sum maps are therefore
+\[
+u+b_j+\sigma_i(x),\qquad
+u+a_j+\sigma_i(x)=u+b_j+\sigma_i(x)+c_j.
+\]
+Together they are exactly the sum map of the carry instance $(a_1,\ldots,a_i,c_j)$, translated by $u+b_j$. This instance has the same excess as that boundary union and has the injective lift from Lemma~\ref{b:carry}. Only the carry position matters, so at most $n-i$ instances cover all boundaries. Each has population $2Q<32A$, and the selected one satisfies
+\[
+F_{\mathrm{core}}>\frac{FQ}{N}>\frac{AQ}{CN}\ge\frac{8A^2}{CN}>\frac{A^2}{C^2N}.
+\]
+This proves the claimed family, population bound and excess guarantee.
+\end{proof}

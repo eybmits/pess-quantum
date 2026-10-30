@@ -1,0 +1,13 @@
+{
+  "PESS_Complete_Paper": {
+    "pdf": "build/PESS_Complete_Paper.pdf",
+    "latex_warnings": [],
+    "layout_notices": [],
+    "compiled": true,
+    "source_kind": "Editable reconstruction of the selected English full paper (14 supplied PDF pages), with retained title, anonymous official LIPIcs layout and scoped Lean note.",
+    "target_venue": "ICALP 2027 Track A",
+    "final_track_a_compliance_verified": false,
+    "supplied_pdf": "reference/PESS_ICALP_English_Full_Paper.pdf",
+    "supplied_pdf_byte_identity_claimed": false
+  }
+}

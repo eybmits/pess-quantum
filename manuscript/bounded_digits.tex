@@ -1,0 +1,269 @@
+\section{Bounded-digit boxes}\label{sec:bounded-digits}
+We prove Theorem~\ref{ext:integer} and the tradeoff part of Theorem~\ref{ext:modular}. Binary-encoded digit bounds require three access modifications, followed by the mixed-radix structural reductions. In this appendix $m$ is the number of digits; a local box has population $M$, while $N$ denotes the population of the original instance.
+
+\subsection{Access and quantum primitives for boxes}
+Write $\ell_i=\lceil\log_2d_i\rceil$ and $\ell=\sum_i\ell_i\le2\log_2M$. Besides linear modular keys, the dense procedure permits integer keys additive in these $\ell$ bits. Digit validity is always checked; padding a binary encoding never adds valid inputs to the box.
+
+\begin{lemma}[Primitive interfaces for bounded digits]\label{g:primitives}
+For an integer budget $1\le S\le M$, a box of population $M$, and a linear sum map modulo $q\le M$, the Fourier sampler of Lemma~\ref{q:fourier} retains its correct-scale distribution and running-time bounds. A fixed dictionary of $\Os(S)$ records supports witness recovery in time $\Os(\sqrt{M/S})$. For a linear modular or bit-additive integer key and $M/S\le\Delta<M$, the dense procedure retains time $\Os(S+M/(S\sqrt\Delta))$ and record count $\Os(S)$, with constant success when $F\ge\Delta$. All calls keep their stated caps without the success promise.
+\end{lemma}
+\begin{proof}
+\emph{Fourier amplitudes.} The counting identities in~\eqref{q:eq:energy} depend only on multiplicities and therefore remain unchanged. For $\omega=e^{2\pi\mathrm{i}/q}$, the Fourier amplitudes of the excess vector are
+\[
+X_0=M-q,\qquad
+X_k=\prod_{i=1}^m\left(\sum_{j=0}^{d_i-1}\omega^{ka_i j}\right)
+\quad(1\le k<q).
+\]
+A geometric sum of binary-encoded length is computed without division. Represent a length-$t$ sum by $(z^t,\sum_{j<t}z^j)$; concatenation uses
+$(u,v)\cdot(u',v')=(uu',v+uv')$.
+Repeated squaring therefore evaluates each factor using polynomially many operations in $\log d_i$ and the requested precision, even near $z=1$. Reversible arithmetic and uncomputation give the same coherent amplitude access as in the binary proof. Thus clipping, flag amplification, and the inverse QFT obey the same analysis. The divide-free circuit has polynomial length in $\sum_i\log d_i$. Its exact intermediate magnitudes and error-propagation factors are bounded by a polynomial in $M$ times polynomial input factors, so $O(\log M)$ additional guard bits suffice for a prescribed absolute Fourier-amplitude error. Appendix~\ref{app:precision} therefore applies with polynomial bit precision and workspace in the complete encoded input length.
+
+\emph{Compact splitting.} If $S\ge M$, enumerate the box. Otherwise take the longest complete digit prefix of population $R_{\mathrm{pre}}\le S$ before a digit of bound $d$ would cross $S$. Let $h$ be the largest power of two not exceeding $S/R_{\mathrm{pre}}$, and write the crossing digit uniquely as
+\[
+x_i=y+hz,\qquad 0\le y<h,\quad 0\le z<\lceil d/h\rceil.
+\]
+The left domain, consisting of the prefix and $y$, has population $R_{\mathrm{left}}=R_{\mathrm{pre}}h\in(S/2,S]$. The right domain has population at most $2M/R_{\mathrm{left}}=O(M/S)$. Combinations with $y+hz\ge d$ are rejected. Since $h$ is a power of two, the two parts occupy disjoint bit positions, so bit-additive keys split exactly.
+
+Store and sort all left keys. Equal left keys already give a valid collision by setting the right digits to zero. Otherwise the dictionary is injective. For a right tuple and target key, there is at most one matching left entry, and its existence and digit validity are checked with polynomially many coherent reads and arithmetic operations. Two capped Grover searches, excluding the first verified witness during the second, recover two preimages whenever they exist in time $\Os(\sqrt{M/S})$. Enumerating or decoding either domain uses mixed-radix division and polynomial workspace; padding the search population to a power of two loses less than a factor of two.
+
+The many-pairs branch of Proposition~\ref{q:dense} now searches $(x,y_{\mathrm{right}})$ over $O(M^2/S)$ positions. Injectivity gives exactly one marked position per ordered collision, so the threshold $C_2\ge\Delta^2/S$ again yields time $\Os(M/\Delta)\subseteq\Os(S)$. The small-bin sampling lemma and the joint prime--label moment estimates depend only on fiber multiplicities, and hence are unchanged. Their only additional requirement is efficient bin access, supplied next.
+
+\emph{Exact residue counting.} Read the digit bits from most significant to least significant within each digit. A two-state automaton records whether the current digit prefix equals the corresponding prefix of $d_i-1$ or is already smaller. A larger prefix is forbidden, and the state resets at the next digit. For a bit position $j$, state $a$, and choice $b\in\{0,1\}$, let $\delta_j(a,b)$ be the permitted transition and $\beta_j$ the key increment. The exact suffix counts satisfy
+\begin{equation}\label{g:eq:digit-dp}
+\begin{aligned}
+\mathsf{Count}_j(a,r)&=\sum_{\substack{b\in\{0,1\}\\\delta_j(a,b)\text{ permitted}}}
+ \mathsf{Count}_{j+1}\bigl(\delta_j(a,b),(r-b\beta_j)\bmod p\bigr),\\
+\mathsf{Count}_{\ell+1}(a,r)&=\mathbf1_{r=0}.
+\end{aligned}
+\end{equation}
+This digit-bound augmentation of residue counting~\cite{AHJKS22} has $O(p\ell)$ records of $O(\log M)$ bits. The bin population is $\mathsf{Count}_1(\mathrm{equal},t)$. To unrank a bin element, compare its rank with the number of completions after bit zero, choose the corresponding branch, and subtract that count when choosing bit one. This is a bijection onto the valid bin inputs. Storing branch choices and uncomputing makes the descent reversible using $O(\ell)$ coherent reads. For the primes in the dense proof, $p=\Os(S)$, so construction time and record count remain $\Os(S)$.
+
+\emph{Modular padding.} For $q=1$, return any two inputs. Otherwise replace every bit increment by its representative in $\{0,\ldots,q-1\}$, yielding an integer key $g$ with $0\le g(x)<\ell q$ and $g(x)\equiv\sigma(x)\pmod q$. Append binary increments $q,2q,\ldots,(H_{\mathrm{pad}}/2)q$, where $H_{\mathrm{pad}}$ is a power of two in $[2\ell,4\ell)$. The augmented key is $g(x)+hq$ for $0\le h<H_{\mathrm{pad}}$.
+
+If $g(x)=v+kq$, then $0\le k\le\ell-1$. Every central level $v+uq$ with $\ell-1\le u<H_{\mathrm{pad}}$ has exactly $f_v$ preimages, since $h=u-k$ is admissible and unique. Thus
+\[
+M'=H_{\mathrm{pad}}M,\qquad F'\ge(H_{\mathrm{pad}}-\ell+1)F.
+\]
+Use $S'=2S$ and $\Delta'=(H_{\mathrm{pad}}-\ell+1)\Delta$. Then $M'/S'\le\Delta'<M'$ and $S'\le M'$. The integer dense algorithm has the desired cost up to factors polynomial in $\ell$. An augmented collision projects to distinct original inputs: equal original inputs would force equal auxiliary integers. The projected sums agree modulo $q$.
+\end{proof}
+
+\subsection{The modular tradeoff}
+\begin{proof}[Proof of the tradeoff in Theorem~\ref{ext:modular}]
+Put $M=N$ and $\Delta=\lceil M/S\rceil$. Build the compact left dictionary at cost $\Os(S)$ and run the Fourier sampler for dyadic guesses $G=1,2,4,\ldots$ through the first power of two at least $\Delta$, attempting two-witness recovery after each output. All attempts are capped.
+
+If $F\le\Delta$, one guess satisfies $F\le G<2F$. Summing the sampling and witness costs gives $\Os(\sqrt\Delta+\sqrt{M/S})=\Os(\sqrt{M/S})$, suppressing the polynomial number of attempts. If $F>\Delta$, then $\Delta<M$ and $S>1$; the dense interface costs $\Os(S+M/(S\sqrt\Delta))\subseteq\Os(S+\sqrt{M/S})$. For $S=1$, $F<M\le\Delta$, so the sampler route alone suffices. Run both capped routes, verify returned pairs, and repeat a constant number of times to obtain success at least $2/3$.
+\end{proof}
+
+\subsection{Mixed-radix stability}\label{g:structure}
+Return to integer sums with positive weights. For every $v\in\{0,\ldots,W\}$ let $f_v$ be its frequency. The discrepancy between the counting profile and a completely filled interval is
+\begin{equation}\label{g:eq:defect}
+D=\sum_{v=0}^{W}|f_v-1|.
+\end{equation}
+Counting occupied and empty values separately yields
+\begin{equation}\label{g:eq:defect-excess}
+D=2F+W+1-N,\qquad |N-(W+1)|\le D.
+\end{equation}
+Under the strict PESS promise, $D<2F$.
+
+For any coordinate ordering write $p_i=\prod_{h<i}d_h$ and $\eta_i=a_i-p_i$. The mixed-radix rank
+\begin{equation}\label{g:eq:rank}
+r(x)=\sum_ip_ix_i\in\{0,\ldots,N-1\}
+\end{equation}
+is a bijection between the box and this interval. If $\sigma(x)=\sigma(y)$, then
+\begin{equation}\label{g:eq:rank-localization}
+|r(x)-r(y)|=\left|\sum_i\eta_i(y_i-x_i)\right|\le\sum_i(d_i-1)|\eta_i|=A.
+\end{equation}
+In particular, far-apart ranks cannot collide.
+
+\begin{lemma}[Constructive stability]\label{g:stability}
+For every positive-weight box, even without the PESS promise, there is a deterministic polynomial-time ordering such that
+\begin{equation}\label{g:eq:stability}
+A=\sum_i(d_i-1)|a_i-p_i|\le17D.
+\end{equation}
+Under the strict PESS promise, this ordering satisfies $1\le A<34F$.
+\end{lemma}
+\begin{proof}
+Induct on the number of coordinates; the empty box is immediate. Set $J=W+1$. For every ordering, the triangle inequality gives
+\begin{equation}\label{g:eq:crude-deviation}
+A\le\sum_i(d_i-1)(a_i+p_i)=W+N-1.
+\end{equation}
+The key observation is: if $J\ge8D$, some coordinate has a full digit period $d_i a_i$ within $2D$ of $J$.
+
+To prove the observation, introduce the centered generating function and the ideal interval transform
+\begin{align}
+\Phi(\theta)&=e^{-\mathrm{i}W\theta/2}\sum_{v=0}^{W}f_ve^{\mathrm{i}v\theta}
+=\prod_i\left(\sum_{j<d_i}e^{\mathrm{i}(j-(d_i-1)/2)a_i\theta}\right),\label{g:eq:centered-profile}\\
+\Psi(\theta)&=e^{-\mathrm{i}W\theta/2}\sum_{v=0}^{W}e^{\mathrm{i}v\theta}
+=\frac{\sin(J\theta/2)}{\sin(\theta/2)}.\label{g:eq:interval-transform}
+\end{align}
+Every factor of $\Phi$ is real, since its terms form complex-conjugate pairs, and $|\Phi-\Psi|\le D$. For $D>0$ and $J\ge8D$, the values of $\Psi$ at $\theta_-=2\pi/(J+2D)$ and $\theta_+=2\pi/(J-2D)$ have opposite signs, each with magnitude at least $4D/\pi>D$. This follows from $\sin z\ge2z/\pi$ for $0\le z\le\pi/2$ and $\sin z\le z$. Continuity therefore forces a zero of the real function $\Phi$ between these points.
+
+A geometric factor of $\Phi$ vanishes precisely at an angle
+\begin{equation}\label{g:eq:factor-root}
+\theta=\frac{2\pi k}{d_i a_i},\qquad k\ge1,\quad d_i\nmid k.
+\end{equation}
+But for $k\ge2$ one has $d_i a_i/k\le3W/4$: if $d_i\ge3$, use $d_i/[2(d_i-1)]\le3/4$; if $d_i=2$, $k$ must be odd and at least $3$. Since $J\ge8D$, $3W/4<J-2D$, contradicting the location of the zero. Thus $k=1$ and
+\begin{equation}\label{g:eq:near-period}
+|d_i a_i-J|<2D.
+\end{equation}
+When $D=0$, the first positive zero $2\pi/J$ of the identical functions $\Phi=\Psi$ likewise gives $d_i a_i=J$.
+
+\paragraph*{Recursive ordering.}
+Choose the coordinate $(a,d)$ minimizing the explicitly computable integer $|da-J|$ and place it last. The remaining box has population $R_{\mathrm{rem}}=N/d$, span $V=W-(d-1)a$, discrepancy $D_0$, and sum support $\mathcal S_0$. There are two cases.
+
+\emph{(i) $V<2a$.} The $d$ translates $\mathcal S_0,\mathcal S_0+a,\ldots,\mathcal S_0+(d-1)a$ only overlap between neighbors. Every adjacent intersection has size $I=|\mathcal S_0\cap(\mathcal S_0+a)|$; since $V<2a$, $|\mathcal S_0\bmod a|=|\mathcal S_0|-I$. Comparing the two discrepancy formulas yields
+\begin{equation}\label{g:eq:peeling-defect}
+D-D_0=(d-1)\bigl(R_{\mathrm{rem}}+a-2|\mathcal S_0\bmod a|\bigr)\ge(d-1)|R_{\mathrm{rem}}-a|.
+\end{equation}
+By induction the remaining box has ordering cost at most $17D_0$. Appending $(a,d)$ costs $(d-1)|a-R_{\mathrm{rem}}|\le D-D_0$, and hence the total is at most $17D$.
+
+\emph{(ii) $V\ge2a$.} If $J<8D$, any ordering suffices: by \eqref{g:eq:defect-excess} and \eqref{g:eq:crude-deviation}, $A\le W+N-1\le2J+D-2<17D$. Otherwise $J\ge8D>0$. By \eqref{g:eq:near-period} and \eqref{g:eq:defect-excess}, $|da-J|<2D$ and $|da-N|<3D$. The nonpeelability condition $V\ge2a$ gives $J-da=V-a+1\ge a+1$, hence $a<2D$ and $V=J-da+a-1<4D$. Also $R_{\mathrm{rem}}=N/d=a+(N-da)/d<7D/2$. Order the other coordinates arbitrarily; by \eqref{g:eq:crude-deviation} their contribution is less than $V+R_{\mathrm{rem}}-1<15D/2$. The last digit costs $(d-1)|a-R_{\mathrm{rem}}|=(d-1)|da-N|/d<3D$. Thus $A<21D/2<17D$.
+
+Finally, if $D=0$, the observation forces $da=J=N$. Then $a=R_{\mathrm{rem}}$ and $V=a-1<2a$, so case (i) applies and the induction yields $A=0$. All choices use exact polynomial-bit integer arithmetic. Under strict PESS, $D<2F$, so $A<34F$. If $A=0$, then all $a_i=p_i$, implying $W=N-1$, contrary to the promise. Therefore $A\ge1$.
+\end{proof}
+
+\subsection{The modular kernel}
+\begin{lemma}[A kernel of population $O(A)$]\label{g:kernel}
+Given an ordered positive-weight integer PESS box with $1\le A<34F$, one can construct in polynomial time a modular PESS box with fewer than $16A$ inputs. Every modular collision in this box lifts to a valid integer collision in the original box.
+\end{lemma}
+\begin{proof}
+If $N<8A$, use the full box modulo $W+1$. Since $W+1<N$ and all integer sums lie in $[0,W]$, modular equality is actual equality. The box already has $N<8A$ inputs.
+
+Otherwise choose the first coordinate $i$ at which the completed prefix reaches at least $8A$ inputs, and write
+\begin{equation}\label{g:eq:kernel-prefix}
+R_{\mathrm{pre}}=p_i<8A\le R_{\mathrm{pre}}d_i,\qquad W_{<i}=\sum_{h<i}(d_h-1)a_h.
+\end{equation}
+We distinguish the sign of $\eta_i=a_i-R_{\mathrm{pre}}$.
+
+\paragraph*{Case $\eta_i<0$.}
+Here $a_i<R_{\mathrm{pre}}$. Consider the preceding prefix box, which has $R_{\mathrm{pre}}$ inputs, modulo $q=a_i<R_{\mathrm{pre}}$. Since $(d_i-1)(R_{\mathrm{pre}}-a_i)\le A$ and $W_{<i}\le R_{\mathrm{pre}}-1+A$,
+\begin{equation}\label{g:eq:negative-digit-span}
+\begin{aligned}
+d_i a_i-W_{<i}&\ge(d_i-1)R_{\mathrm{pre}}-\frac{d_i}{d_i-1}A-A+1\\
+&\ge\frac{d_iR_{\mathrm{pre}}}{2}-3A+1>0.
+\end{aligned}
+\end{equation}
+A modulo-$a_i$ prefix collision therefore has integer sum difference $ka_i$ with $|k|<d_i$. Compensate this difference using digit $i$: choose the two $i$th digits as $\max\{-k,0\}$ and $\max\{k,0\}$, with the orientation chosen to cancel the signed difference, and fix all higher digits to zero. The resulting original vectors are distinct and have equal integer sum.
+
+\paragraph*{Case $\eta_i\ge0$.}
+Restrict digit $i$ to $0\le x_i<t_{\mathrm{dig}}$, where
+\begin{equation}\label{g:eq:kernel-truncation}
+t_{\mathrm{dig}}=\lceil8A/R_{\mathrm{pre}}\rceil\le d_i,\qquad Q=R_{\mathrm{pre}}t_{\mathrm{dig}}\in[8A,16A).
+\end{equation}
+The resulting prefix box $U$ has $Q$ inputs and span $W_U$. Let $e_U=W_U-(Q-1)$ be its slack. If $e_U<0$, use $U$ modulo $W_U+1<Q$; every modular collision is already an integer collision, lifted by zeroing all other coordinates.
+
+Now assume $e_U\ge0$. For each completed prefix through $j$ define
+\begin{equation}\label{g:eq:prefix-slack}
+e_j=\sum_{h\le j}(d_h-1)a_h-\left(\prod_{h\le j}d_h-1\right)
+=\sum_{h\le j}(d_h-1)\eta_h.
+\end{equation}
+We have $e_i=e_U+(d_i-t_{\mathrm{dig}})\eta_i\ge e_U$, whereas $e_m=W-(N-1)<0$. Let $j>i$ be the first index with $e_j<e_U$. Then $e_{j-1}\ge e_U$ and $\eta_j<0$. Define
+\begin{equation}\label{g:eq:kernel-carry}
+b_j=(d_i-t_{\mathrm{dig}})a_i+\sum_{i<h<j}(d_h-1)a_h,\qquad c=a_j-b_j.
+\end{equation}
+Telescoping the mixed-radix place values gives
+\begin{equation}\label{g:eq:kernel-modulus}
+c-Q=\eta_j-(e_{j-1}-e_U)<0,\qquad |c-Q|\le A.
+\end{equation}
+Consequently $Q-A\le c<Q$ and $c>0$. Also $W_U\le Q-1+A<2c$ because $Q\ge8A$. Thus $U$ modulo $q=c<Q$ is a genuine modular PESS instance. Any collision has integer sum difference $0$ or $\pm c$. For zero difference, set the remaining digits to zero. Otherwise exchange the witnesses if needed to arrange $\sigma_U(x)+c=\sigma_U(y)$. As $c=a_j-b_j$,
+\begin{equation}\label{g:eq:kernel-lift}
+\sigma_U(x)+a_j=\sigma_U(y)+(d_i-t_{\mathrm{dig}})a_i+\sum_{i<h<j}(d_h-1)a_h.
+\end{equation}
+Represent the left side using $x$ with $j$th digit $1$; represent the right side using $y$ with $i$th digit increased by $d_i-t_{\mathrm{dig}}$ and all intermediate digits $i<h<j$ maximal. Both points satisfy the digit bounds, as $y_i\le t_{\mathrm{dig}}-1$ implies $y_i+d_i-t_{\mathrm{dig}}\le d_i-1$. The $j$th digit makes them distinct. Every constructed modular box has fewer than $16A$ inputs.
+\end{proof}
+
+\subsection{The core family}
+\begin{lemma}[Small cores with guaranteed excess]\label{g:cores}
+Given an ordered positive-weight integer PESS instance with $1\le A<CF$, $C=34$, one can construct in polynomial time a family of at most $m+1$ genuine positive-weight digit-box instances. Each has an explicit injective lifting map carrying any of its collisions to a collision of the original box. Every core has population $M<64A$, and at least one has excess
+\begin{equation}\label{g:eq:core-guarantee}
+F_{\mathrm{core}}>\frac{A^2}{C^2N}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $N<8A$, retain only the original box. Then $M=N<8A$ and $F>A/C>A^2/(C^2N)$, since $F<N$ and hence $A<CN$. From now on suppose $N\ge8A$ and take
+\begin{equation}\label{g:eq:core-prefix}
+R_{\mathrm{pre}}=p_i<8A\le R_{\mathrm{pre}}d_i,\qquad t_{\mathrm{dig}}=\lceil8A/R_{\mathrm{pre}}\rceil,\qquad Q=R_{\mathrm{pre}}t_{\mathrm{dig}}\in[8A,16A).
+\end{equation}
+Write $d_i=kt_{\mathrm{dig}}+r$, where $0\le r<t_{\mathrm{dig}}$ and $k\ge1$, and set $s_{\mathrm{dig}}=t_{\mathrm{dig}}+r$, so $t_{\mathrm{dig}}\le s_{\mathrm{dig}}<2t_{\mathrm{dig}}$.
+
+\paragraph*{Step 1: A conceptual block partition.}
+For every fixed assignment to the coordinates above $i$, split digit $i$ into $k-1$ intervals of width $t_{\mathrm{dig}}$ and a final interval $[d_i-s_{\mathrm{dig}},d_i)$ of width $s_{\mathrm{dig}}$. Lower digits are free in each block. This gives
+\begin{equation}\label{g:eq:block-count}
+n_{\mathrm{blk}}=k\prod_{h>i}d_h\le N/Q
+\end{equation}
+consecutive mixed-radix rank intervals, each containing at least $Q>A$ points. Equation~\eqref{g:eq:rank-localization} implies that nonadjacent blocks have disjoint sum supports: their ranks are separated by at least $Q+1>A$, so their integer sums cannot agree.
+
+Write $Z_{\mathcal B}$ for the sum support of block $\mathcal B$ and $F_{\mathcal B}=|\mathcal B|-|Z_{\mathcal B}|$. For an edge $e=(\mathcal B,\mathcal B')$ joining adjacent blocks, let $I_e=|Z_{\mathcal B}\cap Z_{\mathcal B'}|$. Since nonadjacent supports do not intersect, inclusion--exclusion is exact:
+\begin{equation}\label{g:eq:block-excess}
+F=\sum_{\mathcal B}F_{\mathcal B}+\sum_eI_e.
+\end{equation}
+The disjoint union of the two input blocks at $e$ has excess $F_e^{\cup}=F_{\mathcal B}+F_{\mathcal B'}+I_e$. When $n_{\mathrm{blk}}\ge2$, every block is incident to at least one edge, giving
+\begin{equation}\label{g:eq:edge-excess}
+\sum_eF_e^{\cup}\ge F.
+\end{equation}
+We will dominate every one of these possibly exponentially many edges using only polynomially many explicitly constructible cores.
+
+\paragraph*{Step 2: Edges within one higher-coordinate assignment.}
+If $k\ge2$, form an internal core by leaving the digits below $i$ unrestricted, restricting digit $i$ to $[0,t_{\mathrm{dig}}+s_{\mathrm{dig}})$, and fixing all higher coordinates to zero. This is a genuine sub-box, because $t_{\mathrm{dig}}+s_{\mathrm{dig}}=2t_{\mathrm{dig}}+r\le kt_{\mathrm{dig}}+r=d_i$. It has population $R_{\mathrm{pre}}(t_{\mathrm{dig}}+s_{\mathrm{dig}})<3Q$.
+
+An internal edge joins two consecutive digit intervals of total width $2t_{\mathrm{dig}}$ or $t_{\mathrm{dig}}+s_{\mathrm{dig}}$. Subtracting the starting digit and the fixed higher-coordinate sum identifies the union of these two blocks with a subset of this core, up to a common output translation. Adding inputs cannot decrease collision excess: one new input increases population by one, while support cardinality increases by at most one. Thus the internal core has excess at least $F_e^{\cup}$ for every internal edge. Its collision lifting simply sets all higher coordinates to zero.
+
+\paragraph*{Step 3: Edges corresponding to a carry.}
+At the boundary between two consecutive higher-coordinate assignments, a unique coordinate $j>i$ carries: its digit rises by one, while all digits strictly between $i$ and $j$ reset from $d_h-1$ to zero. Define the low box $U_{s_{\mathrm{dig}}}=\prod_{h<i}\{0,\ldots,d_h-1\}\times\{0,\ldots,s_{\mathrm{dig}}-1\}$, with $R_{\mathrm{pre}}s_{\mathrm{dig}}$ inputs and sum map $\sigma_{\le i}$. Put
+\begin{equation}\label{g:eq:carry-weight}
+b_j=(d_i-s_{\mathrm{dig}})a_i+\sum_{i<h<j}(d_h-1)a_h,\qquad c_j=a_j-b_j.
+\end{equation}
+The carry core of type $j$ is the product domain
+\begin{equation}\label{g:eq:carry-core}
+U_{s_{\mathrm{dig}}}\times\{0,1\},\qquad g_j(x,z)=\sigma_{\le i}(x)+zc_j.
+\end{equation}
+This is a genuine positive-weight box. Indeed the reference place value of $c_j$ is $R_{\mathrm{pre}}s_{\mathrm{dig}}$, and telescoping shows
+\begin{equation}\label{g:eq:carry-deviation}
+c_j-R_{\mathrm{pre}}s_{\mathrm{dig}}=\eta_j-(d_i-s_{\mathrm{dig}})\eta_i-\sum_{i<h<j}(d_h-1)\eta_h,\qquad |c_j-R_{\mathrm{pre}}s_{\mathrm{dig}}|\le A.
+\end{equation}
+Hence $c_j\ge R_{\mathrm{pre}}s_{\mathrm{dig}}-A\ge Q-A\ge7A>0$. Its population is $2R_{\mathrm{pre}}s_{\mathrm{dig}}<4Q<64A$.
+
+Each core input has a fixed injective lift $\phi_j$ into the original box:
+\begin{equation}\label{g:eq:core-lift}
+\begin{aligned}
+(\phi_j(x,z))_h&=x_h,&&h<i,\\
+(\phi_j(x,z))_i&=x_i+(1-z)(d_i-s_{\mathrm{dig}}),\\
+(\phi_j(x,z))_h&=(1-z)(d_h-1),&&i<h<j,\\
+(\phi_j(x,z))_j&=z,\\
+(\phi_j(x,z))_h&=0,&&h>j.
+\end{aligned}
+\end{equation}
+All bounds hold, and coordinate $j$ uniquely determines $z$. The crucial identity follows by direct substitution:
+\begin{equation}\label{g:eq:core-translation}
+\sigma(\phi_j(x,z))=\sigma_{\le i}(x)+(1-z)b_j+za_j=b_j+g_j(x,z).
+\end{equation}
+Thus every equality of core outputs lifts to a genuine equality between different original inputs.
+
+To show that this core also dominates every carry edge of type $j$, fix a particular carry. Before it, let digit $j$ equal $b$ and let the higher digits $h>j$ have fixed values $u_h$. Put $T=ba_j+\sum_{h>j}u_ha_h$. In the last block before the carry, $x_i\in[d_i-s_{\mathrm{dig}},d_i)$ and all intermediate digits are maximal. Its sums are exactly $T+b_j+g_j(x,0)$, $x\in U_{s_{\mathrm{dig}}}$. In the first block after the carry, $x_i<w\le s_{\mathrm{dig}}$, where $w=t_{\mathrm{dig}}$ if $k\ge2$ and $w=s_{\mathrm{dig}}$ if $k=1$; intermediate digits are zero, and digit $j$ becomes $b+1$. Its sums are $T+b_j+g_j(x,1)$, $x_i<w$. Both input blocks therefore embed disjointly in the two selector layers of the carry core with the same additive output translation. The core's excess is at least $F_e^{\cup}$. There is at most one internal core and one carry core for each $j>i$, hence at most $m-i+1$ cores in all.
+
+\paragraph*{Step 4: One core has large excess.}
+For $n_{\mathrm{blk}}\ge2$, equation~\eqref{g:eq:edge-excess} implies that some edge satisfies $F_e^{\cup}\ge F/(n_{\mathrm{blk}}-1)>FQ/N$. Its dominating core therefore has
+\begin{equation}\label{g:eq:core-averaging}
+F_{\mathrm{core}}>\frac{FQ}N>\frac{AQ}{CN}\ge\frac{8A^2}{CN}>\frac{A^2}{C^2N}.
+\end{equation}
+If $n_{\mathrm{blk}}=1$, then $k=1$ and there are no higher coordinates. The original box itself is the only core, with $N=R_{\mathrm{pre}}s_{\mathrm{dig}}<2Q<32A$. As at the start, $F>A/C>A^2/(C^2N)$. This establishes the family cardinality, its construction and lifts, the population bound, and the required excess guarantee.
+\end{proof}
+\subsection{Completing the bounded-digit integer bound}
+\begin{proof}[Proof of Theorem~\ref{ext:integer}]
+Compute the ordering of Lemma~\ref{g:stability}, so $1\le A<CF$ with $C=34$, and set $A_0=128C^2N/S$. If $A\le A_0$, Lemma~\ref{g:kernel} gives a modular kernel of population $M<16A$. Enumerate it if $M\le S$; otherwise use the modular tradeoff with budget $S$. The cost is
+\[
+\Os(S+\sqrt{M/S})\subseteq\Os(S+\sqrt N/S)=\Os(\sqrt N/S),
+\]
+because $S\le N^{1/4}$, and every collision lifts.
+
+If $A>A_0$, construct the cores of Lemma~\ref{g:cores} and set $\Delta=\lceil A^2/(C^2N)\rceil$. Enumerate cores with population at most $S$ and stop if a collision is found. On the others, skip a dense call when $\Delta\ge M$. A guaranteed core either yielded an enumerated collision or remains, since its integer excess satisfies $F_{\mathrm{core}}\ge\Delta$ and $F_{\mathrm{core}}<M$. Every remaining call satisfies
+\[
+\Delta>128A/S>M/S,\qquad M<64A.
+\]
+The dense interface of Lemma~\ref{g:primitives} therefore costs
+\[
+\Os\left(S+\frac{M}{S\sqrt\Delta}\right)
+\subseteq\Os(S+64C\sqrt N/S)=\Os(\sqrt N/S).
+\]
+Process the polynomially many cores sequentially, reusing the table budget. The guaranteed call succeeds with constant probability; constant repetition raises this to $2/3$. Verify all lifted outputs exactly. This gives the time, QRACM record count, and polynomial active workspace claimed.
+\end{proof}

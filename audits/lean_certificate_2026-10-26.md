@@ -4,7 +4,7 @@
 
 The author supplied `PESS_Lean_Formalization.zip` and requested a minimal paper update using its certificate. The archive has 1,166 files and SHA-256 `ccbcc25e79451035c600989eceb1922f54e9e5fcbe2221d5024e8206aac35e2e`. Its `MANIFEST.json` has SHA-256 `ffa0c493076cfaf65c5cd1cd7c2c31e7fddb4b0de33e18383390ff5e050914b3` and inventories the other 1,165 files. The supplied project is preserved under [formalization/verified](../formalization/verified/), separately from the older Lean companion.
 
-The paper change is one short [formal-verification paragraph](../manuscript/formal_verification.tex). The title, abstract, scientific proofs and bibliography are unchanged. The accompanying publication guide is input documentation, not authorization to create a public repository, publish a release or tag, select a license, or archive anything at Zenodo. None of those actions is included in this adoption.
+The paper change is one short [formal-verification paragraph](../history/2026-10-30-before-binary-rewrite/manuscript/formal_verification.tex). The title, abstract, scientific proofs and bibliography are unchanged. The accompanying publication guide is input documentation, not authorization to create a public repository, publish a release or tag, select a license, or archive anything at Zenodo. None of those actions is included in this adoption.
 
 ## What the actual endpoints state
 

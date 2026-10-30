@@ -1,29 +1,30 @@
 cff-version: 1.2.0
 message: "Please cite the manuscript for its algorithmic claims and identify the artifact commit when referring to the Lean companions."
 type: software
-title: "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum: manuscript and scoped Lean companions"
+title: "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum: manuscript and preserved research artifacts"
 authors:
   - family-names: Baumann
     given-names: Markus
 abstract: >-
-  Editable reconstruction of the author's selected English Pigeonhole Equal Subset Sum
-  manuscript, retaining the earlier title and an anonymous ICALP LIPIcs wrapper.
-  The manuscript states quantum time O*(sqrt(N)/S) with O*(S) fixed classical
-  records supporting coherent reads, for 1 <= S <= N^(1/4), giving the binary
-  worst-case exponent 1/4. Active quantum workspace is polynomial in addition
-  to the coherent-read device. It also gives modular tradeoffs, constructive
-  mixed-radix stability and collision-preserving reductions, and a separate
-  excess-sensitive algorithm using polynomial total space. A supplied Lean
-  companion formalizes the integer and binary specifications and bounds the
-  defined hybrid execution's operation and storage counters. Complete
-  operational cost refinement and secondary paper results remain outside
-  its coverage. Supplied audit consistency was checked without a fresh kernel
-  run. The earlier 340-component companion is retained as historical evidence.
-  No submission or public release is claimed.
+  Binary-first Pigeonhole Equal Subset Sum manuscript in anonymous ICALP
+  LIPIcs format. The main result states quantum time O*(sqrt(N)/S) with
+  O*(S) classical records supporting quantum random access (QRACM), for
+  1 <= S <= N^(1/4), yielding the binary worst-case exponent 1/4.
+  Polynomial active quantum workspace is in addition to the QRACM device.
+  The proof combines sorted aggregate stability, shared carry reductions,
+  Fourier excess sampling and dense collision search. Complete appendices
+  retain bounded-digit and modular tradeoffs, small-span refinements,
+  finite-precision implementation details and a polynomial-total-space
+  excess-sensitive algorithm. Finite structural diagnostics are included
+  with their bounded scope. Two unchanged Lean artifacts concern earlier
+  manuscript versions; the current paper makes no Lean-certification claim,
+  and no fresh kernel run or complete operational cost refinement is claimed.
+  No conference submission or public release is claimed.
 keywords:
   - quantum algorithms
   - Pigeonhole Equal Subset Sum
   - Fourier sampling
   - collision excess
   - time-space tradeoffs
-  - Lean
+  - QRACM
+  - formalization provenance

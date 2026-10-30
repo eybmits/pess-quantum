@@ -1,17 +1,19 @@
 # ICALP Track A submission checklist
 
-Updated 27 October 2026 for the English full-paper selection. A local build or private push is not a conference submission. [Validation](../checks/submission_revision.json) records artifact checks; [policy status](ICALP_2027.md) records their limits.
+Updated 30 October 2026 for the binary-first full-paper rewrite. A local build or private push is not a conference submission. [Validation](../checks/submission_revision.json) records artifact checks; [policy status](ICALP_2027.md) records their limits.
 
 ## Scientific freeze
 
 - [ ] Review the Fourier sampler, flagged-state distribution, finite precision and capped wrong-guess behavior.
 - [ ] Review the dense-excess alternatives, joint prime–label moments, exact unranking and carry-padding collision lift.
-- [ ] Review the arbitrary-digit stability theorem, truncated modular kernel and adjacent-block product cores, including all boundaries and witness lifts.
+- [ ] Review the sorted largest-item step, discrepancy peeling, shared carry lift and all binary kernel/core boundary cases.
+- [ ] Review the complete bounded-digit extensions, compact splitting and digit-bound counting in the appendices.
 - [ ] Review the integer and modular time–space tradeoffs, fixed classical table model and polynomial active quantum workspace accounting.
 - [ ] Review the separate polynomial-total-space expected-time algorithm and its amplification/witness/tail analysis.
-- [ ] Review the introduction’s reconstructed comparator against its archived derivation and full-text overlap with the now-available concurrent papers.
+- [ ] Review the primary-source quantum/classical comparison, QRACM/QRAQM distinction, Jin–Wu excess identification and normalization, and related-work promises.
 - [ ] Record independent human expert review if obtained, identifying the exact version and scope.
-- [ ] Keep all 340 historical Lean component statements separate from verification of the expanded algorithms.
+- [ ] Keep both historical Lean packages separate from certification of the current rewrite; the active paper contains no Lean-certification paragraph.
+- [ ] Treat the 22,020-case binary diagnostic as finite evidence, not a general structural or quantum proof.
 
 ## Document and source freeze
 

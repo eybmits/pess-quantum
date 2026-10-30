@@ -1,0 +1,34 @@
+\section{Further results and open problems}\label{sec:extensions}
+The binary proof also gives results for modular sums, small spans, and compactly encoded digit ranges. We state them here and place their proofs in Appendices~\ref{sec:bounded-digits}--\ref{sec:further-proofs}; none is needed for the binary quarter-exponent argument.
+
+For digit bounds $d_1,\ldots,d_m\ge2$, define
+\[
+\mathcal X=\prod_{i=1}^m\{0,\ldots,d_i-1\},\qquad
+N=\prod_i d_i,\qquad \sigma(x)=\sum_i a_ix_i.
+\]
+All weights and digit bounds are binary encoded, and all suppressed polynomial factors refer to this complete input length. For positive weights put $W=\sum_i(d_i-1)a_i$. The quantities $F$ and $C_2$ count excess representations and ordered collision pairs, respectively, exactly as for binary inputs.
+
+\begin{theorem}[Bounded-digit integer PESS]\label{ext:integer}
+For positive weights, $W<N-1$, and $1\le S\le N^{1/4}$, a bounded-error quantum algorithm finds a collision in time $\Os(\sqrt N/S)$ using $\Os(S)$ QRACM records and polynomial active quantum workspace. Its success probability is at least $2/3$.
+\end{theorem}
+
+\begin{theorem}[Modular tradeoff]\label{ext:modular}
+For arbitrary integer weights, $q<N$, and $1\le S\le N$, a modular collision can be found with probability at least $2/3$ in time $\Os(S+\sqrt{N/S})$ using $\Os(S)$ QRACM records and polynomial active quantum workspace. Restriction to a genuine sub-box gives time and record count $\Os(q^{1/3})$.
+\end{theorem}
+
+\begin{corollary}[Small span]\label{ext:smallspan}
+Positive-weight bounded-digit integer PESS can also be solved in time $\Os((W+2)^{1/4})$ with $\Os((W+2)^{1/4})$ QRACM records and polynomial active quantum workspace.
+\end{corollary}
+
+\begin{corollary}[Polynomial total space]\label{ext:polyspace}
+For positive-weight bounded-digit integer PESS there is an always-verified quantum algorithm using polynomial total space and expected time
+\[
+\Os\left(\min\left\{\sqrt A,\frac F{\sqrt{C_2}}\right\}\right)\subseteq\Os(\sqrt F),
+\]
+without being given $F$ or $C_2$. Here $A$ is the deviation in the constructive ordering of Appendix~\ref{sec:bounded-digits}; for binary inputs it is the sorted deviation. A supplied upper bound $F\le B$ gives bounded-error time $\Os(\sqrt{B})$.
+\end{corollary}
+
+The last result uses no QRACM: arithmetic and witness search operate on polynomially many work registers. It is excess-sensitive and does not give a worst-case quarter exponent with polynomial total space.
+
+\paragraph*{Open problems.}
+Can the worst-case $\Os(2^{n/4})$ bound be achieved with polynomial total space, or without assuming fast QRACM access? The structural reductions are classical; whether they can be combined with a classical collision procedure to improve the worst-case classical exponent is another natural question. The constants in the reductions are not optimized.

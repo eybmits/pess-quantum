@@ -1,0 +1,50 @@
+\section{Proofs of the further bounds}\label{sec:further-proofs}
+\subsection{Restriction by the modulus or the span}
+\begin{proof}[Proof of the $q^{1/3}$ bound in Theorem~\ref{ext:modular}]
+Take the first digit prefix whose population exceeds $q$. Let the preceding prefix have population $R_{\mathrm{pre}}\le q$, and let the crossing digit have bound $d$, so $R_{\mathrm{pre}}d>q$. Restrict that digit to $\lfloor q/R_{\mathrm{pre}}\rfloor+1$ values and fix later digits to zero. This is a genuine sub-box of population
+\[
+q<N'\le q+R_{\mathrm{pre}}\le2q.
+\]
+Every modular collision lifts by zero extension. Apply the modular tradeoff with $S\asymp(N')^{1/3}$, rounded to a legal integer. Both time and QRACM record count are $\Os(q^{1/3})$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{ext:smallspan}]
+The strict integer promise gives $W+2\le N$. Repeat the preceding restriction with threshold $W+1$ instead of $q$. The resulting genuine sub-box has integer population $W+2\le N'<2(W+2)$ and span at most $W$. Consequently its span is less than $N'-1$, and Theorem~\ref{ext:integer} applies with $S\asymp(N')^{1/4}$. Every collision remains a collision of the original box.
+\end{proof}
+
+\subsection{Polynomial total space}
+\begin{proof}[Proof of Corollary~\ref{ext:polyspace}]
+Use the constructive ordering of Lemma~\ref{g:stability}; for binary inputs use the sorted ordering of Lemma~\ref{b:stability}. Put $p_i=\prod_{h<i}d_h$, $\eta_i=a_i-p_i$, and $A=\sum_i(d_i-1)|\eta_i|$. In both cases $1\le A<34F$.
+
+For integer sums, use $q=N$ in the Fourier sampler, extended to bounded digits by Lemma~\ref{g:primitives}. Since $W<N-1$, no integer sum wraps modulo $N$, and the excess energy in~\eqref{q:eq:energy} is $\mathcal E=C_2$. Write
+\[
+e_-=\sum_{\eta_i<0}(d_i-1)\eta_i,\qquad
+e_+=\sum_{\eta_i>0}(d_i-1)\eta_i.
+\]
+Since $\sigma(x)=r(x)+\sum_i\eta_ix_i$, every preimage of a target sum $v$ lies in the explicit rank interval
+\begin{equation}\label{f:eq:witness-interval}
+r(x)\in[v-e_+,v-e_-]\cap[0,N-1].
+\end{equation}
+This interval has population at most $R_{\mathrm{wit}}=A+1\le35F$. Mixed-radix division decodes a rank using polynomial workspace, so checking its sum requires no stored table.
+
+At a stage with time budget $T_{\mathrm{stage}}$, try all dyadic amplitude guesses $G=1,2,4,\ldots$ through the first power of two at least $N$. Cap both Fourier flag amplification and each of two Grover searches in~\eqref{f:eq:witness-interval} at $O(T_{\mathrm{stage}})$ iterations. Exclude the first verified witness from the second search. All guesses have the same prescribed cap, with precision chosen as in Appendix~\ref{app:precision}.
+
+For the correct scale $F\le G<2F$, the flag probability is at least $C_2/(128F^2)$. Conditioned on the amplified flag, the ideal sampler assigns weight $e^2/C_2$ to a positive target of excess $e=f_v-1$. Thus a sufficiently large absolute constant $c_0$ makes flag preparation succeed with constant probability when $T_{\mathrm{stage}}\ge c_0F/\sqrt{C_2}$. Two witnesses can be recovered within this cap whenever $e\ge\kappa R_{\mathrm{wit}}/T_{\mathrm{stage}}^2$, for an absolute constant $\kappa$: after the first witness is excluded, at least $e$ preimages remain. The total ideal probability mass of excluded positive targets is at most
+\begin{equation}\label{f:eq:small-target-mass}
+\frac1{C_2}\sum_{0<e<\kappa R_{\mathrm{wit}}/T_{\mathrm{stage}}^2}e^2
+\le\frac{\kappa R_{\mathrm{wit}}F}{T_{\mathrm{stage}}^2C_2}
+\le\frac{35\kappa F^2}{T_{\mathrm{stage}}^2C_2}.
+\end{equation}
+At least half the Fourier mass lies on positive targets by~\eqref{q:eq:energy}. Choosing $c_0$ sufficiently large leaves a constant probability of recovering a fully verified collision, including the small implementation error from Appendix~\ref{app:precision}.
+
+Double $T_{\mathrm{stage}}=1,2,4,\ldots$ up to a known $O(\sqrt N)$ ceiling and repeat the final stage if needed. Each stage uses $O(\log N)$ guesses. Constant repetition makes the stage failure probability at most $1/4$ once the success threshold is crossed. The expected tail cost is therefore
+\[
+\Os\left(\sum_{j\ge0}4^{-j}2^j\frac F{\sqrt{C_2}}\right)
+=\Os\left(\frac F{\sqrt{C_2}}\right).
+\]
+The starting constant is harmless because $2F\le C_2\le F^2+F\le2F^2$ for $F\ge1$. For the upper bound, write the occupied-fiber excesses as $e_v=f_v-1\ge0$ and use $C_2=\sum_v(e_v^2+e_v)\le F^2+F$.
+
+Independently, Lemma~\ref{g:kernel} constructs a modular kernel of population $O(A)$. Its modular solver with $S=1$ uses constant-sized tables and time $\Os(\sqrt A)$. No dense call is necessary at this budget: $F<M\le\lceil M/S\rceil$, so the Fourier and rank-decoding route always covers the instance. Repeating this capped solver until a verified output gives the same expected-time bound. Run the two algorithms in interleaved capped stages, giving each a constant fraction of the work and stopping at the first verified collision. The resulting expected time is the minimum of their expected bounds, up to a constant, and all work registers are reused. Since $A<34F$, this is at most $\Os(\sqrt F)$.
+
+If $F\le B$ is supplied, a sufficiently repeated stage with $T_{\mathrm{stage}}=O(\min\{\sqrt{B},\sqrt N\})$ gives bounded-error time $\Os(\sqrt{B})$. Every returned pair is checked exactly, so unsuccessful attempts cannot produce an invalid collision. The arithmetic, QFT and rank-decoding operations all use polynomial total workspace.
+\end{proof}

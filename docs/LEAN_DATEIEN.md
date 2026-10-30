@@ -1,20 +1,18 @@
-# Dateien für die minimale Lean-Ergänzung
+# Aktuelle Paper-Dateien und erhaltene Lean-Artefakte
 
-Die fertigen Dateien werden im bestehenden `outputs`-Ordner neben dem Repository bereitgestellt:
+Die Ausgabedateien liegen im bestehenden `outputs`-Ordner neben dem Repository:
 
 | Datei | Verwendung |
 | --- | --- |
-| `PESS_Complete_Paper.pdf` | Aktuelle englische Paper-Fassung im LIPIcs-Template; bisheriger Titel und kurzer Absatz zum Lean-Umfang |
-| `PESS_ICALP_sources.zip` | Vollständige anonyme LaTeX-Quellen mit offiziellem LIPIcs-Template; Einstieg `main.tex` |
-| `PESS_Lean_Formalization.zip` | Unverändertes vom Autor geliefertes Lean-Paket mit Quellen und originalen Prüfprotokollen |
-| `PESS_Lean_Paper_Ergaenzung.zip` | Nur der neue LaTeX-Absatz, Einbauhinweis und lokaler Konsistenzbericht |
+| `PESS_Complete_Paper.pdf` | Aktuelle vollständige ICALP-Fassung: binärer Hauptbeweis, offizielle anonyme LIPIcs-Vorlage, vollständige Anhänge |
+| `PESS_ICALP_sources.zip` | Aktive anonyme LaTeX-Quellen einschließlich Abbildung und Template; Einstieg `main.tex` |
+| `PESS_Lean_Formalization.zip` | Unverändertes geliefertes Lean-Paket mit Originalquellen und Prüfprotokollen für eine frühere Fassung |
+| `PESS_Lean_Paper_Ergaenzung.zip` | Historische Absatz-Ergänzung vom 26. Oktober; nicht Bestandteil des aktuellen Papers |
 
-Das Paper benötigt keine neue Bibliographie oder zusätzlichen Pakete für den Absatz. In einem anderen LaTeX-Projekt `formal_verification.tex` nach dem letzten wissenschaftlichen Abschnitt und vor der AI-Erklärung einbinden. Der Verweis `thm:integer` muss auf den Hauptsatz des Zielprojekts zeigen. Im vorhandenen Projekt ist dies bereits erledigt.
+Seit der Überarbeitung vom 30. Oktober enthält das Paper keinen Lean-Zertifizierungshinweis mehr. Der neue binäre Sortierbeweis und die umgeschriebene Fassung wurden nicht frisch in Lean zertifiziert. Die erhaltenen Pakete bleiben für ihre ursprüngliche Version verfügbar; ihr Bezug auf die damalige PDF und ihre Aussagen werden nicht nachträglich verändert.
 
-Das Lean-Paket gehört nicht in den TeX-Compilerpfad. Für die Quellenprüfung gelten dessen gepinnte Lean-/mathlib-Versionen; siehe [Formalization README](../formalization/README.md). `make certificate` prüft die mitgelieferten Dateien und Auditdaten, ohne eine neue Lean-Kompilation zu behaupten.
+Das Lean-Paket gehört nicht in den TeX-Compilerpfad und ist vom anonymen Quellen-ZIP ausgeschlossen. `make certificate` prüft die Konsistenz der gelieferten Dateien und Auditdaten, ohne den Lean-Kernel neu auszuführen. Die Toolchain und die getrennte Reproduktion beschreibt [formalization/README.md](../formalization/README.md).
 
-Der Zusatz beansprucht die Integer-/Binärspezifikationen und deren formale Kosten-/Speicherzähler im angegebenen Modell. Er behauptet weder eine vollständige Verifikation aller Paper-Aussagen noch sämtliche Kosten einer kompilierten Maschinenimplementierung.
+Das historische Paket formalisiert Integer-/Binärspezifikationen und definierte Operations-/Speicherzähler. Es belegt weder sämtliche Implementierungskosten noch alle sekundären Paper-Ergebnisse. Der Absatz aus der alten Ergänzungs-ZIP sollte daher nicht ungeprüft in die neue Fassung kopiert werden. Details stehen unter [Verifikationsumfang](VERIFICATION.md).
 
-Die beigefügte Veröffentlichungsanleitung wurde nicht als Auftrag zur öffentlichen Veröffentlichung ausgeführt. Das vollständige Projekt bleibt im vorhandenen privaten Repository; eine neue Lizenz, ein Release oder ein DOI wurde nicht angelegt.
-
-Seit 27. Oktober ist die neu ausgewählte englische Vollfassung das aktive Paper. Die separate Lean-Ergänzung und das Originalpaket vom 26. Oktober bleiben unverändert; ihr Zertifikatsbezug ist weiterhin die dort bezeichnete frühere PDF.
+Das vollständige Projekt bleibt im vorhandenen privaten Repository. Die frühere Veröffentlichungsanleitung wurde nicht als Auftrag für ein öffentliches Release, eine neue Lizenz oder einen DOI ausgeführt.

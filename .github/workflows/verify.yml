@@ -36,6 +36,8 @@ jobs:
         run: |
           python3 -m pip install -r requirements.txt
           python3 checks/test_submission_safety.py
+      - name: Check current binary structure on finite instances
+        run: python3 checks/check_binary_structure.py
       - name: Reproduce historical component regression checks
         run: |
           python3 checks/check_examples.py

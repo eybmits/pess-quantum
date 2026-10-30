@@ -3,31 +3,34 @@
   "errors": [],
   "scope": "Mechanical anonymous LIPIcs preparation checks only; not scientific clearance, final ICALP Track A rules compliance, submission or acceptance.",
   "pdf": "build/PESS_Complete_Paper.pdf",
-  "pdf_sha256": "82fd32064726e7f5f94daf9079e0f037729a3a8a15e238d7948cbbccaf5e3833",
-  "pages": 17,
-  "appendix_start_pdf_page": null,
-  "appendix_pages": 0,
-  "appendix_page_range_inclusive": null,
-  "review_pages_including_title_and_references": 17,
+  "pdf_sha256": "6ef861e549f5531ffb5d924f2dde303da9f3dd9ecb693be1d5bd266de594e475",
+  "pages": 26,
+  "appendix_start_pdf_page": 16,
+  "appendix_pages": 11,
+  "appendix_page_range_inclusive": [
+    16,
+    26
+  ],
+  "review_pages_including_title_and_references": 15,
   "review_page_range_inclusive": [
     1,
-    17
+    15
   ],
-  "reference_pages": 2,
+  "reference_pages": 1,
   "reference_page_range_inclusive": [
-    16,
-    17
+    15,
+    15
   ],
   "main_text_start_pdf_page": 2,
-  "references_start_pdf_page": 16,
-  "main_text_pages": 15,
+  "references_start_pdf_page": 15,
+  "main_text_pages": 13,
   "main_text_page_range_inclusive": [
     2,
-    16
+    14
   ],
-  "page_count_convention": "Inclusive ranges: dedicated title/abstract page; the final main-text/reference boundary page is counted in both ranges.",
+  "page_count_convention": "Disjoint inclusive ranges: dedicated title/abstract page, main text, references, then appendices.",
   "target_venue": "ICALP 2027 Track A",
-  "source_kind": "Editable reconstruction of the selected English full paper (14 supplied PDF pages), with retained title, anonymous official LIPIcs layout and scoped Lean note.",
+  "source_kind": "Binary-first rewrite of the complete English paper, with classical structure first, QRACM interfaces, a technical diagram and full general proofs in appendices.",
   "conference_submitted": false,
   "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
   "release_placeholder_guard": true,
@@ -67,71 +70,81 @@
     "complete_paper_editorial_target": {
       "passed": true,
       "detail": {
-        "pages": 17,
-        "maximum_pages": 17,
+        "pages": 26,
+        "maximum_pages": 27,
         "target_is_editorial_not_a_confirmed_track_a_rule": true
       }
     },
     "main_text_editorial_target": {
       "passed": true,
       "detail": {
-        "appendix_start_pdf_page": null,
-        "appendix_pages": 0,
-        "appendix_page_range_inclusive": null,
-        "review_pages_including_title_and_references": 17,
+        "appendix_start_pdf_page": 16,
+        "appendix_pages": 11,
+        "appendix_page_range_inclusive": [
+          16,
+          26
+        ],
+        "review_pages_including_title_and_references": 15,
         "review_page_range_inclusive": [
           1,
-          17
+          15
         ],
-        "reference_pages": 2,
+        "reference_pages": 1,
         "reference_page_range_inclusive": [
-          16,
-          17
+          15,
+          15
         ],
         "main_text_start_pdf_page": 2,
-        "references_start_pdf_page": 16,
-        "main_text_pages": 15,
+        "references_start_pdf_page": 15,
+        "main_text_pages": 13,
         "main_text_page_range_inclusive": [
           2,
-          16
+          14
         ],
-        "page_count_convention": "Inclusive ranges: dedicated title/abstract page; the final main-text/reference boundary page is counted in both ranges.",
-        "maximum_main_text_pages": 15,
+        "page_count_convention": "Disjoint inclusive ranges: dedicated title/abstract page, main text, references, then appendices.",
+        "maximum_main_text_pages": 13,
         "target_is_editorial_not_a_confirmed_track_a_rule": true
       }
     },
     "review_section_editorial_target": {
       "passed": true,
       "detail": {
-        "appendix_start_pdf_page": null,
-        "appendix_pages": 0,
-        "appendix_page_range_inclusive": null,
-        "review_pages_including_title_and_references": 17,
+        "appendix_start_pdf_page": 16,
+        "appendix_pages": 11,
+        "appendix_page_range_inclusive": [
+          16,
+          26
+        ],
+        "review_pages_including_title_and_references": 15,
         "review_page_range_inclusive": [
           1,
-          17
+          15
         ],
-        "reference_pages": 2,
+        "reference_pages": 1,
         "reference_page_range_inclusive": [
-          16,
-          17
+          15,
+          15
         ],
         "main_text_start_pdf_page": 2,
-        "references_start_pdf_page": 16,
-        "main_text_pages": 15,
+        "references_start_pdf_page": 15,
+        "main_text_pages": 13,
         "main_text_page_range_inclusive": [
           2,
-          16
+          14
         ],
-        "page_count_convention": "Inclusive ranges: dedicated title/abstract page; the final main-text/reference boundary page is counted in both ranges.",
-        "maximum_review_pages": 17
+        "page_count_convention": "Disjoint inclusive ranges: dedicated title/abstract page, main text, references, then appendices.",
+        "maximum_review_pages": 15
       }
     },
     "selected_version_technical_appendices": {
       "passed": true,
       "detail": {
-        "appendix_titles": [],
-        "expected_count": 0
+        "appendix_titles": [
+          "Capped search and finite precision",
+          "Bounded-digit boxes",
+          "Proofs of the further bounds"
+        ],
+        "expected_count": 3
       }
     },
     "title_metadata": {
@@ -146,57 +159,55 @@
       "passed": true,
       "detail": "Every page has substantive extracted text; visual inspection is separate."
     },
-    "complete_seven_section_story": {
+    "complete_six_section_story": {
       "passed": true,
       "detail": {
-        "Introduction and statement of results": true,
-        "Quantum primitive I: sampling the excess": true,
-        "Quantum primitive II: collisions in small dense bins": true,
-        "The modular algorithm": true,
-        "The structure of integer sum profiles": true,
-        "The main theorem and a space-efficient variant": true,
-        "Scope, assumptions, and reproducibility": true
+        "Introduction": true,
+        "Technical overview": true,
+        "Structure of few-collision instances": true,
+        "Two quantum primitives": true,
+        "Proof of the main theorem": true,
+        "Further results and open problems": true
       }
     },
     "theorem_and_proof_anchors": {
       "passed": true,
       "detail": {
         "Theorem 1": true,
-        "Theorem 2": true,
-        "Lemma 3": true,
-        "Lemma 4": true,
-        "Lemma 5": true,
-        "Lemma 6": true,
-        "Lemma 7": true,
-        "Lemma 8": true,
-        "Lemma 9": true,
-        "Corollary 10": true,
-        "Corollary 11": true,
-        "Completion of the proof of Theorem 1": true,
-        "Formal verification": true
+        "Sorted stability": true,
+        "Carry weight and collision lift": true,
+        "Binary modular kernel": true,
+        "Binary carry cores": true,
+        "Sparse excess with witnesses": true,
+        "Dense excess": true,
+        "Polynomial total space": true
       }
     },
     "allowlisted_anonymous_figures": {
       "passed": true,
       "detail": {
-        "included": [],
-        "allowed": [],
+        "included": [
+          "figures/overview.pdf"
+        ],
+        "allowed": [
+          "figures/overview.pdf"
+        ],
         "figure_pdf_text_metadata_and_links": "PASS"
       }
     },
     "selected_quarter_exponent_and_model": {
       "passed": true,
-      "detail": "Selected English full paper: quarter exponent, Fourier sampling and fixed coherent-read tables."
+      "detail": "Binary-first paper: quarter exponent, Fourier sampling and fixed QRACM tables."
     },
     "ai_disclosure_before_references": {
       "passed": true,
-      "detail": "The closing AI disclosure follows Section 7 and precedes the references."
+      "detail": "The closing AI disclosure follows Section 6 and precedes the references."
     },
     "abstract_editorial_target": {
       "passed": true,
       "detail": {
-        "words_with_each_formula_counted_as_one": 199,
-        "maximum_words": 325,
+        "words_with_each_formula_counted_as_one": 191,
+        "maximum_words": 250,
         "target_is_editorial_not_a_conference_rule": true
       }
     },
@@ -228,7 +239,7 @@
     },
     "fonts_embedded": {
       "passed": true,
-      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nUXDKWZ+LMSans10-Bold                 Type 1            Custom           yes yes yes     56  0\nHKNAUO+LMSans8-Regular               Type 1            Custom           yes yes yes     57  0\nCZZPNM+LMRoman12-Bold                Type 1            Custom           yes yes yes     58  0\nFZJLNU+LMRoman9-Regular              Type 1            Custom           yes yes yes     59  0\nFZJLNU+LMRoman9-Regular              Type 1            Custom           yes yes yes     60  0\nWDQDAP+LMMathItalic6-Regular         Type 1            Custom           yes yes yes     61  0\nSTYWPY+LMMathSymbols9-Regular        Type 1            Custom           yes yes yes     62  0\nTHVXSD+LMMathItalic9-Regular         Type 1            Custom           yes yes yes     63  0\nDTFCKV+LMMathSymbols6-Regular        Type 1            Custom           yes yes yes     64  0\nURPVMO+LMRoman6-Regular              Type 1            Custom           yes yes yes     65  0\nFUPOBN+LMMathExtension10-Regular     Type 1            Custom           yes yes yes     66  0\nLZOQRQ+LMRoman10-Regular             Type 1            Custom           yes yes yes     78  0\nZHXMWR+LMMathItalic10-Regular        Type 1            Custom           yes yes yes     79  0\nYXQYQQ+LMRoman7-Regular              Type 1            Custom           yes yes yes     80  0\nIXQQKQ+LMMathItalic7-Regular         Type 1            Custom           yes yes yes     81  0\nWIZGXU+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes     82  0\nLZOQRQ+LMRoman10-Regular             Type 1            Custom           yes yes yes     83  0\nYWXADD+LMRoman10-Italic              Type 1            Custom           yes yes yes     85  0\nXJPFJM+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes     87  0\nNUGMPJ+MSAM10                        Type 1            Builtin          yes yes yes     89  0\nTQWIBG+LMSans10-Regular              Type 1            Custom           yes yes yes     90  0\nVTUAJH+LMRoman10-Bold                Type 1            Custom           yes yes yes     93  0\nTLSCTA+LMMathItalic5-Regular         Type 1            Custom           yes yes yes    117  0\nMDQWJR+MSBM10                        Type 1            Builtin          yes yes yes    148  0\nCTNDWC+LMRoman5-Regular              Type 1            Custom           yes yes yes    161  0\nVTUAJH+LMRoman10-Bold                Type 1            Custom           yes yes yes    165  0\nYXQYQQ+LMRoman7-Regular              Type 1            Custom           yes yes yes    178  0\nRRLDOQ+LMMathSymbols5-Regular        Type 1            Custom           yes yes yes    236  0\nQHSATK+LMRoman9-Italic               Type 1            Custom           yes yes yes    303  0\nECMIBC+LMMono9-Regular               Type 1            Custom           yes yes yes    304  0"
+      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nPXRNMJ+LMSans10-Bold                 Type 1            Custom           yes yes yes    100  0\nHKNAUO+LMSans8-Regular               Type 1            Custom           yes yes yes    101  0\nCZZPNM+LMRoman12-Bold                Type 1            Custom           yes yes yes    102  0\nTRKRXZ+LMRoman9-Regular              Type 1            Custom           yes yes yes    103  0\nQGCCML+LMMathItalic9-Regular         Type 1            Custom           yes yes yes    104  0\nTRKRXZ+LMRoman9-Regular              Type 1            Custom           yes yes yes    105  0\nKLBCAI+LMMathItalic6-Regular         Type 1            Custom           yes yes yes    106  0\nLEABGZ+LMMathSymbols9-Regular        Type 1            Custom           yes yes yes    107  0\nYJNAQM+LMMathSymbols6-Regular        Type 1            Custom           yes yes yes    108  0\nDNBKOO+LMRoman6-Regular              Type 1            Custom           yes yes yes    109  0\nNNSXZF+LMRoman10-Regular             Type 1            Custom           yes yes yes    120  0\nRRIYVC+LMMathItalic10-Regular        Type 1            Custom           yes yes yes    121  0\nZDCIZO+LMRoman7-Regular              Type 1            Custom           yes yes yes    122  0\nIGJLLE+LMMathItalic7-Regular         Type 1            Custom           yes yes yes    123  0\nNNSXZF+LMRoman10-Regular             Type 1            Custom           yes yes yes    124  0\nLXAFTJ+LMMathExtension10-Regular     Type 1            Custom           yes yes yes    125  0\nWJIOOP+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes    126  0\nJVWZHY+LMRoman10-Italic              Type 1            Custom           yes yes yes    127  0\nNUGMPJ+MSAM10                        Type 1            Builtin          yes yes yes    129  0\nPTQTBN+LMSans10-Regular              Type 1            Custom           yes yes yes    130  0\nHSEHHZ+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes    131  0\nOBETTW+LMMathItalic5-Regular         Type 1            Custom           yes yes yes    154  0\nXMSEEV+MSBM10                        Type 1            Builtin          yes yes yes    169  0\nJGZSPX+CMMI9                         Type 1            Custom           yes yes yes    175  0\nDZTZVH+CMR9                          Type 1            Custom           yes yes yes    178  0\nYASJKQ+CMR7                          Type 1            Custom           yes yes yes    181  0\nJDYJXB+CMR6                          Type 1            Custom           yes yes yes    184  0\nGUOWTK+CMSY6                         Type 1            Custom           yes yes yes    187  0\nFNKZBY+CMSY9                         Type 1            Custom           yes yes yes    190  0\nGZTPDU+LMRoman10-Bold                Type 1            Custom           yes yes yes    216  0\nGZTPDU+LMRoman10-Bold                Type 1            Custom           yes yes yes    297  0\nBBZYEL+LMRoman5-Regular              Type 1            Custom           yes yes yes    298  0\nQHSATK+LMRoman9-Italic               Type 1            Custom           yes yes yes    362  0\nECMIBC+LMMono9-Regular               Type 1            Custom           yes yes yes    363  0\nPTQTBN+LMSans10-Regular              Type 1            Custom           yes yes yes    403  0\nZDCIZO+LMRoman7-Regular              Type 1            Custom           yes yes yes    404  0\nRRLDOQ+LMMathSymbols5-Regular        Type 1            Custom           yes yes yes    462  0"
     }
   }
 }

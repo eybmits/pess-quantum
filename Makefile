@@ -2,12 +2,13 @@ PYTHON ?= python3
 
 .PHONY: check paper lean certificate package manifest
 
-# The finite suites below exercise historical components, not the expanded
-# Fourier/dense/stability algorithms. See docs/VERIFICATION.md.
+# The binary structure suite covers bounded cases of the current classical reductions.
+# Other finite suites remain historical; see docs/VERIFICATION.md.
 check:
 	$(PYTHON) checks/check_repository.py
 	$(PYTHON) checks/check_lean_certificate.py
 	$(PYTHON) checks/test_submission_safety.py
+	$(PYTHON) checks/check_binary_structure.py
 	$(PYTHON) lean/verification/check_release.py
 	$(PYTHON) checks/check_examples.py
 	$(PYTHON) checks/check_unified_binning.py
