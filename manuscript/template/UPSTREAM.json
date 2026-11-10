@@ -19,5 +19,5 @@
     "upstream": "https://purl.org/nxg/dist/urlbst",
     "license": "LPPL; original unmodified-file redistribution permission and urlbst notices retained in file"
   },
-  "scope": "Pinned publisher class and bundled style assets are unmodified. The review draft uses hideLIPIcs and no paper graphics. Vendor license does not select a license for the research manuscript."
+  "scope": "Pinned publisher class and bundled style assets are unmodified. The anonymous review draft uses hideLIPIcs; active TeX supplies its own figures. The vendor license does not select a license for the research manuscript."
 }

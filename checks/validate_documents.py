@@ -8,7 +8,7 @@ from document_utils import (ROOT, TITLE, SOURCE_KIND, SUPPLIED_PDF_PAGES, SUPPLI
                             abstract_word_count, current_sources, normalized,
                             EDITORIAL_MAX_PAGES, EDITORIAL_MAX_MAIN_PAGES,
                             EDITORIAL_MAX_REVIEW_PAGES, EDITORIAL_MAX_ABSTRACT_WORDS,
-                            APPENDIX_TITLES, FIGURE_ASSETS, figure_dependencies,
+                            APPENDIX_TITLES, FIGURE_ASSETS, CONTENT_ANCHORS, INLINE_FIGURE_SOURCES, figure_dependencies,
                             pdf_anonymity_findings, main_text_page_count, main_section_positions)
 
 pdf = ROOT / 'build/PESS_Complete_Paper.pdf'
@@ -36,10 +36,10 @@ assert SECTION_TITLES[0] not in texts[0], 'Title and abstract must occupy their 
 assert SECTION_TITLES[0] in normalized(texts[1]), 'Main text must start on page 2'
 positions = main_section_positions('\n'.join(texts))
 assert all(p >= 0 for p in positions) and positions == sorted(positions), 'Missing or reordered main section'
-for anchor in ('Theorem 1', 'Sorted stability', 'Carry weight and collision lift', 'Binary modular kernel', 'Binary carry cores', 'Sparse excess with witnesses', 'Dense excess', 'Polynomial total space', 'AI methodology', 'References'):
+for anchor in (*CONTENT_ANCHORS, 'References'):
     assert anchor in text, ('missing content anchor', anchor)
-assert text.rfind('AI methodology') < text.rfind('References'), 'Final disclosure/reference order'
-assert 'QRACM' in text and 'Fourier' in text and 'polynomial active quantum workspace' in text, 'Missing current method or resource statement'
+assert text.rfind('Use of AI tools') > text.find('References'), 'Selected AI disclosure belongs to Appendix E'
+assert 'QRACM' in text and 'Fourier' in text and 'polynomially many qubits' in text, 'Missing current method or resource statement'
 
 supplied = ROOT / SUPPLIED_PDF_PATH
 supplied_hash = hashlib.sha256(supplied.read_bytes()).hexdigest()
@@ -62,9 +62,10 @@ report = {
         'editorial_max_review_pages': EDITORIAL_MAX_REVIEW_PAGES,
         'technical_appendices': len(APPENDIX_TITLES),
         'track_a_final_submission_compliance': 'PENDING_FINAL_CALL_VERIFICATION',
-        'dedicated_title_abstract_page': True, 'six_sections_present_in_order': True,
+        'dedicated_title_abstract_page': True, 'eight_sections_present_in_order': True,
         'theorem_corollary_and_lemma_anchors_present': True,
         'allowlisted_figure_assets': sorted(figures),
+        'inline_figure_sources': sorted(INLINE_FIGURE_SOURCES),
         'source_kind': SOURCE_KIND,
     },
     'abstract_words_formula_as_one': words,

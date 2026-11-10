@@ -5,35 +5,31 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-TITLE = 'A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum'
-SOURCE_KIND = 'Binary-first rewrite of the complete English paper, with classical structure first, QRACM interfaces, a technical diagram and full general proofs in appendices.'
-SUPPLIED_PDF_PATH = 'reference/PESS_ICALP_English_Full_Paper.pdf'
-SUPPLIED_PDF_SHA256 = 'f373afaca07b25bfaaf01c7cd8ed6e2d6c41e83b59b2aa16affd88a322425fc5'
-SUPPLIED_PDF_PAGES = 14
+TITLE = 'Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum'
+SOURCE_KIND = 'User-supplied 10 November ICALP paper and supplement, rebuilt with authentic template dependencies and documented local corrections.'
+SUPPLIED_PDF_PATH = 'reference/2026-11-10/PESS_supplied.pdf'
+SUPPLIED_PDF_SHA256 = 'c09623681a8e8202cb1bfd2f8c6a9b331cca4cca99c7a5dd89c02a89e48e49b5'
+SUPPLIED_PDF_PAGES = 30
 PRESERVED_REFERENCE_PDFS = {
     SUPPLIED_PDF_PATH: SUPPLIED_PDF_SHA256,
+    'reference/PESS_ICALP_English_Full_Paper.pdf': 'f373afaca07b25bfaaf01c7cd8ed6e2d6c41e83b59b2aa16affd88a322425fc5',
     'reference/PESS_STOC_Expanded.pdf': '743cd471ae2977865766cffe03724dfaf403638dcfbbb585cc454cd15ee3d901',
     'reference/PESS_ICALP_submission.pdf': 'e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618',
     'reference/PESS_STOC_accessible.pdf': '4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558',
 }
-EDITORIAL_MAX_PAGES = 27
-EDITORIAL_MAX_REVIEW_PAGES = 15
-EDITORIAL_MAX_MAIN_PAGES = 13
+EDITORIAL_MAX_PAGES = 31
+EDITORIAL_MAX_REVIEW_PAGES = 26
+EDITORIAL_MAX_MAIN_PAGES = 24
 # Preserve the selected abstract; this is not a venue rule.
-EDITORIAL_MAX_ABSTRACT_WORDS = 250
-APPENDIX_TITLES = ('Capped search and finite precision', 'Bounded-digit boxes', 'Proofs of the further bounds')
-FIGURE_ASSETS = frozenset({'figures/overview.pdf'})
+EDITORIAL_MAX_ABSTRACT_WORDS = 300
+APPENDIX_TITLES = ('Quantum search with a cap, and finite precision', 'Proof of the black-box barrier', 'How sharp is the stability theorem?', 'Test programs and formalisation', 'Use of AI tools')
+FIGURE_ASSETS = frozenset()
+INLINE_FIGURE_SOURCES = frozenset({'intro.tex', 'overview.tex'})
+CONTENT_ANCHORS = ('Integer sums', 'Modular sums', 'Stability', 'Rank strip', 'Carry weights and lift', 'Kernel', 'Cores', 'Excess sampler', 'Sparse route', 'Dense route', 'Groups', 'Equal vector sums', 'Use of AI tools')
 LIPICS_RELEASE = 'v2021.1.3'
 TEMPLATE_ASSETS = ('lipics-v2021.cls', 'plainurl.bst', 'cc-by.pdf',
                    'lipics-logo-bw.pdf', 'orcid.pdf')
-SECTION_TITLES = (
-    'Introduction',
-    'Technical overview',
-    'Structure of few-collision instances',
-    'Two quantum primitives',
-    'Proof of the main theorem',
-    'Further results and open problems',
-)
+SECTION_TITLES = ('Introduction', 'Technical overview', 'Preliminaries', 'The structure of pigeonhole instances', 'Quantum procedures', 'The algorithm for integer sums', 'Vectors and groups', 'Discussion and open problems')
 
 
 def uncomment(source):
@@ -109,7 +105,7 @@ def figure_dependencies(sources, root=ROOT):
     figures = {}
     pattern = r'\\includegraphics\*?(?:\[[^]]*\])?\{([^}]+)\}'
     for path, content in sources.items():
-        if re.search(r'\\begin\{(?:tikzpicture|picture)\}', content):
+        if re.search(r'\\begin\{(?:tikzpicture|picture)\}', content) and path.relative_to(manuscript).as_posix() not in INLINE_FIGURE_SOURCES:
             raise ValueError(f'Unapproved inline drawing in active manuscript: {path.name}')
         matches = re.findall(pattern, content)
         if len(matches) != len(re.findall(r'\\includegraphics\b', content)):
@@ -173,10 +169,10 @@ def main_text_page_count(texts):
     references = next((i for i, text in enumerate(texts)
                        if re.search(r'(?m)^\s*References\s*\d*\s*$', text)), None)
     appendix = next((i for i, text in enumerate(texts)
-                     if any(title in normalized(text) for title in APPENDIX_TITLES)), None)
-    # References begin on their own page in this profile.
-    # The first appendix page itself is excluded from the review range.
-    review_end = len(texts) if appendix is None else appendix
+                     if APPENDIX_TITLES[0] in normalized(text)), None)
+    # The supplied complete version shares both boundary pages: closing main
+    # text/references and final references/Appendix A. Count each range honestly.
+    review_end = len(texts) if appendix is None else appendix + 1
     return {'appendix_start_pdf_page': None if appendix is None else appendix + 1,
             'appendix_pages': 0 if appendix is None else len(texts) - appendix,
             'appendix_page_range_inclusive': None if appendix is None else [appendix + 1, len(texts)],
@@ -186,9 +182,9 @@ def main_text_page_count(texts):
             'reference_page_range_inclusive': None if references is None else [references + 1, review_end],
             'main_text_start_pdf_page': None if start is None else start + 1,
             'references_start_pdf_page': None if references is None else references + 1,
-            'main_text_pages': None if start is None or references is None else references - start,
-            'main_text_page_range_inclusive': None if start is None or references is None else [start + 1, references],
-            'page_count_convention': 'Disjoint inclusive ranges: dedicated title/abstract page, main text, references, then appendices.'}
+            'main_text_pages': None if start is None or references is None else references - start + 1,
+            'main_text_page_range_inclusive': None if start is None or references is None else [start + 1, references + 1],
+            'page_count_convention': 'Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.'}
 
 
 def main_section_positions(text):
@@ -207,7 +203,11 @@ def main_section_positions(text):
 
 def abstract_word_count():
     """Count prose words with each formula as one token; an editorial convention."""
-    source = uncomment((ROOT / 'manuscript/abstract.tex').read_text())
+    source = '\n'.join(current_sources().values())
+    match = re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}', source, re.S)
+    if match is None:
+        raise ValueError('No abstract environment in active sources')
+    source = match.group(1)
     for pattern in (r'\$\$.*?\$\$', r'\\\[.*?\\\]', r'\\\(.*?\\\)', r'(?<!\\)\$(?:\\.|[^$])*?(?<!\\)\$'):
         source = re.sub(pattern, ' FORMULA ', source, flags=re.S)
     source = re.sub(r'\\(?:begin|end)\{[^}]+\}', ' ', source)

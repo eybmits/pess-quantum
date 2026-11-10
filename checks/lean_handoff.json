@@ -1,7 +1,7 @@
 {
   "source_zip": {
     "filename": "PESS_ICALP_sources.zip",
-    "sha256": "5fda5de47e0e58474928ae36f766b655d5072a8cb93511c92a4a7df1511042e8"
+    "sha256": "13e30b75bf1b48ae7b5525b35101d7c693f30799973ea8571518969d2a5051cf"
   },
   "original_lean_zip": {
     "filename": "PESS_Lean_Formalization.zip",
@@ -14,7 +14,13 @@
   },
   "paper": {
     "filename": "PESS_Complete_Paper.pdf",
-    "sha256": "6ef861e549f5531ffb5d924f2dde303da9f3dd9ecb693be1d5bd266de594e475"
+    "sha256": "2c04edd6dfbb819ef603b1e8d258bc779479960d0a9693952d5cd2734d5a0484"
   },
-  "scope": "Current binary-first paper/source ZIP; unchanged original Lean archives are historical and do not certify the current rewrite. The old minimal paper-note archive is not an instruction to restore the removed paragraph. No new Lean run or conference submission."
+  "scope": "Current 10 November paper, source ZIP and anonymous supplement. Fresh Lean 4.24 check covers only its structural component statements. Older Lean ZIPs are unchanged historical artifacts, not certificates for the current manuscript.",
+  "current_supplement": {
+    "filename": "PESS_ICALP_supplement.zip",
+    "sha256": "cd54aa99c78f24798d5e8714a3fc2c51c4d78fa9fc3c7184eb31b4c117663b2c",
+    "fresh_lean_component_check": true,
+    "entire_paper_verified": false
+  }
 }

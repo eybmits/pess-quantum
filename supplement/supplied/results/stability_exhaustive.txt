@@ -1,0 +1,35 @@
+n<=4 wmax=120: 9381250 lists (all prefixes included), 1640960 non-peelable, violations=0
+max A/D (all lists)                1.400000  at (3,4,5,6)
+max A/D (PESS promise)             1.000000  at (1,1)
+max A/F (PESS promise)             1.666667  at (2,3,4,5)
+min D/J (non-peelable lists)       0.263158  at (3,4,5,6)
+reference: 2/(3 pi) = 0.212207, 3 pi + 1 = 10.424778
+
+n<=5 wmax=70: 17259389 lists (all prefixes included), 8728373 non-peelable, violations=0
+max A/D (all lists)                1.461538  at (3,6,10,11,12)
+max A/D (PESS promise)             1.307692  at (4,5,6,7,8)
+max A/F (PESS promise)             2.428571  at (4,5,6,7,8)
+min D/J (non-peelable lists)       0.263158  at (1,6,8,10,12)
+reference: 2/(3 pi) = 0.212207, 3 pi + 1 = 10.424778
+
+n<=6 wmax=44: 15890699 lists (all prefixes included), 12137704 non-peelable, violations=0
+max A/D (all lists)                1.482759  at (3,6,12,22,23,24)
+max A/D (PESS promise)             1.387097  at (5,9,10,11,12,13)
+max A/F (PESS promise)             2.529412  at (5,9,10,11,12,13)
+min D/J (non-peelable lists)       0.263158  at (1,2,12,16,20,24)
+reference: 2/(3 pi) = 0.212207, 3 pi + 1 = 10.424778
+
+n<=7 wmax=48: 202927724 lists (all prefixes included), 183559302 non-peelable, violations=0
+max A/D (all lists)                1.491803  at (3,6,12,24,46,47,48)
+max A/D (PESS promise)             1.417910  at (5,10,19,20,21,22,23)
+max A/F (PESS promise)             2.771429  at (5,11,20,21,22,23,24)
+min D/J (non-peelable lists)       0.263158  at (1,2,4,24,32,40,48)
+reference: 2/(3 pi) = 0.212207, 3 pi + 1 = 10.424778
+
+n<=8 wmax=22: 5852924 lists (all prefixes included), 5578118 non-peelable, violations=0
+max A/D (all lists)                1.482759  at (4,8,15,16,17,18)
+max A/D (PESS promise)             1.387097  at (5,9,10,11,12,13)
+max A/F (PESS promise)             2.600000  at (10,15,18,19,20,21,22)
+min D/J (non-peelable lists)       0.263158  at (1,6,8,10,12)
+reference: 2/(3 pi) = 0.212207, 3 pi + 1 = 10.424778
+

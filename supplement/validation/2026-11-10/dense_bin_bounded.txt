@@ -1,0 +1,19 @@
+n=12  (N=2^12, weights uniform in [1, N/n])
+         p    b*p/N    Y*p/F    Grover cost / (sqrt(N)/p)
+      ~2^3     1.01     1.02                         1.05
+      ~2^4     1.00     1.00                         1.04
+      ~2^5     0.99     0.99                         1.03
+      ~2^6     1.08     1.11                         1.10
+      ~2^7     0.99     0.96                         1.03
+n=14  (N=2^14, weights uniform in [1, N/n])
+         p    b*p/N    Y*p/F    Grover cost / (sqrt(N)/p)
+      ~2^3     1.01     1.01                         1.04
+      ~2^4     0.97     0.96                         1.04
+      ~2^5     0.96     0.96                         1.03
+      ~2^6     0.99     0.98                         1.04
+      ~2^7     1.02     1.00                         1.07
+      ~2^8     0.94     0.93                         1.01
+n=12 S=8: F=2631, sum w^2 = C2-F = 9433, F^2/S = 865270 (few-pairs regime: True); 256 primes, R=2048
+   E[b] R/M = 1.000   E[Y] R/F = 1.000   E[Y^2] / (2F^2/(S R)) = 0.037  (the proof needs <= 1)
+n=14 S=16: F=11363, sum w^2 = C2-F = 51639, F^2/S = 8069861 (few-pairs regime: True); 512 primes, R=4096
+   E[b] R/M = 1.000   E[Y] R/F = 1.000   E[Y^2] / (2F^2/(S R)) = 0.038  (the proof needs <= 1)

@@ -1,36 +1,36 @@
 # ICALP Track A submission checklist
 
-Updated 30 October 2026 for the binary-first full-paper rewrite. A local build or private push is not a conference submission. [Validation](../checks/submission_revision.json) records artifact checks; [policy status](ICALP_2027.md) records their limits.
+Updated 10 November 2026 for the newly supplied paper and supplement. [Current validation](../checks/submission_revision.json) records artifact checks; [venue preparation](ICALP_2027.md) records the policy boundary. A local build or private push is not a conference submission.
 
 ## Scientific freeze
 
-- [ ] Review the Fourier sampler, flagged-state distribution, finite precision and capped wrong-guess behavior.
-- [ ] Review the dense-excess alternatives, joint prime–label moments, exact unranking and carry-padding collision lift.
-- [ ] Review the sorted largest-item step, discrepancy peeling, shared carry lift and all binary kernel/core boundary cases.
-- [ ] Review the complete bounded-digit extensions, compact splitting and digit-bound counting in the appendices.
-- [ ] Review the integer and modular time–space tradeoffs, fixed classical table model and polynomial active quantum workspace accounting.
-- [ ] Review the separate polynomial-total-space expected-time algorithm and its amplification/witness/tail analysis.
-- [ ] Review the primary-source quantum/classical comparison, QRACM/QRAQM distinction, Jin–Wu excess identification and normalization, and related-work promises.
-- [ ] Record independent human expert review if obtained, identifying the exact version and scope.
-- [ ] Keep both historical Lean packages separate from certification of the current rewrite; the active paper contains no Lean-certification paragraph.
-- [ ] Treat the 22,020-case binary diagnostic as finite evidence, not a general structural or quantum proof.
+- [ ] Review the Fourier sampler, correct-guess conditional distribution, finite precision and capped wrong-guess behavior.
+- [ ] Review dense-route pair counting, joint bin moments, access/unranking and all cap preconditions.
+- [ ] Review the simpler stability proof, rank strip, carry lift, kernel cases and core fallbacks.
+- [ ] Review modular, group, vector and separable-key scope, including boundary budgets and the Equal k-SUM interval promise.
+- [ ] Review black-box lower-bound assumptions and primary-source theorem references; keep them distinct from PESS lower bounds.
+- [ ] Review QRACM construction/storage and active-workspace accounting, plus the no-QRACM endpoint.
+- [ ] Keep the sharpness conjecture and random-instance simulations distinct from proved theorems.
+- [ ] Confirm the new Lean file's exact scope and fresh toolchain outcome; keep the two older packages version-specific.
+- [ ] Distinguish supplied numerical records, fresh bounded runs and any full reruns.
+- [ ] Record independent human expert review if obtained, identifying its version and scope.
 
-## Document and source freeze
+## Document and artifact freeze
 
-- [ ] Recheck final Track A deadline, portal, format, anonymity, page counting and disclosure rules.
-- [ ] Reconcile actual full-paper and abstract length with those rules; present editorial checks are not a compliance certificate.
-- [ ] Inspect all pages, equations, references, title and abstract in the unmodified official class.
-- [ ] Check anonymity in rendered text, metadata, links, comments and packaged bibliography.
-- [ ] Rebuild the source ZIP in a fresh directory and record its hashes and page-by-page comparison.
-- [ ] Exclude private author metadata, supplied PDFs, history, audits and Lean evidence from the anonymous package.
-- [ ] Record final commit and hosted check result for that exact commit.
+- [ ] Recheck the final Track A deadline, portal, format, anonymity, page counting and disclosure requirements.
+- [ ] Reconcile current full-paper and abstract length with those actual rules.
+- [ ] Inspect every page, equation, diagram, table and reference in the genuine official class.
+- [ ] Check anonymity in PDF text, metadata, links, source comments, bibliography and separate supplement.
+- [ ] Rebuild the source archive in an empty directory; record hashes and comparison with the current reading copy.
+- [ ] Include only intended anonymous files in each archive; exclude private worksheets and historical named artifacts.
+- [ ] Record the final commit and hosted check result for that commit.
 
 ## Author and submission actions
 
-- [ ] Complete actual author metadata, conflicts, funding, eligibility, permissions and declarations privately.
-- [ ] Approve the accurate AI methodology disclosure and required author declarations.
-- [ ] Confirm prior/simultaneous submission history against the final call.
-- [ ] Obtain explicit authorization before conference upload or public posting.
-- [ ] Preserve the actual receipt and uploaded-file hash after any authorized submission.
+- [ ] Complete author metadata, conflicts, funding, eligibility, permissions and declarations privately.
+- [ ] Confirm the detailed AI-assistance disclosure accurately reflects the supplied version and subsequent editing.
+- [ ] Check prior/simultaneous submission history against the final call.
+- [ ] Obtain explicit authorization for any conference upload or public posting.
+- [ ] Preserve the actual receipt and uploaded-file hashes after authorized submission.
 
-Historical PASS records apply only to their identified versions; they do not complete these scientific or author decisions.
+Historical PASS records do not complete scientific review or author declarations for a new version.

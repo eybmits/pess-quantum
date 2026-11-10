@@ -1,0 +1,29 @@
+{
+  "pess-quantum-icalp (1).pdf": {
+    "sha256": "c09623681a8e8202cb1bfd2f8c6a9b331cca4cca99c7a5dd89c02a89e48e49b5"
+  },
+  "pess-quantum-icalp-source.zip": {
+    "sha256": "3ee1a6ca74a9556495ce9b720e7f65c01d682efb2ff6dd0c0bdddbb9bf79dd31"
+  },
+  "pess-quantum-icalp-supplement.zip": {
+    "sha256": "e5d96d88eccb8e6900500e5ad1a5984d211bcbfbcc0341284aebe609ddfa3278"
+  },
+  "source_members": {
+    "intro.tex": "c4cbd1a8646f54654be6de18581ead84f6b12b7d51057d8af1994c2038b38062",
+    "lipics-v2021.cls": "ecae53dfd29c7b22d02a9065327c104760fb726a028b146d556732021a5977f0",
+    "primitives.tex": "3a9ed87c1deacf0bcb3001443f06491b09eef7669c56f3244469f97220c370a6",
+    "main.bbl": "bbdeeec525289d2c48d6ddcb324ef6deeb3ff9f9541e0e11d3d35079eb436136",
+    "cc-by.pdf": "91ab98989270efcbd884dff88f0cb67e48e4a7b8368895d761a070b2c43cf58a",
+    "refs.bib": "a38b2ed35e419c64e6bcf11836a5c3983bc8db85e0b50011e6e2314fa026c0a2",
+    "overview.tex": "a59b34476630bd88be1edf5ec62b668e04ba05fec205c2beb32fd69efcd9b3d4",
+    "orcid.pdf": "503580772e93ea803050d3a9db56736517ba78592010f486ba007e03e5a439cf",
+    "main.tex": "002b041e234b14de2e254941e82340957a351c652fd8a10321af3b5b44c3c24d",
+    "mainproof.tex": "849f64f81b4a72491e6249ceb75fce907bed322efe8fb6a9530945f5673eda29",
+    "lipics-logo-bw.pdf": "23cf408069b707ff63ca2a92565197c7aa9c93a029f210fc7197e01bb37de5e0",
+    "prelim.tex": "6b966c8a14c06869b2853d96a012faeecd06586de10a3b4985e0d54087e6ca63",
+    "README.txt": "cab466b88e914ff90ba7f48e8a940994673425ab1af34b359441eb80043c06ac",
+    "further.tex": "5f55a7b4dd25348046ece5e677bf9ef29ffdac8d213033a21b1788ba16856d2b",
+    "appendix.tex": "98dd904295fa114f3cc05956bd3b2485609db761728013bb03e173427c67a96a",
+    "structure.tex": "6f95297cea20c25e4994f6caadf686a25984a2da96bef2f1e37f160a2f0769c0"
+  }
+}

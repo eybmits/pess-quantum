@@ -1,46 +1,46 @@
 {
-  "revision": "2026-10-30-binary-first-rewrite",
-  "date": "2026-10-30",
-  "baseline_commit": "ed42cb3072c3c4093bfc0b1b7f9e0dab277c5fe2",
-  "scope": "Binary-first proof and exposition rewrite retaining all main bounds and general extensions.",
+  "revision": "2026-11-10-selected-version",
+  "date": "2026-11-10",
+  "baseline_commit": "1e581732856835160535bbb876e4d195e921f8f9",
+  "scope": "Adopt supplied complete paper and supplement with minimal audited corrections.",
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "6ef861e549f5531ffb5d924f2dde303da9f3dd9ecb693be1d5bd266de594e475"
+    "PESS_Complete_Paper.pdf": "2c04edd6dfbb819ef603b1e8d258bc779479960d0a9693952d5cd2734d5a0484"
   },
   "pages": {
-    "PESS_Complete_Paper.pdf": 26
+    "PESS_Complete_Paper.pdf": 30
   },
-  "appendix_start_pdf_page": 16,
-  "appendix_pages": 11,
+  "appendix_start_pdf_page": 25,
+  "appendix_pages": 6,
   "appendix_page_range_inclusive": [
-    16,
-    26
+    25,
+    30
   ],
-  "review_pages_including_title_and_references": 15,
+  "review_pages_including_title_and_references": 25,
   "review_page_range_inclusive": [
     1,
-    15
+    25
   ],
-  "reference_pages": 1,
+  "reference_pages": 2,
   "reference_page_range_inclusive": [
-    15,
-    15
+    24,
+    25
   ],
   "main_text_start_pdf_page": 2,
-  "references_start_pdf_page": 15,
-  "main_text_pages": 13,
+  "references_start_pdf_page": 24,
+  "main_text_pages": 23,
   "main_text_page_range_inclusive": [
     2,
-    14
+    24
   ],
-  "page_count_convention": "Disjoint inclusive ranges: dedicated title/abstract page, main text, references, then appendices.",
-  "abstract_words_formula_as_one": 191,
-  "title": "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum",
+  "page_count_convention": "Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.",
+  "abstract_words_formula_as_one": 281,
+  "title": "Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
   "source_fidelity": {
-    "status": "BINARY_FIRST_REWRITE_WITH_PRESERVED_GENERAL_RESULTS",
+    "status": "SUPPLIED_SOURCE_ADOPTED_WITH_DOCUMENTED_CORRECTIONS",
     "record": "checks/selected_source_fidelity.json"
   },
   "visual_review": {
-    "status": "PASS",
+    "status": "PASS_WITH_MINOR_PAGINATION_NOTES",
     "pages_inspected": [
       1,
       2,
@@ -67,15 +67,25 @@
       23,
       24,
       25,
-      26
+      26,
+      27,
+      28,
+      29,
+      30
     ],
-    "scope": "All 26 pages inspected individually by the editing agents for clipping, equations, symbols, figure, tables and page transitions. Final symbol corrections on pages 20-22 re-rendered and inspected."
+    "scope": "All 30 pages covered. No visible clipping, overlap, missing glyphs, broken formula layout, or illegible figures/tables.",
+    "minor_notes": [
+      "Theorem 1.3 starts with one statement line at bottom of page 3 and continues after Figure 1 on page 4; readable but aesthetically avoidable.",
+      "Underfull vbox at page 29 produces loose vertical spacing while Table 6 remains intact on page 30; no clipping or overlap."
+    ]
   },
   "latex_build": {
     "status": "PASS",
     "record": "build/document_build.json",
     "warnings": [],
-    "layout_notices": []
+    "layout_notices": [
+      "Underfull \\vbox (badness 2150) has occurred while \\output is active []"
+    ]
   },
   "mechanical_preflight": {
     "status": "PASS",
@@ -84,57 +94,65 @@
   "source_package_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_ICALP_sources.zip",
-    "archive_sha256": "5fda5de47e0e58474928ae36f766b655d5072a8cb93511c92a4a7df1511042e8",
-    "review_pdf_sha256": "6ef861e549f5531ffb5d924f2dde303da9f3dd9ecb693be1d5bd266de594e475",
-    "rebuilt_pdf_sha256": "cef00c7e34cbb46d475fa971a9031a2b2589066fa664ec70093e59744b53819d",
+    "archive_sha256": "13e30b75bf1b48ae7b5525b35101d7c693f30799973ea8571518969d2a5051cf",
+    "review_pdf_sha256": "2c04edd6dfbb819ef603b1e8d258bc779479960d0a9693952d5cd2734d5a0484",
+    "rebuilt_pdf_sha256": "3043ed09e47ff09a55e38c3c4561eab17afb4085f872199bd9532307b7808146",
     "clean_extraction_build": "PASS",
-    "pages": 26,
-    "appendix_start_pdf_page": 16,
-    "appendix_pages": 11,
+    "pages": 30,
+    "appendix_start_pdf_page": 25,
+    "appendix_pages": 6,
     "appendix_page_range_inclusive": [
-      16,
-      26
+      25,
+      30
     ],
-    "review_pages_including_title_and_references": 15,
+    "review_pages_including_title_and_references": 25,
     "review_page_range_inclusive": [
       1,
-      15
+      25
     ],
-    "reference_pages": 1,
+    "reference_pages": 2,
     "reference_page_range_inclusive": [
-      15,
-      15
+      24,
+      25
     ],
     "main_text_start_pdf_page": 2,
-    "references_start_pdf_page": 15,
-    "main_text_pages": 13,
+    "references_start_pdf_page": 24,
+    "main_text_pages": 23,
     "main_text_page_range_inclusive": [
       2,
-      14
+      24
     ],
-    "page_count_convention": "Disjoint inclusive ranges: dedicated title/abstract page, main text, references, then appendices.",
+    "page_count_convention": "Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.",
     "latex_warnings": [],
-    "layout_notices": [],
+    "layout_notices": [
+      "Underfull \\vbox (badness 2150) has occurred while \\output is active []"
+    ],
     "page_by_page_extracted_text_identical": true,
     "anonymous_identifier_scan": "PASS",
-    "scope": "Fresh LaTeX archive build; matching page text and pagination, not byte identity or mathematical certification. No Lean kernel run."
+    "scope": "Fresh source archive rebuild matches current page text and pagination; supplied PDF byte identity and mathematical certification are not claimed."
   },
   "formalization": {
-    "record": "checks/lean_certificate.json",
-    "supplied_evidence_consistency": "PASS",
-    "all_1166_supplied_files_unchanged": true,
-    "new_kernel_run": false,
-    "formal_integer_binary_specifications_and_counter_bounds": true,
-    "current_pdf_is_certificate_bound_snapshot": false,
-    "complete_operational_implementation_cost_refinement": false,
-    "all_manuscript_results_formalized": false,
-    "historical_340_component_evidence_unchanged": true,
-    "active_paper_formalization_claim": false
+    "current_component_record": "checks/supplement_validation.json",
+    "fresh_kernel_run": true,
+    "toolchain": "Lean 4.24.0",
+    "audited_endpoints": 10,
+    "current_component_source_sha256": "a20f530586a3cacf150563021aeeff8ce929b5c14beb3495ca59ab53d7bc5ae6",
+    "entire_paper_verified": false,
+    "historical_1166_supplied_files_unchanged": true,
+    "historical_lean_4_35_fresh_kernel_run": false,
+    "historical_lean_4_19_fresh_kernel_run": false
+  },
+  "supplement": {
+    "record": "checks/supplement_validation.json",
+    "profile": "bounded",
+    "full_numerical_schedule_rerun": false,
+    "archive_record": "checks/supplement_package.json",
+    "fresh_extraction_bounded_replay": "PASS"
   },
   "scientific_scope_review": {
-    "record": "audits/binary_rewrite_2026-10-30.md",
+    "record": "audits/selected_version_2026-11-10.md",
     "independent_human_review": false,
-    "scope": "Multi-agent proof/interface review and finite classical tests, not end-to-end proof certification."
+    "scope": "Bounded source/interface review and scoped structural formalization; no end-to-end algorithm certification."
   },
   "venue_policy": {
     "record": "docs/ICALP_2027.md",
@@ -151,12 +169,10 @@
   "repository_check_suite": {
     "status": "PASS",
     "command": "make check",
-    "new_binary_structure_suite_cases": 22020,
-    "fresh_lean_kernel_run": false,
-    "scope": "Artifact integrity, recorded proof evidence, anonymity controls, current finite classical structure tests and historical regression suites; not a complete proof or quantum implementation test.",
-    "new_certificate_consistency_check": "PASS",
-    "anonymous_source_negative_controls": 11,
-    "current_binary_structure": "PASS",
-    "legacy_recorded_evidence_and_finite_suites": "PASS"
+    "scope": "Integrity, source packaging controls, recorded new/historical evidence and historical finite suites.",
+    "anonymous_source_controls": 12,
+    "current_supplement_evidence": "PASS",
+    "historical_lean_consistency": "PASS",
+    "historical_finite_suites": "PASS"
   }
 }

@@ -1,37 +1,38 @@
 # Claims and assumptions
 
-The current [manuscript](../manuscript/PESS_Complete_Paper.tex) is the binary-first rewrite of 30 October 2026, under the title **A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum**. It preserves the earlier general results while moving their proofs to appendices. The preceding `ed42cb3` sources and PDF are [archived](../history/2026-10-30-before-binary-rewrite/README.md). [Validation](../checks/submission_revision.json) identifies the current artifact and pagination.
+The current [paper](../manuscript/PESS_Complete_Paper.tex) adopts the 10 November 2026 version **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. The [supplied PDF and sources](../reference/2026-11-10/) and [preceding version](../history/2026-11-10-before-new-version/) are preserved. [Validation](../checks/submission_revision.json) identifies the active rebuilt artifact.
 
-## Stated results
-
-For binary PESS, `N=2^n`, the weights are positive integers, and their total weight satisfies `W<N−1`. Excess `F=N−|supp f|` counts representations beyond the first; `C₂=∑ᵥfᵥ(fᵥ−1)` counts ordered collision pairs. A local reduced instance has population `M`.
+For binary inputs, `N=2^n`, `W=∑aᵢ`, and PESS assumes positive integer weights with `W<N−1`. Excess `F=N−|supp f|` counts representations beyond the first, while `C₂=∑fᵥ(fᵥ−1)` counts ordered colliding pairs. Reduced populations are denoted `M`.
 
 | Named statement | Guarantee and scope |
 | --- | --- |
-| Binary PESS | Time `O*(√N/S)` and `O*(S)` QRACM records for integer `1≤S≤N^(1/4)`, with success at least `2/3`; quarter-exponent time and table memory at the largest budget |
-| Sorted stability | Sorting gives `A=∑ᵢ|aᵢ−2^(i−1)|≤17D`, where `D=∑ᵥ₌₀ᵂ|fᵥ−1|`; under PESS, `1≤A<34F`. The discrepancy bound needs no PESS promise or prefix normalization |
-| Carry weight and collision lift | One positive carry item represents a pair of neighboring rank blocks and has an explicit injective collision lift |
-| Binary modular kernel | Population `<16A`, modulus below population, and a verified integer-collision lift |
-| Binary carry cores | A polynomial family of population `<64A` per instance; one has excess `>A²/(34²N)`. The nontrivial carry family has the stronger bound `>FQ/N`, for prefix population `Q` |
-| Sparse excess with witnesses | Given `B≥F≥1`, time `O*(S+√B+√(M/S))` and `O*(S)` QRACM records for a modular instance; all guesses retain their caps |
-| Dense excess | Given `M/S≤Δ<M`, time `O*(S+M/(S√Δ))` and `O*(S)` records; constant success when `F≥Δ`, without being given actual excess or collision-pair count |
-| Bounded-digit integer PESS | The same `O*(√N/S)` tradeoff for binary-encoded digit bounds, positive weights and weighted span `<N−1` |
-| Modular tradeoff | Arbitrary integer weights, modulus `q<N`, time `O*(S+√(N/S))`; restriction to a genuine sub-box yields time and records `O*(q^(1/3))` |
-| Small span | Time and QRACM records `O*((W+2)^(1/4))` |
-| Polynomial total space | Expected time `O*(min{√A,F/√C₂})≤O*(√F)` without QRACM; an excess upper bound `F≤B` gives bounded-error time `O*(√B)` |
+| Integer sums | Time `O*(√N/S)` with `O*(S)` QRACM records for integer `1≤S≤N^(1/4)`; success at least `2/3`; `S=1` gives polynomial total space without QRACM |
+| Modular sums | Arbitrary integer weights, modulus `q<N`, time `O*(S+√(N/S))`; restricting the input gives time and records `O*(q^(1/3))` |
+| Stability | Sorted positive weights satisfy `A≤(3π+1)D` without a pigeonhole promise or prefix normalization; strict PESS gives `1≤A<21F` |
+| Rank strip; carry weights and lift | Rank differences localize collisions; a positive carry weight has an explicit injective collision lift |
+| Kernel | A prefix of population `<16A`, with smaller modulus, whose modular collisions lift to original integer collisions |
+| Cores | At most `n` positive lists with population `<32A`; one has excess `>A²/(21²N)`; original-instance fallbacks cover boundary cases |
+| Sparse route | Given `B≥F≥1`, time `O*(S+√B+√(M/S))`; all guesses remain capped |
+| Dense route | Given `M/S≤Δ<M`, time `O*(S+M/(S√Δ))`; constant success when `F≥Δ` without knowledge of actual excess or pair count |
+| Near-binary inputs | Time `O*(min{A^(1/3),N^(1/4)})` with the respective table budget; `O*(√A)` in polynomial space without QRACM |
+| Small total | Time and QRACM records `O*(W^(1/4))`, or polynomial-space time `O*(W^(1/2))` |
+| Groups | For a product of cyclic groups with `2^n>|G|`, time/records `O*(|G|^(2/5))`; for `G=Z_p^d`, `O*((p|G|)^(1/3))`; polynomial-space time `O*(|G|^(1/2))` |
+| Equal vector sums | The integer bounds for non-negative integer vectors when the enclosing subset-sum box has fewer than `2^n` points |
+| Separable keys | Modular sums of coordinate contributions with explicitly enumerable polynomial-size local domains; polynomial factors depend on the maximum local-domain size |
+| Black-box barrier | A worst-case query lower bound for arbitrary functions `[M]→[M−1]`; it does not lower-bound the structured PESS algorithm |
 
-## Model and proof structure
+## Scope of the comparisons
 
-QRACM supplies coherent reads from classical records fixed during a quantum search. Their construction and storage are charged. QRAQM additionally allows addressed quantum data; the paper distinguishes it from the QRACM model. Polynomial active quantum workspace is **in addition to the QRACM access device**. The quarter-exponent result is not a polynomial-total-memory or polynomial-hardware claim. `O*` suppresses factors polynomial in complete binary input length, including encoded digit bounds.
+QRACM means coherent reads from classical records fixed during a search. Construction and storage are charged. Polynomial active workspace excludes the ideal QRACM access device. QRAQM additionally permits addressed quantum data. The paper compares stated upper bounds in those models; it does not prove a classical lower bound, a physical quantum advantage or optimality of the quarter exponent.
 
-The main text proceeds through introduction, technical overview, classical binary structure, quantum primitives, the main proof, and further results/open problems. The appendices supply capped amplification and finite precision, complete bounded-digit extensions, and the small-span and polynomial-space proofs. The dense procedure depends on the joint bin-population/excess estimate; standard amplitude amplification, QFT and residue-counting tables are credited as existing tools.
+The generic bin-query comparison does not show that hard oracle families occur as subset-sum bins. Optimizing the present cost expression explains the current exponent; stronger reductions or other algorithms may improve it. Random-instance simulations are heuristic evidence only. In particular the suggested `2^(n/5)` behavior is not a theorem.
 
-The comparison table uses the cited `N^(2/5)` quantum and `N^(1/3)` classical upper bounds, with memory models identified. The former reconstructed `0.262777…` comparator is no longer asserted in the current paper. No classical lower bound, optimality, practical speedup or quantum/classical separation is claimed.
+The new stability constant improves 17 to `3π+1`; the accompanying `3/2` statement is a conjecture supported by an explicit limiting family and finite searches. Those computations do not prove the conjecture.
 
-## Review and formalization boundaries
+The former arbitrary binary-encoded bounded-digit theorem and adaptive `min{√A,F/√C₂}` expected-time statement are retained in history, not presented as current theorems. A polynomial-size separable-key remark is not equivalent to arbitrary large digit bounds. The Equal k-SUM application uses the cited bounded numeric range, so modular equality has a no-wrap interpretation; a mere bound on the number of distinct sums would not suffice.
 
-The new sorted-stability proof was checked by reasoning and bounded diagnostics, including ties, zero discrepancy, kernel branches and boundary cases. The [22,020-case diagnostic](../checks/binary_structure_results.json) is finite evidence, not a proof of the general theorem or quantum resource analysis. A successful build or source-package reproduction does not establish mathematical correctness or novelty.
+## Verification boundaries
 
-The preserved [Lean artifact](../formalization/README.md) concerns an earlier manuscript and its defined execution/resource ledgers. Its sources, logs and exact manuscript-hash binding are unchanged. It is not a certificate for this rewritten paper or the new sorted-order proof, and no fresh kernel compilation was performed. The paper's Lean paragraph has therefore been removed. The resource-model limitations and uncovered secondary claims remain documented in [verification scope](VERIFICATION.md).
+The current [Lean supplement](../supplement/README.md) covers the rank strip, carry weight/lift and listed kernel-lifting implications. It omits stability and its analytic lemma, existence of the kernel's chosen carry index, the cores and all quantum results. [Supplement validation](../checks/supplement_validation.json) distinguishes supplied records from fresh checks and states exactly which programs were rerun.
 
-Related work must be compared under its stated promises. Restricted weight ranges, average-case inputs, growing density or large digit bounds do not automatically give worst-case bounds for arbitrary binary PESS. The [citation audit](CITATION_AUDIT.md) records the primary-source checks and their limits.
+The two historical Lean packages have separate versions, statements and manuscript bindings. Their inventories must not be added to the new file as a completion percentage. A PDF build, finite test suite or source-package reproduction is not a universal mathematical proof, a complete implementation-resource certificate or a novelty assessment. See [verification scope](VERIFICATION.md) and [citation audit](CITATION_AUDIT.md).

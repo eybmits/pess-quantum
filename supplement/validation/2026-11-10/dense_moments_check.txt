@@ -1,0 +1,41 @@
+doubled powers of two [1, 1, 2, 2, 4, 4, 8, 8, 16, 16, 32, 32]
+  n=12 S=  2: F=3969, R=64, Pr[good]=0.3721 (bound 0.00391), E[Y^2] / bound = 0.105
+  n=12 S=  4: F=3969, R=256, Pr[good]=0.2235 (bound 0.00195), E[Y^2] / bound = 0.117
+  n=12 S=  8: F=3969, R=512, Pr[good]=0.1762 (bound 0.00195), E[Y^2] / bound = 0.139
+  n=12 S= 16: F=3969, R=1024, Pr[good]=0.1056 (bound 0.00195), E[Y^2] / bound = 0.181
+  n=12 S= 32: F=3969, R=2048, Pr[good]=0.0569 (bound 0.00195), E[Y^2] / bound = 0.266
+  n=12 S= 64: F=3969, R=4096, Pr[good]=0.0295 (bound 0.00195), E[Y^2] / bound = 0.435
+1, 2, ..., 12 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  n=12 S=  2: F=4017, R=64, Pr[good]=0.3721 (bound 0.00391), E[Y^2] / bound = 0.106
+  n=12 S=  4: F=4017, R=256, Pr[good]=0.1725 (bound 0.00195), E[Y^2] / bound = 0.128
+  n=12 S=  8: F=4017, R=512, Pr[good]=0.1122 (bound 0.00195), E[Y^2] / bound = 0.172
+  n=12 S= 16: F=4017, R=1024, Pr[good]=0.0650 (bound 0.00195), E[Y^2] / bound = 0.260
+  n=12 S= 32: F=4017, R=2048, Pr[good]=0.0341 (bound 0.00195), E[Y^2] / bound = 0.437
+two values [3, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5]
+  n=12 S=  2: F=4055, R=64, Pr[good]=0.2959 (bound 0.00391), E[Y^2] / bound = 0.123
+  n=12 S=  4: F=4055, R=256, Pr[good]=0.1190 (bound 0.00195), E[Y^2] / bound = 0.175
+  n=12 S=  8: F=4055, R=512, Pr[good]=0.0678 (bound 0.00195), E[Y^2] / bound = 0.278
+  n=12 S= 16: F=4055, R=1024, Pr[good]=0.0360 (bound 0.00195), E[Y^2] / bound = 0.485
+near-binary with extras [1, 2, 4, 8, 16, 32, 64, 128, 256, 100, 200, 300, 77]
+  n=13 S=  2: F=7003, R=256, Pr[good]=0.2260 (bound 0.00098), E[Y^2] / bound = 0.058
+  n=13 S=  4: F=7003, R=512, Pr[good]=0.2714 (bound 0.00098), E[Y^2] / bound = 0.063
+  n=13 S=  8: F=7003, R=1024, Pr[good]=0.3185 (bound 0.00098), E[Y^2] / bound = 0.067
+  n=13 S= 16: F=7003, R=2048, Pr[good]=0.3188 (bound 0.00098), E[Y^2] / bound = 0.072
+  n=13 S= 32: F=7003, R=4096, Pr[good]=0.2060 (bound 0.00098), E[Y^2] / bound = 0.082
+  n=13 S= 64: F=7003, R=8192, Pr[good]=0.1147 (bound 0.00098), E[Y^2] / bound = 0.102
+arithmetic progression [110, 207, 304, 401, 498, 595, 692, 789, 886, 983, 1080, 1177]
+  n=12 S=  2: F=3797, R=256, Pr[good]=0.1971 (bound 0.00098), E[Y^2] / bound = 0.066
+  n=12 S=  4: F=3797, R=512, Pr[good]=0.1986 (bound 0.00098), E[Y^2] / bound = 0.078
+  n=12 S=  8: F=3797, R=1024, Pr[good]=0.1499 (bound 0.00098), E[Y^2] / bound = 0.098
+  n=12 S= 16: F=3797, R=2048, Pr[good]=0.0922 (bound 0.00098), E[Y^2] / bound = 0.132
+  n=12 S= 32: F=3797, R=4096, Pr[good]=0.0513 (bound 0.00098), E[Y^2] / bound = 0.197
+  n=12 S= 64: F=3797, R=8192, Pr[good]=0.0272 (bound 0.00098), E[Y^2] / bound = 0.324
+tight cluster [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011]
+  n=12 S=  2: F=3797, R=256, Pr[good]=0.1984 (bound 0.00098), E[Y^2] / bound = 0.063
+  n=12 S=  4: F=3797, R=512, Pr[good]=0.2021 (bound 0.00098), E[Y^2] / bound = 0.074
+  n=12 S=  8: F=3797, R=1024, Pr[good]=0.1498 (bound 0.00098), E[Y^2] / bound = 0.094
+  n=12 S= 16: F=3797, R=2048, Pr[good]=0.0922 (bound 0.00098), E[Y^2] / bound = 0.128
+  n=12 S= 32: F=3797, R=4096, Pr[good]=0.0511 (bound 0.00098), E[Y^2] / bound = 0.194
+  n=12 S= 64: F=3797, R=8192, Pr[good]=0.0271 (bound 0.00098), E[Y^2] / bound = 0.322
+1150 configurations (list, S) in the few-pairs regime: all moment bounds hold;
+smallest Pr[good] / (S/(8R)) = 8.9;  largest E[Y^2] / (2F^2/(SR)) = 0.566

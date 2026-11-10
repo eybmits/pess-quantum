@@ -1,97 +1,94 @@
 {
-  "status": "BINARY_FIRST_REWRITE_WITH_PRESERVED_GENERAL_RESULTS",
-  "date": "2026-10-30",
-  "baseline_commit": "ed42cb3072c3c4093bfc0b1b7f9e0dab277c5fe2",
-  "selected_pdf_path": "reference/PESS_ICALP_English_Full_Paper.pdf",
-  "selected_pdf_sha256": "f373afaca07b25bfaaf01c7cd8ed6e2d6c41e83b59b2aa16affd88a322425fc5",
+  "status": "SUPPLIED_SOURCE_ADOPTED_WITH_DOCUMENTED_CORRECTIONS",
+  "date": "2026-11-10",
+  "baseline_commit": "1e581732856835160535bbb876e4d195e921f8f9",
+  "selected_pdf_path": "reference/2026-11-10/PESS_supplied.pdf",
+  "selected_pdf_sha256": "c09623681a8e8202cb1bfd2f8c6a9b331cca4cca99c7a5dd89c02a89e48e49b5",
   "selected_pdf_identical_to_preserved_reference": true,
-  "rewrite_proposal": "reference/rewrite_proposal_2026-10-30.txt",
-  "rewrite_proposal_sha256": "0c9fb83b4d54e75b1c8e8baf5026ee60538b6ab3d8cc0bb2ff69a5ba7d664052",
-  "supplied_pdf_pages": 14,
-  "current_lipics_pdf_pages": 26,
-  "method": "Editorial and mathematical rewrite of the full English reconstruction in response to the preserved proposal. The main integer, modular, small-span and polynomial-space bounds are retained; a direct sorted binary proof is added and general proofs are moved to appendices. Neither textual equivalence to the supplied PDF nor certificate coverage of the rewritten proofs is claimed.",
-  "certificate_input_manuscript": {
-    "path": "history/2026-10-26-before-lean-note/PESS_Complete_Paper.pdf",
-    "sha256": "7e2aae41656be406aeeddf1d731f32a845af7dfc4f09003657eaebc2642f3f12",
-    "current_pdf_is_certificate_bound_snapshot": false
-  },
+  "supplied_pdf_pages": 30,
+  "current_lipics_pdf_pages": 30,
   "sections": {
     "manuscript/PESS_Complete_Paper.tex": {
-      "current_sha256": "84a2b9a2daae7191ee414189824bd0a98aac7b739c980d644138c630df0ff0c5"
+      "supplied_member": "main.tex",
+      "supplied_sha256": "002b041e234b14de2e254941e82340957a351c652fd8a10321af3b5b44c3c24d",
+      "current_sha256": "889764a79806688f96b0ae71b9e8da2985f60f85181e0dc0f21b34dc6dff6360",
+      "unchanged": false
     },
-    "manuscript/abstract.tex": {
-      "current_sha256": "5dbd2045c356f5f72be15dd19c51af33f04aff8ca2c439382389538e90bb7c89"
+    "manuscript/appendix.tex": {
+      "supplied_member": "appendix.tex",
+      "supplied_sha256": "98dd904295fa114f3cc05956bd3b2485609db761728013bb03e173427c67a96a",
+      "current_sha256": "a21a126d433aa70475e4e1144c0f439a1edb51f42ba64136bccaf45cce3c6121",
+      "unchanged": false
     },
-    "manuscript/binary_main.tex": {
-      "current_sha256": "ef05b3dd92455761bc529af8e4a7e7adb13b90b76e066e24a4217d776bd64bba"
+    "manuscript/further.tex": {
+      "supplied_member": "further.tex",
+      "supplied_sha256": "5f55a7b4dd25348046ece5e677bf9ef29ffdac8d213033a21b1788ba16856d2b",
+      "current_sha256": "90fa2db91a55c251e9ed18ff5934b8eaa8859a48fdbf36bc49b7d6097186e641",
+      "unchanged": false
     },
-    "manuscript/binary_quantum.tex": {
-      "current_sha256": "71759ca5ceca01795e1941b800f2a0ae6864ccd0ff6c48c0386fd76f43ee3196"
+    "manuscript/intro.tex": {
+      "supplied_member": "intro.tex",
+      "supplied_sha256": "c4cbd1a8646f54654be6de18581ead84f6b12b7d51057d8af1994c2038b38062",
+      "current_sha256": "69fe52e6c3cd6f6b6bc4f0887fd71344b12a30e630191b31ed34d4d7689884b9",
+      "unchanged": false
     },
-    "manuscript/binary_structure.tex": {
-      "current_sha256": "82cc4bc0cd79cf451df3fad1a81b34e0259ffc4677e88284f5aa4932964b00c9"
-    },
-    "manuscript/bounded_digits.tex": {
-      "current_sha256": "6dd8a7abe82b1b7ceb20e404eeb98934433e5779579eb83d43b88f127f832258"
-    },
-    "manuscript/disclosures.tex": {
-      "current_sha256": "36b337f32828fd86d207e755d7ce23570f543a7930034a8a6cf9e31832d5e4b0"
-    },
-    "manuscript/extensions.tex": {
-      "current_sha256": "e54d77c07e706252f3384e75b79c565e7c4fa6cb13e9f7385047f7aa3a4fbff9"
-    },
-    "manuscript/figures/overview.pdf": {
-      "current_sha256": "828c81262239f5d2235cedfa052596a4fd67da7b82b4d810ee20ac2916e367fa"
-    },
-    "manuscript/figures/overview.tex": {
-      "current_sha256": "ee78429019c9165556ff403af6f37a4f98e60729111d9a0cc6837be6038cc130"
-    },
-    "manuscript/further_proofs.tex": {
-      "current_sha256": "c003b6d350f4efb951b0a7682c5307361a3a5234e914441a7ac27789ca8d8e1c"
-    },
-    "manuscript/introduction.tex": {
-      "current_sha256": "15233db7a30492ade0a21aa41b9a9e723b1985658ae6d86e52dbce00b3fa388c"
-    },
-    "manuscript/main_body.tex": {
-      "current_sha256": "513bae58b31fddac38483bcca3e0a310e5d9c43c299568690d41aacc63318dfb"
+    "manuscript/mainproof.tex": {
+      "supplied_member": "mainproof.tex",
+      "supplied_sha256": "849f64f81b4a72491e6249ceb75fce907bed322efe8fb6a9530945f5673eda29",
+      "current_sha256": "849f64f81b4a72491e6249ceb75fce907bed322efe8fb6a9530945f5673eda29",
+      "unchanged": true
     },
     "manuscript/overview.tex": {
-      "current_sha256": "982ff5cedda46dd1b508815b7aecdf475e8aa05acc0f03046bd591739c67ea84"
+      "supplied_member": "overview.tex",
+      "supplied_sha256": "a59b34476630bd88be1edf5ec62b668e04ba05fec205c2beb32fd69efcd9b3d4",
+      "current_sha256": "a59b34476630bd88be1edf5ec62b668e04ba05fec205c2beb32fd69efcd9b3d4",
+      "unchanged": true
     },
-    "manuscript/preamble.tex": {
-      "current_sha256": "9f11840b98e6def04a0c969004dfa35eb916361ffbc41d518b0098b41c58e4cc"
+    "manuscript/prelim.tex": {
+      "supplied_member": "prelim.tex",
+      "supplied_sha256": "6b966c8a14c06869b2853d96a012faeecd06586de10a3b4985e0d54087e6ca63",
+      "current_sha256": "a045ab88ef34860b2597f06510c5ce53f169727212041eec96e9f4fe36793f96",
+      "unchanged": false
     },
-    "manuscript/precision.tex": {
-      "current_sha256": "748590ddbb7549aab2e88a5d65c44b60105fc85d05a169e3359f304f4df88a3f"
+    "manuscript/primitives.tex": {
+      "supplied_member": "primitives.tex",
+      "supplied_sha256": "3a9ed87c1deacf0bcb3001443f06491b09eef7669c56f3244469f97220c370a6",
+      "current_sha256": "6ba1b3a0704ec9720a70cb69cfa8f0c5f26f19e7937a5c1e84d4f39841b5a134",
+      "unchanged": false
     },
-    "manuscript/references.bib": {
-      "current_sha256": "2b60f926d2a36b46d1cb413ea2188e8553f4d7d17011603604737c8ede721f32"
+    "manuscript/refs.bib": {
+      "supplied_member": "refs.bib",
+      "supplied_sha256": "a38b2ed35e419c64e6bcf11836a5c3983bc8db85e0b50011e6e2314fa026c0a2",
+      "current_sha256": "a38b2ed35e419c64e6bcf11836a5c3983bc8db85e0b50011e6e2314fa026c0a2",
+      "unchanged": true
     },
-    "manuscript/references.tex": {
-      "current_sha256": "7303e0e94ae4d133823bd930afbd3805076e4d60f590bba4a735ee73e920e61e"
+    "manuscript/structure.tex": {
+      "supplied_member": "structure.tex",
+      "supplied_sha256": "6f95297cea20c25e4994f6caadf686a25984a2da96bef2f1e37f160a2f0769c0",
+      "current_sha256": "6f95297cea20c25e4994f6caadf686a25984a2da96bef2f1e37f160a2f0769c0",
+      "unchanged": true
     }
   },
-  "intentional_changes": [
-    "Retain title and official anonymous A4 LIPIcs without typography compression.",
-    "Explain binary PESS first; prove sorted aggregate stability directly.",
-    "Use a shared carry weight and explicit collision lift for kernels and cores.",
-    "Retain original-instance fallback when the selected prefix is the whole input.",
-    "Use the actual rank-offset strip of width A in the worked example and figure.",
-    "State sparse and dense interfaces before their proofs; give a capped main algorithm.",
-    "Make finite-precision guarantees uniform conditional on classical prime, label, scale and sampled dictionary.",
-    "Retain all general bounded-digit, modular, small-span and polynomial-space results with complete appendices.",
-    "Remove reconstructed gamma comparator and unbound Lean paragraph from active paper; preserve history and supplied formalization.",
-    "Distinguish fixed classical QRACM records, active quantum workspace, and QRAQM comparison."
-  ],
+  "source_archive_sha256": "3ee1a6ca74a9556495ce9b720e7f65c01d682efb2ff6dd0c0bdddbb9bf79dd31",
+  "method": "Adopt the supplied editable source, retaining the new title and full version; use authentic dependencies and narrowly documented correctness, attribution and hyperlink fixes. Supplied originals and previous version are preserved.",
   "content_inventory": {
-    "main_sections": 6,
-    "appendices": 3,
-    "figures": 1,
-    "tables": 2,
-    "numbered_statements": 19,
-    "references": 10,
-    "scoped_formalization_paragraphs": 0
+    "main_sections": 8,
+    "appendices": 5,
+    "figures": 3,
+    "tables": 6,
+    "references": 25,
+    "scoped_formalization_appendices": 1
   },
-  "review_record": "audits/binary_rewrite_2026-10-30.md",
-  "scope": "Rewrite provenance and bounded multi-agent review; not independent human expert verification, novelty clearance or operational cost certification."
+  "intentional_changes": [
+    "Remove unused thm-restate option to eliminate duplicate PDF destinations.",
+    "Correct caption hypcap setting and provisional PDF subject.",
+    "Condition ideal sampler distribution on successful output at the correct scale.",
+    "Handle S-prime=1 via the sparse group branch only.",
+    "Restore the bounded-value promise in the Equal k-SUM example.",
+    "Correct Ambainis theorem number and zero-frequency figure caption.",
+    "Use strict dense-example threshold and qualify the cost optimization.",
+    "Clarify active quantum workspace beyond the ideal QRACM device."
+  ],
+  "review_record": "audits/selected_version_2026-11-10.md",
+  "scope": "Source provenance and bounded AI-assisted review, not exhaustive novelty review or independent human expert verification."
 }

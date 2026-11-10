@@ -2,7 +2,7 @@
 
 Run after build_paper.py. --release also rejects visible drafting placeholders.
 --compare checks byte identity against an explicitly supplied comparison PDF.
-The preserved author PDF is provenance; the current reconstruction restores the earlier title and uses anonymous LIPIcs typography.
+The preserved author PDF is provenance; the current version retains its new title and uses authentic LIPIcs dependencies.
 No arXiv receipt, author declaration, human review or novelty result is inferred.
 """
 from pathlib import Path
@@ -16,7 +16,7 @@ from document_utils import (ROOT, TITLE, SOURCE_KIND, SUPPLIED_PDF_PAGES, SUPPLI
                             PRESERVED_REFERENCE_PDFS, SECTION_TITLES,
                             abstract_word_count, current_sources, normalized, EDITORIAL_MAX_PAGES,
                             EDITORIAL_MAX_MAIN_PAGES, EDITORIAL_MAX_REVIEW_PAGES,
-                            EDITORIAL_MAX_ABSTRACT_WORDS, APPENDIX_TITLES, FIGURE_ASSETS,
+                            EDITORIAL_MAX_ABSTRACT_WORDS, APPENDIX_TITLES, FIGURE_ASSETS, CONTENT_ANCHORS, INLINE_FIGURE_SOURCES,
                             figure_dependencies,
                             pdf_anonymity_findings,
                             anonymity_findings, main_text_page_count, main_section_positions, layout_findings,
@@ -84,25 +84,26 @@ check('no_unresolved_references', '??' not in all_text,
 check('no_blank_pages', all(len(t.strip())>100 for t in texts),
       'Every page has substantive extracted text; visual inspection is separate.')
 positions = main_section_positions(all_text)
-check('complete_six_section_story', all(p >= 0 for p in positions) and
+check('complete_eight_section_story', all(p >= 0 for p in positions) and
       positions == sorted(positions), {s: s in text for s in SECTION_TITLES})
-anchors = ['Theorem 1', 'Sorted stability', 'Carry weight and collision lift', 'Binary modular kernel', 'Binary carry cores', 'Sparse excess with witnesses', 'Dense excess', 'Polynomial total space']
+anchors = CONTENT_ANCHORS
 check('theorem_and_proof_anchors', all(s in text for s in anchors),
       {s: s in text for s in anchors})
 sources = current_sources()
 try:
     figures = figure_dependencies(sources)
     check('allowlisted_anonymous_figures', set(figures) == FIGURE_ASSETS,
-          {'included': sorted(figures), 'allowed': sorted(FIGURE_ASSETS),
+          {'included': sorted(figures), 'allowed': sorted(FIGURE_ASSETS), 'inline_sources': sorted(INLINE_FIGURE_SOURCES),
            'figure_pdf_text_metadata_and_links': 'PASS'})
 except (OSError, ValueError) as error:
     check('allowlisted_anonymous_figures', False, str(error))
 check('selected_quarter_exponent_and_model', 'QRACM' in text and 'Fourier' in all_text and
-      'polynomial active quantum workspace' in text,
-      'Binary-first paper: quarter exponent, Fourier sampling and fixed QRACM tables.')
-ai_pos, references_pos = all_text.rfind('AI methodology'), all_text.rfind('References')
-check('ai_disclosure_before_references', ai_pos > positions[-1] and references_pos > ai_pos,
-      'The closing AI disclosure follows Section 6 and precedes the references.')
+      'polynomially many qubits' in text,
+      'Selected paper: quarter exponent, Fourier excess sampler, QRACM and group extensions.')
+ai_pos, references_pos = all_text.rfind('Use of AI tools'), all_text.find('References')
+check('ai_disclosure_in_appendix', ai_pos > references_pos > positions[-1],
+      'Selected version places the AI disclosure in Appendix E after the references.')
+
 word_count = abstract_word_count()
 check('abstract_editorial_target', 0 < word_count <= EDITORIAL_MAX_ABSTRACT_WORDS,
       {'words_with_each_formula_counted_as_one': word_count, 'maximum_words': EDITORIAL_MAX_ABSTRACT_WORDS,
@@ -111,7 +112,7 @@ supplied = ROOT/SUPPLIED_PDF_PATH
 check('author_supplied_pdf_preserved', supplied.is_file() and
       hashlib.sha256(supplied.read_bytes()).hexdigest() == SUPPLIED_PDF_SHA256,
       {'path': str(supplied.relative_to(ROOT)), 'expected_sha256': SUPPLIED_PDF_SHA256,
-       'restored_title_and_anonymous_lipics_layout': True,
+       'selected_title_and_anonymous_lipics_layout': True,
        'supplied_pdf_content_equivalence_claimed': False})
 check('historical_reference_pdfs_preserved',
       all((ROOT/name).is_file() and hashlib.sha256((ROOT/name).read_bytes()).hexdigest() == expected
@@ -122,7 +123,7 @@ if args.release:
     check('no_visible_drafting_placeholders', not visible_placeholders, visible_placeholders)
 log = args.pdf.with_suffix('.log')
 if log.exists():
-    bad = re.findall(r'^.*(?:Warning|Overfull|undefined|multiply-defined).*$',
+    bad = re.findall(r'^.*(?:Warning|Overfull|undefined|multiply-defined|destination with the same identifier).*$',
                      log.read_text(errors='replace'), re.M)
     check('latex_log_clean', not bad, bad)
 else:

@@ -1,17 +1,17 @@
 # ICALP Track A metadata worksheet — private
 
-Updated **30 October 2026**. This named worksheet is excluded from the anonymous source archive. **Author to provide** marks unresolved information, not a proposed declaration. No submission form has been completed by this preparation.
+Updated **10 November 2026**. This named worksheet is excluded from the anonymous source archive. **Author to provide** marks unresolved information, not a proposed declaration. No submission form has been completed by this preparation.
 
 | Field | Supported value or status |
 | --- | --- |
-| Title | A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum |
+| Title | Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum |
 | Target | ICALP 2027, Track A: Algorithms, Complexity and Games |
 | Known author | Markus Baumann; omitted from the review PDF |
 | Known affiliation | Ludwig-Maximilians-Universität München (LMU), Munich, Germany; omitted from the review PDF |
 | Author order / additional authors | Author to confirm; no additional author inferred |
 | Contact email / ORCID | Author to provide |
 | Corresponding / submitting author | Author to designate |
-| Abstract | Use `manuscript/abstract.tex`; expand custom macros and inspect the portal preview |
+| Abstract | Use the abstract in `manuscript/PESS_Complete_Paper.tex`; expand custom macros and inspect the portal preview |
 | Suggested keywords | Quantum algorithms; Pigeonhole Equal Subset Sum; Fourier sampling; collision excess; time–space tradeoffs; sorted stability; QRACM |
 | Exact submission deadline / portal | Pending the final Track A call; see [ICALP preparation](ICALP_2027.md) |
 | Conference submission identifier | Not assigned in this preparation |
@@ -19,7 +19,7 @@ Updated **30 October 2026**. This named worksheet is excluded from the anonymous
 | Student-award eligibility | Author to determine from the actual rules and status |
 | Funding / acknowledgments | Author to provide approved details; unknown does not mean absent |
 | Conflicts of interest | Author to declare privately under the final Track A rules |
-| AI methodologies | Substantive OpenAI ChatGPT/Codex assistance; actual disclosure in `manuscript/disclosures.tex` |
+| AI methodologies | Substantive ChatGPT and Claude assistance as described by the supplied version, plus the adoption clarifications; inspect Appendix E in `manuscript/appendix.tex` |
 | Required declarations / consents | Author to inspect and decide in the final form; no consent recorded here |
 | DOI / proceedings volume / article number | Unassigned; do not populate the review draft with invented values |
 | Publication license | Not selected for the research; do not infer from the template's separate license |

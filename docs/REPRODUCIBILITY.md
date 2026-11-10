@@ -1,12 +1,10 @@
 # Reproduction
 
-The [current source](../manuscript/PESS_Complete_Paper.tex) is the binary-first rewrite of 30 October 2026 in the official anonymous LIPIcs template. It contains six main sections, one overview figure, two tables, and three technical appendices. The [current PDF](../build/PESS_Complete_Paper.pdf) is the single active reading copy. Pagination, exact source identifiers and build results are recorded in [validation](../checks/submission_revision.json).
+The [active paper](../manuscript/PESS_Complete_Paper.tex) adopts the PDF, source ZIP and supplement supplied on 10 November 2026. Original PDF and sources are preserved under [reference/2026-11-10](../reference/2026-11-10/); original supplementary files remain under [supplement/supplied](../supplement/supplied/). Current artifacts are identified in [validation](../checks/submission_revision.json).
 
-The original supplied PDFs and the preceding [17-page paper](../history/2026-10-30-before-binary-rewrite/README.md) remain preserved. The current rewrite deliberately changes organization, notation and presentation; it is not claimed to be text-identical to a supplied PDF. Source-package reproduction compares with the current reading copy. Equal extracted text does not imply byte-identical PDFs.
+## Paper and source archive
 
-## Paper and source package
-
-Install Python 3.10+, `latexmk`, a TeX distribution with BibTeX, and Poppler. From the repository root:
+Install Python 3.10+, `latexmk`, a full TeX distribution with BibTeX and TikZ, and Poppler. From the repository root:
 
 ```sh
 python3 -m pip install -r requirements.txt
@@ -14,43 +12,41 @@ make paper
 make package
 ```
 
-`make paper` builds and checks `build/PESS_Complete_Paper.pdf`. `make package` writes `dist/PESS_ICALP_sources.zip` and its inventory in `checks/source_package.json`. The archive contains the active anonymous TeX, bibliography, allowlisted `figures/overview.pdf`, and required official template assets and license. It excludes author worksheets, supplied/historical PDFs, Git metadata, audits and Lean sources.
+`make package` exports separate anonymous archives: `dist/PESS_ICALP_sources.zip` and `dist/PESS_ICALP_supplement.zip`. The latter includes the unchanged supplied files under `supplied/`, a checked replay wrapper, pinned NumPy dependency and anonymous instructions; private machine-path audit records are excluded.
 
-Extract the ZIP into a fresh directory and run:
+The active source archive has entry point `main.tex`. Extract it into an empty directory and run:
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-Inspect pages and metadata, then compare with the current reading copy. [Source reproduction](../checks/source_reproduction.json) identifies the checked files and result. PDF metadata can cause byte differences despite equal page content. Render previews remain outside Git. Final Track A rules remain a separate check in [venue preparation](ICALP_2027.md).
+The supplied README explains that its PDF was built with local stand-ins for `soul.sty` and `plainurl.bst`. The repository rebuild uses installed TeX packages and its genuine recorded publisher bibliography style. Bibliography rendering or pagination may therefore differ from the supplied PDF. Intentional editorial/correctness clarifications and the exact source comparison are recorded in [source fidelity](../checks/selected_source_fidelity.json).
 
-## Integrity and finite checks
+A clean archive rebuild is compared with the current reading copy, not asserted to reproduce the supplied PDF byte-for-byte. [Source reproduction](../checks/source_reproduction.json) records hashes and actual checks. Equal extracted text does not imply byte identity. Inspect rendered pages, embedded fonts, links and metadata as well.
+
+## Current supplement
+
+Follow [supplement/README.md](../supplement/README.md). The supplied `run_all.sh` is preserved; it is not run automatically as part of ordinary document building. The repository wrapper offers bounded diagnostics and explicit opt-in full experiments, and writes fresh logs separately from the original `results/` directory. The full exhaustive runs cover much larger ranges than the default validation, and the randomized time-limited search is hardware-dependent.
+
+After installing `supplement/requirements.txt`, `make supplement` runs the bounded profile. `make supplement LEAN=/path/to/lean-4.24.0/bin/lean` also checks the current component proof. The hosted push workflow repeats the bounded numerical profile; its ordinary push run does not install or rerun Lean.
+
+The current Lean file uses **Lean 4.24.0 with the core library only**. Use the explicit matching executable when reproducing it. The [validation report](../checks/supplement_validation.json) identifies the executable, source hashes, observed outcome and tested scope. Compilation of this file concerns the statements it contains, not stability, the core lemma or the quantum algorithm.
+
+The random-instance tree program is exploratory. A simulation output is not an average-case theorem or an asymptotic complexity measurement.
+
+## Repository and historical checks
 
 ```sh
 make check
 ```
 
-This checks package hashes, local links, supplied Lean-record consistency, anonymous-package controls, the current binary structural diagnostic, and retained historical regressions. [check_binary_structure.py](../checks/check_binary_structure.py) exercises 22,020 finite cases of sorted stability, kernel collision lifts and carry-core excess. It is not a quantum simulation, a general structural proof or an asymptotic resource certificate.
+This checks package integrity, local links, recorded formal evidence, anonymous packaging controls and the configured finite suites. The October `check_binary_structure.py` and direct-walk, earlier binning, sampling and budget suites remain historical diagnostics; they do not become tests of every new theorem when the manuscript changes.
 
-The direct-walk, earlier binning, sampling and budget suites concern prior proof components and keep their historical scope. After intentional edits and validation refreshes, `make manifest` updates package hashes only; it does not create new mathematical evidence.
+The unchanged older packages use separate toolchains:
 
-## Two separate Lean artifacts
+- [Lean 4.19 components](../lean/CURRENT_STATUS.md): `make lean` concerns the September component proofs with pinned mathlib.
+- [Lean 4.35 supplied artifact](../formalization/README.md): `make certificate` checks supplied hashes and recorded audit consistency; fresh reproduction is a separate operation in a disposable copy.
 
-The active paper makes no Lean-certification claim. Both preserved packages concern earlier versions, and neither has been freshly recompiled for the binary rewrite.
+Never combine these inventories into a percentage of the present paper formally verified. The current paper's narrow Lean statements and the historical model-ledger limitations are explained in [verification scope](VERIFICATION.md).
 
-For the historical September component package, install Lean 4.19.0 with mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`, then run:
-
-```sh
-cd lean
-lake exe cache get
-bash verify.sh
-python3 verification/check_current.py
-```
-
-The 236 historical and 104 supplemental statements are unchanged. Positive and expected-rejection controls distinguish kernel checks from environment failures. `python3 lean/verification/check_release.py`, run from the repository root, checks preserved hashes, maps and logs without rerunning Lean. See [legacy status](../lean/CURRENT_STATUS.md).
-
-The separate [supplied artifact](../formalization/verified/) uses Lean 4.35.0 and its own pinned dependencies. `make certificate` checks its original manifest, source snapshots, compiler records and axiom log without running Lean. Fresh reproduction should use a disposable copy to preserve the original logs; instructions are in [formalization/README.md](../formalization/README.md). Its formal resource conclusions concern the defined counters, and its exact PDF binding remains the preserved earlier manuscript. See [verification scope](VERIFICATION.md).
-
-## Hosted checks
-
-[GitHub Actions](https://github.com/eybmits/pess-quantum/actions) runs recorded-evidence and finite checks on pushes and pull requests. Document and legacy fresh-Lean jobs are available by manual dispatch. Inspect the run for the actual pushed commit: local success alone does not establish hosted success, and a private push is not a conference submission.
+[GitHub Actions](https://github.com/eybmits/pess-quantum/actions) must be inspected for the exact pushed commit. Local document builds, hosted integrity checks and fresh Lean runs are distinct events. Final venue compliance and conference submission are separate author actions.

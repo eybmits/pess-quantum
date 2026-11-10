@@ -1,0 +1,20 @@
+{
+  "source_zip": {
+    "filename": "PESS_ICALP_sources.zip",
+    "sha256": "5fda5de47e0e58474928ae36f766b655d5072a8cb93511c92a4a7df1511042e8"
+  },
+  "original_lean_zip": {
+    "filename": "PESS_Lean_Formalization.zip",
+    "sha256": "ccbcc25e79451035c600989eceb1922f54e9e5fcbe2221d5024e8206aac35e2e"
+  },
+  "minimal_note_zip": {
+    "filename": "PESS_Lean_Paper_Ergaenzung.zip",
+    "sha256": "718bde047189f9534d6694520361333e796f83709645ba33d9cc2a18661755c3",
+    "historical_only": true
+  },
+  "paper": {
+    "filename": "PESS_Complete_Paper.pdf",
+    "sha256": "6ef861e549f5531ffb5d924f2dde303da9f3dd9ecb693be1d5bd266de594e475"
+  },
+  "scope": "Current binary-first paper/source ZIP; unchanged original Lean archives are historical and do not certify the current rewrite. The old minimal paper-note archive is not an instruction to restore the removed paragraph. No new Lean run or conference submission."
+}

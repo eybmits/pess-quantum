@@ -1,0 +1,8 @@
+(a)-(c) product formula, norm facts, flag probability: 600 random instances over 12 groups, all pass
+(d) packing of vector sums: 300 random instances, all pass
+(e) linear bins p=3 d=4 j=2: max |empirical - p^-j| = 0.0144  (p^-j = 0.1111)
+(e) linear bins p=5 d=3 j=1: max |empirical - p^-j| = 0.0178  (p^-j = 0.2000)
+(e) linear bins p=7 d=5 j=2: max |empirical - p^-j| = 0.0058  (p^-j = 0.0204)
+(e) linear bins p=2 d=8 j=3: max |empirical - p^-j| = 0.0185  (p^-j = 0.1250)
+(f) capped search: smallest success probability over all tested L and p >= 1/L^2: 0.4358
+(g) running example: max |product - w^(7k)| = 2.9e-14

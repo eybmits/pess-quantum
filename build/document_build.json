@@ -2,12 +2,14 @@
   "PESS_Complete_Paper": {
     "pdf": "build/PESS_Complete_Paper.pdf",
     "latex_warnings": [],
-    "layout_notices": [],
+    "layout_notices": [
+      "Underfull \\vbox (badness 2150) has occurred while \\output is active []"
+    ],
     "compiled": true,
-    "source_kind": "Binary-first rewrite of the complete English paper, with classical structure first, QRACM interfaces, a technical diagram and full general proofs in appendices.",
+    "source_kind": "User-supplied 10 November ICALP paper and supplement, rebuilt with authentic template dependencies and documented local corrections.",
     "target_venue": "ICALP 2027 Track A",
     "final_track_a_compliance_verified": false,
-    "supplied_pdf": "reference/PESS_ICALP_English_Full_Paper.pdf",
+    "supplied_pdf": "reference/2026-11-10/PESS_supplied.pdf",
     "supplied_pdf_byte_identity_claimed": false
   }
 }

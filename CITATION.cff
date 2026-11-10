@@ -1,25 +1,22 @@
 cff-version: 1.2.0
-message: "Please cite the manuscript for its algorithmic claims and identify the artifact commit when referring to the Lean companions."
+message: "Please cite the manuscript for its algorithmic claims and identify the artifact commit and version when referring to the supplement."
 type: software
-title: "A Faster Quantum Algorithm for Pigeonhole Equal Subset Sum: manuscript and preserved research artifacts"
+title: "Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum"
 authors:
   - family-names: Baumann
     given-names: Markus
 abstract: >-
-  Binary-first Pigeonhole Equal Subset Sum manuscript in anonymous ICALP
-  LIPIcs format. The main result states quantum time O*(sqrt(N)/S) with
-  O*(S) classical records supporting quantum random access (QRACM), for
-  1 <= S <= N^(1/4), yielding the binary worst-case exponent 1/4.
-  Polynomial active quantum workspace is in addition to the QRACM device.
-  The proof combines sorted aggregate stability, shared carry reductions,
-  Fourier excess sampling and dense collision search. Complete appendices
-  retain bounded-digit and modular tradeoffs, small-span refinements,
-  finite-precision implementation details and a polynomial-total-space
-  excess-sensitive algorithm. Finite structural diagnostics are included
-  with their bounded scope. Two unchanged Lean artifacts concern earlier
-  manuscript versions; the current paper makes no Lean-certification claim,
-  and no fresh kernel run or complete operational cost refinement is claimed.
-  No conference submission or public release is claimed.
+  Anonymous LIPIcs manuscript and reproducible research artifacts for Pigeonhole
+  Equal Subset Sum. The binary algorithm has time O*(sqrt(N)/S) with O*(S)
+  QRACM records for 1 <= S <= N^(1/4), giving a quarter-exponent endpoint and
+  a polynomial-space square-root endpoint without QRACM. The paper combines
+  Fourier excess sampling with sorted stability and carry reductions, and
+  treats modular sums, finite abelian groups, vectors and separable keys.
+  The current Lean 4.24 supplement formalizes specified rank, carry and
+  kernel-lifting arguments only; finite diagnostics and exploratory random
+  experiments have their stated bounded scope. Two older Lean packages remain
+  separate historical artifacts. No end-to-end quantum resource certification,
+  conference submission or public release is claimed.
 keywords:
   - quantum algorithms
   - Pigeonhole Equal Subset Sum
@@ -27,4 +24,4 @@ keywords:
   - collision excess
   - time-space tradeoffs
   - QRACM
-  - formalization provenance
+  - Lean

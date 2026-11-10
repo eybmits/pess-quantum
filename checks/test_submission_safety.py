@@ -133,6 +133,14 @@ class SubmissionSafety(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Nonallowlisted figure'):
             collect_source_files(self.root)
 
+    def test_inline_drawing_requires_selected_source(self):
+        (self.manuscript/'body.tex').write_text(r'\begin{tikzpicture}\end{tikzpicture}')
+        with self.assertRaisesRegex(ValueError, 'Unapproved inline drawing'):
+            collect_source_files(self.root)
+        with patch('document_utils.INLINE_FIGURE_SOURCES', frozenset({'body.tex'})):
+            files, _ = collect_source_files(self.root)
+            self.assertIn('body.tex', files)
+
     @patch("document_utils.FIGURE_ASSETS", frozenset({"figures/balance.pdf"}))
     def test_figure_metadata_and_visible_identity_are_rejected(self):
         (self.manuscript/'body.tex').write_text(r'\includegraphics{figures/balance.pdf}')

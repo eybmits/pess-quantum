@@ -1,0 +1,4 @@
+part 1: 23866 sorted lists, all checks pass; largest A/D = 1.4615
+part 2: 62689 PESS instances, all checks pass
+        kernel cases: whole list 36751, prefix without wrap-around 13161, prefix modulo c_j 12777
+        block identity checked on 17731 instances; sampler facts checked on 57854 kernels

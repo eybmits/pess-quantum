@@ -19,7 +19,7 @@ with (build / (name + '_console.log')).open('w') as output:
          '-outdir=../build', name + '.tex'],
         cwd=root / 'manuscript', stdout=output, stderr=subprocess.STDOUT, check=True)
 log = (build / (name + '.log')).read_text(errors='replace')
-bad = re.findall(r'^.*(?:Warning|Overfull|undefined|multiply-defined).*$', log, re.M)
+bad = re.findall(r'^.*(?:Warning|Overfull|undefined|multiply-defined|destination with the same identifier).*$', log, re.M)
 bib_log = build / (name + '.blg')
 if bib_log.exists():
     bad.extend(re.findall(r'^.*(?:Warning--|error message|I couldn.t open).*$', bib_log.read_text(errors='replace'), re.M))

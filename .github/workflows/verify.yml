@@ -30,14 +30,20 @@ jobs:
         run: python3 checks/check_repository.py
       - name: Check supplied Lean certificate consistency
         run: python3 checks/check_lean_certificate.py
+      - name: Check current supplement records
+        run: python3 checks/check_supplement_evidence.py
       - name: Check recorded source and proof evidence
         run: python3 lean/verification/check_release.py
       - name: Check anonymous-source packaging controls
         run: |
           python3 -m pip install -r requirements.txt
           python3 checks/test_submission_safety.py
-      - name: Check current binary structure on finite instances
+      - name: Check previous binary structure on finite instances
         run: python3 checks/check_binary_structure.py
+      - name: Replay current bounded supplement
+        run: |
+          python3 -m pip install -r supplement/requirements.txt
+          python3 supplement/reproduce.py --output /tmp/pess-supplement-replay
       - name: Reproduce historical component regression checks
         run: |
           python3 checks/check_examples.py

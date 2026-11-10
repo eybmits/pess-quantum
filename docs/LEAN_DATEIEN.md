@@ -1,18 +1,22 @@
-# Aktuelle Paper-Dateien und erhaltene Lean-Artefakte
+# Aktuelle Paper-Dateien und Lean-Artefakte
 
-Die Ausgabedateien liegen im bestehenden `outputs`-Ordner neben dem Repository:
+Die aktuelle Fassung heißt **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. Die bereitgestellten Dateien vom 10. November 2026 ersetzen die vorherige Lesefassung.
 
-| Datei | Verwendung |
+| Datei oder Pfad | Verwendung |
 | --- | --- |
-| `PESS_Complete_Paper.pdf` | Aktuelle vollständige ICALP-Fassung: binärer Hauptbeweis, offizielle anonyme LIPIcs-Vorlage, vollständige Anhänge |
-| `PESS_ICALP_sources.zip` | Aktive anonyme LaTeX-Quellen einschließlich Abbildung und Template; Einstieg `main.tex` |
-| `PESS_Lean_Formalization.zip` | Unverändertes geliefertes Lean-Paket mit Originalquellen und Prüfprotokollen für eine frühere Fassung |
-| `PESS_Lean_Paper_Ergaenzung.zip` | Historische Absatz-Ergänzung vom 26. Oktober; nicht Bestandteil des aktuellen Papers |
+| `outputs/PESS_Complete_Paper.pdf` | Aktuelle neu gebaute anonyme LIPIcs-Fassung |
+| `outputs/PESS_ICALP_sources.zip` | Aktive LaTeX-Quellen und offizielle Build-Abhängigkeiten; Einstieg `main.tex` |
+| `outputs/PESS_ICALP_supplement.zip` | Anonymes Supplement mit unveränderten Originaldateien und geprüftem Reproduktionsskript |
+| `supplement/supplied/` | Originaldateien des neuen anonymen Supplements, unverändert |
+| `supplement/reproduce.py` | Begrenzte Reproduktion mit separaten neuen Protokollen |
+| `supplement/supplied/lean/PessStructure.lean` | Aktuelle partielle Formalisierung mit Lean 4.24.0 |
+| `outputs/PESS_Lean_Formalization.zip` | Unverändertes historisches Lean-4.35-Paket für eine frühere Fassung |
+| `outputs/PESS_Lean_Paper_Ergaenzung.zip` | Historische Absatz-Ergänzung vom 26. Oktober; nicht für die neue Fassung übernehmen |
 
-Seit der Überarbeitung vom 30. Oktober enthält das Paper keinen Lean-Zertifizierungshinweis mehr. Der neue binäre Sortierbeweis und die umgeschriebene Fassung wurden nicht frisch in Lean zertifiziert. Die erhaltenen Pakete bleiben für ihre ursprüngliche Version verfügbar; ihr Bezug auf die damalige PDF und ihre Aussagen werden nicht nachträglich verändert.
+Der `outputs`-Ordner liegt neben dem Repository. Die [Supplement-Anleitung](../supplement/README.md) und der [Prüfbericht](../checks/supplement_validation.json) unterscheiden die mitgelieferten Ergebnisse von tatsächlich neu ausgeführten Prüfungen.
 
-Das Lean-Paket gehört nicht in den TeX-Compilerpfad und ist vom anonymen Quellen-ZIP ausgeschlossen. `make certificate` prüft die Konsistenz der gelieferten Dateien und Auditdaten, ohne den Lean-Kernel neu auszuführen. Die Toolchain und die getrennte Reproduktion beschreibt [formalization/README.md](../formalization/README.md).
+Die neue Lean-Datei behandelt den Rank-Strip, die Carry-Gewichte samt injektiver Abbildung und die angegebenen Kernel-Lifting-Argumente. Nicht formalisiert sind das Stabilitätstheorem, die Existenz des gewählten Carry-Index, die Cores und sämtliche Quantenalgorithmen. Das Paper ist dadurch nicht Ende-zu-Ende zertifiziert.
 
-Das historische Paket formalisiert Integer-/Binärspezifikationen und definierte Operations-/Speicherzähler. Es belegt weder sämtliche Implementierungskosten noch alle sekundären Paper-Ergebnisse. Der Absatz aus der alten Ergänzungs-ZIP sollte daher nicht ungeprüft in die neue Fassung kopiert werden. Details stehen unter [Verifikationsumfang](VERIFICATION.md).
+Die beiden älteren Pakete behalten ihre eigenen Toolchains und ihre ursprüngliche Reichweite. `make certificate` prüft nur die Konsistenz des historischen Lean-4.35-Pakets; `make lean` betrifft die historischen Lean-4.19-Komponenten. Beides ist getrennt vom neuen Kernbibliotheks-Beweis. Details stehen unter [Verifikationsumfang](VERIFICATION.md).
 
-Das vollständige Projekt bleibt im vorhandenen privaten Repository. Die frühere Veröffentlichungsanleitung wurde nicht als Auftrag für ein öffentliches Release, eine neue Lizenz oder einen DOI ausgeführt.
+Das anonyme LaTeX-Quellenpaket und das anonyme Supplement sind getrennte Artefakte. Das vollständige Projekt bleibt im vorhandenen privaten Repository. Eine Übernahme oder ein Git-Push ist keine öffentliche Veröffentlichung und keine Konferenzeinreichung.

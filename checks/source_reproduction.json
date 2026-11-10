@@ -1,38 +1,40 @@
 {
   "status": "PASS",
   "source_archive": "dist/PESS_ICALP_sources.zip",
-  "archive_sha256": "5fda5de47e0e58474928ae36f766b655d5072a8cb93511c92a4a7df1511042e8",
-  "review_pdf_sha256": "6ef861e549f5531ffb5d924f2dde303da9f3dd9ecb693be1d5bd266de594e475",
-  "rebuilt_pdf_sha256": "cef00c7e34cbb46d475fa971a9031a2b2589066fa664ec70093e59744b53819d",
+  "archive_sha256": "13e30b75bf1b48ae7b5525b35101d7c693f30799973ea8571518969d2a5051cf",
+  "review_pdf_sha256": "2c04edd6dfbb819ef603b1e8d258bc779479960d0a9693952d5cd2734d5a0484",
+  "rebuilt_pdf_sha256": "3043ed09e47ff09a55e38c3c4561eab17afb4085f872199bd9532307b7808146",
   "clean_extraction_build": "PASS",
-  "pages": 26,
-  "appendix_start_pdf_page": 16,
-  "appendix_pages": 11,
+  "pages": 30,
+  "appendix_start_pdf_page": 25,
+  "appendix_pages": 6,
   "appendix_page_range_inclusive": [
-    16,
-    26
+    25,
+    30
   ],
-  "review_pages_including_title_and_references": 15,
+  "review_pages_including_title_and_references": 25,
   "review_page_range_inclusive": [
     1,
-    15
+    25
   ],
-  "reference_pages": 1,
+  "reference_pages": 2,
   "reference_page_range_inclusive": [
-    15,
-    15
+    24,
+    25
   ],
   "main_text_start_pdf_page": 2,
-  "references_start_pdf_page": 15,
-  "main_text_pages": 13,
+  "references_start_pdf_page": 24,
+  "main_text_pages": 23,
   "main_text_page_range_inclusive": [
     2,
-    14
+    24
   ],
-  "page_count_convention": "Disjoint inclusive ranges: dedicated title/abstract page, main text, references, then appendices.",
+  "page_count_convention": "Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.",
   "latex_warnings": [],
-  "layout_notices": [],
+  "layout_notices": [
+    "Underfull \\vbox (badness 2150) has occurred while \\output is active []"
+  ],
   "page_by_page_extracted_text_identical": true,
   "anonymous_identifier_scan": "PASS",
-  "scope": "Fresh LaTeX archive build; matching page text and pagination, not byte identity or mathematical certification. No Lean kernel run."
+  "scope": "Fresh source archive rebuild matches current page text and pagination; supplied PDF byte identity and mathematical certification are not claimed."
 }

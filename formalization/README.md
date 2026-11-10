@@ -2,7 +2,7 @@
 
 The [verified/](verified/) subtree preserves all 1,166 files of the supplied `PESS_Lean_Formalization.zip` byte-for-byte. Its [README](verified/README.txt), [status](verified/STATUS.json), [manuscript map](verified/PAPER_MAP.md), [audit](verified/verification/audit.json) and [manifest](verified/MANIFEST.json) retain their original claims, dates and scope. No supplied source, log, provenance or vendor license was changed.
 
-The current binary-first paper does not claim certification by this package. Its Lean paragraph was removed on 30 October 2026; the new sorted-order proof and rewritten manuscript have not been linked to a fresh kernel run. The supplied files and their original PDF-hash binding remain unchanged.
+The current paper does not claim certification by this historical package. The November version has a separate [Lean 4.24 supplement](../supplement/README.md), freshly checked for its specified rank/carry/kernel-lifting statements only. This Lean 4.35 package keeps its original PDF-hash binding and sources unchanged; no fresh kernel run of this package occurred during adoption.
 
 ## What is established by the written endpoints
 
@@ -43,4 +43,4 @@ The active manuscript and anonymous source ZIP exclude the previous formal-verif
 
 The accompanying publication guide is a proposal, not an executed release procedure. No new repository, public release, tag, license choice, DOI or Zenodo deposition was created. This repository remains the private working repository.
 
-The 30 October rewrite leaves every file in `verified/` unchanged. No new kernel run, exact-current-PDF certification, or complete operational machine-cost refinement is claimed.
+The 10 November adoption leaves every file in `verified/` unchanged. The separate current structural check does not refresh this package, change its PDF binding or establish a complete operational machine-cost refinement.
