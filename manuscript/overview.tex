@@ -168,4 +168,4 @@ Worst case & $N^{1/3}$ & $N^{1/4}$ \\
 \end{tabular}
 \end{table}
 
-\subparagraph*{Why not faster?} At $A\approx N^{3/4}$ and $S=N^{1/4}$ all costs coincide: the kernel has $N^{3/4}$ subsets and may have excess $N^{1/2}$, so that the sampler, the witness search, the table and the dense alternative each cost $N^{1/4}$. For larger $A$ the cost is that of collision search in a bin, which is optimal as long as the bin is treated as a black box (\cref{sec:discussion}). Improving the exponent therefore requires a new way of using the additive structure inside a bin.
+\subparagraph*{Why not faster?} At $A\approx N^{3/4}$ and $S=N^{1/4}$ all costs coincide: the kernel has $N^{3/4}$ subsets and may have excess $N^{1/2}$, so that the sampler, the witness search, the table and the dense alternative each cost $N^{1/4}$. For larger $A$ the cost is that of collision search in a bin, and \cref{sec:discussion} shows that our analysis of this step cannot give a smaller exponent; this is not a lower bound for all algorithms. Improving the exponent therefore calls for stronger structural guarantees or a new way of using the additive structure inside a bin.

@@ -1,3 +1,7 @@
+# Citation and claim corrections — 15 November 2026
+
+Apply the four corrections of the [15 November review](audits/review_2026-11-15.md) at the author's request: describe Bhati et al.'s results with their actual input distribution, success probability, conditions and worst-case conjecture; replace the overview's black-box optimality remark by the upper-bound-only statement of Section 8; credit Jin and Wu with the first classical improvement and cite their Section 3.1; and state the modular bound's QRACM use in the abstract. Theorems, proofs and constants are unchanged. The paper grows to 31 pages because the references run onto page 26. Validation, source-fidelity and reproduction records, the anonymous source archive and the arXiv build are refreshed.
+
 # Review, arXiv build and submission readiness — 15 November 2026
 
 The manuscript text is unchanged. An AI-assisted review checked every proof and found no mathematical error; independent numerical checks agreed with every claim tested. Four open manuscript items (the description of Bhati et al., an optimality remark in the overview, Jin–Wu priority, and the abstract's modular memory) and minor clarity points are recorded in the [review](audits/review_2026-11-15.md), not applied, by the author's decision.

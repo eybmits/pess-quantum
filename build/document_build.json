@@ -2,9 +2,7 @@
   "PESS_Complete_Paper": {
     "pdf": "build/PESS_Complete_Paper.pdf",
     "latex_warnings": [],
-    "layout_notices": [
-      "Underfull \\vbox (badness 2150) has occurred while \\output is active []"
-    ],
+    "layout_notices": [],
     "compiled": true,
     "source_kind": "User-supplied 10 November ICALP paper and supplement, rebuilt with authentic template dependencies and documented local corrections.",
     "target_venue": "ICALP 2027 Track A",

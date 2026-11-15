@@ -1,25 +1,25 @@
 {
   "PESS_Complete_Paper": {
-    "pages": 30,
+    "pages": 31,
     "unresolved_references": false,
     "blank_pages": false,
     "paper_size": "A4",
     "anonymous_identifier_scan": "PASS",
-    "appendix_start_pdf_page": 25,
+    "appendix_start_pdf_page": 26,
     "appendix_pages": 6,
     "appendix_page_range_inclusive": [
-      25,
-      30
+      26,
+      31
     ],
-    "review_pages_including_title_and_references": 25,
+    "review_pages_including_title_and_references": 26,
     "review_page_range_inclusive": [
       1,
-      25
+      26
     ],
-    "reference_pages": 2,
+    "reference_pages": 3,
     "reference_page_range_inclusive": [
       24,
-      25
+      26
     ],
     "main_text_start_pdf_page": 2,
     "references_start_pdf_page": 24,
@@ -44,7 +44,7 @@
     ],
     "source_kind": "User-supplied 10 November ICALP paper and supplement, rebuilt with authentic template dependencies and documented local corrections."
   },
-  "abstract_words_formula_as_one": 281,
+  "abstract_words_formula_as_one": 284,
   "manuscript_labels": [
     "app:ai",
     "app:artefacts",

@@ -6,7 +6,7 @@ The target remains Track A, Algorithms, Complexity and Games. This repository pr
 
 The title is **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. The newly supplied paper uses the official `lipics-v2021` class, anonymous metadata and `plainurl` bibliography style. The source bundle reports local bibliography/package stand-ins used for the supplied PDF; the current rebuild uses genuine recorded template dependencies and installed TeX packages. [Validation](../checks/submission_revision.json) records actual assets, source correspondence and artifact hashes.
 
-The rebuilt full paper has **30 pages**, eight main sections and five appendices. The title/abstract is on page 1; main text runs from page 2 into page 24; references occupy pages 24–25; appendices begin on page 25 and continue through page 30. Pages 24 and 25 are shared boundaries, so these inclusive ranges must not be added as disjoint counts. There are three figures, six tables and 25 bibliography entries. The abstract has 272 words by the documented formula-as-one convention. These are artifact facts, not confirmed Track A limits.
+With the citation and claim corrections of 15 November ([review](../audits/review_2026-11-15.md)) the rebuilt full paper has **31 pages**, eight main sections and five appendices. The title/abstract is on page 1; main text runs from page 2 into page 24; references occupy pages 24–26; appendices begin on page 26 and continue through page 31. Pages 24 and 26 are shared boundaries, so these inclusive ranges must not be added as disjoint counts. There are three figures, six tables and 25 bibliography entries. The abstract has 284 words by the formula-as-one count recorded in [document checks](../checks/document_checks.json). These are artifact facts, not confirmed Track A limits.
 
 The current source preserves the complete selected version. It presents binary PESS, modular sums, group/vector extensions, a simpler stability proof, a black-box query comparison and the accompanying scoped supplement. The historical general bounded-digit exposition remains archived. No typography compression is used to meet a guessed page limit.
 
@@ -15,12 +15,12 @@ The current source preserves the complete selected version. It presents binary P
 The posted [call](https://icalp.uj.edu.pl/track-b/), which covers both tracks, now states the rules; the [Track A page](https://icalp.uj.edu.pl/track-a/) itself returned 404.
 
 - **Deadline:** Track A has a single round, together with Track B's second round. Its dates are still TBA.
-- **Length:** there is no page limit. The abstract, the references and the first ten pages after the title page are read; anything else only at the committee's discretion. In the current build pages 2–11 hold the introduction, overview, preliminaries and the start of Section 4; the stability proof begins on page 12.
+- **Length:** there is no page limit. The abstract, the references and the first ten pages after the title page are read; anything else only at the committee's discretion. In the current build pages 2–11 hold the introduction, the overview and the preliminaries; Section 4, with the stability proof, begins on page 12.
 - **Format:** readable fonts (e.g. 11 pt), single column, 1-inch margins; the LIPIcs class is recommended.
 - **Anonymity:** submissions are anonymous and own work is cited in the third person. Posting drafts on the web or on arXiv is allowed, and full versions in an online repository are encouraged.
 - **AI tools:** their use for research must be disclosed in the submitted paper, with specific uses described in detail. Appendix E does this.
 
-The named [arXiv build](../build_arxiv.py) is therefore compatible with the call. It is derived from the same sources and never enters the anonymous package. The [15 November review](../audits/review_2026-11-15.md) records open manuscript items that the author chose not to apply yet.
+The named [arXiv build](../build_arxiv.py) is therefore compatible with the call. It is derived from the same sources and never enters the anonymous package. The [15 November review](../audits/review_2026-11-15.md) records the four citation and claim corrections applied that day and the minor clarity points that remain open.
 
 ## Policy check — 10 November 2026
 

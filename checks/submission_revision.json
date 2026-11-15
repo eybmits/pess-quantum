@@ -1,29 +1,29 @@
 {
-  "revision": "2026-11-10-selected-version",
-  "date": "2026-11-10",
-  "baseline_commit": "1e581732856835160535bbb876e4d195e921f8f9",
-  "scope": "Adopt supplied complete paper and supplement with minimal audited corrections.",
+  "revision": "2026-11-15-review-corrections",
+  "date": "2026-11-15",
+  "baseline_commit": "234a6b7",
+  "scope": "Selected version with the four citation and claim corrections of the 15 November review; mathematics unchanged.",
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "2c04edd6dfbb819ef603b1e8d258bc779479960d0a9693952d5cd2734d5a0484"
+    "PESS_Complete_Paper.pdf": "75e97d49a47493c28cd42f5f1d874e7e112dc2c3a61741bef19797bf62331135"
   },
   "pages": {
-    "PESS_Complete_Paper.pdf": 30
+    "PESS_Complete_Paper.pdf": 31
   },
-  "appendix_start_pdf_page": 25,
+  "appendix_start_pdf_page": 26,
   "appendix_pages": 6,
   "appendix_page_range_inclusive": [
-    25,
-    30
+    26,
+    31
   ],
-  "review_pages_including_title_and_references": 25,
+  "review_pages_including_title_and_references": 26,
   "review_page_range_inclusive": [
     1,
-    25
+    26
   ],
-  "reference_pages": 2,
+  "reference_pages": 3,
   "reference_page_range_inclusive": [
     24,
-    25
+    26
   ],
   "main_text_start_pdf_page": 2,
   "references_start_pdf_page": 24,
@@ -33,59 +33,74 @@
     24
   ],
   "page_count_convention": "Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.",
-  "abstract_words_formula_as_one": 281,
+  "abstract_words_formula_as_one": 284,
   "title": "Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
   "source_fidelity": {
     "status": "SUPPLIED_SOURCE_ADOPTED_WITH_DOCUMENTED_CORRECTIONS",
     "record": "checks/selected_source_fidelity.json"
   },
   "visual_review": {
-    "status": "PASS_WITH_MINOR_PAGINATION_NOTES",
+    "status": "PASS",
+    "date": "2026-11-15",
     "pages_inspected": [
       1,
       2,
       3,
       4,
       5,
-      6,
-      7,
-      8,
-      9,
       10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22,
       23,
       24,
       25,
-      26,
-      27,
-      28,
-      29,
-      30
+      26
     ],
-    "scope": "All 30 pages covered. No visible clipping, overlap, missing glyphs, broken formula layout, or illegible figures/tables.",
-    "minor_notes": [
-      "Theorem 1.3 starts with one statement line at bottom of page 3 and continues after Figure 1 on page 4; readable but aesthetically avoidable.",
-      "Underfull vbox at page 29 produces loose vertical spacing while Table 6 remains intact on page 30; no clipping or overlap."
-    ]
+    "scope": "Every page containing an edited passage and every page whose layout moved (references now run to page 26, where Appendix A starts). Unchanged pages keep the 10 November all-page review.",
+    "previous": {
+      "status": "PASS_WITH_MINOR_PAGINATION_NOTES",
+      "pages_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "scope": "All 30 pages covered. No visible clipping, overlap, missing glyphs, broken formula layout, or illegible figures/tables.",
+      "minor_notes": [
+        "Theorem 1.3 starts with one statement line at bottom of page 3 and continues after Figure 1 on page 4; readable but aesthetically avoidable.",
+        "Underfull vbox at page 29 produces loose vertical spacing while Table 6 remains intact on page 30; no clipping or overlap."
+      ]
+    }
   },
   "latex_build": {
     "status": "PASS",
     "record": "build/document_build.json",
     "warnings": [],
-    "layout_notices": [
-      "Underfull \\vbox (badness 2150) has occurred while \\output is active []"
-    ]
+    "layout_notices": []
   },
   "mechanical_preflight": {
     "status": "PASS",
@@ -94,42 +109,13 @@
   "source_package_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_ICALP_sources.zip",
-    "archive_sha256": "13e30b75bf1b48ae7b5525b35101d7c693f30799973ea8571518969d2a5051cf",
-    "review_pdf_sha256": "2c04edd6dfbb819ef603b1e8d258bc779479960d0a9693952d5cd2734d5a0484",
-    "rebuilt_pdf_sha256": "3043ed09e47ff09a55e38c3c4561eab17afb4085f872199bd9532307b7808146",
+    "archive_sha256": "9710b16702ab124df5455454673972b71985503524ada3363125b9b264ed497f",
+    "review_pdf_sha256": "75e97d49a47493c28cd42f5f1d874e7e112dc2c3a61741bef19797bf62331135",
+    "rebuilt_pdf_sha256": "3b4de6e402a96dbd58067b3602061cedfbab30e161fe90a94c09341602f75c32",
     "clean_extraction_build": "PASS",
-    "pages": 30,
-    "appendix_start_pdf_page": 25,
-    "appendix_pages": 6,
-    "appendix_page_range_inclusive": [
-      25,
-      30
-    ],
-    "review_pages_including_title_and_references": 25,
-    "review_page_range_inclusive": [
-      1,
-      25
-    ],
-    "reference_pages": 2,
-    "reference_page_range_inclusive": [
-      24,
-      25
-    ],
-    "main_text_start_pdf_page": 2,
-    "references_start_pdf_page": 24,
-    "main_text_pages": 23,
-    "main_text_page_range_inclusive": [
-      2,
-      24
-    ],
-    "page_count_convention": "Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.",
-    "latex_warnings": [],
-    "layout_notices": [
-      "Underfull \\vbox (badness 2150) has occurred while \\output is active []"
-    ],
+    "pages": 31,
     "page_by_page_extracted_text_identical": true,
-    "anonymous_identifier_scan": "PASS",
-    "scope": "Fresh source archive rebuild matches current page text and pagination; supplied PDF byte identity and mathematical certification are not claimed."
+    "anonymous_identifier_scan": "PASS"
   },
   "formalization": {
     "current_component_record": "checks/supplement_validation.json",
@@ -150,9 +136,10 @@
     "fresh_extraction_bounded_replay": "PASS"
   },
   "scientific_scope_review": {
-    "record": "audits/selected_version_2026-11-10.md",
+    "record": "audits/review_2026-11-15.md",
+    "previous_record": "audits/selected_version_2026-11-10.md",
     "independent_human_review": false,
-    "scope": "Bounded source/interface review and scoped structural formalization; no end-to-end algorithm certification."
+    "scope": "AI-assisted line-by-line proof review with independent finite numerical checks; no end-to-end algorithm certification."
   },
   "venue_policy": {
     "record": "docs/ICALP_2027.md",

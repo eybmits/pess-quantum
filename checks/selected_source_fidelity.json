@@ -6,12 +6,12 @@
   "selected_pdf_sha256": "c09623681a8e8202cb1bfd2f8c6a9b331cca4cca99c7a5dd89c02a89e48e49b5",
   "selected_pdf_identical_to_preserved_reference": true,
   "supplied_pdf_pages": 30,
-  "current_lipics_pdf_pages": 30,
+  "current_lipics_pdf_pages": 31,
   "sections": {
     "manuscript/PESS_Complete_Paper.tex": {
       "supplied_member": "main.tex",
       "supplied_sha256": "002b041e234b14de2e254941e82340957a351c652fd8a10321af3b5b44c3c24d",
-      "current_sha256": "889764a79806688f96b0ae71b9e8da2985f60f85181e0dc0f21b34dc6dff6360",
+      "current_sha256": "da32b57494dcf9811402ec8b262248a66254c7b1dd6bc14cde60feae89d55f2b",
       "unchanged": false
     },
     "manuscript/appendix.tex": {
@@ -23,13 +23,13 @@
     "manuscript/further.tex": {
       "supplied_member": "further.tex",
       "supplied_sha256": "5f55a7b4dd25348046ece5e677bf9ef29ffdac8d213033a21b1788ba16856d2b",
-      "current_sha256": "90fa2db91a55c251e9ed18ff5934b8eaa8859a48fdbf36bc49b7d6097186e641",
+      "current_sha256": "e2036e4bff539e7041e517fa45427b4e377cc09ded1bb417a68ca4b8f4e7df09",
       "unchanged": false
     },
     "manuscript/intro.tex": {
       "supplied_member": "intro.tex",
       "supplied_sha256": "c4cbd1a8646f54654be6de18581ead84f6b12b7d51057d8af1994c2038b38062",
-      "current_sha256": "69fe52e6c3cd6f6b6bc4f0887fd71344b12a30e630191b31ed34d4d7689884b9",
+      "current_sha256": "169d28a8b119faad803c59599a56a7c0753b7ab680bfaf572e10894f0e57f9be",
       "unchanged": false
     },
     "manuscript/mainproof.tex": {
@@ -41,8 +41,8 @@
     "manuscript/overview.tex": {
       "supplied_member": "overview.tex",
       "supplied_sha256": "a59b34476630bd88be1edf5ec62b668e04ba05fec205c2beb32fd69efcd9b3d4",
-      "current_sha256": "a59b34476630bd88be1edf5ec62b668e04ba05fec205c2beb32fd69efcd9b3d4",
-      "unchanged": true
+      "current_sha256": "1ce441c9f5b28ff356ad083da0de361c68a53b800b5be82a3354ee9d4c0aa53f",
+      "unchanged": false
     },
     "manuscript/prelim.tex": {
       "supplied_member": "prelim.tex",
@@ -87,8 +87,13 @@
     "Restore the bounded-value promise in the Equal k-SUM example.",
     "Correct Ambainis theorem number and zero-frequency figure caption.",
     "Use strict dense-example threshold and qualify the cost optimization.",
-    "Clarify active quantum workspace beyond the ideal QRACM device."
+    "Clarify active quantum workspace beyond the ideal QRACM device.",
+    "2026-11-15: describe Bhati et al. accurately (uniform random integers without the promise, success probability Omega(n^-2), deterministic U^{O(1/log delta)} bound, worst-case 2^{n/4} conjecture).",
+    "2026-11-15: replace the overview claim of black-box optimality of bin search by the upper-bound-only statement of Section 8.",
+    "2026-11-15: credit Jin and Wu with the first classical improvement, cite their Section 3.1 and note that summing their bounds gives A=O(n^2 F).",
+    "2026-11-15: state in the abstract that the modular bound uses as many QRACM cells."
   ],
   "review_record": "audits/selected_version_2026-11-10.md",
-  "scope": "Source provenance and bounded AI-assisted review, not exhaustive novelty review or independent human expert verification."
+  "scope": "Source provenance and bounded AI-assisted review, not exhaustive novelty review or independent human expert verification.",
+  "later_review_record": "audits/review_2026-11-15.md"
 }
