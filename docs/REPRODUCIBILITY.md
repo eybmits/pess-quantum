@@ -24,6 +24,10 @@ The supplied README explains that its PDF was built with local stand-ins for `so
 
 A clean archive rebuild is compared with the current reading copy, not asserted to reproduce the supplied PDF byte-for-byte. [Source reproduction](../checks/source_reproduction.json) records hashes and actual checks. Equal extracted text does not imply byte identity. Inspect rendered pages, embedded fonts, links and metadata as well.
 
+## Named arXiv version
+
+`make arxiv` runs `build_arxiv.py --package`. It derives `build/PESS_arXiv.tex` from the ICALP entry point (author metadata instead of anonymous placeholders, no line numbers, no separate title page), builds `build/PESS_arXiv.pdf`, and writes `dist/PESS_arXiv_sources.zip` with entry point `main.tex` and the bibliography as `main.bbl`. The script extracts that archive into an empty directory and compiles it three times with `pdflatex` and no BibTeX, as arXiv does, and fails on undefined references or a page count different from the build. `python3 build_arxiv.py --check` only verifies the derivation and needs no TeX.
+
 ## Current supplement
 
 Follow [supplement/README.md](../supplement/README.md). The supplied `run_all.sh` is preserved; it is not run automatically as part of ordinary document building. The repository wrapper offers bounded diagnostics and explicit opt-in full experiments, and writes fresh logs separately from the original `results/` directory. The full exhaustive runs cover much larger ranges than the default validation, and the randomized time-limited search is hardware-dependent.

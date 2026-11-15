@@ -2,6 +2,8 @@
 
 Updated 10 November 2026 for the newly supplied paper and supplement. [Current validation](../checks/submission_revision.json) records artifact checks; [venue preparation](ICALP_2027.md) records the policy boundary. A local build or private push is not a conference submission.
 
+**Status, 15 November 2026.** An AI-assisted review found no proof errors and recorded four open manuscript items, which the author has not applied yet ([review](../audits/review_2026-11-15.md)). The posted call now fixes the format, length, anonymity and AI-disclosure rules; only the dates and the portal are still open. A fresh clone rebuilt the paper with identical text, passed preflight and produced both anonymous archives. The boxes below remain the author's to tick.
+
 ## Scientific freeze
 
 - [ ] Review the Fourier sampler, correct-guess conditional distribution, finite precision and capped wrong-guess behavior.

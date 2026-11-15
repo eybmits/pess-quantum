@@ -1,3 +1,9 @@
+# Review, arXiv build and submission readiness — 15 November 2026
+
+The manuscript text is unchanged. An AI-assisted review checked every proof and found no mathematical error; independent numerical checks agreed with every claim tested. Four open manuscript items (the description of Bhati et al., an optimality remark in the overview, Jin–Wu priority, and the abstract's modular memory) and minor clarity points are recorded in the [review](audits/review_2026-11-15.md), not applied, by the author's decision.
+
+Add `build_arxiv.py` and `make arxiv`: a named, line-number-free LIPIcs version derived from the ICALP entry point by substitutions that must each match exactly once, with a source archive that compiles with `pdflatex` alone. `make check` and the hosted workflow verify that the derivation still applies. Record the now-posted ICALP 2027 call (no page limit, first ten pages read, anonymity with arXiv allowed, detailed AI disclosure, dates TBA) and correct the stale paper description in `CONTRIBUTING.md`.
+
 # New supplied paper and scoped supplement — 10 November 2026
 
 Adopt **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum** from the new PDF, editable source ZIP and separate anonymous supplement. Preserve supplied files exactly, archive the preceding `1e58173` reading copy/sources/validation, and rebuild with genuine LIPIcs dependencies instead of the supplied PDF's documented local stand-ins. The complete rebuilt paper has 30 pages, eight main sections and five appendices; the exact overlapping boundary-page convention is recorded in validation.

@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: check paper lean certificate supplement package manifest
+.PHONY: check paper arxiv lean certificate supplement package manifest
 
 # Earlier finite suites retain their historical scope; the new supplement has
 # its own checked replay and a separate pinned Lean 4.24 component proof.
@@ -15,11 +15,16 @@ check:
 	$(PYTHON) checks/check_unified_binning.py
 	$(PYTHON) checks/check_simplification.py
 	$(PYTHON) checks/check_direct_walk.py
+	$(PYTHON) build_arxiv.py --check
 
 paper:
 	$(PYTHON) build_paper.py
 	$(PYTHON) checks/validate_documents.py
 	$(PYTHON) checks/preflight.py --release
+
+# Named arXiv preprint derived from the same sources; never part of the ICALP package.
+arxiv:
+	$(PYTHON) build_arxiv.py --package
 
 lean:
 	cd lean && bash verify.sh

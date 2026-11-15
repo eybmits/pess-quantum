@@ -10,10 +10,22 @@ The rebuilt full paper has **30 pages**, eight main sections and five appendices
 
 The current source preserves the complete selected version. It presents binary PESS, modular sums, group/vector extensions, a simpler stability proof, a black-box query comparison and the accompanying scoped supplement. The historical general bounded-digit exposition remains archived. No typography compression is used to meet a guessed page limit.
 
-## Latest policy check — 10 November 2026
+## Latest policy check — 15 November 2026
+
+The posted [call](https://icalp.uj.edu.pl/track-b/), which covers both tracks, now states the rules; the [Track A page](https://icalp.uj.edu.pl/track-a/) itself returned 404.
+
+- **Deadline:** Track A has a single round, together with Track B's second round. Its dates are still TBA.
+- **Length:** there is no page limit. The abstract, the references and the first ten pages after the title page are read; anything else only at the committee's discretion. In the current build pages 2–11 hold the introduction, overview, preliminaries and the start of Section 4; the stability proof begins on page 12.
+- **Format:** readable fonts (e.g. 11 pt), single column, 1-inch margins; the LIPIcs class is recommended.
+- **Anonymity:** submissions are anonymous and own work is cited in the third person. Posting drafts on the web or on arXiv is allowed, and full versions in an online repository are encouraged.
+- **AI tools:** their use for research must be disclosed in the submitted paper, with specific uses described in detail. Appendix E does this.
+
+The named [arXiv build](../build_arxiv.py) is therefore compatible with the call. It is derived from the same sources and never enters the anonymous package. The [15 November review](../audits/review_2026-11-15.md) records open manuscript items that the author chose not to apply yet.
+
+## Policy check — 10 November 2026
 
 The [EATCS listing](https://eatcs.org/index.php/future-icalps) was rechecked on 10 November and still recorded a February 2027 Track A deadline with the exact date to be decided. The [Track A page](https://icalp.uj.edu.pl/track-a/) could not be retrieved, so final Track A page counting, abstract length and artifact rules remain unverified. The earlier organizers' [announcement](https://lists.seas.upenn.edu/pipermail/types-announce/2026/012640.html), checked in October, described anonymous submissions and one Track A round.
 
-The dedicated title page is the current preparation profile. Track B's earlier page rules are not asserted as Track A requirements. Recheck the final Track A call, disclosure requirements and portal before upload. Official template integrity and mechanical preflight are separate from conference-policy compliance.
+The dedicated title page is the current preparation profile. Recheck the portal and final dates before upload. Official template integrity and mechanical preflight are separate from conference-policy compliance.
 
 The [checklist](SUBMISSION_CHECKLIST.md) and [private metadata worksheet](SUBMISSION_METADATA.md) support the final author review. No submission identifier, acceptance, DOI, proceedings volume, publication license or public posting is assigned by this preparation.

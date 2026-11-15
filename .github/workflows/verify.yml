@@ -50,6 +50,8 @@ jobs:
           python3 checks/check_unified_binning.py
           python3 checks/check_simplification.py
           python3 checks/check_direct_walk.py
+      - name: Check arXiv front matter derives from the ICALP entry point
+        run: python3 build_arxiv.py --check
 
   paper:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_paper }}

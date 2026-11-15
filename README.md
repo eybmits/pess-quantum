@@ -1,6 +1,6 @@
 # Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum
 
-**[Read the current paper](build/PESS_Complete_Paper.pdf)** · [Editable LaTeX](manuscript/PESS_Complete_Paper.tex) · [Current supplement](supplement/README.md) · [ICALP preparation](docs/ICALP_2027.md)
+**[Read the current paper](build/PESS_Complete_Paper.pdf)** (anonymous ICALP version) · [Named arXiv version](build/PESS_arXiv.pdf) · [Editable LaTeX](manuscript/PESS_Complete_Paper.tex) · [Current supplement](supplement/README.md) · [ICALP preparation](docs/ICALP_2027.md)
 
 Private research repository of Markus Baumann, LMU Munich. The active paper is the new version supplied on **10 November 2026**, under the title above, targeting **ICALP 2027, Track A: Algorithms, Complexity and Games**. Its PDF and source bundle are preserved in [reference/2026-11-10](reference/2026-11-10/); the preceding 26-page paper is [archived](history/2026-11-10-before-new-version/). The supplied PDF and current rebuild both have 30 pages. [Current validation](checks/submission_revision.json) records the actual rebuilt pagination and differences from the supplied artifact.
 
@@ -20,8 +20,11 @@ This version has eight main sections and five appendices. It replaces the old bi
 python3 -m pip install -r requirements.txt
 make paper       # rebuild and inspect the anonymous LIPIcs paper
 make package     # produce the anonymous LaTeX source archive
+make arxiv       # build the named arXiv PDF and a tested arXiv source archive
 make check       # integrity, recorded evidence and scoped regression checks
 ```
+
+`make arxiv` derives the arXiv version from the same entry point by a fixed set of front-matter substitutions (author instead of anonymous, no line numbers, no separate title page); the text is identical. It writes `build/PESS_arXiv.pdf` and `dist/PESS_arXiv_sources.zip`, which compiles with `pdflatex` alone, as arXiv does. The generated entry point stays in `build/` and never enters the anonymous package.
 
 PDF work requires `latexmk`, a TeX distribution and Poppler. The source archive contains the active anonymous sources and genuine LIPIcs build dependencies. The supplied source README reports local stand-ins used for the original PDF; the repository rebuild uses its recorded official bibliography style and installed TeX packages. [Reproduction instructions](docs/REPRODUCIBILITY.md) distinguish source correspondence, layout validation and mathematical evidence.
 
@@ -33,4 +36,4 @@ The current supplement formalizes the rank strip, carry identities/injectivity a
 
 The two earlier Lean packages remain unchanged, version-specific historical evidence: the [Lean 4.35 artifact](formalization/README.md) and the [Lean 4.19 components](lean/CURRENT_STATUS.md). Their older manuscript bindings do not certify this version. The 22,020-case diagnostic from October and earlier regression suites likewise retain their original scope.
 
-The private repository identifies the author. Anonymous paper/source and supplement packages are separate review artifacts. A private push does not submit or publicly release the paper. Consult [GitHub Actions](https://github.com/eybmits/pess-quantum/actions) for the actual commit, [venue preparation](docs/ICALP_2027.md) for policy status, and [revision notes](REVISION_NOTES.md) for preserved history. No public reuse license has been selected for the research; vendored assets retain their own licenses.
+The private repository identifies the author. Anonymous paper/source and supplement packages are separate review artifacts. A private push does not submit or publicly release the paper. Consult [GitHub Actions](https://github.com/eybmits/pess-quantum/actions) for the actual commit, [venue preparation](docs/ICALP_2027.md) for policy status, the [15 November review](audits/review_2026-11-15.md) for open manuscript items, and [revision notes](REVISION_NOTES.md) for preserved history. No public reuse license has been selected for the research; vendored assets retain their own licenses.
