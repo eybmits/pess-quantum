@@ -21,7 +21,7 @@ The canonical repository is [eybmits/pess-quantum](https://github.com/eybmits/pe
 | `docs/ICALP_2027.md` | Current target and dated policy boundary |
 | `dist/`, `visual_review/` | Ignored generated archives and previews |
 
-The current title is **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. It replaces the preceding title and manuscript as requested by adoption of the new version. The paper now focuses on binary PESS, group/vector extensions and the scoped supplement. Earlier bounded-digit proofs and formalizations remain recoverable.
+The current title is **Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. It replaces the preceding title and manuscript as requested by adoption of the new version. The paper now focuses on binary PESS, group/vector extensions and the scoped supplement. Earlier bounded-digit proofs and formalizations remain recoverable.
 
 The private repository identifies the author. The anonymous source ZIP contains only active paper dependencies; the supplement is a separate anonymous artifact. Neither should include private author worksheets, Git metadata, historical named PDFs or unrelated audit files.
 

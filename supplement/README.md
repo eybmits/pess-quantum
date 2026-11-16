@@ -1,6 +1,6 @@
 # Current supplementary material
 
-The [supplied package](supplied/README.md) belongs to **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**, adopted on 10 November 2026. All **19 supplied files** are preserved byte-for-byte under `supplied/`; the ZIP's 23 entries include four directories. The [manifest](supplied_manifest.json) identifies their original bytes. The original test outputs remain in `supplied/results/`.
+The [supplied package](supplied/README.md) belongs to **Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**, adopted on 10 November 2026. All **19 supplied files** are preserved byte-for-byte under `supplied/`; the ZIP's 23 entries include four directories. The [manifest](supplied_manifest.json) identifies their original bytes. The original test outputs remain in `supplied/results/`.
 
 ## Checked replay
 

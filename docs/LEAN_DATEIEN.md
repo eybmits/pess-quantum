@@ -1,6 +1,6 @@
 # Aktuelle Paper-Dateien und Lean-Artefakte
 
-Die aktuelle Fassung heißt **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. Die bereitgestellten Dateien vom 10. November 2026 ersetzen die vorherige Lesefassung.
+Die aktuelle Fassung heißt **Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. Die bereitgestellten Dateien vom 10. November 2026 ersetzen die vorherige Lesefassung.
 
 | Datei oder Pfad | Verwendung |
 | --- | --- |

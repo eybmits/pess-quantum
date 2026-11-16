@@ -1,10 +1,10 @@
 {
-  "revision": "2026-11-15-review-corrections",
-  "date": "2026-11-15",
+  "revision": "2026-11-16-short-title",
+  "date": "2026-11-16",
   "baseline_commit": "234a6b7",
-  "scope": "Selected version with the four citation and claim corrections of the 15 November review; mathematics unchanged.",
+  "scope": "Selected version with the 15 November citation and claim corrections and the shortened title; mathematics unchanged.",
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "75e97d49a47493c28cd42f5f1d874e7e112dc2c3a61741bef19797bf62331135"
+    "PESS_Complete_Paper.pdf": "f519461a29265b299d8a13bfdd1d26b8f84eaa0af9b5a7ce852fb22cc1fa3d8d"
   },
   "pages": {
     "PESS_Complete_Paper.pdf": 31
@@ -34,7 +34,7 @@
   ],
   "page_count_convention": "Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.",
   "abstract_words_formula_as_one": 284,
-  "title": "Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
+  "title": "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
   "source_fidelity": {
     "status": "SUPPLIED_SOURCE_ADOPTED_WITH_DOCUMENTED_CORRECTIONS",
     "record": "checks/selected_source_fidelity.json"
@@ -94,7 +94,8 @@
         "Theorem 1.3 starts with one statement line at bottom of page 3 and continues after Figure 1 on page 4; readable but aesthetically avoidable.",
         "Underfull vbox at page 29 produces loose vertical spacing while Table 6 remains intact on page 30; no clipping or overlap."
       ]
-    }
+    },
+    "title_change_2026_11_16": "Pages 1 and 2 re-inspected in both versions: the title sets on two lines and the running title fits the header; body pagination unchanged at 31 pages."
   },
   "latex_build": {
     "status": "PASS",
@@ -109,9 +110,9 @@
   "source_package_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_ICALP_sources.zip",
-    "archive_sha256": "9710b16702ab124df5455454673972b71985503524ada3363125b9b264ed497f",
-    "review_pdf_sha256": "75e97d49a47493c28cd42f5f1d874e7e112dc2c3a61741bef19797bf62331135",
-    "rebuilt_pdf_sha256": "3b4de6e402a96dbd58067b3602061cedfbab30e161fe90a94c09341602f75c32",
+    "archive_sha256": "c087ec512efd251891cb2e445feadbba1d88d12ae3fbb4d754b4dbc37feb7e8d",
+    "review_pdf_sha256": "f519461a29265b299d8a13bfdd1d26b8f84eaa0af9b5a7ce852fb22cc1fa3d8d",
+    "rebuilt_pdf_sha256": "ae392719020c6e170037c627c89307d6b4cec9fe70370ce3c274fb362455dfb1",
     "clean_extraction_build": "PASS",
     "pages": 31,
     "page_by_page_extracted_text_identical": true,
@@ -133,7 +134,8 @@
     "profile": "bounded",
     "full_numerical_schedule_rerun": false,
     "archive_record": "checks/supplement_package.json",
-    "fresh_extraction_bounded_replay": "PASS"
+    "fresh_extraction_bounded_replay": "PASS",
+    "archive_sha256": "881118d38f13a6d5bc3067400416756b2a67fac89918edf659ab6bd27a4aaba1"
   },
   "scientific_scope_review": {
     "record": "audits/review_2026-11-15.md",

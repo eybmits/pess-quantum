@@ -4,7 +4,7 @@ Updated **10 November 2026**. This named worksheet is excluded from the anonymou
 
 | Field | Supported value or status |
 | --- | --- |
-| Title | Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum |
+| Title | Faster Quantum Algorithms for Pigeonhole Equal Subset Sum |
 | Target | ICALP 2027, Track A: Algorithms, Complexity and Games |
 | Known author | Markus Baumann; omitted from the review PDF |
 | Known affiliation | Ludwig-Maximilians-Universität München (LMU), Munich, Germany; omitted from the review PDF |

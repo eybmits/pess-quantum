@@ -22,7 +22,7 @@ for name in ('reproduce.py','requirements.txt'):
 files['supplied_manifest.json'] = (json.dumps({'files':manifest['files']},indent=2)+'\n').encode()
 files['README.md'] = b'''# Anonymous supplementary material
 
-Supplement to Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum.
+Supplement to Faster Quantum Algorithms for Pigeonhole Equal Subset Sum.
 The nineteen original files, including their reported outputs, are unchanged under supplied/.
 The checked wrapper verifies all subprocess exits and the C violation count; prefer it to the
 original run_all.sh, whose background failures may not propagate to its exit status.

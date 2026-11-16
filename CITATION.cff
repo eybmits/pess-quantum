@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the manuscript for its algorithmic claims and identify the artifact commit and version when referring to the supplement."
 type: software
-title: "Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum"
+title: "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum"
 authors:
   - family-names: Baumann
     given-names: Markus
