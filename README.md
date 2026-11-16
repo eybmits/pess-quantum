@@ -1,4 +1,4 @@
-# Faster Quantum Algorithms for Pigeonhole Equal Subset Sum
+# Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum
 
 **[Read the current paper](build/PESS_Complete_Paper.pdf)** (anonymous ICALP version) · [Named arXiv version](build/PESS_arXiv.pdf) · [Editable LaTeX](manuscript/PESS_Complete_Paper.tex) · [Current supplement](supplement/README.md) · [ICALP preparation](docs/ICALP_2027.md)
 

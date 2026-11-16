@@ -3,7 +3,7 @@
   "errors": [],
   "scope": "Mechanical anonymous LIPIcs preparation checks only; not scientific clearance, final ICALP Track A rules compliance, submission or acceptance.",
   "pdf": "build/PESS_Complete_Paper.pdf",
-  "pdf_sha256": "f519461a29265b299d8a13bfdd1d26b8f84eaa0af9b5a7ce852fb22cc1fa3d8d",
+  "pdf_sha256": "75e97d49a47493c28cd42f5f1d874e7e112dc2c3a61741bef19797bf62331135",
   "pages": 31,
   "appendix_start_pdf_page": 26,
   "appendix_pages": 6,
@@ -151,7 +151,7 @@
     },
     "title_metadata": {
       "passed": true,
-      "detail": "Faster Quantum Algorithms for Pigeonhole Equal Subset Sum"
+      "detail": "Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum"
     },
     "no_unresolved_references": {
       "passed": true,

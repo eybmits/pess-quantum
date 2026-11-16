@@ -1,6 +1,6 @@
 # Claims and assumptions
 
-The current [paper](../manuscript/PESS_Complete_Paper.tex) adopts the 10 November 2026 version **Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. The [supplied PDF and sources](../reference/2026-11-10/) and [preceding version](../history/2026-11-10-before-new-version/) are preserved. [Validation](../checks/submission_revision.json) identifies the active rebuilt artifact.
+The current [paper](../manuscript/PESS_Complete_Paper.tex) adopts the 10 November 2026 version **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. The [supplied PDF and sources](../reference/2026-11-10/) and [preceding version](../history/2026-11-10-before-new-version/) are preserved. [Validation](../checks/submission_revision.json) identifies the active rebuilt artifact.
 
 For binary inputs, `N=2^n`, `W=∑aᵢ`, and PESS assumes positive integer weights with `W<N−1`. Excess `F=N−|supp f|` counts representations beyond the first, while `C₂=∑fᵥ(fᵥ−1)` counts ordered colliding pairs. Reduced populations are denoted `M`.
 

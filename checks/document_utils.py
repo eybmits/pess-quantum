@@ -5,7 +5,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-TITLE = 'Faster Quantum Algorithms for Pigeonhole Equal Subset Sum'
+TITLE = 'Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum'
 SOURCE_KIND = 'User-supplied 10 November ICALP paper and supplement, rebuilt with authentic template dependencies and documented local corrections.'
 SUPPLIED_PDF_PATH = 'reference/2026-11-10/PESS_supplied.pdf'
 SUPPLIED_PDF_SHA256 = 'c09623681a8e8202cb1bfd2f8c6a9b331cca4cca99c7a5dd89c02a89e48e49b5'

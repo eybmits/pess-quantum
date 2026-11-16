@@ -1,6 +1,6 @@
 # Technical review records
 
-The active paper is **Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**, adopted from the user-supplied version of 10 November 2026 (then titled *Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum*; shortened on 16 November). Start with the [15 November review](review_2026-11-15.md), the [current adoption audit](selected_version_2026-11-10.md), [current supplement audit](supplement_2026-11-10.md), [validation](../checks/submission_revision.json), [claims](../docs/CLAIMS.md) and [verification scope](../docs/VERIFICATION.md).
+The active paper is **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**, adopted from the user-supplied version on 10 November 2026. Start with the [15 November review](review_2026-11-15.md), the [current adoption audit](selected_version_2026-11-10.md), [current supplement audit](supplement_2026-11-10.md), [validation](../checks/submission_revision.json), [claims](../docs/CLAIMS.md) and [verification scope](../docs/VERIFICATION.md).
 
 The new Lean 4.24 component file was freshly compiled, within its stated rank/carry/kernel-lifting scope. Numerical replay was bounded; the full large supplied experiments were not repeated. These records do not certify the complete paper, quantum resource bounds or novelty, and no independent human expert sign-off is recorded.
 

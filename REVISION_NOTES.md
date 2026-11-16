@@ -1,7 +1,3 @@
-# Shorter title — 16 November 2026
-
-Retitle the paper **Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**, also as running title, at the author's request; the text is otherwise unchanged. Current documentation, the citation file, the supplement README and the validation, fidelity, reproduction and package records use the new title. Dated history entries keep the title they had.
-
 # Citation and claim corrections — 15 November 2026
 
 Apply the four corrections of the [15 November review](audits/review_2026-11-15.md) at the author's request: describe Bhati et al.'s results with their actual input distribution, success probability, conditions and worst-case conjecture; replace the overview's black-box optimality remark by the upper-bound-only statement of Section 8; credit Jin and Wu with the first classical improvement and cite their Section 3.1; and state the modular bound's QRACM use in the abstract. Theorems, proofs and constants are unchanged. The paper grows to 31 pages because the references run onto page 26. Validation, source-fidelity and reproduction records, the anonymous source archive and the arXiv build are refreshed.

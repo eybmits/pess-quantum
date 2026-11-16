@@ -1,9 +1,9 @@
 {
   "status": "PASS",
   "source_archive": "dist/PESS_ICALP_sources.zip",
-  "archive_sha256": "c087ec512efd251891cb2e445feadbba1d88d12ae3fbb4d754b4dbc37feb7e8d",
-  "review_pdf_sha256": "f519461a29265b299d8a13bfdd1d26b8f84eaa0af9b5a7ce852fb22cc1fa3d8d",
-  "rebuilt_pdf_sha256": "ae392719020c6e170037c627c89307d6b4cec9fe70370ce3c274fb362455dfb1",
+  "archive_sha256": "9710b16702ab124df5455454673972b71985503524ada3363125b9b264ed497f",
+  "review_pdf_sha256": "75e97d49a47493c28cd42f5f1d874e7e112dc2c3a61741bef19797bf62331135",
+  "rebuilt_pdf_sha256": "3b4de6e402a96dbd58067b3602061cedfbab30e161fe90a94c09341602f75c32",
   "clean_extraction_build": "PASS",
   "pages": 31,
   "appendix_start_pdf_page": 26,
@@ -35,5 +35,5 @@
   "page_by_page_extracted_text_identical": true,
   "anonymous_identifier_scan": "PASS",
   "scope": "Fresh source archive rebuild matches current page text and pagination; supplied PDF byte identity and mathematical certification are not claimed.",
-  "date": "2026-11-16"
+  "date": "2026-11-15"
 }

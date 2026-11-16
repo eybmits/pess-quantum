@@ -11,7 +11,7 @@
     "manuscript/PESS_Complete_Paper.tex": {
       "supplied_member": "main.tex",
       "supplied_sha256": "002b041e234b14de2e254941e82340957a351c652fd8a10321af3b5b44c3c24d",
-      "current_sha256": "70bd3aae142bc2cd09408a170af3775c4f3c1ae8f1a0a1b424f7abe19a6f1219",
+      "current_sha256": "da32b57494dcf9811402ec8b262248a66254c7b1dd6bc14cde60feae89d55f2b",
       "unchanged": false
     },
     "manuscript/appendix.tex": {
@@ -91,8 +91,7 @@
     "2026-11-15: describe Bhati et al. accurately (uniform random integers without the promise, success probability Omega(n^-2), deterministic U^{O(1/log delta)} bound, worst-case 2^{n/4} conjecture).",
     "2026-11-15: replace the overview claim of black-box optimality of bin search by the upper-bound-only statement of Section 8.",
     "2026-11-15: credit Jin and Wu with the first classical improvement, cite their Section 3.1 and note that summing their bounds gives A=O(n^2 F).",
-    "2026-11-15: state in the abstract that the modular bound uses as many QRACM cells.",
-    "2026-11-16: shorten the title to \"Faster Quantum Algorithms for Pigeonhole Equal Subset Sum\" (also the running title) at the author's request."
+    "2026-11-15: state in the abstract that the modular bound uses as many QRACM cells."
   ],
   "review_record": "audits/selected_version_2026-11-10.md",
   "scope": "Source provenance and bounded AI-assisted review, not exhaustive novelty review or independent human expert verification.",
