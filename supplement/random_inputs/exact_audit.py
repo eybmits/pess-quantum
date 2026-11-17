@@ -2,7 +2,7 @@
 
 Exact rational arithmetic throughout. Checks:
   * the subspaces of Q^4 spanned by 0/1 patterns (117, by dimension 1, 15, 55, 45, 1);
-  * inequality (22), alpha^2 beta^2 gamma / 2 <= 2^(d_L+ + d_R + d_V + 3 d_delta), for every
+  * the key inequality of Appendix D.2, alpha^2 beta^2 gamma / 2 <= 2^(d_L+ + d_R + d_V + 3 d_delta), for every
     pair of such subspaces whose two difference rows are non-zero (13,066 pairs; the 10,002
     pairs with d_L+, d_R >= 2 are the ones the proof needs);
   * the two six-pattern hyperplanes used when d_delta = 1;
@@ -112,7 +112,7 @@ if __name__ == '__main__':
     pairs = check_subspaces()
     check_hyperplanes()
     balanced, admissible = check_balanced()
-    print('subspaces 117 (dims 1, 15, 55, 45, 1); inequality (22) holds on',
+    print('subspaces 117 (dims 1, 15, 55, 45, 1); the key inequality of Appendix D.2 holds on',
           pairs['all'][0], 'pairs (d=1:', pairs['all'][1], ', d=2:', pairs['all'][2], ');',
           pairs['needed'][0], 'with d_L+, d_R >= 2')
     print('hyperplanes: 6 and 6 patterns, 4 and 2 with pi_1 = pi_3')

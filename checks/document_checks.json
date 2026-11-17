@@ -1,32 +1,32 @@
 {
   "PESS_Complete_Paper": {
-    "pages": 38,
+    "pages": 40,
     "unresolved_references": false,
     "blank_pages": false,
     "paper_size": "A4",
     "anonymous_identifier_scan": "PASS",
-    "appendix_start_pdf_page": 30,
-    "appendix_pages": 9,
+    "appendix_start_pdf_page": 31,
+    "appendix_pages": 10,
     "appendix_page_range_inclusive": [
-      30,
-      38
+      31,
+      40
     ],
-    "review_pages_including_title_and_references": 30,
+    "review_pages_including_title_and_references": 31,
     "review_page_range_inclusive": [
       1,
-      30
+      31
     ],
     "reference_pages": 3,
     "reference_page_range_inclusive": [
-      28,
-      30
+      29,
+      31
     ],
     "main_text_start_pdf_page": 2,
-    "references_start_pdf_page": 28,
-    "main_text_pages": 27,
+    "references_start_pdf_page": 29,
+    "main_text_pages": 28,
     "main_text_page_range_inclusive": [
       2,
-      28
+      29
     ],
     "page_count_convention": "Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.",
     "editorial_max_pages": 40,
@@ -44,7 +44,7 @@
     ],
     "source_kind": "User-supplied 10 November ICALP paper and supplement, rebuilt with authentic template dependencies and documented local corrections."
   },
-  "abstract_words_formula_as_one": 323,
+  "abstract_words_formula_as_one": 275,
   "manuscript_labels": [
     "app:ai",
     "app:artefacts",
@@ -80,6 +80,7 @@
     "eq:weights",
     "fig:alg",
     "fig:alg2",
+    "fig:deps",
     "fig:rblocks",
     "fig:sampler",
     "fig:strip",
@@ -92,6 +93,7 @@
     "lem:dict",
     "lem:ed",
     "lem:gsampler",
+    "lem:hashbins",
     "lem:kernel",
     "lem:nodom",
     "lem:rbalanced",
@@ -110,6 +112,7 @@
     "prop:rsecond",
     "prop:rtrunc",
     "prop:sparse",
+    "rem:onetransform",
     "rem:rsmall",
     "rem:separable",
     "rem:sharp",
@@ -123,11 +126,16 @@
     "sec:intro",
     "sec:kernel",
     "sec:mainproof",
+    "sec:memory",
     "sec:modproof",
+    "sec:ov-bins",
+    "sec:ov-carries",
+    "sec:ov-modular",
     "sec:ov-quarter",
     "sec:ov-random",
     "sec:ov-sampler",
     "sec:ov-structure",
+    "sec:ov-witness",
     "sec:overview",
     "sec:prelim",
     "sec:primitives",

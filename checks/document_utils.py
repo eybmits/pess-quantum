@@ -22,7 +22,7 @@ PRESERVED_REFERENCE_PDFS = {
 EDITORIAL_MAX_PAGES = 40
 EDITORIAL_MAX_REVIEW_PAGES = 32
 EDITORIAL_MAX_MAIN_PAGES = 29
-EDITORIAL_MAX_ABSTRACT_WORDS = 330
+EDITORIAL_MAX_ABSTRACT_WORDS = 300
 APPENDIX_TITLES = ('Quantum search with a cap, and finite precision', 'Proof of the black-box barrier', 'How sharp is the stability theorem?', 'Proofs for random inputs', 'Test programs and formalisation', 'Use of AI tools')
 FIGURE_ASSETS = frozenset()
 INLINE_FIGURE_SOURCES = frozenset({'intro.tex', 'overview.tex'})
@@ -30,7 +30,7 @@ CONTENT_ANCHORS = ('Integer sums', 'Modular sums', 'Stability', 'Rank strip', 'C
 LIPICS_RELEASE = 'v2021.1.3'
 TEMPLATE_ASSETS = ('lipics-v2021.cls', 'plainurl.bst', 'cc-by.pdf',
                    'lipics-logo-bw.pdf', 'orcid.pdf')
-SECTION_TITLES = ('Introduction', 'Technical overview', 'Preliminaries', 'The structure of pigeonhole instances', 'Quantum procedures', 'The algorithm for integer sums', 'Vectors and groups', 'Random inputs', 'Discussion and open problems')
+SECTION_TITLES = ('Introduction', 'Technical overview', 'Preliminaries', 'Quantum procedures', 'The structure of pigeonhole instances', 'The algorithm for integer sums', 'Vectors and groups', 'Random inputs', 'Discussion and open problems')
 
 
 def uncomment(source):

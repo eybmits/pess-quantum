@@ -1,14 +1,14 @@
 \section{Quantum search with a cap, and finite precision}\label{app:capped}
 
 \subparagraph*{Proof of \cref{lem:cap}.}
-Let $\theta\in[0,\pi/2]$ with $\sin^2\theta=p$. One round of amplitude amplification~\cite{BHMT02} is the operator $\mathcal G=-\mathcal A\,R_0\,\mathcal A^{-1}R_{\mathrm f}$, where $R_{\mathrm f}$ changes the sign of the states with flag $1$ and $R_0$ changes the sign of $\ket0$. It acts on the plane spanned by $\ket{\psi_1}\ket1$ and $\ket{\psi_0}\ket0$ as a rotation by $2\theta$. After $j$ rounds applied to $\mathcal A\ket0$ the flag is $1$ with probability $\sin^2((2j+1)\theta)$, and if the flag is measured to be $1$ the remaining state is $\ket{\psi_1}$. For every integer $m\ge1$,
+Let $\theta$ be the angle of \cref{lem:cap}. One round of amplitude amplification~\cite{BHMT02} is the operator $\mathcal G=-\mathcal Q\,R_0\,\mathcal Q^{-1}R_{\mathrm f}$, where $R_{\mathrm f}$ changes the sign of the states with flag $1$ and $R_0$ changes the sign of $\ket0$. It acts on the plane spanned by $\ket{\psi_1}\ket1$ and $\ket{\psi_0}\ket0$ as a rotation by $2\theta$. After $j$ rounds applied to $\mathcal Q\ket0$ the flag is $1$ with probability $\sin^2((2j+1)\theta)$, and if the flag is measured to be $1$ the remaining state is $\ket{\psi_1}$. For every integer $m\ge1$,
 \begin{equation}\label{eq:bbht}
 \frac1m\sum_{j=0}^{m-1}\sin^2\big((2j+1)\theta\big)=\frac12-\frac{\sin(4m\theta)}{4m\sin(2\theta)}\ \ge\ \frac14\qquad\text{if }m\ge\frac1{\sin(2\theta)}
 \end{equation}
-\cite[Lemma~2]{BBHT98}. The procedure is the following. First run $\mathcal A$ once and measure the flag; stop if it is $1$. Otherwise choose $j\in\{0,\dots,L-1\}$ uniformly at random, apply $\mathcal G^j\mathcal A$ to $\ket0$, and measure the flag. This uses at most $2L+1$ applications of $\mathcal A$ and $\mathcal A^{-1}$, so the cost is $O(Lc)$. If $p\ge3/4$ the first measurement succeeds with probability at least $3/4$. If $1/L^2\le p<3/4$, then $\cos\theta>1/2$ and $\sin(2\theta)>\sin\theta\ge1/L$, so~\eqref{eq:bbht} applies with $m=L$ and the second measurement succeeds with probability at least $1/4$. The number of rounds $j$ is chosen classically, so every run stops after a number of steps that is fixed in advance. The gap between $1/4$ and the claimed $1/5$ absorbs the implementation error discussed below, which is at most $1/100$.
+\cite[Lemma~2]{BBHT98}. The procedure is the following. First run $\mathcal Q$ once and measure the flag; stop if it is $1$. Otherwise choose $j\in\{0,\dots,L-1\}$ uniformly at random, apply $\mathcal G^j\mathcal Q$ to $\ket0$, and measure the flag. This uses at most $2L+1$ applications of $\mathcal Q$ and $\mathcal Q^{-1}$, so the cost is $O(Lc)$. If $\sin^2\theta\ge3/4$ the first measurement succeeds with probability at least $3/4$. If $\sin\theta\ge1/L$ and $\sin^2\theta<3/4$, then $\cos\theta>1/2$ and $\sin(2\theta)>\sin\theta\ge1/L$, so~\eqref{eq:bbht} applies with $m=L$ and the second measurement succeeds with probability at least $1/4$. The number of rounds $j$ is chosen classically, so every run stops after a number of steps that is fixed in advance. The gap between $1/4$ and the claimed $1/5$ absorbs the implementation error discussed below, which is at most $1/100$.
 
 \subparagraph*{Search.}
-To search among $K$ candidates, let $\mathcal A$ prepare the uniform superposition over the least power of two $K'\ge K$, treat the numbers $K,\dots,K'-1$ as candidates that do not satisfy the predicate, and compute the predicate into the flag. If at least $t\ge1$ candidates satisfy it, then $p\ge t/K'>t/(2K)$, and \cref{lem:cap} with $L=\ceil{\sqrt{2K/t}}$ returns one of them with probability at least $1/5$. If none does, the procedure fails within the same cost. The same convention is used for the ranks of a bin in \cref{lem:bin}, whose size is known. The $s$ distinct random ranks of \cref{lem:bin} are drawn classically.
+To search among $K$ candidates, let $\mathcal Q$ prepare the uniform superposition over the least power of two $K'\ge K$, treat the numbers $K,\dots,K'-1$ as candidates that do not satisfy the predicate, and compute the predicate into the flag. If at least $\tau\ge1$ candidates satisfy it, then $\sin^2\theta\ge\tau/K'>\tau/(2K)$, and \cref{lem:cap} with $L=\ceil{\sqrt{2K/\tau}}$ returns one of them with probability at least $1/5$. If none does, the procedure fails within the same cost. The same convention is used for the ranks of a bin in \cref{lem:bin}, whose size is known. The $s$ distinct random ranks of \cref{lem:bin} are drawn classically.
 
 \subparagraph*{The flag rotation.}
 For a complex number $z$ with $|z|\le1/2$ the matrix
@@ -37,7 +37,7 @@ Without the promise this is the lower bound for element distinctness of Aaronson
 \begin{proof}[Proof of \cref{prop:bb}]
 Let $\mathcal C$ be an algorithm that makes $T$ queries and outputs a collision of every $f\colon[M]\to[M-1]$ with probability at least $2/3$. Let $m=M-1$ and let $g\colon[m]\to[m]$ satisfy the promise of \cref{lem:ed}. Choose $v\in[m]$ uniformly at random and define $f\colon[M]\to[m]$ by $f(x)=g(x)$ for $x\le m$ and $f(M)=v$. Choose uniformly random permutations $\pi$ of $[M]$ and $\tau$ of $[m]$ and run $\mathcal C$ on $f'=\tau\circ f\circ\pi$; a query to $f'$ costs at most one query to $g$. If $\mathcal C$ outputs $(x',y')$, let $x=\pi(x')$ and $y=\pi(y')$, and \emph{accept} if $x\ne y$, both are at most $m$, and $g(x)=g(y)$.
 
-If $g$ is injective we never accept. Assume that $g$ is not injective, with $a\ge1$ fibres of size two. Then $g$ has $m-2a$ fibres of size one and misses $a$ values. Let $z=\pi^{-1}(M)$ be the position of the planted element in $f'$, and let $\rho\in\{1,2,3\}$ be the size of the fibre of $f'$ that contains it. The numbers of fibres of $f'$ of sizes $(3,2,1)$ are $(0,a,m-2a+1)$ if $\rho=1$, $(0,a+1,m-2a-1)$ if $\rho=2$, and $(1,a-1,m-2a)$ if $\rho=3$. So $f'$ determines $\rho$.
+If $g$ is injective we never accept. Assume that $g$ is not injective, with $a\ge1$ fibres of size two. Then $g$ has $m-2a$ fibres of size one and misses $a$ values. Let $z=\pi^{-1}(M)$ be the position of the planted element in $f'$, and let $\rho\in\{1,2,3\}$ be the size of the fibre of $f'$ that contains it. The numbers of fibres of $f'$ of sizes $(3,2,1)$ are $(0,a,m-2a+1)$ if $\rho=1$, $(0,a+1,m-2a-1)$ if $\rho=2$, and $(1,a-1,m-2a)$ if $\rho=3$. Since $g$, and hence $a$, is fixed, $f'$ determines $\rho$.
 
 We claim that, conditioned on $f'$, the position $z$ is uniformly distributed over the elements of the fibres of $f'$ of size $\rho$. Fix $v$. The pair $(f',z)$ is the image of $(f,M)$ under a uniformly random element of the group of pairs $(\pi,\tau)$, acting by $(f,z)\mapsto(\tau\circ f\circ\pi,\pi^{-1}(z))$, so it is uniformly distributed over an orbit. If $z_1$ and $z_2$ lie in fibres of $f'$ of the same size, some $(\pi_0,\tau_0)$ fixes $f'$ and maps $z_1$ to $z_2$: exchange the two fibres and their two values, or two elements of one fibre. Hence $(f',z_1)$ and $(f',z_2)$ are equally likely. This holds for every $v$, and the claim follows.
 
@@ -50,7 +50,7 @@ For classical algorithms, let $f$ be a uniformly random function from $[M]$ onto
 
 \section{How sharp is the stability theorem?}\label{app:sharp}
 
-We use the notation of \cref{sec:structure} for a sorted list $a_1\le\dots\le a_n$ of positive integers, with no promise: $N=2^n$, $J=W+1$, $s=|\Sig_n|$ is the number of distinct subset sums, $F=N-s$ is the collision excess, and $h=J-s$ is the number of values in $\{0,\dots,W\}$ that are not subset sums. Thus $D=F+h$. Let $A_+=\sum_i(\eta_i)^+$ and $A_-=\sum_i(\eta_i)^-$, so that $A=A_++A_-$ and $A_+-A_-=J-N$.
+We use the notation of \cref{sec:structure} for a sorted list $a_1\le\dots\le a_n$ of positive integers, with no promise: $N=2^n$, $J=W+1$, $F=N-|\Sig_n|$ is the surplus, and $h=J-|\Sig_n|$ is the number of values in $\{0,\dots,W\}$ that are not subset sums. Thus $D=F+h$. Let $A_+=\sum_i(\eta_i)^+$ and $A_-=\sum_i(\eta_i)^-$, so that $A=A_++A_-$ and $A_+-A_-=J-N$.
 
 \begin{proposition}[Exact form]\label{prop:exact}
 $A-D=2(A_--F)=2(A_+-h)$. Consequently, for every $\gamma>1$,
@@ -60,7 +60,7 @@ A\le\gamma D\iff 2A_-\le(\gamma+1)F+(\gamma-1)h .
 \end{proposition}
 
 \begin{proof}
-$A-D=(A_++A_-)-(N+J-2s)=2A_--2(N-s)$, using $A_+=A_-+J-N$; and $A_--F=A_+-h$ for the same reason. The equivalence follows by substituting $A=D+2(A_--F)$ and $D=F+h$.
+$A-D=(A_++A_-)-(N+J-2|\Sig_n|)=2A_--2(N-|\Sig_n|)$, using $A_+=A_-+J-N$; and $A_--F=A_+-h$ for the same reason. The equivalence follows by substituting $A=D+2(A_--F)$ and $D=F+h$.
 \end{proof}
 
 So \cref{thm:stab} states that $2A_-\le(3\pi+2)F+3\pi h$: the total amount by which the numbers fall \emph{short} of the powers of two is paid for by surplus subsets and by gaps. For a list with distinct subset sums ($F=0$) it gives $A_+\ge(1+\frac{2}{3\pi})A_-$, which is slightly more than the obvious inequality $A_+\ge A_-$.
@@ -74,7 +74,7 @@ Hence $\sup A/D\ge3/2$ over all lists.
 \end{proposition}
 
 \begin{proof}
-Let $T=3\cdot2^k$, so $n=k+3$ and $N=8\cdot2^k$. The first $k$ numbers have the subset sums $3u$, $0\le u<2^k$, each once. The last three have the eight distinct subset sums $0,\ T-2,\ T-1,\ T,\ 2T-3,\ 2T-2,\ 2T-1,\ 3T-3$. Sort the sums $3u+t$ by their residue modulo $3$. Residue $1$ arises from $t\in\{T-2,2T-2\}$ and gives the disjoint ranges $[T-2,2T-5]$ and $[2T-2,3T-5]$; residue $2$ is similar. Residue $0$ arises from $t\in\{0,T,2T-3,3T-3\}$ and gives the ranges $[0,T-3]$, $[T,2T-3]$, $[2T-3,3T-6]$ and $[3T-3,4T-6]$, which share exactly the value $2T-3$. So $s=N-1$ and $F=1$. Since $W=4T-6$, we get $h=J-s=4\cdot2^k-4$ and $D=4\cdot2^k-3$. Finally $\eta_i=2^i$ for $i\le k$, and the last three deviations are $2^{k+1}-2$, $2^k-1$ and $-2^k$, which gives $A=6\cdot2^k-5$.
+Let $T=3\cdot2^k$, so $n=k+3$ and $N=8\cdot2^k$. The first $k$ numbers have the subset sums $3u$, $0\le u<2^k$, each once. The last three have the eight distinct subset sums $0,\ T-2,\ T-1,\ T,\ 2T-3,\ 2T-2,\ 2T-1,\ 3T-3$. Sort the sums $3u+t$ by their residue modulo $3$. Residue $1$ arises from $t\in\{T-2,2T-2\}$ and gives the disjoint ranges $[T-2,2T-5]$ and $[2T-2,3T-5]$; residue $2$ is similar. Residue $0$ arises from $t\in\{0,T,2T-3,3T-3\}$ and gives the ranges $[0,T-3]$, $[T,2T-3]$, $[2T-3,3T-6]$ and $[3T-3,4T-6]$, which share exactly the value $2T-3$. So $|\Sig_n|=N-1$ and $F=1$. Since $W=4T-6$, we get $h=J-|\Sig_n|=4\cdot2^k-4$ and $D=4\cdot2^k-3$. Finally $\eta_i=2^i$ for $i\le k$, and the last three deviations are $2^{k+1}-2$, $2^k-1$ and $-2^k$, which gives $A=6\cdot2^k-5$.
 \end{proof}
 
 \begin{proposition}[Where a counterexample would live]\label{prop:bad}
@@ -156,11 +156,11 @@ Take an admissible pair from \cref{lem:rbalanced} and let $\delta=x-y$. Since $|
 \subsection{The second moment}
 
 \begin{proof}[Proof of \cref{prop:rsecond}]
-$\Ex Z_{\mathrm{mod}}^2$ is the sum, over ordered pairs of admissible pairs $(x,y)$ and $(x',y')$, of the probability that both are counted. For every position $i$ form the pattern $\pi_i=(x_i,y_i,x'_i,y'_i)\in\{0,1\}^4$. Let $V_{L^+}$ and $V_R$ be the rational spans of the patterns at the positions of $L^+$ and of $R$, let $V=V_{L^+}+V_R$, and let
+$\Ex Z_{\mathrm{mod}}^2$ is the sum, over ordered pairs of admissible pairs $(x,y)$ and $(x',y')$, of the probability that both are counted. For every position $i$ form the pattern $\pi^{(i)}=(x_i,y_i,x'_i,y'_i)\in\{0,1\}^4$; we write $w=(w_1,w_2,w_3,w_4)$ for a generic vector of $\mathbb Q^4$. Let $V_{L^+}$ and $V_R$ be the rational spans of the patterns at the positions of $L^+$ and of $R$, let $V=V_{L^+}+V_R$, and let
 \[
 d_{L^+}=\dim V_{L^+},\qquad d_R=\dim V_R,\qquad d_V=\dim V,\qquad d_\delta=\operatorname{rank}_{\mathbb Q}\begin{pmatrix}x-y\\x'-y'\end{pmatrix}.
 \]
-Admissibility gives $d_{L^+},d_R\ge2$ and $d_\delta\in\{1,2\}$, and $d_V\ge\max\{d_{L^+},d_R\}$. The number $d_\delta$ is the dimension of the image of $V$ under $\pi\mapsto(\pi_1-\pi_2,\pi_3-\pi_4)$, so all four numbers are determined by the pair of subspaces.
+Admissibility gives $d_{L^+},d_R\ge2$ and $d_\delta\in\{1,2\}$, and $d_V\ge\max\{d_{L^+},d_R\}$. The number $d_\delta$ is the dimension of the image of $V$ under $w\mapsto(w_1-w_2,w_3-w_4)$, so all four numbers are determined by the pair of subspaces.
 
 \emph{Probability for given patterns.} The rank of a system of congruences is the rank of its coefficient rows, which is the dimension of the span of the columns, that is, of the patterns. The eight congruences modulo $p_1$ have rank $d_{L^+}+d_R$, because $L^+$ and $R$ are disjoint, and the four modulo $p_2$ have rank $d_V$; by \cref{lem:boolrank} these ranks do not change modulo primes above $24$. If $d_\delta=1$ the two difference rows are equal or opposite and contain a coefficient $\pm1$; if $d_\delta=2$ they have a $2\times2$ minor $\pm1$ or $\pm2$, which is invertible modulo the odd number $\rho$. In both cases the congruences modulo $\rho$ hold with probability $\rho^{-d_\delta}$. By the independence of the three moduli, both pairs are counted with probability at most
 \begin{equation}\label{eq:rpatprob}
@@ -168,7 +168,7 @@ p_1^{-(d_{L^+}+d_R)}p_2^{-d_V}\rho^{-d_\delta}=O\big(t^{-(d_{L^+}+d_R+d_V+3d_\de
 \end{equation}
 This covers dependent pairs as well; no pairwise independence is assumed.
 
-\emph{Number of pattern sequences.} Fix $V_{L^+}$ and $V_R$, let $\alpha$ and $\beta$ be the numbers of $0/1$ vectors in them, and let $\gamma_s$ be the number of $0/1$ vectors $\pi\in V_{L^+}$ with $\pi_1=\pi_3=s$; put $\gamma=\gamma_0+\gamma_1$. Each of the $2k$ positions of $L$ has at most $\alpha$ patterns and each of the $2k$ positions of $R$ at most $\beta$. On $T$ we have $x_T=x'_T=z$, so $\pi_1=\pi_3=0$ on the $k/2$ zeros of $z$ and $\pi_1=\pi_3=1$ on its $k/2$ ones. With $\sqrt{\gamma_0\gamma_1}\le\gamma/2$ the number of pattern sequences is at most
+\emph{Number of pattern sequences.} Fix $V_{L^+}$ and $V_R$, let $\alpha$ and $\beta$ be the numbers of $0/1$ vectors in them, and let $\gamma_s$ be the number of $0/1$ vectors $w\in V_{L^+}$ with $w_1=w_3=s$; put $\gamma=\gamma_0+\gamma_1$. Each of the $2k$ positions of $L$ has at most $\alpha$ patterns and each of the $2k$ positions of $R$ at most $\beta$. On $T$ we have $x_T=x'_T=z$, so the first and third coordinates of $\pi^{(i)}$ are $0$ at the $k/2$ zeros of $z$ and $1$ at its $k/2$ ones. With $\sqrt{\gamma_0\gamma_1}\le\gamma/2$ the number of pattern sequences is at most
 \begin{equation}\label{eq:rpatcount}
 \alpha^{2k}\beta^{2k}\gamma_0^{k/2}\gamma_1^{k/2}\le\Big(\frac{\alpha^2\beta^2\gamma}{2}\Big)^k.
 \end{equation}
@@ -176,13 +176,13 @@ We show that
 \begin{equation}\label{eq:rkey}
 \frac{\alpha^2\beta^2\gamma}{2}\le2^{d_{L^+}+d_R+d_V+3d_\delta}.
 \end{equation}
-If $d_\delta=2$, then $\alpha\le2^{d_{L^+}}$ and $\beta\le2^{d_R}$ by \cref{lem:boolrank}, and $\gamma\le8$ because eight of the sixteen patterns have $\pi_1=\pi_3$. So the left-hand side is at most $2^{2d_{L^+}+2d_R+2}$, which is at most $2^{d_{L^+}+d_R+d_V+6}$ because $d_{L^+}+d_R-d_V=\dim(V_{L^+}\cap V_R)\le4$.
+If $d_\delta=2$, then $\alpha\le2^{d_{L^+}}$ and $\beta\le2^{d_R}$ by \cref{lem:boolrank}, and $\gamma\le8$ because eight of the sixteen $0/1$ vectors have $w_1=w_3$. So the left-hand side is at most $2^{2d_{L^+}+2d_R+2}$, which is at most $2^{d_{L^+}+d_R+d_V+6}$ because $d_{L^+}+d_R-d_V=\dim(V_{L^+}\cap V_R)\le4$.
 
-If $d_\delta=1$, the difference rows are equal or opposite, so $V$ lies in one of the hyperplanes $\pi_1-\pi_2=\pm(\pi_3-\pi_4)$. Each contains exactly six $0/1$ patterns,
+If $d_\delta=1$, the difference rows are equal or opposite, so $V$ lies in one of the hyperplanes $w_1-w_2=\pm(w_3-w_4)$. Each contains exactly six $0/1$ vectors,
 \[
 \{0000,0011,0101,1010,1100,1111\}\quad\text{and}\quad\{0000,0011,0110,1001,1100,1111\},
 \]
-of which four, respectively two, have $\pi_1=\pi_3$. Hence $2\le d_{L^+},d_R\le d_V\le3$, $\alpha\le\min\{2^{d_{L^+}},6\}$, $\beta\le\min\{2^{d_R},6\}$ and $\gamma\le4$, and the four remaining cases are checked in \cref{tab:rcases}, using the smallest possible $d_V$.
+of which four, respectively two, have $w_1=w_3$. Hence $2\le d_{L^+},d_R\le d_V\le3$, $\alpha\le\min\{2^{d_{L^+}},6\}$, $\beta\le\min\{2^{d_R},6\}$ and $\gamma\le4$, and the four remaining cases are checked in \cref{tab:rcases}, using the smallest possible $d_V$.
 
 \begin{table}[ht]
 \centering
@@ -199,7 +199,7 @@ $(3,3)$ & $3$ & $6^2\cdot6^2\cdot2=2592$ & $4096$ \\
 \end{tabular}
 \end{table}
 
-\emph{Summation.} Every subspace in question is spanned by a subset of the sixteen $0/1$ patterns, so there are at most $2^{32}$ pairs of subspaces, independently of $n$. For each pair, \eqref{eq:rpatcount} and~\eqref{eq:rkey} bound the number of pattern sequences by $t^{d_{L^+}+d_R+d_V+3d_\delta}$, and~\eqref{eq:rpatprob} bounds the probability of each by $O(t^{-(d_{L^+}+d_R+d_V+3d_\delta)})$. Each pair of subspaces therefore contributes $O(1)$, and so does the sum.
+\emph{Summation.} Every subspace in question is spanned by a subset of the sixteen $0/1$ vectors, so there are at most $2^{32}$ pairs of subspaces, independently of $n$. For each pair, \eqref{eq:rpatcount} and~\eqref{eq:rkey} bound the number of pattern sequences by $t^{d_{L^+}+d_R+d_V+3d_\delta}$, and~\eqref{eq:rpatprob} bounds the probability of each by $O(t^{-(d_{L^+}+d_R+d_V+3d_\delta)})$. Each pair of subspaces therefore contributes $O(1)$, and so does the sum.
 \end{proof}
 
 \subsection{Bucket sizes}
@@ -220,6 +220,8 @@ A pair counted by $Z_{\mathrm{int}}$ but not by $Z_{\mathrm{light}}$ is counted 
 where the sum is over admissible pairs. No independence between collisions and bucket sizes is used.
 \end{proof}
 
+% The long table below is not a float; let the preceding page end short instead of stretching it.
+\raggedbottom
 \section{Test programs and formalisation}\label{app:artefacts}
 
 The submission is accompanied by an archive with a formalisation of part of \cref{sec:structure} and with test programs. Nothing in it is needed to check the proofs in this paper. Its purpose is to make errors less likely and to document the numerical statements of \cref{app:sharp,sec:random,sec:discussion}.
@@ -229,12 +231,12 @@ The file \texttt{PessStructure.lean} is checked by Lean~4 (version 4.24.0). It u
 \begin{itemize}
 \item \cref{lem:strip};
 \item all parts of \cref{lem:carry}: the bound $|c_j-Q|\le A$, the identity~\eqref{eq:lift}, the injectivity of $\varphi_j$, and the fact that $\varphi_j$ maps collisions to collisions;
-\item the three lifting arguments in the proof of \cref{lem:kernel}: a collision of a prefix modulo a number that exceeds the sum of the prefix lifts by padding with zeros (Cases~0 and~1); the choice of $j$ gives $c_j<Q$; the bounds $Q-A\le c_j$ and $W_i\le Q-1+A$ give $0<c_j$ and $W_i<2c_j$; and under these conditions a collision of the prefix modulo $c_j$ lifts through $\varphi_j$ to two distinct subsets of the input with the same sum (Case~2).
+\item the three lifting arguments in the proof of \cref{lem:kernel}: a collision of a prefix modulo a number that exceeds the sum of the prefix lifts by padding with zeros (Cases~0 and~1); the choice of $j$ gives $c_j<Q$; the bounds $Q-A\le c_j$ and $W_\ell\le Q-1+A$ give $0<c_j$ and $W_\ell<2c_j$; and under these conditions a collision of the prefix modulo $c_j$ lifts through $\varphi_j$ to two distinct subsets of the input with the same sum (Case~2).
 \end{itemize}
 It does not cover \cref{thm:stab} and its two lemmas, the existence of the index $j$ in Case~2, \cref{lem:cores}, or any statement about quantum procedures.
 
 \subparagraph*{Tests.}
-\Cref{tab:tests} lists the programs. All of them use fixed seeds, and a script regenerates their output. The instances are small, with at most $14$ numbers for the structural checks and at most $22$ for the experiments on dense instances and at most $30$ for the simulation of Algorithm~2, so the tests exercise the statements and their constants but say nothing about asymptotic behaviour.
+\Cref{tab:tests} lists the programs. All of them use fixed seeds, and a script regenerates their output. The instances are small, with at most $14$ numbers for the structural checks and at most $22$ for the experiments on instances whose numbers sum to about $2^{n-1}$ and at most $30$ for the simulation of Algorithm~2, so the tests exercise the statements and their constants but say nothing about asymptotic behaviour.
 
 \begingroup\nolinenumbers
 \begin{center}
@@ -256,7 +258,7 @@ Program & What is checked, and on what \\
 \texttt{sampler\_check.py} &
 The facts used in \cref{lem:gsampler} on $600$ random instances over $12$ groups; the packing of \cref{cor:vectors}; the collision probability of linear bins; the bound~\eqref{eq:bbht} as used in \cref{lem:cap}, for all $L<200$; the running example. \\
 \texttt{dense\_bin\_check.py} &
-Random dense instances with $20$ and $22$ numbers: collision search in a bin modulo $p$ costs $1.03$ to $1.04$ times $\sqrt N/p$ for $2^3\le p\le2^{12}$, so the analysis has no slack there; the second moment in~\eqref{eq:moments} is below $5\%$ of the bound used. \\
+Random instances with $20$ and $22$ numbers that sum to about $2^{n-1}$: collision search in a bin modulo $p$ costs $1.03$ to $1.04$ times $\sqrt N/p$ for $2^3\le p\le2^{12}$, so the analysis has no slack there; the second moment in~\eqref{eq:moments} is below $5\%$ of the bound used. \\
 \texttt{dense\_moments\_check.py} &
 Structured and random lists with at most $13$ numbers and $S\le64$: the bounds~\eqref{eq:moments} and~\eqref{eq:good}, computed exactly, hold in all $1\,150$ configurations in the few-pairs regime. \\
 \texttt{avgcase\_tree.py} &

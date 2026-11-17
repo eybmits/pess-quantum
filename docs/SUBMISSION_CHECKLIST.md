@@ -2,6 +2,8 @@
 
 Updated 10 November 2026 for the newly supplied paper and supplement. [Current validation](../checks/submission_revision.json) records artifact checks; [venue preparation](ICALP_2027.md) records the policy boundary. A local build or private push is not a conference submission.
 
+**Status, 17 November 2026 (exposition).** A reader report on presentation was acted on without changing any statement or proof ([audit](../audits/exposition_revision_2026-11-17.md)); all 40 pages were inspected after rebuilding.
+
 **Status, 17 November 2026.** Theorem 1.3 (random inputs) was added from a supplied note after a step-by-step proof check and independent exact finite checks ([audit](../audits/random_inputs_2026-11-17.md)); its literature position is stated in §8.1. Appendix F names ChatGPT as the source of the note.
 
 **Status, 15 November 2026.** An AI-assisted review found no proof errors; its four citation and claim corrections were applied the same day, and minor clarity points remain open ([review](../audits/review_2026-11-15.md)). The posted call now fixes the format, length, anonymity and AI-disclosure rules; only the dates and the portal are still open. After the corrections the paper was rebuilt (31 pages, no LaTeX warnings), preflight passed, and a clean rebuild of the anonymous source archive matched the review PDF page by page. The boxes below remain the author's to tick.

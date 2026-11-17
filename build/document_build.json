@@ -3,7 +3,7 @@
     "pdf": "build/PESS_Complete_Paper.pdf",
     "latex_warnings": [],
     "layout_notices": [
-      "Underfull \\vbox (badness 4036) has occurred while \\output is active []"
+      "Underfull \\vbox (badness 1565) has occurred while \\output is active []"
     ],
     "compiled": true,
     "source_kind": "User-supplied 10 November ICALP paper and supplement, rebuilt with authentic template dependencies and documented local corrections.",

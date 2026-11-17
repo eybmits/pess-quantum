@@ -2,7 +2,7 @@
 
 The current [paper](../manuscript/PESS_Complete_Paper.tex) adopts the 10 November 2026 version **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. The [supplied PDF and sources](../reference/2026-11-10/) and [preceding version](../history/2026-11-10-before-new-version/) are preserved. [Validation](../checks/submission_revision.json) identifies the active rebuilt artifact.
 
-For binary inputs, `N=2^n`, `W=∑aᵢ`, and PESS assumes positive integer weights with `W<N−1`. Excess `F=N−|supp f|` counts representations beyond the first, while `C₂=∑fᵥ(fᵥ−1)` counts ordered colliding pairs. Reduced populations are denoted `M`.
+For binary inputs, `N=2^n`, `W=∑aᵢ`, and PESS assumes positive integer weights with `W<N−1`. The surplus `F=N−|supp f|` counts representations beyond the first, while `C₂=∑fᵥ(fᵥ−1)` counts ordered colliding pairs. Reduced populations are denoted `M`.
 
 | Named statement | Guarantee and scope |
 | --- | --- |
@@ -11,9 +11,10 @@ For binary inputs, `N=2^n`, `W=∑aᵢ`, and PESS assumes positive integer weigh
 | Stability | Sorted positive weights satisfy `A≤(3π+1)D` without a pigeonhole promise or prefix normalization; strict PESS gives `1≤A<21F` |
 | Rank strip; carry weights and lift | Rank differences localize collisions; a positive carry weight has an explicit injective collision lift |
 | Kernel | A prefix of population `<16A`, with smaller modulus, whose modular collisions lift to original integer collisions |
-| Cores | At most `n` positive lists with population `<32A`; one has excess `>A²/(21²N)`; original-instance fallbacks cover boundary cases |
+| Cores | At most `n` positive lists with population `<32A`; one has surplus `>A²/(21²N)`; original-instance fallbacks cover boundary cases |
 | Sparse route | Given `B≥F≥1`, time `O*(S+√B+√(M/S))`; all guesses remain capped |
-| Dense route | Given `M/S≤Δ<M`, time `O*(S+M/(S√Δ))`; constant success when `F≥Δ` without knowledge of actual excess or pair count |
+| Random bins | Random bins with marginal probability `1/p̄`, pair probability at most `1/(Sp̄)` and accessible preimages give time `O*(S+M/(S√Δ))` when `F≥Δ≥M/S` and `C₂<Δ²/S`; instantiated with residues modulo random primes and with random linear maps |
+| Dense route | Given `M/S≤Δ<M`, time `O*(S+M/(S√Δ))`; constant success when `F≥Δ` without knowledge of actual surplus or pair count |
 | Near-binary inputs | Time `O*(min{A^(1/3),N^(1/4)})` with the respective table budget; `O*(√A)` in polynomial space without QRACM |
 | Random inputs | For `n` numbers uniform on `{1,…,U}` with `2^n/κ≤U≤κ2^n` and no promise: two distinct subsets with equal sum with probability `Ω(n^{-2})` over input and algorithm; time and QRACM records `O*(2^(n/5))` and polynomially many qubits on every input; never a wrong pair. Remark 8.5 gives `O*(U^(1/5))` for every large `U≤2^n`. Not a worst-case or constant-success claim |
 | Small total | Time and QRACM records `O*(W^(1/4))`, or polynomial-space time `O*(W^(1/2))` |

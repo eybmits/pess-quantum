@@ -1,23 +1,47 @@
 \section{Technical overview}\label{sec:overview}
 
-This section explains both worst-case algorithms on a running example and derives the exponents $1/3$ and $1/4$; \cref{sec:ov-random} explains the exponent $1/5$ for random inputs. Constants and polynomial factors are suppressed here; precise statements and proofs follow in \cref{sec:structure,sec:primitives,sec:mainproof}.
+This section explains the algorithms with constants and polynomial factors suppressed. \Cref{sec:ov-sampler,sec:ov-witness,sec:ov-bins,sec:ov-modular} treat an arbitrary key and derive the exponent $1/3$ of \cref{thm:modular}; \cref{sec:ov-structure,sec:ov-carries,sec:ov-quarter} add the structure of integer sums and derive the exponent $1/4$ of \cref{thm:main}; \cref{sec:ov-random} treats random inputs. \Cref{sec:primitives,sec:structure,sec:mainproof,sec:random} give precise statements and proofs in the same order. \Cref{tab:notation} lists the symbols that recur.
+
+\begin{table}[t]
+\centering
+\caption{Notation. Populations of reduced instances are always called $M$; $N$ is the population of the input.}\label{tab:notation}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$n$, $N=2^n$, $W$, $J$ & number of input numbers, number of subsets, sum of the input, $J=W+1$ \\
+$q$, $f_r$ & modulus ($q=J$ for integer sums), number of subsets with sum $r$ \\
+$F$, $h$, $C_2$ & surplus, number of missed residues, number of ordered colliding pairs \\
+$E_r$, $\En$, $X_k$ & excess vector $f_r-1$, energy $\sum_rE_r^2$, Fourier coefficients of $E$ \\
+$\ell$, $M=2^\ell$ & number of items and of inputs of a reduced instance (\cref{sec:primitives}) \\
+$S$ & memory budget (number of QRACM cells) \\
+$B$, $\Gamma$, $\Delta$ & upper bound, guess, and lower bound for the surplus \\
+$s$, $K$, $\bar p$ & sample size and surplus bound in a bin, range of bin labels (\cref{sec:primitives}) \\
+$D$ & discrepancy $\sum_{v=0}^{W}|f_v-1|=\|E\|_1=F+h$ \\
+$\eta_i$, $A$ & deviation $a_i-2^{i-1}$ of the $i$-th smallest input number; $A=\sum_i|\eta_i|$ \\
+$Q=2^\ell$, $c_j$ & block length and carry weight (\cref{sec:carry}) \\
+$U$, $t=2^k$ & range of random inputs, and block parameter with $n=5k$ (\cref{sec:random}) \\
+$p_1$, $p_2$, $\rho$ & filter primes and auxiliary modulus (\cref{sec:random}) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subparagraph*{What we use from quantum computing.}
 No background in quantum algorithms is needed beyond three facts, which we use as black boxes.
 \begin{itemize}
 \item \emph{States and measurement.} A quantum state on a set of labels is a vector of complex amplitudes $(c_k)$ with $\sum_k|c_k|^2=1$. Measuring it returns the label $k$ with probability $|c_k|^2$.
-\item \emph{Search and amplification}~\cite{Gro96,BHMT02}. Among $K$ candidates of which $t$ are good, a good one is found with about $\sqrt{K/t}$ evaluations of a test, instead of $K/t$. More generally, a quantum procedure that succeeds with probability $p$ and announces its success can be made to succeed with constant probability by about $1/\sqrt p$ runs, instead of $1/p$.
+\item \emph{Search and amplification}~\cite{Gro96,BHMT02}. Among $K$ candidates of which $\tau$ are good, a good one is found with about $\sqrt{K/\tau}$ evaluations of a test, instead of $K/\tau$. More generally, a quantum procedure that succeeds with probability $\alpha$ and announces its success can be made to succeed with constant probability by about $1/\sqrt\alpha$ runs, instead of $1/\alpha$.
 \item \emph{Fourier transform.} A state with amplitudes $(c_k)_{k\in\Z_q}$ can be turned into the state whose amplitudes are the Fourier transform of $c$, at a cost polynomial in $\log q$.
 \end{itemize}
 The last fact means that we can sample from a distribution proportional to $E_r^2$ as soon as we can prepare a state whose amplitudes are proportional to the Fourier transform of $E$, even if the vector $E$ is far too long to write down.
 
 \subsection{Counting subsets by their sum}
 
-A subset is a vector $x\in\{0,1\}^n$ and its sum is $\sigma(x)=\sum_ia_ix_i$. We write $N=2^n$ for the number of subsets. Fix a modulus $q\le N$; for the integer problem take $q=1+\sum_ia_i$, so that reducing modulo $q$ changes nothing. Let
+A subset is a vector $x\in\{0,1\}^n$ and its sum is $\sigma(x)=\sum_ia_ix_i$. We write $N=2^n$ for the number of subsets. Fix a modulus $q\le N$; for the integer problem take $q=J=1+\sum_ia_i$, so that reducing modulo $q$ changes nothing. Let
 \[
 f_r=\big|\{x:\sigma(x)\equiv r \!\!\pmod q\}\big|\qquad(r\in\Z_q)
 \]
-count the subsets of each sum. The quantity that governs everything below is the \emph{collision excess}
+count the subsets of each sum. The quantity that governs everything below is the \emph{surplus}
 \[
 F=N-\big|\{r:f_r\ge1\}\big|=\sum_{r}\max(f_r-1,0),
 \]
@@ -25,7 +49,7 @@ the number of subsets one would have to discard to make all sums distinct. The p
 
 \subparagraph*{Running example.} For the input $(1,2,4,7)$ we have $n=4$, $N=16$, and the sums range over $0,\dots,14$, so $q=15$. Every value is the sum of exactly one subset, except that $7=1+2+4$ is the sum of two. Hence $F=1$.
 
-\subsection{Idea 1: sampling a colliding sum}\label{sec:ov-sampler}
+\subsection{Sampling a colliding sum}\label{sec:ov-sampler}
 
 Let $\omega=e^{2\pi i/q}$. Expanding the product over the items gives the classical identity
 \begin{equation}\label{eq:ov-product}
@@ -43,51 +67,98 @@ Three elementary facts make $E$ useful (\cref{sec:sampler}).
 \begin{itemize}
 \item $E$ vanishes on the residues hit exactly once. It is $-1$ on the $h$ residues that are missed, and counting gives $h=F-(N-q)\le F$: there are at most as many holes as surplus subsets.
 \item Consequently at least half of $\sum_rE_r^2$ comes from residues with $f_r\ge2$.
-\item Every Fourier coefficient is small: $|X_k|\le\sum_r|E_r|=F+h\le2F$.
+\item Every Fourier coefficient is small: $|X_k|\le\|E\|_1=F+h\le2F$.
 \end{itemize}
 The quantum procedure is now short; it is rejection sampling carried out in superposition. Start from the state with equal amplitudes on all $q$ frequencies $k$. Compute $X_k$ next to each $k$ using~\eqref{eq:ov-X}, and \emph{accept} $k$ with amplitude $X_k/(4F)$, which is a legitimate amplitude because $|X_k|\le2F$. By Parseval's identity the acceptance probability is at least $1/(64F)$, so about $\sqrt F$ rounds of amplification make it constant. The accepted part of the state has amplitudes proportional to $X_k$; we write it $\sum_kX_k\ket k$. The inverse quantum Fourier transform maps it to $\sum_rE_r\ket r$, up to normalisation. Measuring yields $r$ with probability proportional to $E_r^2$, hence a residue with $f_r\ge2$ with probability at least $1/2$. The value of $F$ is unknown, but trying the guesses $1,2,4,\dots$ for it costs only a constant factor.
 
-In the running example $E$ is a single spike at $7$, so $X_k=\omega^{7k}$ for every $k$ (\cref{fig:sampler}); indeed $(1+\omega^k)(1+\omega^{2k})(1+\omega^{4k})(1+\omega^{7k})=\omega^{7k}$ for $k\not\equiv0$. The state $\sum_k\omega^{7k}\ket k$ is prepared without amplification and its inverse Fourier transform is exactly $\ket7$.
+In the running example $E$ is a single spike at $7$, so $X_k=\omega^{7k}$ for every $k$ (\cref{fig:sampler}, top); indeed $(1+\omega^k)(1+\omega^{2k})(1+\omega^{4k})(1+\omega^{7k})=\omega^{7k}$ for $k\not\equiv0$. The state $\sum_k\omega^{7k}\ket k$ is prepared without amplification and its inverse Fourier transform is exactly $\ket7$. This example has no missed residue. For $(1,2,3,8)$, again with $q=15$, the sums $3$ and $11$ are hit twice and $7$ is missed (\cref{fig:sampler}, bottom): $F=2$, $h=1=F-(N-q)$, and $E$ has two spikes $+1$ and one spike $-1$, so a sample is a colliding sum with probability $2/3$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\begin{scope}[x=0.24cm,y=0.42cm]
+  \draw[-{Stealth[length=4pt]}] (-0.8,0)--(15.6,0) node[right]{$r$};
+  \foreach \r in {0,...,14} \fill[black!30] (\r-0.36,0) rectangle (\r+0.36,1);
+  \fill[black!80] (7-0.36,1) rectangle (7+0.36,2);
+  \foreach \r in {0,7,14} \node[below] at (\r,0) {$\r$};
+  \node[anchor=south] at (7,2.3) {(a) counts $f_r$ for $(1,2,4,7)$};
+\end{scope}
+\begin{scope}[xshift=5.3cm,x=0.24cm,y=0.42cm]
+  \draw[-{Stealth[length=4pt]}] (-0.8,0)--(15.6,0) node[right]{$r$};
+  \fill[black!80] (7-0.36,0) rectangle (7+0.36,1);
+  \foreach \r in {0,7,14} \node[below] at (\r,0) {$\r$};
+  \node[anchor=south] at (7,2.3) {(b) excess $E_r=f_r-1$};
+\end{scope}
+\begin{scope}[xshift=11.9cm,yshift=0.45cm]
+  \draw[black!40] (0,0) circle (0.75cm);
+  \foreach \k in {0,...,14} \fill (360*\k/15:0.75cm) circle (1.1pt);
+  \node[anchor=south] at (0,0.92) {(c) $X_k=\omega^{7k}$};
+\end{scope}
+\draw[-{Stealth[length=5pt]},thick] (4.25,0.5)--(4.95,0.5) node[midway,above]{$-1$};
+\draw[{Stealth[length=5pt]}-{Stealth[length=5pt]},thick] (9.75,0.5)--(10.75,0.5) node[midway,above]{Fourier};
+\begin{scope}[yshift=-2.3cm,x=0.24cm,y=0.42cm]
+  \draw[-{Stealth[length=4pt]}] (-0.8,0)--(15.6,0) node[right]{$r$};
+  \foreach \r in {0,1,2,3,4,5,6,8,9,10,11,12,13,14} \fill[black!30] (\r-0.36,0) rectangle (\r+0.36,1);
+  \foreach \r in {3,11} \fill[black!80] (\r-0.36,1) rectangle (\r+0.36,2);
+  \foreach \r in {0,7,14} \node[below] at (\r,0) {$\r$};
+  \node[anchor=south] at (7,2.3) {(d) counts $f_r$ for $(1,2,3,8)$};
+\end{scope}
+\begin{scope}[xshift=5.3cm,yshift=-2.3cm,x=0.24cm,y=0.42cm]
+  \draw[-{Stealth[length=4pt]}] (-0.8,0)--(15.6,0) node[right]{$r$};
+  \foreach \r in {3,11} \fill[black!80] (\r-0.36,0) rectangle (\r+0.36,1);
+  \fill[black!45] (7-0.36,0) rectangle (7+0.36,-1);
+  \foreach \r in {3,11} \node[below] at (\r,0) {$\r$};
+  \node[above] at (7,0) {$7$};
+  \node[anchor=south] at (7,2.3) {(e) excess $E_r=f_r-1$};
+\end{scope}
+\node[align=left,anchor=west] at (10.4,-1.8) {(f) samples $3$,\\ $7$ and $11$, each\\ with probability $1/3$};
+\draw[-{Stealth[length=5pt]},thick] (4.25,-1.8)--(4.95,-1.8) node[midway,above]{$-1$};
+\draw[-{Stealth[length=5pt]},thick] (9.65,-1.8)--(10.3,-1.8);
+\end{tikzpicture}
+\caption{Excess sampling with sums taken modulo $15$. Top, the instance $(1,2,4,7)$: (a)~every residue is the sum of exactly one subset, except $7=1+2+4$, which is the sum of two; (b)~subtracting one from every count leaves a single spike; (c)~its Fourier coefficients, $X_k=\omega^{7k}$ with $\omega=e^{2\pi i/15}$, given by $\prod_i(1+\omega^{ka_i})$ when $k\ne0$, have modulus one and are computed without enumerating subsets, and the inverse Fourier transform of $\sum_kX_k\ket k$ is $\ket7$. Bottom, the instance $(1,2,3,8)$: (d)~the sums $3$ and $11$ are hit twice and $7$ is missed; (e)~the excess has two spikes $+1$ and one spike $-1$; (f)~a sample from $E^2$ is a colliding sum with probability $2/3$.}\label{fig:sampler}
+\end{figure}
 
 \begin{quote}
 \emph{Excess sampler} (\cref{lem:sampler}). A residue that is the sum of at least two subsets can be sampled in time $\Ostar(\sqrt F)$ using polynomial space.
 \end{quote}
 
-\subsection{From a colliding sum to a collision}
+\subsection{Witness recovery and the sparse route}\label{sec:ov-witness}
 
-A colliding sum $r$ is not yet a solution: we need two subsets with that sum. This is a Subset Sum search with at least two solutions, and the textbook quantum meet-in-the-middle applies. Store the sums of all subsets of the first $\log_2S$ items in a sorted classical table of $S$ entries. Then use Grover search over the $N/S$ subsets $x_R$ of the remaining items, looking up $r-\sigma(x_R)$ in the table. Two such searches, the second excluding the first answer, give two subsets with sum $r$ in time $\sqrt{N/S}$. In the example they are $\{7\}$ and $\{1,2,4\}$.
+A colliding sum $r$ is not yet a solution: we need two subsets with that sum. This is a Subset Sum search with at least two solutions, and \emph{witness recovery} solves it by meet-in-the-middle. Store the sums of all subsets of the first $\log_2S$ items in a sorted classical table of $S$ cells. Then use Grover search over the $N/S$ subsets $x_R$ of the remaining items, looking up $r-\sigma(x_R)$ in the table. Two such searches, the second excluding the first answer, give two subsets with sum $r$ in time $\sqrt{N/S}$. In the running example they are $\{7\}$ and $\{1,2,4\}$.
 
 \begin{quote}
-\emph{Sparse route} (\cref{prop:sparse}). If $F\le B$, a collision is found in time $\Ostar(S+\sqrt B+\sqrt{N/S})$ with a table of $S$ entries.
+\emph{Sparse route} (\cref{prop:sparse}). If $F\le B$, a collision is found in time $\Ostar(S+\sqrt B+\sqrt{N/S})$ with a table of $S$ cells.
 \end{quote}
 
-\subsection{Many collisions: searching one residue bin}
+\subsection{The dense route: searching a residue bin}\label{sec:ov-bins}
 
-When $F$ is large the sampler is slow, but collisions are abundant. The algorithm of Brassard, H\o yer and Tapp~\cite{BHT98} stores $s$ random inputs and searches for a partner of one of them. Following~\cite{AHJKS22,JW24} we first cut the search space down. Pick a prime $p\approx S$ and a residue $t$, and keep only the \emph{bin} of subsets with $\sigma(x)\equiv t\pmod p$. Two subsets with equal sums lie in the same bin, so no collision is lost: a typical bin has $N/p$ subsets and excess $F/p$. A dynamic programming table with about $pn$ entries counts the subsets in each bin and lets us address the $j$-th subset of a bin, also in superposition. Storing $s\approx S$ subsets of the bin and searching the bin for a partner costs
+When $F$ is large the sampler is slow, but collisions are abundant. The algorithm of Brassard, H\o yer and Tapp~\cite{BHT98} stores $s$ random inputs and searches for a partner of one of them. Following~\cite{AHJKS22,JW24} we first cut the search space down. Pick a prime $p\approx S$ and a residue $r$, and keep only the \emph{bin} of subsets with $\sigma(x)\equiv r\pmod p$. Two subsets with equal sums lie in the same bin, so no collision is lost: a typical bin has $b\approx N/S$ subsets and surplus $K\approx F/S$. A dynamic programming table with about $pn$ cells counts the subsets in each bin and lets us address the $j$-th subset of a bin, also in superposition. Store $s\approx S$ random subsets of the bin. About $sK/b$ of the $b$ subsets of the bin share their sum with a stored one, so Grover search finds such a partner in about $\sqrt{b/(sK/b)}=b/\sqrt{sK}$ steps, and the cost is
 \[
 S+\frac{N/S}{\sqrt{S\cdot F/S}}=S+\frac{N}{S\sqrt F}.
 \]
-The word ``typical'' hides the one delicate point. The excess could be concentrated on a few very popular sums, and then most bins contain none of it. But in that case there are many colliding \emph{pairs}, and a direct Grover search over pairs finds one in time $O(S)$. Otherwise a second-moment argument shows that a random bin has both a normal size and its fair share of the excess with reasonable probability.
+The word ``typical'' hides the one delicate point. The surplus could be concentrated on a few very popular sums, and then most bins contain none of it. But in that case there are many colliding \emph{pairs}, and a direct Grover search over pairs finds one in time $O(S)$. Otherwise a second-moment argument shows that a random bin has both a normal size and its fair share of the surplus with reasonable probability.
 
 \begin{quote}
-\emph{Dense route} (\cref{prop:dense}). If $F\ge\Delta\ge N/S$, a collision is found in time $\Ostar\big(S+N/(S\sqrt\Delta)\big)$ with tables of $S$ entries.
+\emph{Dense route} (\cref{prop:dense}). If $F\ge\Delta\ge N/S$, a collision is found in time $\Ostar\big(S+N/(S\sqrt\Delta)\big)$ with tables of $S$ cells.
 \end{quote}
 
-\subsection{The modular algorithm and the exponent \texorpdfstring{$1/3$}{1/3}}
+\subsection{The modular algorithm and the exponent \texorpdfstring{$1/3$}{1/3}}\label{sec:ov-modular}
 
-Set the threshold at $N/S$. If $F\le N/S$, the sparse route costs $S+\sqrt{N/S}$. If $F>N/S$, the dense route with $\Delta=N/S$ costs $S+N/(S\sqrt{N/S})=S+\sqrt{N/S}$ as well. We do not need to know which case holds: run both with a time cap and check the answers. This proves \cref{thm:modular}, and $S=N^{1/3}$ gives time $N^{1/3}$.
+Set the threshold at $N/S$. If $F\le N/S$, the sparse route costs $S+\sqrt{N/S}$. If $F>N/S$, the dense route with $\Delta=N/S$ costs $S+N/(S\sqrt{N/S})=S+\sqrt{N/S}$ as well. We do not need to know which case holds: we run both. This proves \cref{thm:modular}, and $S=N^{1/3}$ gives time $N^{1/3}$.
 
 For modular sums we know nothing more about the input. For integer sums we do.
 
-\subsection{Idea 2: few collisions force near-binary input}\label{sec:ov-structure}
+\subsection{Stability: few collisions force near-binary input}\label{sec:ov-structure}
 
-Sort the input, $a_1\le\dots\le a_n$, and compare it with $1,2,4,\dots,2^{n-1}$ through the \emph{deviation} $A=\sum_i|a_i-2^{i-1}|$. \Cref{thm:stab} says that $A<21F$: an instance can have few collisions only if it is close to the powers of two. The proof compares two generating functions. The subset sums of the input have generating function $\prod_i2\cos(a_i\theta/2)$, and the uniform distribution on $\{0,\dots,W\}$ has generating function $\sin((W+1)\theta/2)/\sin(\theta/2)$, both up to the same phase. If no input number exceeds a third of the total, the product of cosines is still positive at an angle where the ratio of sines is very negative, so the two distributions are far apart. Otherwise the largest number dominates, removing it changes the discrepancy in a controlled way, and one concludes by induction.
+Sort the input, $a_1\le\dots\le a_n$, and compare it with $1,2,4,\dots,2^{n-1}$ through the \emph{deviation} $A=\sum_i|a_i-2^{i-1}|$. \Cref{thm:stab} says that $A<21F$: an instance can have few collisions only if it is close to the powers of two.
+
+The proof uses the excess vector once more. Take $q=J$ and extend its Fourier transform from the grid $\theta=2\pi k/J$ to all real frequencies $\theta$. Up to a common phase it is $\Phi(\theta)-\Psi(\theta)$, where $\Phi(\theta)=\prod_i2\cos(a_i\theta/2)$ comes from the counts and $\Psi(\theta)=\sin(J\theta/2)/\sin(\theta/2)$ from the all-ones vector, and $|\Phi-\Psi|\le\|E\|_1=F+h$, the bound the sampler uses. At the grid points other than $0$, $\Psi$ vanishes, and $|\Phi|$ is the modulus of the sampler's coefficient $X_k$. Halfway between the grid points $2\pi/J$ and $4\pi/J$ it does not vanish: if no input number exceeds a third of the total, $\Phi$ is still positive there while $\Psi$ is very negative, so $F+h$ is large. Otherwise the largest number dominates, removing it changes $F+h$ in a controlled way, and one concludes by induction. So one Fourier transform serves twice, on the grid for the sampler and off the grid for the structure.
+
+The algorithm does not know $F$, but it can compute $A$, and it branches on $A$. A large deviation certifies many collisions, since $F>A/21$. A small deviation shrinks the instance to a small kernel, whatever $F$ is: the list $(1,1,4,8,\dots,2^{n-1})$ has $A=1$ and $F=N/4$. We call inputs with small $A$ \emph{near-binary} and the others \emph{far from binary}.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[font=\footnotesize]
-% ---------- left: rank strip
-\begin{scope}[x=0.25cm,y=0.25cm]
+\begin{tikzpicture}[x=0.25cm,y=0.25cm,font=\footnotesize]
   \fill[black!12] (0,0)--(15,15)--(15,14)--(1,0)--cycle;
   \draw[-{Stealth[length=4pt]}] (-0.8,0)--(16.6,0) node[right]{rank $r$};
   \draw[-{Stealth[length=4pt]}] (0,-0.8)--(0,16.4) node[above]{sum $\sigma$};
@@ -101,78 +172,87 @@ Sort the input, $a_1\le\dots\le a_n$, and compare it with $1,2,4,\dots,2^{n-1}$ 
   \foreach \r in {0,8,15} \node[below] at (\r,-0.2) {$\r$};
   \node[anchor=south] at (4.2,15.6) {block $0$};
   \node[anchor=south] at (11.6,15.6) {block $1$};
-\end{scope}
-% ---------- right: flow
-\begin{scope}[xshift=6.2cm,yshift=0.35cm,
-  box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,text width=3.25cm},
-  arr/.style={-{Stealth[length=4pt]}}]
-  \node[box,text width=4.2cm] (sort) at (3.55,3.55) {sort the input, compute $A$};
-  \node[box] (ker) at (1.75,2.15) {$A\le N/S$\\ \textbf{kernel}: modular instance on $O(A)$ subsets};
-  \node[box] (core) at (5.4,2.15) {$A>N/S$\\ \textbf{cores}: $O(A)$ subsets, excess $\Omega(A^2/N)$};
-  \node[box] (mod) at (1.75,0.35) {sample a colliding sum and find two witnesses, or search a bin};
-  \node[box] (dense) at (5.4,0.35) {search a residue bin};
-  \node[box,text width=5.4cm] (out) at (3.55,-1.15) {lift and verify: time $\Ostar(S+\sqrt N/S)$};
-  \draw[arr] (sort.south) -- ++(0,-0.18) -| (ker.north);
-  \draw[arr] (sort.south) -- ++(0,-0.18) -| (core.north);
-  \draw[arr] (ker) -- (mod);
-  \draw[arr] (core) -- (dense);
-  \draw[arr] (mod.south) -- ++(0,-0.2) -| ([xshift=-1.2cm]out.north);
-  \draw[arr] (dense.south) -- ++(0,-0.2) -| ([xshift=1.2cm]out.north);
-\end{scope}
 \end{tikzpicture}
-\caption{Left: the $16$ subsets of $(1,2,4,7)$, plotted by binary rank and sum. All points lie in the shaded strip $-1\le\sigma-r\le0$, whose width is the deviation $A=1$. The only collision joins ranks $7$ and $8$, across the boundary between the two blocks of $Q=8$ consecutive ranks. Right: the two branches of the algorithm for integer sums.}\label{fig:strip}
+\caption{The $16$ subsets of $(1,2,4,7)$, plotted by binary rank and sum. All points lie in the shaded strip $-1\le\sigma-r\le0$, whose width is the deviation $A=1$. The only collision joins ranks $7$ and $8$, across the boundary between the two blocks of $Q=8$ consecutive ranks.}\label{fig:strip}
 \end{figure}
 
-\subsection{Ranks, carries, kernel and cores}
+\subsection{Ranks, carries, kernel and cores}\label{sec:ov-carries}
 
 Read a subset as a binary number, its \emph{rank} $r(x)=\sum_i2^{i-1}x_i$. If the input were exactly $1,2,4,\dots$, the sum of the subset of rank $r$ would be $r$. In general
 \[
 \sigma(x)-r(x)=\sum_i\big(a_i-2^{i-1}\big)x_i
 \]
-lies in an interval of length $A$. So in the plot of sum against rank all $N$ points lie in a diagonal strip of width $A$ (\cref{fig:strip}, left), and two subsets with the same sum have ranks at most $A$ apart.
+lies in an interval of length $A$. So in the plot of sum against rank all $N$ points lie in a diagonal strip of width $A$ (\cref{fig:strip}), and two subsets with the same sum have ranks at most $A$ apart.
 
-Cut the ranks into blocks of $Q=2^i$ consecutive numbers, where $Q$ is the power of two between $8A$ and $16A$. Within a block the top $n-i$ bits are fixed and the low $i$ bits run through all values. Since colliding ranks are at most $A<Q$ apart, a collision lies inside one block or joins two neighbouring blocks. Passing from a block to the next is a carry in a binary counter: for some $j>i$, bit $j$ changes from $0$ to $1$ and bits $i+1,\dots,j-1$ change from $1$ to $0$. In terms of sums the high part gains
+Cut the ranks into blocks of $Q=2^\ell$ consecutive numbers, where $Q$ is the power of two between $8A$ and $16A$. Within a block the top $n-\ell$ bits are fixed and the low $\ell$ bits run through all values. Since colliding ranks are at most $A<Q$ apart, a collision lies inside one block or joins two neighbouring blocks. Passing from a block to the next is a carry in a binary counter: for some $j>\ell$, bit $j$ changes from $0$ to $1$ and bits $\ell+1,\dots,j-1$ change from $1$ to $0$. In terms of sums the high part gains
 \[
-c_j=a_j-(a_{i+1}+\dots+a_{j-1}),
+c_j=a_j-(a_{\ell+1}+\dots+a_{j-1}),
 \]
-a number within $A$ of $Q$. Therefore two neighbouring blocks look, up to a common shift, like the set of all subset sums of the small list $(a_1,\dots,a_i,c_j)$, whatever the bits above $j$ are. There are only $n-i$ choices of $j$. \emph{Every collision of the instance is visible in one of at most $n$ instances on $i+1\approx\log_2A$ numbers.} A reduction of this kind, to an instance on about $\log_2F$ numbers, is due to~\cite{JWZ25}; we use it in two ways.
+a number within $A$ of $Q$. Therefore two neighbouring blocks look, up to a common shift, like the set of all subset sums of the small list $(a_1,\dots,a_\ell,c_j)$, whatever the bits above $j$ are. There are only $n-\ell$ choices of $j$. \emph{Every collision of the instance is visible in one of at most $n$ instances on $\ell+1\approx\log_2A$ numbers.} A reduction of this kind, to an instance on about $\log_2F$ numbers, is due to~\cite{JWZ25}; we use it in two ways.
 
-\subparagraph*{Kernel (few collisions).} A collision across a block boundary reads $\sigma_i(x)+c_j=\sigma_i(y)$, where $\sigma_i$ is the sum over the first $i$ items; a collision inside a block reads $\sigma_i(x)=\sigma_i(y)$. Both are collisions of the prefix $(a_1,\dots,a_i)$ \emph{modulo $c_j$}. A suitable $j$ has $c_j<Q=2^i$, so this prefix modulo $c_j$ is a modular pigeonhole instance with only $Q<16A$ subsets, and each of its collisions lifts to a collision of the original instance (\cref{lem:kernel}). In the example $A=1$, $Q=8$, $j=4$, $c_4=7$: the kernel is $(1,2,4)$ modulo $7$, its collision is $\emptyset\equiv\{1,2,4\}$, and the lift is $\{7\}$ against $\{1,2,4\}$.
+\subparagraph*{Kernel, for near-binary inputs.} A collision across a block boundary reads $\sigma_\ell(x)+c_j=\sigma_\ell(y)$, where $\sigma_\ell$ is the sum over the first $\ell$ items; a collision inside a block reads $\sigma_\ell(x)=\sigma_\ell(y)$. Both are collisions of the prefix $(a_1,\dots,a_\ell)$ \emph{modulo $c_j$}. A suitable $j$ has $c_j<Q=2^\ell$, so this prefix modulo $c_j$ is a modular pigeonhole instance with only $Q<16A$ subsets, and each of its collisions lifts to a collision of the original instance (\cref{lem:kernel}). In the example $A=1$, $Q=8$, $j=4$, $c_4=7$: the kernel is $(1,2,4)$ modulo $7$, its collision is $\emptyset\equiv\{1,2,4\}$, and the lift is $\{7\}$ against $\{1,2,4\}$.
 
-\subparagraph*{Cores (many collisions).} The excess $F$ of the instance is the sum of the excesses inside the $N/Q$ blocks and across the boundaries between them. Hence some boundary carries excess at least $FQ/N$, which is at least of order $A^2/N$ because $F>A/21$ and $Q\ge8A$. The corresponding list $(a_1,\dots,a_i,c_j)$, a \emph{core}, has $2Q<32A$ subsets and excess of order $A^2/N$ (\cref{lem:cores}).
+\subparagraph*{Cores, for inputs far from binary.} The surplus $F$ of the instance is the sum of the surpluses inside the $N/Q$ blocks and across the boundaries between them. Hence some boundary carries surplus at least $FQ/N$, which is at least of order $A^2/N$ because $F>A/21$ and $Q\ge8A$. The corresponding list $(a_1,\dots,a_\ell,c_j)$, a \emph{core}, has $2Q<32A$ subsets and surplus of order $A^2/N$ (\cref{lem:cores}).
 
-\subsection{The exponent \texorpdfstring{$1/4$}{1/4}}\label{sec:ov-quarter}
+\subsection{The integer algorithm and the exponent \texorpdfstring{$1/4$}{1/4}}\label{sec:ov-quarter}
 
-Let $S$ be the memory budget. The algorithm computes $A$ and branches (\cref{fig:strip}, right).
+Let $S$ be the memory budget. The algorithm computes $A$ and branches (\cref{fig:deps}).
 \begin{itemize}
-\item If $A\le N/S$, it solves the kernel, a modular instance with $M=O(A)$ subsets, by the modular algorithm. The cost is $S+\sqrt{M/S}=O(S+\sqrt N/S)$.
-\item If $A>N/S$, it runs the dense route on each core. A core has $M=O(A)$ subsets and the right one has excess $\Delta=\Omega(A^2/N)$, which exceeds $M/S$. The cost is $S+M/(S\sqrt\Delta)=O(S+\sqrt N/S)$.
+\item \emph{Near-binary}, $A\le N/S$: it solves the kernel, a modular instance with $M=O(A)$ subsets, by the modular algorithm. The cost is $S+\sqrt{M/S}=O(S+2^{n/2}/S)$. The kernel may itself have many collisions; this is why the modular algorithm runs both routes.
+\item \emph{Far from binary}, $A>N/S$: it runs the dense route on each core. A core has $M=O(A)$ subsets and the right one has surplus $\Delta=\Omega(A^2/N)$, which exceeds $M/S$. The cost is $S+M/(S\sqrt\Delta)=O(S+2^{n/2}/S)$.
 \end{itemize}
-In both cases the time is $S+\sqrt N/S$. Taking $S=N^{1/4}$ gives $N^{1/4}=2^{n/4}$; taking $S=1$ gives $2^{n/2}$ with no table at all. This is \cref{thm:main}.
+In both cases the time is $S+2^{n/2}/S$. Taking $S=2^{n/4}$ gives $2^{n/4}$; taking $S=1$ gives $2^{n/2}$ with no table at all. This is \cref{thm:main}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,minimum width=5.3cm},
+  arr/.style={-{Stealth[length=4pt]}}]
+  \node[box,minimum width=6.8cm] (alg) at (0,0) {\cref{thm:main}, Algorithm~1: sort the input and\\ compute the deviation $A$; the surplus $F$ is unknown};
+  \node[box] (near) at (-3.75,-1.65) {$A\le A^\ast$: \textbf{near-binary}\\ kernel (\cref{lem:kernel}): a modular\\ instance with $M<16A$ subsets};
+  \node[box] (far) at (3.75,-1.65) {$A>A^\ast$: \textbf{far from binary}\\ $F>A/21$ by \cref{thm:stab}; cores (\cref{lem:cores})\\ with $M<32A$ and surplus at least $\Delta$};
+  \node[box] (mod) at (-3.75,-3.35) {modular solver (\cref{cor:modular}):\\ proves \cref{thm:modular}, runs both routes};
+  \node[box] (sparse) at (-3.75,-5.0) {$F\le M/S$: \textbf{sparse route} (\cref{prop:sparse})\\ excess sampler, witness recovery};
+  \node[box] (dense) at (3.75,-5.0) {$F\ge\Delta\ge M/S$: \textbf{dense route} (\cref{prop:dense})\\ pair search or random bins (\cref{lem:hashbins})};
+  \node[box,minimum width=6.8cm] (out) at (0,-6.55) {lift to the input and verify; time $\Ostar(2^{n/2}/S)$};
+  \draw[arr] (alg.south) -- ++(0,-0.3) -| (near.north);
+  \draw[arr] (alg.south) -- ++(0,-0.3) -| (far.north);
+  \draw[arr] (near) -- (mod);
+  \draw[arr] (mod) -- (sparse);
+  \draw[arr] (mod.south east) -- (dense.north west);
+  \draw[arr] (far) -- (dense);
+  \draw[arr] (sparse.south) |- (out.west);
+  \draw[arr] (dense.south) |- (out.east);
+\end{tikzpicture}
+\caption{How the results depend on each other. \Cref{thm:main} branches on the computable deviation $A$ (near-binary or far from binary). Inside the modular solver the unknown surplus $F$ decides which of the two routes (sparse or dense) succeeds, so both are run. The dense route serves both branches.}\label{fig:deps}
+\end{figure}
 
 \subparagraph*{Comparison with the classical algorithms.}
-The classical algorithms~\cite{JW24,JWZ25} have the same two regimes, and \cref{tab:regimes} compares the costs. In both regimes a classical subroutine is replaced by a faster quantum one: the excess sampler takes over when collisions are rare, and collision search in the style of~\cite{BHT98} when they are frequent. The reduction to instances on about $\log_2A$ numbers is what makes the two improvements meet at $N^{1/4}$.
+The classical algorithms~\cite{JW24,JWZ25} have the same two branches, and \cref{tab:regimes} compares the costs. In both branches a classical subroutine is replaced by a faster quantum one: the excess sampler takes over when collisions are rare, and collision search in the style of~\cite{BHT98} when they are frequent. The reduction to instances on about $\log_2A$ numbers is what makes the two improvements meet at $N^{1/4}$.
 
 \begin{table}[t]
 \centering
-\caption{The two regimes with unlimited memory, up to polynomial factors. The classical bounds are those of~\cite{JW24,JWZ25}; $F$ is the collision excess of the instance, and $A<21F$. The second row assumes that $\Delta$ is not too small ($\Delta\ge M^{2/3}$ for the quantum bound).}\label{tab:regimes}
+\caption{The two branches with unlimited memory, up to polynomial factors. The classical bounds are those of~\cite{JW24,JWZ25}; $F$ is the surplus of the instance, and $A<21F$. The second row assumes that $\Delta$ is not too small ($\Delta\ge M^{2/3}$ for the quantum bound).}\label{tab:regimes}
 \begin{tabular}{@{}lll@{}}
 \toprule
  & Classical & Quantum (this paper) \\
 \midrule
-Few collisions & $\sqrt F$ & $A^{1/3}=O(F^{1/3})$ \\
-Many collisions: $M$ subsets, excess $\Delta$ & $(M^2/\Delta)^{1/3}$ & $\sqrt M/\Delta^{1/4}$ \\
+Near-binary (kernel) & $\sqrt F$ & $A^{1/3}=O(F^{1/3})$ \\
+Far from binary: $M$ subsets, surplus $\Delta$ & $(M^2/\Delta)^{1/3}$ & $\sqrt M/\Delta^{1/4}$ \\
 \quad after the reduction to $M\approx A$, $\Delta\approx A^2/N$ & $N^{1/3}$ & $N^{1/4}$ \\
 Worst case & $N^{1/3}$ & $N^{1/4}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subparagraph*{Why not faster?} At $A\approx N^{3/4}$ and $S=N^{1/4}$ all costs coincide: the kernel has $N^{3/4}$ subsets and may have excess $N^{1/2}$, so that the sampler, the witness search, the table and the dense alternative each cost $N^{1/4}$. For larger $A$ the cost is that of collision search in a bin, and \cref{sec:discussion} shows that our analysis of this step cannot give a smaller exponent; this is not a lower bound for all algorithms. Improving the exponent therefore calls for stronger structural guarantees or a new way of using the additive structure inside a bin. \Cref{sec:ov-random} shows such a way for random inputs, which are not PESS instances.
+\subparagraph*{Why not faster?}
+With unlimited memory the near-binary branch costs $A^{1/3}$ (\cref{rem:sqrtA}). In the far-from-binary branch a core has $M\approx A$ subsets and surplus $\Delta\approx A^2/N$, and the cost $S+M/(S\sqrt\Delta)$ of the dense route is smallest at $S=\sqrt M/\Delta^{1/4}$, where it is about $\sqrt M/\Delta^{1/4}\approx N^{1/4}$, whatever $A$ is. So the algorithm takes time $\min\{A^{1/3},N^{1/4}\}$, and every instance with $A\ge N^{3/4}$ is a worst case for our analysis; the simplest are those with $\sum_ia_i<2^{n-1}$, where at least half of all subsets are surplus. At $A\approx N^{3/4}$ and $S=N^{1/4}$ all costs coincide: the kernel has $N^{3/4}$ subsets and may have surplus $N^{1/2}$, so that the sampler, witness recovery, the table and the dense route each cost $N^{1/4}$.
+
+The dense route ties the sample size inside a bin to the number of bins. Decoupling them does not help: with $p$ bins of about $M/p$ subsets and surplus $\Delta/p$, the best sample size gives the cost $p+(M^2/(p\Delta))^{1/3}$, which is again smallest at $p=\sqrt M/\Delta^{1/4}$. This is an optimisation of our upper bound, not a lower bound for all algorithms on these structured bins. Improving the exponent calls for stronger structural guarantees or a faster procedure inside a bin. \Cref{sec:ov-random} shows such a procedure for random inputs, which are not PESS instances.
 
 \subsection{Random inputs and the exponent \texorpdfstring{$1/5$}{1/5}}\label{sec:ov-random}
 
-Now let $a_1,\dots,a_n$ be independent and uniform on $\{1,\dots,U\}$ with $U=\Theta(2^n)$. There is no pigeonhole promise, but subset sums behave like random numbers of size about $2^n$, and pairs with equal sums are plentiful. Put $t=2^{n/5}$, split the positions into blocks $L$, $T$ and $R$ of sizes $2n/5$, $n/5$ and $2n/5$, fix a balanced assignment $z$ of $T$, and choose primes $p_1\approx t$ and $p_2\approx2t$ (\cref{fig:rblocks}). Both families below consist of subsets whose parts on $L\cup T$ and on $R$ each have sum $1$ modulo $p_1$ and whose total sum is $0$ modulo $p_2$.
+Now let $a_1,\dots,a_n$ be independent and uniform on $\{1,\dots,U\}$ with $U=\Theta(2^n)$. There is no pigeonhole promise, but subset sums behave like random numbers of size about $2^n$, and pairs with equal sums are plentiful. Put $t=2^{n/5}$, split the positions into blocks $L$, $T$ and $R$ of sizes $2n/5$, $n/5$ and $2n/5$, fix an assignment $z$ of $T$ with $n/10$ ones, and choose primes $p_1\approx t$ and $p_2\approx2t$ (\cref{fig:rblocks}). Both families below consist of subsets whose parts on $L\cup T$ and on $R$ each have sum $1$ modulo $p_1$ and whose total sum is $0$ modulo $p_2$.
 \begin{itemize}
 \item \emph{Stored:} the subsets with part $z$ on $T$; there are about $2^{4n/5}/(p_1^2p_2)\approx t$ of them.
 \item \emph{Searched:} the subsets with any other part on $T$; there are about $2^n/(p_1^2p_2)\approx t^2$ of them, and Grover search over their parts on $L\cup T$ reads each part on $R$ from a bucket of typically constant size.
@@ -181,17 +261,17 @@ A stored and a searched subset already agree modulo $P=p_1p_2\approx t^2$, so th
 \[
 t\cdot t^2\cdot t^2=t^5=2^n
 \]
-says that about one collision is expected. Building the table costs $t$, and the search costs $\sqrt{t^2}=t$, so time and memory are $2^{n/5}$. The difficulty is that the families are far from independent; a second-moment computation over the rank patterns of pairs of pairs shows that a collision exists with probability $\Omega(n^{-2})$ (\cref{sec:random}).
+says that about one collision is expected. Building the table costs $t$, and the search costs $\sqrt{t^2}=t$, so time and memory are $2^{n/5}$. Two design choices matter in the proof. The parts have sum $1$ rather than $0$ modulo $p_1$ so that the empty part, whose sum is $0$ on every input, is excluded and every counted part has a uniformly distributed sum. And $z$ is balanced so that many pairs $(x,y)$ have $|x|=|y|$, which the first-moment bound needs. The difficulty is that the families are far from independent; a second-moment computation over the rank patterns of pairs of pairs shows that a collision exists with probability $\Omega(n^{-2})$ (\cref{sec:random}).
 
 \begin{figure}[ht]
 \centering
 \begin{tabular}{@{}l|c|c|c@{}}
  & $L$ ($2n/5$ positions) & $T$ ($n/5$) & $R$ ($2n/5$) \\
 \hline
-stored, about $t$ & any part & $z$ & part from a light bucket \\
-searched, about $t^2$ & \multicolumn{2}{c|}{Grover over parts on $L\cup T$ with $T$-part $\ne z$} & part from a light bucket \\
+stored, about $t$ & any part & $z$ & part from a small bucket \\
+searched, about $t^2$ & \multicolumn{2}{c|}{Grover over parts on $L\cup T$ with $T$-part $\ne z$} & part from a small bucket \\
 \hline
 filters & \multicolumn{2}{c|}{sum $\equiv1\pmod{p_1}$} & sum $\equiv1\pmod{p_1}$ \\
 \end{tabular}
-\caption{The three blocks of Algorithm~2. In addition, the total sum of every stored and searched subset is $0$ modulo $p_2$.}\label{fig:rblocks}
+\caption{The three blocks of the algorithm for random inputs (Algorithm~2 in \cref{sec:random}). In addition, the total sum of every stored and searched subset is $0$ modulo $p_2$.}\label{fig:rblocks}
 \end{figure}

@@ -11,7 +11,7 @@ python3 supplement/random_inputs/exact_audit.py   # finite facts behind Proposit
 python3 supplement/random_inputs/algorithm2_sim.py  # Algorithm 2 run classically on random inputs with 20 and 30 numbers
 ```
 
-The exact audit recounts the 117 Boolean-spanned subspaces of Q^4, checks inequality (22) on all 13,066 relevant subspace pairs, the two six-pattern hyperplanes and the balanced-pair counts for `k=2`. The simulation replaces quantum search by exhaustive search and illustrates the algorithm; it does not measure the asymptotic success bound. `make check` and the hosted workflow run both.
+The exact audit recounts the 117 Boolean-spanned subspaces of Q^4, checks the key inequality of Appendix D.2 on all 13,066 relevant subspace pairs, the two six-pattern hyperplanes and the balanced-pair counts for `k=2`. The simulation replaces quantum search by exhaustive search and illustrates the algorithm; it does not measure the asymptotic success bound. `make check` and the hosted workflow run both.
 
 ## Checked replay
 
