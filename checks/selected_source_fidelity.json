@@ -17,7 +17,7 @@
     "manuscript/appendix.tex": {
       "supplied_member": "appendix.tex",
       "supplied_sha256": "98dd904295fa114f3cc05956bd3b2485609db761728013bb03e173427c67a96a",
-      "current_sha256": "68060c49c0fe57d56b9fa980910a7884eaa04da32de04828a6554e19e7a0ac1d",
+      "current_sha256": "3f019ba9dc1607a46757817fd0884eed68f5cb0aa67c1fde4dd84db6d0a47f20",
       "unchanged": false
     },
     "manuscript/further.tex": {
@@ -92,7 +92,8 @@
     "2026-11-15: replace the overview claim of black-box optimality of bin search by the upper-bound-only statement of Section 8.",
     "2026-11-15: credit Jin and Wu with the first classical improvement, cite their Section 3.1 and note that summing their bounds gives A=O(n^2 F).",
     "2026-11-15: state in the abstract that the modular bound uses as many QRACM cells.",
-    "2026-11-17: add Theorem 1.3 (random inputs) with overview Section 2.9, Section 8 and Appendix D from the supplied note of 17 November (reference/2026-11-17), in the paper's notation; update abstract, Table 1, introduction, discussion, notation, tests and AI-use appendices; cite Wagner 2002 and Bonnetain et al. 2020."
+    "2026-11-17: add Theorem 1.3 (random inputs) with overview Section 2.9, Section 8 and Appendix D from the supplied note of 17 November (reference/2026-11-17), in the paper's notation; update abstract, Table 1, introduction, discussion, notation, tests and AI-use appendices; cite Wagner 2002 and Bonnetain et al. 2020.",
+    "2026-11-17: name ChatGPT (OpenAI) as the source of the random-inputs note in Appendix F, as confirmed by the author."
   ],
   "review_record": "audits/selected_version_2026-11-10.md",
   "scope": "Source provenance and bounded AI-assisted review, not exhaustive novelty review or independent human expert verification.",

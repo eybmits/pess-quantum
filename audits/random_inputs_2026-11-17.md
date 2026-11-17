@@ -20,6 +20,6 @@ A search up to November 2026 found no paper stating a quantum algorithm for rand
 
 The note's notation was renamed to avoid clashes with the paper (blocks `L, R, T`, `L⁺=L∪T`; families `𝓛_z, 𝓡, 𝓛⁺`; primes `p₁, p₂`, `P=p₁p₂`, auxiliary modulus `ρ`; event `Ω₀`; digits `a_i^lo, a_i^hi`; fibre size `fib`; dimensions `d_{L⁺}, d_R, d_V, d_δ`; shift variables `ξ, ζ`; range `U` and `κ`). Its computation model and search lemma were replaced by references to Section 3, Lemma 5.4 and Lemma 3.1. Abstract, Table 1 (new random-inputs block), §1.2 (Idea 3), §1.3, §1.4, "Why not faster?", the notation table, the discussion (random inputs, open problems 1 and 4), the tests table and the AI-use appendix were updated. Self-imposed editorial page and abstract targets were raised; ICALP 2027 Track A sets no such limits. The paper now has 38 pages.
 
-## Open item
+## AI disclosure
 
-Appendix F says the note was produced "in a conversation with a large language model" because the note does not name the model. The author should name it, as the call requires specific disclosure.
+The author confirmed that the note was produced in a conversation with ChatGPT (OpenAI); Appendix F says so, and that Claude (Anthropic) checked the proof, wrote the two programs and integrated the section.
