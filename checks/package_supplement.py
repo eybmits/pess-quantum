@@ -17,7 +17,7 @@ for name, expected in manifest['files'].items():
     data = path.read_bytes()
     assert sha(data) == expected, name
     files['supplied/'+name] = data
-for name in ('reproduce.py','requirements.txt','random_inputs/exact_audit.py','random_inputs/algorithm2_sim.py'):
+for name in ('reproduce.py','requirements.txt'):
     files[name] = (sup/name).read_bytes()
 files['supplied_manifest.json'] = (json.dumps({'files':manifest['files']},indent=2)+'\n').encode()
 files['README.md'] = b'''# Anonymous supplementary material
@@ -34,10 +34,27 @@ Install Python 3, a C compiler and the dependencies, then run:
 
 The default bounded profile writes to a fresh temporary directory. Use --output to choose
 another fresh directory; --full runs the expensive complete numerical schedule.
-The two programs for random inputs (Section 8 and Appendix D) need only Python 3:
+Programs in supplied/code and what they check (Appendix H of the paper):
 
-    python3 random_inputs/exact_audit.py
-    python3 random_inputs/algorithm2_sim.py
+  structure_check.py       Lemmas D.1, D.2, Theorem 1.4 and the exact form of the stability
+                           inequality on 23,866 sorted lists; on 62,689 PESS instances with up
+                           to 14 numbers: 1 <= A < 21F, Lemmas D.5 and D.6, Lemma D.7 with the
+                           lifting of sampled collisions (Cases 0, 1, 2: 36,751 / 13,161 /
+                           12,777), Lemma D.8 with the block identity on 17,731 instances,
+                           and the sampler relations of Appendix B for 57,854 kernels.
+  stability_exhaustive.c   Lemmas D.1, D.2 and Theorem 1.4 on all sorted lists in five ranges,
+                           about 251 million lists; the extremal ratios of Remark D.3.
+  stability_search.c       The family of Remark D.3 for k <= 16 and a randomised local search
+                           for large A/D and A/F.
+  sampler_check.py         Lemma F.1 on 600 random instances over 12 groups, the collision
+                           probability of linear bins, and the bound of Lemma A.1 for L < 200.
+  dense_bin_check.py       Random instances with 20 and 22 numbers that sum to about 2^(n-1):
+                           bin search costs 1.03 to 1.04 times sqrt(N)/p for 2^3 <= p <= 2^12.
+  dense_moments_check.py   The moment bounds of Lemma C.3, computed exactly, in 1,150
+                           configurations with at most 13 numbers and S <= 64.
+  avgcase_tree.py          Exploratory heuristic for random inputs; not used by any proof.
+
+All runs use fixed seeds and reported no failure.
 
 To compile the unchanged core-only proof as well, supply Lean 4.24.0:
 

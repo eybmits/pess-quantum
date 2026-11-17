@@ -1,12 +1,10 @@
 {
   "status": "PASS",
   "archive": "dist/PESS_ICALP_supplement.zip",
-  "archive_sha256": "8332319acac15527fdee2d295f8e9447abeda5152683ec6da958332e4cc7cccc",
+  "archive_sha256": "c8e8f3c17170acebd77406c0b028136d68adf4c72426ac4e81a49425f7d65709",
   "original_members_unchanged": 19,
   "files": {
-    "README.md": "0c9aeb1de3052abba541fd856533c509c764e8a1cdb81d5e50735087ae655aa0",
-    "random_inputs/algorithm2_sim.py": "823bf1ea010e740e9a1e71b9b97ca64d22332078d275049b1fca422561de4194",
-    "random_inputs/exact_audit.py": "2bad475c21cfe725757e47033ac517ec550466cbca369cd7a1528a5e9ea64aef",
+    "README.md": "0346ca21e48e3119d72ea771b95a8e5d7a5cea35dc40bd3bdc82287bdc02a911",
     "reproduce.py": "db8425f55477bd9519e761f9eaf210ca4c7acacdd4865aa1768c3c03bc46fc5a",
     "requirements.txt": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7",
     "supplied/README.md": "5c715b2b846a24ef64579a0f215a496bbb4af03520a1a4833b3ef912d35412f8",
@@ -35,9 +33,5 @@
   "fresh_extraction_bounded_replay": "PASS",
   "fresh_extraction_replayed_lean": false,
   "fresh_lean_record": "checks/supplement_validation.json",
-  "random_inputs_programs": [
-    "random_inputs/exact_audit.py",
-    "random_inputs/algorithm2_sim.py"
-  ],
-  "fresh_extraction_random_inputs_programs": "PASS"
+  "test_table_in_readme": true
 }

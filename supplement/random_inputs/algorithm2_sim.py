@@ -1,4 +1,4 @@
-"""Classical simulation of Algorithm 2 on random inputs (Section 8).
+"""Classical simulation of Algorithm 2 of notes/random-inputs on random inputs.
 
 Exhaustive search replaces the quantum search over the ranks of L+, and the bucket and
 size limits (n^4, n^8 t, n^8 t^2) are never reached at these sizes. The success frequency

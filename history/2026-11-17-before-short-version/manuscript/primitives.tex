@@ -1,0 +1,172 @@
+\section{Quantum procedures}\label{sec:primitives}
+
+This section works with an arbitrary key and proves \cref{thm:modular}. \Cref{sec:mainproof} applies the same procedures to the short lists produced by the structure theory of \cref{sec:structure}. \Cref{tab:procedures} lists the statements.
+
+\begin{table}[!ht]
+\centering
+\caption{The procedures of this section, for a key on $M=2^\ell$ inputs with surplus $F$ and tables of $S$ cells. Polynomial factors are omitted.}\label{tab:procedures}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Procedure & Statement & Hypothesis & Time \\
+\midrule
+Excess sampler & \cref{lem:sampler} & $F\le\Gamma<2F$ & $\sqrt\Gamma$ \\
+Witness recovery & \cref{lem:dict} & a colliding key is known & $\sqrt{M/S}$ \\
+Sparse route & \cref{prop:sparse} & $F\le B$ & $S+\sqrt B+\sqrt{M/S}$ \\
+Search in a bin & \cref{lem:bin} & size $\le b_{\max}$, surplus $\ge K$, $sK\ge8b_{\max}$ & $s+b_{\max}/\sqrt{sK}$ \\
+Random bins & \cref{lem:hashbins} & $F\ge\Delta\ge M/S$, $C_2<\Delta^2/S$ & $S+M/(S\sqrt\Delta)$ \\
+Dense route & \cref{prop:dense} & $F\ge\Delta\ge M/S$ & $S+M/(S\sqrt\Delta)$ \\
+Modular solver & \cref{cor:modular} & modulus $q<M$ & $S+\sqrt{M/S}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subparagraph*{Setting.} The domain is $\{0,1\}^\ell$ with $M=2^\ell$ inputs. Let $\beta_1,\dots,\beta_\ell$ be non-negative integers with polynomially many bits. An \emph{integer key} is $g(x)=\sum_j\beta_jx_j$; a \emph{modular key} is $g(x)\bmod q$ for a given modulus $q$. For the input itself $\beta_j=a_j$, $\ell=n$, $M=N$ and $g=\sigma$; in \cref{sec:mainproof} the $\beta_j$ are the numbers of a kernel or a core. The counts $f_v$, the surplus $F$ and the pair count $C_2$ refer to the key under consideration. All tables are built classically and read through QRACM while they stay fixed.
+
+\subsection{The excess sampler}\label{sec:sampler}
+
+Consider a modular key with $q\le M$. Let $E_r=f_r-1$ for $r\in\Z_q$ be the excess vector, let $h=q-|\supp f|$ be the number of residues that are missed, and let $\En=\sum_rE_r^2$. Since $F=M-|\supp f|$,
+\begin{equation}\label{eq:norms}
+h=F-(M-q)\le F,\qquad \|E\|_1=F+h\le2F,\qquad \En\ge\sum_{r:f_r\ge2}(f_r-1)^2\ge F\ge h .
+\end{equation}
+The last chain says that $\En\ge F$ and that the residues with $f_r\ge2$ carry at least half of $\En$, the missed residues contributing exactly $h$. With $\omega=e^{2\pi i/q}$ the Fourier coefficients of $E$ are
+\begin{equation}\label{eq:X}
+X_k=\sum_{r\in\Z_q}E_r\,\omega^{kr},\qquad X_0=M-q,\qquad X_k=\prod_{j=1}^{\ell}\big(1+\omega^{k\beta_j}\big)\quad(k\ne0),
+\end{equation}
+because $\sum_rf_r\omega^{kr}=\sum_x\omega^{kg(x)}$ factorises over the items and $\sum_r\omega^{kr}=0$ for $k\ne0$.
+
+\begin{lemma}[Excess sampler]\label{lem:sampler}
+Consider a modular key with $q\le M$. For every integer $\Gamma\ge1$ there is a procedure with $\Ostar(\sqrt\Gamma)$ operations and polynomially many qubits that outputs a residue or fails. If $F\le\Gamma<2F$, it outputs a residue with probability at least $1/5$, and conditioned on this the residue $r$ satisfies $f_r\ge2$ with probability at least $2/5$. In exact arithmetic, if $F\le\Gamma<2F$, the output conditional on returning a residue is $r$ with probability $E_r^2/\En$.
+\end{lemma}
+
+\begin{proof}
+Let $q'$ be the least power of two with $q'\ge q$. The circuit $\mathcal Q$ prepares the uniform superposition over $k\in\{0,\dots,q'-1\}$, computes $z_k=\clip_{2\Gamma}(X_k)/(4\Gamma)$ for $k<q$ and $z_k=0$ otherwise, rotates a flag qubit so that the flag has amplitude $z_k$, and uncomputes $z_k$. Here $\clip_{2\Gamma}$ rescales a complex number of modulus above $2\Gamma$ to modulus $2\Gamma$; it guarantees $|z_k|\le1/2$ for every $\Gamma$. By~\eqref{eq:X} each $X_k$ is a product of $\ell$ numbers of modulus at most $2$ and is computed in polynomial time to any polynomial number of bits (\cref{app:capped}).
+
+Assume $F\le\Gamma<2F$. Then $|X_k|\le\|E\|_1\le2F\le2\Gamma$ by~\eqref{eq:norms}, so nothing is clipped, and the flagged part of the state is $\sum_{k<q}X_k\ket k/(4\Gamma\sqrt{q'})$. By Parseval's identity $\sum_k|X_k|^2=q\En$, so the flag is $1$ with probability
+\begin{equation}\label{eq:flag}
+\sin^2\theta=\frac{q\,\En}{16\,q'\,\Gamma^2}\ \ge\ \frac{\En}{32\,\Gamma^2}\ \ge\ \max\Big\{\frac{\En}{128F^2},\ \frac1{64\Gamma}\Big\},
+\end{equation}
+using $q'<2q$, $\Gamma<2F$ and $\En\ge F>\Gamma/2$. Apply \cref{lem:cap} with $L=\ceil{8\sqrt\Gamma}$, which is allowed because $\sin\theta\ge1/(8\sqrt\Gamma)$. With probability at least $1/5$ it returns the normalised state $\sum_{k<q}X_k\ket k/\sqrt{q\En}$. The inverse Fourier transform over $\Z_q$ maps it to $\sum_rE_r\ket r/\sqrt{\En}$, since $E_r=\frac1q\sum_kX_k\omega^{-kr}$. Measure $r$. By~\eqref{eq:norms} the residues with $f_r\ge2$ have total probability at least $1/2$. This describes the procedure in exact arithmetic, where \cref{lem:cap} succeeds with probability at least $1/4$. With the finite precision of \cref{app:capped} the joint distribution of the flag and of the measured residue changes by at most $1/100$ in total variation, which gives the constants $1/5$ and $2/5$ of the statement.
+\end{proof}
+
+The first bound in~\eqref{eq:flag} shows that $O(F/\sqrt{\En})$ rounds of amplification suffice when a cap of that order is supplied. This can be much smaller than $\sqrt F$; we use it only in \cref{sec:discussion}.
+
+\subsection{Witness recovery and the sparse route}
+
+\begin{lemma}[Witness recovery]\label{lem:dict}
+Let $1\le S\le M$. In time $\Ostar(S)$ one can build a table of $\Ostar(S)$ cells that either exhibits a collision of the key, or allows the following: for every key value $v$ with $f_v\ge2$, two distinct inputs with key $v$ are found with constant probability in time $\Ostar(\sqrt{M/S})$. This holds for integer and for modular keys.
+\end{lemma}
+
+\begin{proof}
+Let $\ell_L=\floor{\log_2S}$ and split $x=(x_L,x_R)$ into its first $\ell_L$ bits and the rest; the key splits as $g(x)=g_L(x_L)+g_R(x_R)$. Compute and sort the $M_L=2^{\ell_L}\in(S/2,S]$ left keys (reduced modulo $q$ for a modular key). If two left assignments have the same key, padding them with zeros gives a collision. Otherwise the table is injective. For a target $v$, call $x_R$ \emph{good} if the table contains $v-g_R(x_R)$ (modulo $q$ for a modular key). A good $x_R$ extends in exactly one way to an input with key $v$, and distinct inputs with key $v$ have distinct right parts, because the table is injective. So there are exactly $f_v$ good right parts among $M/M_L<2M/S$. A Grover search finds one; a second search, which rejects the first answer, finds another, since $f_v-1\ge1$ good right parts remain. Each evaluation of the predicate is a binary search in the table.
+\end{proof}
+
+\begin{proposition}[Sparse route]\label{prop:sparse}
+Consider a modular key with $q\le M$, and let $B\ge1$ and $1\le S\le M$ be integers. There is a procedure with time $\Ostar\big(S+\sqrt B+\sqrt{M/S}\big)$ and $\Ostar(S)$ cells that returns a collision with constant probability whenever $1\le F\le B$.
+\end{proposition}
+
+\begin{proof}
+Build the table of \cref{lem:dict} and return a collision if it exhibits one. Otherwise, for $\Gamma=1,2,4,\dots$ up to the first power of two that is at least $\min\{B,M\}$, run the sampler of \cref{lem:sampler}, and whenever it outputs a residue run the two witness searches of \cref{lem:dict} on it. Return the first pair found. If $1\le F\le B$, one of the values of $\Gamma$ satisfies $F\le\Gamma<2F$ (recall $F<M$), and for this value the sampler outputs a residue with $f_r\ge2$ with probability at least $2/25$, after which the witness searches succeed with constant probability. The samplers cost $\sum_\Gamma\Ostar(\sqrt\Gamma)=\Ostar(\sqrt B)$ in total and the polynomially many witness searches cost $\Ostar(\sqrt{M/S})$.
+\end{proof}
+
+\subsection{Searching inside one bin}
+
+We call a set $U\subseteq\{0,1\}^\ell$ \emph{accessible} if, after a classical precomputation, its size $b$ is known and there is a bijection between $\{0,\dots,b-1\}$ and $U$ that can be computed in superposition, in both directions, with polynomially many operations and table reads.
+
+\begin{lemma}[Residue bins are accessible~\cite{AHJKS22}]\label{lem:access}
+For an integer key $g$, a prime $p$ and a residue $r_0$, the bin $\{x:g(x)\equiv r_0\pmod p\}$ is accessible with a table of $O(p\ell)$ cells, built in time $O(p\ell)$.
+\end{lemma}
+
+\begin{proof}
+For $1\le j\le\ell+1$ and $r\in\Z_p$ let $T_j(r)$ be the number of assignments to $x_j,\dots,x_\ell$ with $\sum_{h\ge j}\beta_hx_h\equiv r\pmod p$. Then $T_{\ell+1}(r)=[r=0]$ and
+\begin{equation}\label{eq:dp}
+T_j(r)=T_{j+1}(r)+T_{j+1}\big((r-\beta_j)\bmod p\big).
+\end{equation}
+The bin has $T_1(r_0)$ elements. To find its element of a given rank, keep a target residue $r$, initially $r_0$, and go through $j=1,\dots,\ell$: if the rank is below $T_{j+1}(r)$, the number of completions with $x_j=0$, set $x_j=0$; otherwise set $x_j=1$, subtract $T_{j+1}(r)$ from the rank, and replace $r$ by $(r-\beta_j)\bmod p$. This is a bijection onto the bin; it uses $\ell$ table reads, and recording the branch choices makes it reversible in polynomial workspace.
+\end{proof}
+
+\begin{lemma}[Collision search in a bin]\label{lem:bin}
+Let $U$ be an accessible set with $b\le b_{\max}$ elements on which the key has surplus at least $K>0$, and let $s$ be an integer with $sK\ge8\,b_{\max}$. Then a collision inside $U$ is found with constant probability in time $\Ostar\big(s+b_{\max}/\sqrt{sK}\big)$, using $\Ostar(s)$ cells in addition to the table that gives access to $U$.
+\end{lemma}
+
+\begin{proof}
+If $b\le2s$, list $U$ and sort it by key. Otherwise draw $s$ distinct ranks uniformly at random, compute the corresponding elements and their keys, and sort them by key; if two of them have the same key we are done. This is the method of~\cite{BHT98}. Let $U'\subseteq U$ be the set of elements that share their key with another element of $U$; then $|U'|>K$. Let $Z$ be the number of sampled elements in $U'$. It is hypergeometric with mean $\mu=s|U'|/b\ge sK/b_{\max}\ge8$ and variance at most $\mu$, so $Z\ge\mu/2$ with probability at least $1/2$ by Chebyshev's inequality. If no two sampled elements share a key, each of the $Z$ sampled elements in $U'$ has a partner with the same key outside the sample, and these partners are distinct. So at least $sK/(2b)$ of the $b$ elements of $U$ satisfy the predicate ``not in the sample, and its key is the key of a sampled element''. A Grover search over the ranks of $U$ finds one with $O(b/\sqrt{sK})$ evaluations, each of which unranks an element, computes its key and looks it up in the sorted sample.
+\end{proof}
+
+\subsection{The dense route}
+
+The dense route handles a large surplus. If many ordered pairs collide, a search over pairs finds one directly. Otherwise the surplus is spread over many key values, and a random bin of the right kind receives its share of it. The second step needs only three properties of the random bins, which the following lemma isolates; \cref{prop:dense} uses residue bins modulo random primes, and \cref{thm:groups} uses preimages of random linear maps.
+
+\begin{lemma}[Random bins]\label{lem:hashbins}
+Let $1\le S\le M$, $\Delta$ and $\bar p=\Ostar(S)$ be integers, and suppose that the key has $F\ge\Delta\ge M/S$ and $C_2<\Delta^2/S$. Suppose further that a random set $U$ of inputs, a \emph{bin}, can be drawn classically such that
+\begin{enumerate}
+\item $U$ is a union of fibres of the key, and every key value lies in $U$ with probability exactly $1/\bar p$;
+\item two distinct key values lie in $U$ together with probability at most $1/(S\bar p)$;
+\item every bin is accessible with a table of $\Ostar(S)$ cells, built in time $\Ostar(S)$.
+\end{enumerate}
+Then a collision is found with constant probability in time $\Ostar\big(S+M/(S\sqrt\Delta)\big)$ using $\Ostar(S)$ cells.
+\end{lemma}
+
+\begin{proof}
+For each occupied key value $v$ put $w_v=f_v-1$. Then
+\begin{equation}\label{eq:weights}
+\sum_vw_v=F\qquad\text{and}\qquad\sum_vw_v^2=C_2-F<\frac{F^2}{S}.
+\end{equation}
+Let $b$ be the size of a random bin and $Y$ the surplus of the key on it; since the bin consists of whole fibres, $Y=\sum_{v\in U}w_v$. By properties~1 and~2,
+\begin{equation}\label{eq:moments}
+\Ex\,b=\frac M{\bar p},\qquad\Ex\,Y=\frac F{\bar p},\qquad
+\Ex\,Y^2\le\frac1{\bar p}\Big(\sum_vw_v^2+\frac1S\sum_{v\ne v'}w_vw_{v'}\Big)\le\frac{2F^2}{S\bar p}.
+\end{equation}
+Set
+\begin{equation}\label{eq:params}
+b_{\max}=\frac{32M}{S},\qquad K=\frac{\Delta}{4\bar p},\qquad s=1024\,\bar p ,
+\end{equation}
+and call a bin \emph{good} if $b\le b_{\max}$ and $Y\ge K$. By Markov's inequality $\Pr[b>b_{\max}]\le S/(32\bar p)$, so by the Cauchy--Schwarz inequality and~\eqref{eq:moments},
+\[
+\Ex\big[Y\,\mathbf 1_{b>b_{\max}}\big]\le\sqrt{\Ex Y^2\cdot\Pr[b>b_{\max}]}\le\frac{F}{4\bar p},
+\qquad
+\Ex\big[Y\,\mathbf 1_{Y<K}\big]\le K\le\frac{F}{4\bar p}.
+\]
+Hence $\Ex[Y\,\mathbf 1_{\mathrm{good}}]\ge F/(2\bar p)$, and a second application of Cauchy--Schwarz gives
+\begin{equation}\label{eq:good}
+\Pr[\mathrm{good}]\ \ge\ \frac{\big(\Ex[Y\,\mathbf 1_{\mathrm{good}}]\big)^2}{\Ex\,Y^2}\ \ge\ \frac{S}{8\bar p}.
+\end{equation}
+In a good bin $sK=256\,\Delta\ge256\,M/S=8\,b_{\max}$, using $\Delta\ge M/S$, so \cref{lem:bin} applies and costs $\Ostar\big(s+b_{\max}/\sqrt{sK}\big)=\Ostar\big(S+M/(S\sqrt\Delta)\big)$. The procedure draws $O(\bar p/S)$ bins, a polynomial number, one after the other in the same memory. For each it builds the table of property~3, discards the bin if it has more than $b_{\max}$ elements, and otherwise runs the search of \cref{lem:bin} with its cap. It cannot test whether $Y\ge K$ and does not need to: by~\eqref{eq:good} some bin is good with constant probability, and then the search succeeds with constant probability.
+\end{proof}
+
+\begin{proposition}[Dense route]\label{prop:dense}
+Consider an integer or a modular key, and let $1\le S\le M$ and $\Delta$ be integers with $M/S\le\Delta<M$. There is a procedure with time
+\begin{equation}\label{eq:densecost}
+\Ostar\Big(S+\frac{M}{S\sqrt\Delta}\Big)
+\end{equation}
+and $\Ostar(S)$ cells that returns a collision with constant probability whenever $F\ge\Delta$. It is given neither $F$ nor $C_2$.
+\end{proposition}
+
+\begin{proof}
+For $S=M$ list all inputs; for $S=1$ no $\Delta$ is admissible. Let $1<S<M$, and consider first an integer key. Assume $F\ge\Delta$; the procedure itself does not depend on this assumption. It runs the following two steps one after the other.
+
+\emph{Step 1: many pairs.} Build the table of \cref{lem:dict}; if it exhibits a collision, stop. Otherwise search over pairs $(x,y_R)$, where $x$ is an input and $y_R$ a right part. The table contains at most one left part $y_L$ with $g_L(y_L)=g(x)-g_R(y_R)$; the pair is marked if such a $y_L$ exists and $(y_L,y_R)\ne x$. Each ordered collision $(x,y)$ corresponds to exactly one marked pair, so $C_2$ of the $M^2/M_L<2M^2/S$ candidates are marked. Run this search with cap $O(M/\Delta)$. If $C_2\ge\Delta^2/S$ it succeeds with constant probability, because
+\[
+\sqrt{\frac{2M^2/S}{\Delta^2/S}}=\frac{\sqrt2\,M}{\Delta}\le\sqrt2\,S ,
+\]
+where the inequality uses $\Delta\ge M/S$.
+
+\emph{Step 2: few pairs.} Now assume $C_2<\Delta^2/S$. Fix an integer $\lambda$, polynomial in the input length, with $2^\lambda>\sum_j\beta_j$; a non-zero difference of two keys has fewer than $\lambda$ distinct prime divisors. Let $\mathcal P$ be the set of the first $2^{\ceil{\log_2(S\lambda)}}$ primes, and let $\bar p$ be the least power of two that is at least $\max\mathcal P$; then $\bar p=\Ostar(S)$, and $\mathcal P$ is computed by a sieve in time $\Ostar(S)$. Draw a bin as follows: choose $p\in\mathcal P$ and a label $r\in\{0,\dots,\bar p-1\}$ uniformly and independently, and let $U=\{x:g(x)\equiv r\pmod p\}$, which is empty if $r\ge p$. A key value $v$ lies in $U$ exactly when $r=v\bmod p$, which has probability $1/\bar p$ whatever $p$ is; letting the labels range up to $\bar p$ rather than $p$, at the price of empty bins, makes this probability, and so~\eqref{eq:moments}, exact. Two distinct key values lie in $U$ together only if $p$ divides their difference, which happens for at most $\lambda$ of the $|\mathcal P|\ge S\lambda$ primes, so with probability at most $1/(S\bar p)$. \Cref{lem:access} makes every bin accessible with $O(p\ell)$ cells. So \cref{lem:hashbins} applies and gives the claim.
+
+\emph{Modular keys.} If $q=1$ return any two inputs. Otherwise reduce every $\beta_j$ modulo $q$, so that the integer key $g$ satisfies $0\le g(x)<\ell q$. Let $H$ be the power of two with $2\ell\le H<4\ell$ and adjoin $\log_2H$ items with coefficients $q,2q,4q,\dots,(H/2)q$. The inputs of the new integer key are pairs $(x,\eta)$ with $0\le\eta<H$, and its value is $g(x)+\eta q$. Write $g(x)=v+kq$ with $0\le v<q$ and $0\le k\le\ell-1$. For every residue $v$ and every level $\ell-1\le u<H$ the integer $v+uq$ is the key of exactly $f_v$ pairs, one for each $x$ with $g(x)\equiv v$, namely with $\eta=u-k$. Therefore the new key has population and surplus
+\[
+M'=HM\qquad\text{and}\qquad F'\ge(H-\ell+1)F .
+\]
+Apply the integer procedure with $S'=2S$ and $\Delta'=(H-\ell+1)\Delta$. Since $H-\ell+1\ge H/2$, we have $M'/S'\le\Delta'<M'$ and $F'\ge\Delta'$, and the cost is~\eqref{eq:densecost} up to a factor polynomial in $\ell$. If $(x,\eta)\ne(x',\eta')$ have equal keys, then $g(x)\equiv g(x')\pmod q$, and $x\ne x'$ because $x=x'$ would force $\eta=\eta'$. So every output projects to a collision of the modular key.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:modular}}{Theorem 1.2}}\label{sec:modproof}
+
+\begin{corollary}[Modular solver]\label{cor:modular}
+For a modular key with $q<M$ and every integer $1\le S\le M$, a collision is found with probability at least $2/3$ in time $\Ostar\big(S+\sqrt{M/S}\big)$ using $\Ostar(S)$ cells and polynomially many qubits.
+\end{corollary}
+
+\begin{proof}
+Since $q<M$ we have $F\ge1$. Let $B=\ceil{M/S}$. Run the sparse route of \cref{prop:sparse} with this $B$; it costs $\Ostar(S+\sqrt{M/S})$ and succeeds with constant probability if $F\le B$. If $S>1$ and $B<M$, also run the dense route of \cref{prop:dense} with $\Delta=B$; it costs $\Ostar\big(S+M/(S\sqrt{M/S})\big)=\Ostar(S+\sqrt{M/S})$ and succeeds with constant probability if $F>B$. If $S=1$ then $F<M\le B$ and the sparse route suffices. Neither procedure needs to know which case holds. A constant number of repetitions gives success probability $2/3$.
+\end{proof}
+
+\Cref{thm:modular} is the case $\ell=n$, after reducing the input numbers modulo $q$. For the bound $\Ostar(q^{1/3})$, keep only the first $\ell=\floor{\log_2q}+1\le n$ input numbers: then $q<2^\ell\le2q$, a collision among their subsets is a collision of the instance, and $S=\ceil{q^{1/3}}$ gives time $\Ostar(q^{1/3})$.

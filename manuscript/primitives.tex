@@ -1,26 +1,6 @@
-\section{Quantum procedures}\label{sec:primitives}
+\section{The excess sampler and witness recovery}\label{sec:primitives}
 
-This section works with an arbitrary key and proves \cref{thm:modular}. \Cref{sec:mainproof} applies the same procedures to the short lists produced by the structure theory of \cref{sec:structure}. \Cref{tab:procedures} lists the statements.
-
-\begin{table}[!ht]
-\centering
-\caption{The procedures of this section, for a key on $M=2^\ell$ inputs with surplus $F$ and tables of $S$ cells. Polynomial factors are omitted.}\label{tab:procedures}
-\begin{tabular}{@{}llll@{}}
-\toprule
-Procedure & Statement & Hypothesis & Time \\
-\midrule
-Excess sampler & \cref{lem:sampler} & $F\le\Gamma<2F$ & $\sqrt\Gamma$ \\
-Witness recovery & \cref{lem:dict} & a colliding key is known & $\sqrt{M/S}$ \\
-Sparse route & \cref{prop:sparse} & $F\le B$ & $S+\sqrt B+\sqrt{M/S}$ \\
-Search in a bin & \cref{lem:bin} & size $\le b_{\max}$, surplus $\ge K$, $sK\ge8b_{\max}$ & $s+b_{\max}/\sqrt{sK}$ \\
-Random bins & \cref{lem:hashbins} & $F\ge\Delta\ge M/S$, $C_2<\Delta^2/S$ & $S+M/(S\sqrt\Delta)$ \\
-Dense route & \cref{prop:dense} & $F\ge\Delta\ge M/S$ & $S+M/(S\sqrt\Delta)$ \\
-Modular solver & \cref{cor:modular} & modulus $q<M$ & $S+\sqrt{M/S}$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subparagraph*{Setting.} The domain is $\{0,1\}^\ell$ with $M=2^\ell$ inputs. Let $\beta_1,\dots,\beta_\ell$ be non-negative integers with polynomially many bits. An \emph{integer key} is $g(x)=\sum_j\beta_jx_j$; a \emph{modular key} is $g(x)\bmod q$ for a given modulus $q$. For the input itself $\beta_j=a_j$, $\ell=n$, $M=N$ and $g=\sigma$; in \cref{sec:mainproof} the $\beta_j$ are the numbers of a kernel or a core. The counts $f_v$, the surplus $F$ and the pair count $C_2$ refer to the key under consideration. All tables are built classically and read through QRACM while they stay fixed.
+\subparagraph*{Setting.} The domain is $\{0,1\}^\ell$ with $M=2^\ell$ inputs. Let $\beta_1,\dots,\beta_\ell$ be non-negative integers with polynomially many bits. An \emph{integer key} is $g(x)=\sum_j\beta_jx_j$; a \emph{modular key} is $g(x)\bmod q$ for a given modulus $q$. For the input itself $\beta_j=a_j$, $\ell=n$, $M=N$ and $g=\sigma$; in \cref{sec:mainproof} the $\beta_j$ are the numbers of a kernel or a core. This appendix and the next prove \cref{thm:modular} and the tools for \cref{thm:main}. The counts $f_v$, the surplus $F$ and the pair count $C_2$ refer to the key under consideration. All tables are built classically and read through QRACM while they stay fixed.
 
 \subsection{The excess sampler}\label{sec:sampler}
 
@@ -48,8 +28,6 @@ Assume $F\le\Gamma<2F$. Then $|X_k|\le\|E\|_1\le2F\le2\Gamma$ by~\eqref{eq:norms
 using $q'<2q$, $\Gamma<2F$ and $\En\ge F>\Gamma/2$. Apply \cref{lem:cap} with $L=\ceil{8\sqrt\Gamma}$, which is allowed because $\sin\theta\ge1/(8\sqrt\Gamma)$. With probability at least $1/5$ it returns the normalised state $\sum_{k<q}X_k\ket k/\sqrt{q\En}$. The inverse Fourier transform over $\Z_q$ maps it to $\sum_rE_r\ket r/\sqrt{\En}$, since $E_r=\frac1q\sum_kX_k\omega^{-kr}$. Measure $r$. By~\eqref{eq:norms} the residues with $f_r\ge2$ have total probability at least $1/2$. This describes the procedure in exact arithmetic, where \cref{lem:cap} succeeds with probability at least $1/4$. With the finite precision of \cref{app:capped} the joint distribution of the flag and of the measured residue changes by at most $1/100$ in total variation, which gives the constants $1/5$ and $2/5$ of the statement.
 \end{proof}
 
-The first bound in~\eqref{eq:flag} shows that $O(F/\sqrt{\En})$ rounds of amplification suffice when a cap of that order is supplied. This can be much smaller than $\sqrt F$; we use it only in \cref{sec:discussion}.
-
 \subsection{Witness recovery and the sparse route}
 
 \begin{lemma}[Witness recovery]\label{lem:dict}
@@ -68,6 +46,8 @@ Consider a modular key with $q\le M$, and let $B\ge1$ and $1\le S\le M$ be integ
 Build the table of \cref{lem:dict} and return a collision if it exhibits one. Otherwise, for $\Gamma=1,2,4,\dots$ up to the first power of two that is at least $\min\{B,M\}$, run the sampler of \cref{lem:sampler}, and whenever it outputs a residue run the two witness searches of \cref{lem:dict} on it. Return the first pair found. If $1\le F\le B$, one of the values of $\Gamma$ satisfies $F\le\Gamma<2F$ (recall $F<M$), and for this value the sampler outputs a residue with $f_r\ge2$ with probability at least $2/25$, after which the witness searches succeed with constant probability. The samplers cost $\sum_\Gamma\Ostar(\sqrt\Gamma)=\Ostar(\sqrt B)$ in total and the polynomially many witness searches cost $\Ostar(\sqrt{M/S})$.
 \end{proof}
 
+\section{Residue bins and the modular algorithm}\label{sec:bins}
+
 \subsection{Searching inside one bin}
 
 We call a set $U\subseteq\{0,1\}^\ell$ \emph{accessible} if, after a classical precomputation, its size $b$ is known and there is a bijection between $\{0,\dots,b-1\}$ and $U$ that can be computed in superposition, in both directions, with polynomially many operations and table reads.
@@ -77,7 +57,7 @@ For an integer key $g$, a prime $p$ and a residue $r_0$, the bin $\{x:g(x)\equiv
 \end{lemma}
 
 \begin{proof}
-For $1\le j\le\ell+1$ and $r\in\Z_p$ let $T_j(r)$ be the number of assignments to $x_j,\dots,x_\ell$ with $\sum_{h\ge j}\beta_hx_h\equiv r\pmod p$. Then $T_{\ell+1}(r)=[r=0]$ and
+For $1\le j\le\ell+1$ and $r\in\Z_p$ let $T_j(r)$ be the number of assignments to $x_j,\dots,x_\ell$ with $\sum_{i\ge j}\beta_ix_i\equiv r\pmod p$. Then $T_{\ell+1}(r)=[r=0]$ and
 \begin{equation}\label{eq:dp}
 T_j(r)=T_{j+1}(r)+T_{j+1}\big((r-\beta_j)\bmod p\big).
 \end{equation}
@@ -152,14 +132,14 @@ where the inequality uses $\Delta\ge M/S$.
 
 \emph{Step 2: few pairs.} Now assume $C_2<\Delta^2/S$. Fix an integer $\lambda$, polynomial in the input length, with $2^\lambda>\sum_j\beta_j$; a non-zero difference of two keys has fewer than $\lambda$ distinct prime divisors. Let $\mathcal P$ be the set of the first $2^{\ceil{\log_2(S\lambda)}}$ primes, and let $\bar p$ be the least power of two that is at least $\max\mathcal P$; then $\bar p=\Ostar(S)$, and $\mathcal P$ is computed by a sieve in time $\Ostar(S)$. Draw a bin as follows: choose $p\in\mathcal P$ and a label $r\in\{0,\dots,\bar p-1\}$ uniformly and independently, and let $U=\{x:g(x)\equiv r\pmod p\}$, which is empty if $r\ge p$. A key value $v$ lies in $U$ exactly when $r=v\bmod p$, which has probability $1/\bar p$ whatever $p$ is; letting the labels range up to $\bar p$ rather than $p$, at the price of empty bins, makes this probability, and so~\eqref{eq:moments}, exact. Two distinct key values lie in $U$ together only if $p$ divides their difference, which happens for at most $\lambda$ of the $|\mathcal P|\ge S\lambda$ primes, so with probability at most $1/(S\bar p)$. \Cref{lem:access} makes every bin accessible with $O(p\ell)$ cells. So \cref{lem:hashbins} applies and gives the claim.
 
-\emph{Modular keys.} If $q=1$ return any two inputs. Otherwise reduce every $\beta_j$ modulo $q$, so that the integer key $g$ satisfies $0\le g(x)<\ell q$. Let $H$ be the power of two with $2\ell\le H<4\ell$ and adjoin $\log_2H$ items with coefficients $q,2q,4q,\dots,(H/2)q$. The inputs of the new integer key are pairs $(x,\eta)$ with $0\le\eta<H$, and its value is $g(x)+\eta q$. Write $g(x)=v+kq$ with $0\le v<q$ and $0\le k\le\ell-1$. For every residue $v$ and every level $\ell-1\le u<H$ the integer $v+uq$ is the key of exactly $f_v$ pairs, one for each $x$ with $g(x)\equiv v$, namely with $\eta=u-k$. Therefore the new key has population and surplus
+\emph{Modular keys.} If $q=1$ return any two inputs. Otherwise reduce every $\beta_j$ modulo $q$, so that the integer key $g$ satisfies $0\le g(x)<\ell q$. Let $H$ be the power of two with $2\ell\le H<4\ell$ and adjoin $\log_2H$ items with coefficients $q,2q,4q,\dots,(H/2)q$. The inputs of the new integer key are pairs $(x,\eta)$ with $0\le\eta<H$, and its value is $g(x)+\eta q$. Write $g(x)=v+\kappa q$ with $0\le v<q$ and $0\le\kappa\le\ell-1$. For every residue $v$ and every level $\ell-1\le u<H$ the integer $v+uq$ is the key of exactly $f_v$ pairs, one for each $x$ with $g(x)\equiv v$, namely with $\eta=u-\kappa$. Therefore the new key has population and surplus
 \[
 M'=HM\qquad\text{and}\qquad F'\ge(H-\ell+1)F .
 \]
 Apply the integer procedure with $S'=2S$ and $\Delta'=(H-\ell+1)\Delta$. Since $H-\ell+1\ge H/2$, we have $M'/S'\le\Delta'<M'$ and $F'\ge\Delta'$, and the cost is~\eqref{eq:densecost} up to a factor polynomial in $\ell$. If $(x,\eta)\ne(x',\eta')$ have equal keys, then $g(x)\equiv g(x')\pmod q$, and $x\ne x'$ because $x=x'$ would force $\eta=\eta'$. So every output projects to a collision of the modular key.
 \end{proof}
 
-\subsection{Proof of \texorpdfstring{\cref{thm:modular}}{Theorem 1.2}}\label{sec:modproof}
+\subsection{Proof of \texorpdfstring{\cref{thm:modular}}{Theorem 1.3}}\label{sec:modproof}
 
 \begin{corollary}[Modular solver]\label{cor:modular}
 For a modular key with $q<M$ and every integer $1\le S\le M$, a collision is found with probability at least $2/3$ in time $\Ostar\big(S+\sqrt{M/S}\big)$ using $\Ostar(S)$ cells and polynomially many qubits.
@@ -170,3 +150,7 @@ Since $q<M$ we have $F\ge1$. Let $B=\ceil{M/S}$. Run the sparse route of \cref{p
 \end{proof}
 
 \Cref{thm:modular} is the case $\ell=n$, after reducing the input numbers modulo $q$. For the bound $\Ostar(q^{1/3})$, keep only the first $\ell=\floor{\log_2q}+1\le n$ input numbers: then $q<2^\ell\le2q$, a collision among their subsets is a collision of the instance, and $S=\ceil{q^{1/3}}$ gives time $\Ostar(q^{1/3})$.
+
+\begin{remark}[The tight regime]\label{rem:tight}
+\Cref{thm:modular} has content only when $q<2^n<2q$. If $2^n\ge2q$, keep $\ell$ numbers with $2q\le2^\ell<4q$. Then at least half of the $M=2^\ell$ subsets are surplus, and \cref{lem:bin}, applied to the set of all inputs with $b_{\max}=M$, $K=M/2$ and $s=\ceil{M^{1/3}}$, finds a collision in time $\Ostar(q^{1/3})$ without using any structure.
+\end{remark}

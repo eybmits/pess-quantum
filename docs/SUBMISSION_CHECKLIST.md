@@ -2,6 +2,8 @@
 
 Updated 10 November 2026 for the newly supplied paper and supplement. [Current validation](../checks/submission_revision.json) records artifact checks; [venue preparation](ICALP_2027.md) records the policy boundary. A local build or private push is not a conference submission.
 
+**Status, 17 November 2026 (short version).** The paper was rewritten into a six-page main text with nine proof appendices (23 pages); every kept statement and proof was compared token by token with the previous version, and all pages were inspected ([audit](../audits/short_version_2026-11-17.md)). The random-inputs theorem moved into a separate note.
+
 **Status, 17 November 2026 (exposition).** A reader report on presentation was acted on without changing any statement or proof ([audit](../audits/exposition_revision_2026-11-17.md)); all 40 pages were inspected after rebuilding.
 
 **Status, 17 November 2026.** Theorem 1.3 (random inputs) was added from a supplied note after a step-by-step proof check and independent exact finite checks ([audit](../audits/random_inputs_2026-11-17.md)); its literature position is stated in §8.1. Appendix F names ChatGPT as the source of the note.
@@ -17,7 +19,6 @@ Updated 10 November 2026 for the newly supplied paper and supplement. [Current v
 - [ ] Review black-box lower-bound assumptions and primary-source theorem references; keep them distinct from PESS lower bounds.
 - [ ] Review QRACM construction/storage and active-workspace accounting, plus the no-QRACM endpoint.
 - [ ] Keep the sharpness conjecture and random-instance simulations distinct from proved theorems.
-- [ ] Review the random-inputs proof (Section 8, Appendix D), its averaged success probability and its comparison with quantum k-sum algorithms.
 - [ ] Confirm the new Lean file's exact scope and fresh toolchain outcome; keep the two older packages version-specific.
 - [ ] Distinguish supplied numerical records, fresh bounded runs and any full reruns.
 - [ ] Record independent human expert review if obtained, identifying its version and scope.

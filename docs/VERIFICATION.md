@@ -20,7 +20,7 @@ The tests check finite classical identities and inequalities. They do not simula
 
 ## Random inputs (17 November 2026)
 
-Theorem 1.3 has no formal proof. [exact_audit.py](../supplement/random_inputs/exact_audit.py) checks in exact arithmetic the finite facts its second-moment and balanced-pair arguments use, and [algorithm2_sim.py](../supplement/random_inputs/algorithm2_sim.py) runs Algorithm 2 classically on random inputs with 20 and 30 numbers. Neither checks the quantum search, the asymptotic success bound or the moment inequalities for general `n`. See the [integration audit](../audits/random_inputs_2026-11-17.md).
+The random-inputs theorem, now in the [draft note](../notes/random-inputs/README.md), has no formal proof. [exact_audit.py](../supplement/random_inputs/exact_audit.py) checks in exact arithmetic the finite facts its second-moment and balanced-pair arguments use, and [algorithm2_sim.py](../supplement/random_inputs/algorithm2_sim.py) runs Algorithm 2 classically on random inputs with 20 and 30 numbers. Neither checks the quantum search, the asymptotic success bound or the moment inequalities for general `n`. See the [integration audit](../audits/random_inputs_2026-11-17.md).
 
 ## Historical Lean 4.35 package
 

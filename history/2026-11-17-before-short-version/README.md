@@ -1,0 +1,3 @@
+# Version before the short submission rewrite
+
+Exact manuscript sources, the 40-page anonymous PDF and its validation record from commit `cffe553` (17 November 2026), before the paper was cut to a ten-page main text with appendices. This version still contains Theorem 1.3 (random inputs, now in [notes/random-inputs](../../notes/random-inputs/README.md)) and the side results removed from the short version: Theorem 7.2(1) and (3) (groups), Corollary 7.4 (vector sums), Remark 7.5 (separable keys and Pigeonhole Equal k-SUM), Corollary 6.2 (small total), and the full Appendix C (sharpness of the stability constant, exhaustive search table). Their statements and proofs remain valid as written here.

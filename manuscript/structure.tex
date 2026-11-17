@@ -1,6 +1,6 @@
 \section{The structure of pigeonhole instances}\label{sec:structure}
 
-This section is classical and does not depend on \cref{sec:primitives}. Throughout, $a_1\le\dots\le a_n$ are positive integers, $\eta_i=a_i-2^{i-1}$, and $A=\sum_i|\eta_i|$. For $0\le i\le n$ let $W_i=a_1+\dots+a_i$, let $\Sig_i\subseteq\{0,\dots,W_i\}$ be the set of subset sums of $a_1,\dots,a_i$, and let $D_i$ be the discrepancy of this prefix, that is, $D_i=\sum_{v=0}^{W_i}|f^{(i)}_v-1|$ where $f^{(i)}_v$ counts the subsets of $\{1,\dots,i\}$ with sum $v$. Counting the values that are hit and the values that are missed separately gives
+This appendix is classical. Throughout, $a_1\le\dots\le a_n$ are positive integers, $\eta_i=a_i-2^{i-1}$, and $A=\sum_i|\eta_i|$. For $0\le i\le n$ let $W_i=a_1+\dots+a_i$, let $\Sig_i\subseteq\{0,\dots,W_i\}$ be the set of subset sums of $a_1,\dots,a_i$, and let $D_i$ be the discrepancy of this prefix, that is, $D_i=\sum_{v=0}^{W_i}|f^{(i)}_v-1|$ where $f^{(i)}_v$ counts the subsets of $\{1,\dots,i\}$ with sum $v$. Counting the values that are hit and the values that are missed separately gives
 \begin{equation}\label{eq:D}
 D_i=\big(2^i-|\Sig_i|\big)+\big(W_i+1-|\Sig_i|\big)=2^i+W_i+1-2|\Sig_i| .
 \end{equation}
@@ -29,21 +29,17 @@ If $3a_n\le W$, then $D>2J/(3\pi)$.
 \begin{proof}
 Consider the two real functions
 \[
-\Phi(\theta)=e^{-iW\theta/2}\sum_{v=0}^{W}f_v\,e^{iv\theta}=\prod_{h=1}^{n}2\cos\frac{a_h\theta}{2},
+\Phi(\theta)=e^{-iW\theta/2}\sum_{v=0}^{W}f_v\,e^{iv\theta}=\prod_{j=1}^{n}2\cos\frac{a_j\theta}{2},
 \qquad
 \Psi(\theta)=e^{-iW\theta/2}\sum_{v=0}^{W}e^{iv\theta}=\frac{\sin(J\theta/2)}{\sin(\theta/2)} .
 \]
-The first equality for $\Phi$ is the product formula $\sum_xe^{i\sigma(x)\theta}=\prod_h(1+e^{ia_h\theta})$. By the triangle inequality $|\Phi(\theta)-\Psi(\theta)|\le\sum_v|f_v-1|=D$ for every $\theta$. Take $\theta_0=3\pi/J$. For every $h$ we have
-$0<a_h\theta_0/2\le3\pi a_n/(2J)\le\pi W/(2J)<\pi/2$, so every cosine is positive and $\Phi(\theta_0)>0$. On the other hand,
+The first equality for $\Phi$ is the product formula $\sum_xe^{i\sigma(x)\theta}=\prod_j(1+e^{ia_j\theta})$. By the triangle inequality $|\Phi(\theta)-\Psi(\theta)|\le\sum_v|f_v-1|=D$ for every $\theta$. Take $\theta_0=3\pi/J$. For every $j$ we have
+$0<a_j\theta_0/2\le3\pi a_n/(2J)\le\pi W/(2J)<\pi/2$, so every cosine is positive and $\Phi(\theta_0)>0$. On the other hand,
 \[
 \Psi(\theta_0)=\frac{\sin(3\pi/2)}{\sin(3\pi/(2J))}=-\frac{1}{\sin(3\pi/(2J))}<-\frac{2J}{3\pi},
 \]
 because $0<3\pi/(2J)\le3\pi/4$ (recall $J\ge2$) and $\sin t<t$ for $t>0$. Therefore $D\ge\Phi(\theta_0)-\Psi(\theta_0)>2J/(3\pi)$.
 \end{proof}
-
-\begin{remark}[One Fourier transform]\label{rem:onetransform}
-\Cref{lem:nodom} uses the excess vector of \cref{sec:sampler}. Take the modulus $q=J$, so that sums do not wrap around; then $E_v=f_v-1$ for $0\le v\le W$, and $D=\|E\|_1=F+h$, where $h$ counts the values in $\{0,\dots,W\}$ that are not subset sums. The difference $\Phi(\theta)-\Psi(\theta)=e^{-iW\theta/2}\sum_vE_ve^{iv\theta}$ is, up to a phase, the Fourier transform of $E$ at the real frequency $\theta$. At the grid points $\theta=2\pi k/J$ with $k\not\equiv0$ we have $\Psi(\theta)=0$ and $|\Phi(\theta)|=|X_k|$, the coefficients that the excess sampler prepares, and $|\Phi-\Psi|\le D$ is the bound $|X_k|\le\|E\|_1$ used in the proof of \cref{lem:sampler}. \Cref{lem:nodom} evaluates the same transform at $\theta_0=3\pi/J$, halfway between the grid points $2\pi/J$ and $4\pi/J$, where the all-ones part $\Psi$ does not cancel. So the sampler and the stability theorem read one object, on and off the grid.
-\end{remark}
 
 \begin{proof}[Proof of \cref{thm:stab}]
 We show $A\le(3\pi+1)D$ by induction on $n$; for the empty list $A=D=0$. Let $A'=\sum_{i<n}|\eta_i|$ be the deviation of the prefix of length $n-1$, which is again sorted.
@@ -59,15 +55,18 @@ A\le2J+D-2<(3\pi+1)D .
 For a PESS instance, $J<N$ and hence $D=2F+J-N<2F$, so $A<2(3\pi+1)F<21F$. Finally $A=0$ would mean $a_i=2^{i-1}$ for all $i$ and $W=N-1$, which the strict promise excludes.
 \end{proof}
 
-\begin{remark}\label{rem:sharp}
-The constant $3\pi+1\approx10.42$ is not optimal. Choosing the angle $2x^\ast/J$, where $x^\ast\approx4.493$ is the first positive solution of $\tan x=x$, gives $10.21$. In the other direction the list $(3,6,\dots,3\cdot2^{k-1},\,3\cdot2^k-2,\,3\cdot2^k-1,\,3\cdot2^k)$ has $A=6\cdot2^k-5$ and $D=4\cdot2^k-3$, so no constant below $3/2$ is possible. \Cref{app:sharp} proves this, reformulates the inequality, and reports evidence that $3/2$ is the right constant. None of this affects the algorithms.
+\begin{remark}[Sharpness]\label{rem:sharp}
+The constant $3\pi+1\approx10.42$ is not optimal: the angle $2x^\ast/J$, where $x^\ast\approx4.493$ is the first positive solution of $\tan x=x$, gives $10.21$. No constant below $3/2$ is possible. For $k\ge1$ and $T=3\cdot2^k$ the list $(3,6,\dots,3\cdot2^{k-1},T-2,T-1,T)$ has $n=k+3$ numbers; the first $k$ have the subset sums $3u$, $0\le u<2^k$, and the last three the eight sums $0,T-2,T-1,T,2T-3,2T-2,2T-1,3T-3$. Sorting the sums $3u+t$ by their residue modulo $3$ shows that $2T-3$ is the only value hit twice, so $F=1$, $D=4\cdot2^k-3$ and $A=6\cdot2^k-5$. Exhaustive searches over about $251$ million lists with at most eight numbers found no ratio $A/D$ above $3/2$.
 \end{remark}
+
+\begin{conjecture}\label{conj:threehalves}
+Every sorted list of positive integers satisfies $A\le\frac32D$.
+\end{conjecture}
 
 From now on the list is a PESS instance, and we fix
 \[
 C=21,\qquad\text{so that}\qquad1\le A<CF .
 \]
-The algorithm does not know $F$, but it can compute $A$. A large deviation certifies a large surplus, $F>A/C$; a small deviation makes the kernel below small, whatever $F$ is.
 
 \subsection{Ranks and carries}\label{sec:carry}
 
@@ -85,14 +84,14 @@ When $N\ge8A$ let $\ell\le n$ be the index with
 \begin{equation}\label{eq:Q}
 8A\le Q:=2^\ell<16A .
 \end{equation}
-Write $\sigma_\ell(x)=\sum_{h\le\ell}a_hx_h$ for $x\in\{0,1\}^\ell$, and for $j>\ell$ define the \emph{carry weight}
+Write $\sigma_\ell(x)=\sum_{i\le\ell}a_ix_i$ for $x\in\{0,1\}^\ell$, and for $j>\ell$ define the \emph{carry weight}
 \begin{equation}\label{eq:carry}
-c_j=a_j-m_j,\qquad m_j=\sum_{\ell<h<j}a_h .
+c_j=a_j-m_j,\qquad m_j=\sum_{\ell<i<j}a_i .
 \end{equation}
 The number $c_j$ is what the sum gains when a binary counter carries into position $j$: bit $j$ is switched on and bits $\ell+1,\dots,j-1$ are switched off.
 
 \begin{lemma}[Carry weights and lift]\label{lem:carry}
-Let $j>\ell$. Then $|c_j-Q|\le A$; in particular $c_j\ge7A>0$. Define $\varphi_j\colon\{0,1\}^\ell\times\{0,1\}\to\{0,1\}^n$ by letting $\varphi_j(x,z)$ agree with $x$ on positions $1,\dots,\ell$, equal $1-z$ on positions $\ell<h<j$, equal $z$ on position $j$, and equal $0$ above $j$. Then $\varphi_j$ is injective and
+Let $j>\ell$. Then $|c_j-Q|\le A$; in particular $c_j\ge7A>0$. Define $\varphi_j\colon\{0,1\}^\ell\times\{0,1\}\to\{0,1\}^n$ by letting $\varphi_j(x,z)$ agree with $x$ on positions $1,\dots,\ell$, equal $1-z$ on positions $\ell<i<j$, equal $z$ on position $j$, and equal $0$ above $j$. Then $\varphi_j$ is injective and
 \begin{equation}\label{eq:lift}
 \sigma\big(\varphi_j(x,z)\big)=m_j+\sigma_\ell(x)+z\,c_j .
 \end{equation}
@@ -100,7 +99,7 @@ Consequently $\varphi_j$ maps every collision of the list $(a_1,\dots,a_\ell,c_j
 \end{lemma}
 
 \begin{proof}
-Since $\sum_{\ell<h<j}2^{h-1}=2^{j-1}-2^\ell$, we get $c_j-Q=\eta_j-\sum_{\ell<h<j}\eta_h$, whose absolute value is at most $A$; and $Q\ge8A$. Positions $1,\dots,\ell$ of $\varphi_j(x,z)$ determine $x$ and position $j$ determines $z$, so $\varphi_j$ is injective. Its sum is $\sigma_\ell(x)+(1-z)m_j+za_j$, which is~\eqref{eq:lift}. The sum of the subset $(x,z)$ of the list $(a_1,\dots,a_\ell,c_j)$ is $\sigma_\ell(x)+zc_j$, so equal sums there give equal sums in~\eqref{eq:lift}.
+Since $\sum_{\ell<i<j}2^{i-1}=2^{j-1}-2^\ell$, we get $c_j-Q=\eta_j-\sum_{\ell<i<j}\eta_i$, whose absolute value is at most $A$; and $Q\ge8A$. Positions $1,\dots,\ell$ of $\varphi_j(x,z)$ determine $x$ and position $j$ determines $z$, so $\varphi_j$ is injective. Its sum is $\sigma_\ell(x)+(1-z)m_j+za_j$, which is~\eqref{eq:lift}. The sum of the subset $(x,z)$ of the list $(a_1,\dots,a_\ell,c_j)$ is $\sigma_\ell(x)+zc_j$, so equal sums there give equal sums in~\eqref{eq:lift}.
 \end{proof}
 
 \subsection{Near-binary inputs: the kernel}\label{sec:kernel}
@@ -113,10 +112,9 @@ For a sorted PESS instance one can compute in polynomial time an index $\ell\le 
 together with a polynomial-time map that sends every pair $x\ne y$ in $\{0,1\}^\ell$ with $\sigma_\ell(x)\equiv\sigma_\ell(y)\pmod q$ to a collision of the instance.
 \end{lemma}
 
-In words: the prefix $(a_1,\dots,a_\ell)$ modulo $q$ is a modular pigeonhole instance with fewer than $16A$ subsets, and solving it solves the original instance. The kernel exists for every value of $A$; it is small when $A$ is small, and its own surplus may be large or small.
 
 \begin{proof}
-Let $e_h=\sum_{k\le h}\eta_k=W_h-(2^h-1)$. The promise says $e_n<0$.
+Let $e_i=\sum_{k\le i}\eta_k=W_i-(2^i-1)$. The promise says $e_n<0$.
 
 \emph{Case 0: $N<8A$.} Take $\ell=n$ and $q=W+1<N$. All sums lie in $\{0,\dots,W\}$, so equality modulo $q$ is equality.
 
@@ -126,7 +124,7 @@ Otherwise choose $\ell$ and $Q$ by~\eqref{eq:Q}, so that $M=Q<16A$.
 
 \emph{Case 2: $e_\ell\ge0$.} Then $\ell<n$. Let $j>\ell$ be the first index with $e_j<e_\ell$; it exists because $e_n<0\le e_\ell$. By the choice of $j$ we have $e_{j-1}\ge e_\ell>e_j$, and by the proof of \cref{lem:carry}
 \[
-c_j-Q=\eta_j-\sum_{\ell<h<j}\eta_h=(e_j-e_{j-1})-(e_{j-1}-e_\ell)<0 .
+c_j-Q=\eta_j-\sum_{\ell<i<j}\eta_i=(e_j-e_{j-1})-(e_{j-1}-e_\ell)<0 .
 \]
 Take $q=c_j$. By \cref{lem:carry}, $Q-A\le q<Q$. Moreover $W_\ell=Q-1+e_\ell\le Q-1+A<2q$, because $Q\ge8A$. So all prefix sums lie in $\{0,\dots,2q-1\}$, and two prefix sums that agree modulo $q$ differ by $0$ or by $\pm q$. If $\sigma_\ell(x)=\sigma_\ell(y)$, pad with zeros. If $\sigma_\ell(x)+c_j=\sigma_\ell(y)$, then $(x,1)$ and $(y,0)$ collide in the list $(a_1,\dots,a_\ell,c_j)$, and $\varphi_j(x,1)$, $\varphi_j(y,0)$ is a collision of the instance by \cref{lem:carry}.
 \end{proof}

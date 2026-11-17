@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\newcommand{\Ostar}{O^{*}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\title{Equal Subset Sum on random inputs\\ in quantum time $\Ostar(2^{n/5})$\\[4pt] \large Draft note, split from the PESS paper on 17 November 2026}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $n$ integers drawn independently and uniformly from $\{1,\dots,U\}$ with $U=\Theta(2^n)$, with no pigeonhole promise, a quantum algorithm finds two distinct subsets with the same sum with probability $\Omega(n^{-2})$ in time $\Ostar(2^{n/5})$, using $\Ostar(2^{n/5})$ cells of classical memory with quantum random access (QRACM) and polynomially many qubits. The best classical bound in this model is $\Ostar(2^{n/4})$ by Bhati, Dutta, Joux, Rajasree and W\k{e}grzycki. This draft collects the result and its proof as they appeared in the PESS paper before it was shortened; it is not yet a stand-alone paper.
+\end{abstract}
+
+\section{Result}
+
+$\Ostar(\cdot)$ hides factors polynomial in the input length. QRACM is classical memory, built classically and fixed during each quantum search, that a quantum algorithm may read in superposition; its construction and storage are charged.
+
+\begin{theorem}[Random inputs]\label{thm:random}
+Fix $\kappa\ge1$. For all sufficiently large $n$ and all integers $U$ with $2^n/\kappa\le U\le\kappa2^n$ the following holds. If $a_1,\dots,a_n$ are drawn independently and uniformly from $\{1,\dots,U\}$, a quantum algorithm outputs two distinct subsets with the same sum with probability $\Omega(n^{-2})$ over the input and its own randomness. On every input it runs in time $\Ostar(2^{n/5})$, uses $\Ostar(2^{n/5})$ cells of QRACM and polynomially many qubits, and never outputs a wrong pair.
+\end{theorem}
+
+\noindent The success probability is averaged over the input and the algorithm; \cref{sec:random} states the scope precisely. Two standard tools are used and stated here without proof.
+
+\begin{lemma}[Search with a cap~\cite{BBHT98,BHMT02}]\label{lem:cap}
+Let $\mathcal Q$ be a quantum circuit of size $c$ that maps $|0\rangle$ to $\sin\theta\,|\psi_1\rangle|1\rangle+\cos\theta\,\ket{\psi_0}|0\rangle$ with $\theta\in[0,\pi/2]$, where the last qubit is a flag. For every integer $L\ge1$ there is a procedure of cost $O(Lc)$ that either fails or returns the flag value $1$ together with $|\psi_1\rangle$; if $\sin\theta\ge1/L$ it succeeds with probability at least $1/5$. In particular, among $K$ candidates of which at least $\tau\ge1$ satisfy an efficiently computable predicate, one is found with constant probability using $O(\sqrt{K/\tau})$ evaluations.
+\end{lemma}
+
+\begin{lemma}[Residue bins are accessible~\cite{AHJKS22}]\label{lem:access}
+For a key $g(x)=\sum_j\beta_jx_j$ on $\{0,1\}^\ell$, a prime $p$ and a residue $r_0$, the bin $\{x:g(x)\equiv r_0\pmod p\}$ has a size that is computed, and elements that are ranked and unranked in superposition, with a table of $O(p\ell)$ cells built in time $O(p\ell)$.
+\end{lemma}
+
+\section{Overview}\label{sec:ov-random}
+
+Now let $a_1,\dots,a_n$ be independent and uniform on $\{1,\dots,U\}$ with $U=\Theta(2^n)$. There is no pigeonhole promise, but subset sums behave like random numbers of size about $2^n$, and pairs with equal sums are plentiful. Put $t=2^{n/5}$, split the positions into blocks $L$, $T$ and $R$ of sizes $2n/5$, $n/5$ and $2n/5$, fix an assignment $z$ of $T$ with $n/10$ ones, and choose primes $p_1\approx t$ and $p_2\approx2t$ (\cref{fig:rblocks}). Both families below consist of subsets whose parts on $L\cup T$ and on $R$ each have sum $1$ modulo $p_1$ and whose total sum is $0$ modulo $p_2$.
+\begin{itemize}
+\item \emph{Stored:} the subsets with part $z$ on $T$; there are about $2^{4n/5}/(p_1^2p_2)\approx t$ of them.
+\item \emph{Searched:} the subsets with any other part on $T$; there are about $2^n/(p_1^2p_2)\approx t^2$ of them, and Grover search over their parts on $L\cup T$ reads each part on $R$ from a bucket of typically constant size.
+\end{itemize}
+A stored and a searched subset already agree modulo $P=p_1p_2\approx t^2$, so their sums, of size about $t^5$, coincide with probability about $t^2/t^5$. There are about $t\cdot t^2$ such pairs, and
+\[
+t\cdot t^2\cdot t^2=t^5=2^n
+\]
+says that about one collision is expected. Building the table costs $t$, and the search costs $\sqrt{t^2}=t$, so time and memory are $2^{n/5}$. Two design choices matter in the proof. The parts have sum $1$ rather than $0$ modulo $p_1$ so that the empty part, whose sum is $0$ on every input, is excluded and every counted part has a uniformly distributed sum. And $z$ is balanced so that many pairs $(x,y)$ have $|x|=|y|$, which the first-moment bound needs. The difficulty is that the families are far from independent; a second-moment computation over the rank patterns of pairs of pairs shows that a collision exists with probability $\Omega(n^{-2})$ (\cref{sec:random}).
+
+\begin{figure}[ht]
+\centering
+\begin{tabular}{@{}l|c|c|c@{}}
+ & $L$ ($2n/5$ positions) & $T$ ($n/5$) & $R$ ($2n/5$) \\
+\hline
+stored, about $t$ & any part & $z$ & part from a small bucket \\
+searched, about $t^2$ & \multicolumn{2}{c|}{Grover over parts on $L\cup T$ with $T$-part $\ne z$} & part from a small bucket \\
+\hline
+filters & \multicolumn{2}{c|}{sum $\equiv1\pmod{p_1}$} & sum $\equiv1\pmod{p_1}$ \\
+\end{tabular}
+\caption{The three blocks of the algorithm for random inputs (Algorithm~2 in \cref{sec:random}). In addition, the total sum of every stored and searched subset is $0$ modulo $p_2$.}\label{fig:rblocks}
+\end{figure}
+
+\section{The algorithm and its analysis}\label{sec:random}
+
+\subsection{Statement and scope}
+
+This section proves \cref{thm:random}. The inputs are not PESS instances: for $U=\Theta(2^n)$ the input numbers sum to about $nU/2$, far more than $2^n$, and two subsets with the same sum need not exist. The model is that of Bhati et al.~\cite[Theorem~1.3]{BDJRW26}, whose classical algorithm runs in time $\Ostar(2^{n/4})$ and succeeds with the same probability $\Omega(n^{-2})$. This probability is taken over the input and the algorithm together. We do not claim that most inputs are solved with constant probability, and repeating the algorithm on a fixed input does not by itself increase it. The bounds on time, memory and qubits hold on every input. The exponent $1/5$ is that of the quantum $k$-sum algorithm of Naya-Plasencia and Schrottenloher~\cite{NS20} for $k=8$ with many solutions, just as $1/4$ is the exponent of Wagner's algorithm~\cite{Wag02} for eight lists. Those algorithms work with independent lists of unbounded length; here the lists consist of subset sums of blocks, which are dependent and of bounded size, and the two subsets must be distinct and have exactly equal integer sums. This is why the analysis below uses first and second moments. Its tools are the residue bins of \cref{lem:access}, quantum search (\cref{lem:cap}) and a second-moment argument.
+
+\subsection{The algorithm}
+
+Until the last step of the proof let $n=5k$ with $k$ even, and put $t=2^k$. Split the positions into blocks $L$, $T$ and $R$ of sizes $2k$, $k$ and $2k$, and put $L^+=L\cup T$. For a block $I$ and $u\in\{0,1\}^I$ write $\sigma_I(u)=\sum_{i\in I}a_iu_i$. Fix $z\in\{0,1\}^T$ with exactly $k/2$ ones, and choose primes $p_1$ and $p_2$ with $t\le p_1<2t$ and $2t\le p_2<4t$; they exist by Bertrand's postulate, and a sieve finds them in time $\Ostar(t)$. The algorithm uses the three residue classes
+\begin{equation}\label{eq:rfam}
+\begin{gathered}
+\mathcal L_z=\{u\in\{0,1\}^L:\sigma_L(u)+\sigma_T(z)\equiv1\},\qquad
+\mathcal R=\{v\in\{0,1\}^R:\sigma_R(v)\equiv1\},\\
+\mathcal L^+=\{w\in\{0,1\}^{L^+}:\sigma_{L^+}(w)\equiv1\},
+\end{gathered}
+\end{equation}
+all congruences modulo $p_1$, and the buckets $\mathcal R_j=\{v\in\mathcal R:\sigma_R(v)\equiv j\pmod{p_2}\}$ for $j\in\Z_{p_2}$. A bucket is \emph{light} if it has at most $n^4$ elements.
+
+\begin{figure}[ht]
+\centering
+\fbox{\begin{minipage}{0.94\linewidth}
+\textbf{Algorithm 2.} \emph{Input:} positive integers $a_1,\dots,a_n$ with $n=5k$ and $k$ even.
+\begin{enumerate}
+\item Choose $t$, the blocks, $z$, $p_1$ and $p_2$ as above. Build the tables of \cref{lem:access} for $\mathcal L_z$, $\mathcal R$ and $\mathcal L^+$. Stop if $|\mathcal L_z|>n^8t$, $|\mathcal R|>n^8t$ or $|\mathcal L^+|>n^8t^2$.
+\item \textbf{Buckets.} List $\mathcal R$, sort it by $\sigma_R(v)\bmod p_2$, and discard every bucket that is not light.
+\item \textbf{Stored family.} For every $u\in\mathcal L_z$ and every $v$ in the bucket $\mathcal R_j$ with $j\equiv-\sigma_L(u)-\sigma_T(z)\pmod{p_2}$, store $x=(u,z,v)$ with its sum $\sigma(x)$. Sort by sum; if two stored elements have the same sum, return them.
+\item \textbf{Search.} Search over the ranks of $\mathcal L^+$ with \cref{lem:cap}. An element $w$ is marked if $w_T\ne z$ and some $v$ in the bucket $\mathcal R_j$ with $j\equiv-\sigma_{L^+}(w)\pmod{p_2}$ makes $\sigma_{L^+}(w)+\sigma_R(v)$ the sum of a stored element $x$. For a marked $w$ return $x$ and $y=(w,v)$.
+\end{enumerate}
+\end{minipage}}
+\caption{The algorithm of \cref{thm:random}.}\label{fig:alg2}
+\end{figure}
+
+\begin{lemma}[Resources]\label{lem:rres}
+On every input Algorithm~2 runs in time $\Ostar(t)=\Ostar(2^{n/5})$, uses $\Ostar(t)$ cells of QRACM and polynomially many qubits, and every pair it returns consists of two distinct subsets with the same sum.
+\end{lemma}
+
+\begin{proof}
+The tables of \cref{lem:access} have $O(p_1n)=\Ostar(t)$ cells and give the sizes of the three classes before anything is listed. After the size test, $\mathcal L_z$ and $\mathcal R$ are listed by unranking in time $\Ostar(t)$, the bucket table has $p_2$ cells, and the stored family has at most $n^8t\cdot n^4$ elements. The search has at most $n^8t^2$ candidates, so \cref{lem:cap} uses $O(n^4t)$ evaluations of the predicate. Each evaluation unranks $w$, reads at most $n^4$ entries of a bucket and performs as many binary searches among the stored sums; this is reversible in polynomial workspace, and all tables stay fixed during the search. A returned pair has $x_T=z\ne y_T$, so the two subsets are distinct, and their sums are compared exactly.
+\end{proof}
+
+The parameters are balanced as in \cref{sec:ov-random}: about $t$ elements are stored, about $t^2$ are searched, and every stored and searched element already agree modulo $P=p_1p_2\approx t^2$.
+
+\subsection{Three moment bounds}\label{sec:rmoments}
+
+The analysis uses an auxiliary modulus that the algorithm does not need. Let $\rho$ be the largest integer with $\rho\le\floor{U/P}$ and $\gcd(\rho,2P)=1$, and put $U_0=P\rho$. Among six consecutive integers three are odd, and at most one of these is divisible by $p_1$ and at most one by $p_2$; hence $\rho\ge\floor{U/P}-5$, so that $\rho=\Theta(t^3)$ and $0\le U-U_0<6P$. Let $\Omega_0$ be the event that $a_i\le U_0$ for all $i$. Then $\Pr[\Omega_0]\ge1-6nP/U=1-o(1)$, and conditioned on $\Omega_0$ the numbers are independent and uniform on $\{1,\dots,U_0\}$. We use this distribution until the end of the proof. By the Chinese remainder theorem the residues of the $a_i$ modulo $p_1$, $p_2$ and $\rho$ are independent and uniform. Moreover $a_i=a_i^{\mathrm{lo}}+Pa_i^{\mathrm{hi}}$ with independent and uniform digits $a_i^{\mathrm{lo}}\in\{1,\dots,P\}$ and $a_i^{\mathrm{hi}}\in\{0,\dots,\rho-1\}$, and $a_i^{\mathrm{lo}}\equiv a_i\pmod P$.
+
+An ordered pair $(x,y)$ of subsets is \emph{admissible} if $x_T=z\ne y_T$, $y_{L^+}\ne0$, $x_R\ne0$, $y_R\ne0$ and $x_R\ne y_R$; then also $x_{L^+}\ne0$ and $x_{L^+}\ne y_{L^+}$. Its \emph{filters} are
+\begin{equation}\label{eq:rfilters}
+\begin{gathered}
+\sigma_{L^+}(x_{L^+})\equiv\sigma_{L^+}(y_{L^+})\equiv\sigma_R(x_R)\equiv\sigma_R(y_R)\equiv1\pmod{p_1},\\
+\sigma(x)\equiv\sigma(y)\equiv0\pmod{p_2}.
+\end{gathered}
+\end{equation}
+Let $Z_{\mathrm{int}}$ be the number of admissible pairs that pass their filters and have $\sigma(x)=\sigma(y)$, and let $Z_{\mathrm{mod}}$ be the number of admissible pairs that pass their filters and have $\sigma(x)\equiv\sigma(y)\pmod\rho$; then $Z_{\mathrm{int}}\le Z_{\mathrm{mod}}$. For $v\in\{0,1\}^R$ let
+\[
+\operatorname{fib}(v)=\big|\{w\in\{0,1\}^R:\sigma_R(w)\equiv\sigma_R(v)\pmod P\}\big|;
+\]
+for $v\in\mathcal R$ this is the size of the bucket of $v$. Let $Z_{\mathrm{light}}$ count the pairs counted by $Z_{\mathrm{int}}$ with $\operatorname{fib}(x_R)\le n^4$ and $\operatorname{fib}(y_R)\le n^4$.
+
+For an admissible pair the four congruences modulo $p_1$ have the linearly independent coefficient vectors $x_{L^+}$, $y_{L^+}$, $x_R$, $y_R$ (\cref{lem:boolrank}), the two modulo $p_2$ have the independent vectors $x$ and $y$, and $x-y$ has a coefficient $\pm1$. So the pair is counted by $Z_{\mathrm{mod}}$ with probability exactly $p_1^{-4}p_2^{-2}\rho^{-1}$. There are at most $2^{4k}\cdot2^{5k}=t^9$ admissible pairs, and therefore
+\[
+\Ex Z_{\mathrm{mod}}\le\mu_0:=\frac{t^9}{p_1^4p_2^2\rho}=\Theta(1),
+\]
+where the constants depend only on $\kappa$. The proofs of the following three bounds are in \cref{app:random}.
+
+\begin{proposition}[First moment]\label{prop:rfirst}
+For all sufficiently large $n$, $\Ex Z_{\mathrm{int}}\ge\mu_0/(128n)$.
+\end{proposition}
+
+\begin{proposition}[Second moment]\label{prop:rsecond}
+$\Ex Z_{\mathrm{mod}}^2=O(1)$, with a constant that depends only on $\kappa$.
+\end{proposition}
+
+\begin{proposition}[Truncation]\label{prop:rtrunc}
+For all sufficiently large $n$, $\Ex[Z_{\mathrm{int}}-Z_{\mathrm{light}}]\le4\mu_0/n^4$.
+\end{proposition}
+
+The first bound restricts to pairs with $|x|=|y|$; for them the low digits decide the filters, and the high digits must then hit a shift of size at most $n$, which happens with probability $\Omega(1/(\rho\sqrt n))$. The second bound counts pairs of pairs by the patterns $(x_i,y_i,x'_i,y'_i)\in\{0,1\}^4$; the rank of each system of congruences is the dimension of the span of the patterns, and the number of pattern sequences is controlled by the same dimensions. The third bound conditions on a counted pair instead of assuming that collisions and bucket sizes are independent.
+
+\subsection{Proof of \texorpdfstring{\cref{thm:random}}{Theorem 1.3}}
+
+\begin{proof}
+By \cref{prop:rfirst,prop:rtrunc}, $\Ex Z_{\mathrm{light}}\ge\mu_0\big(1/(128n)-4/n^4\big)\ge\mu_0/(256n)$ for large $n$, and $\Ex Z_{\mathrm{light}}^2\le\Ex Z_{\mathrm{mod}}^2=O(1)$ by \cref{prop:rsecond}. For a non-negative random variable $Z$ the Cauchy--Schwarz inequality gives $\Ex Z\le\sqrt{\Ex Z^2\cdot\Pr[Z>0]}$, so
+\[
+\Pr[Z_{\mathrm{light}}>0]\ \ge\ \frac{(\Ex Z_{\mathrm{light}})^2}{\Ex Z_{\mathrm{light}}^2}\ =\ \Omega(n^{-2}).
+\]
+The size test of Algorithm~2 rarely fires. Every non-empty assignment has a sum that is uniform modulo $p_1$; the assignments $(u,z)$ are non-empty, and the empty assignment does not lie in $\mathcal R$ or $\mathcal L^+$. Hence $\Ex|\mathcal L_z|=t^2/p_1\le t$, $\Ex|\mathcal R|=(t^2-1)/p_1\le t$ and $\Ex|\mathcal L^+|=(t^3-1)/p_1\le t^2$, and by Markov's inequality the test fires with probability at most $3n^{-8}$. So with probability $\Omega(n^{-2})-3n^{-8}=\Omega(n^{-2})$ the test passes and there is an admissible pair $(x,y)$ with $\sigma(x)=\sigma(y)$ that passes its filters and has two light buckets.
+
+For such a pair, $x_L\in\mathcal L_z$, $x_R$ lies in the light bucket $\mathcal R_j$ with $j\equiv-\sigma_L(x_L)-\sigma_T(z)\pmod{p_2}$, and so $x$ is stored. Further $y_{L^+}\in\mathcal L^+$ and $y_T\ne z$, and $y_R$ lies in the light bucket with label $-\sigma_{L^+}(y_{L^+})$ modulo $p_2$, so $y_{L^+}$ is marked. Either the algorithm returns two stored elements with the same sum, or the search finds a marked element with probability at least $1/5$. Since the algorithm never returns a wrong pair, the success probability under the original distribution is at least $\Pr[\Omega_0]\cdot\Omega(n^{-2})=\Omega(n^{-2})$.
+
+For general $n$, run Algorithm~2 on the first $n'=10\floor{n/10}$ numbers; then $n'=5k$ with $k$ even, and the retained numbers are still independent and uniform on $\{1,\dots,U\}$ with $2^{n'}/\kappa\le U\le2^9\kappa\,2^{n'}$. The argument applies with $\kappa$ replaced by $2^9\kappa$, the success probability is $\Omega(n'^{-2})=\Omega(n^{-2})$, the time is $\Ostar(2^{n'/5})\le\Ostar(2^{n/5})$, and padding both subsets with zeros gives a pair for the whole input. This proves \cref{thm:random}.
+\end{proof}
+
+\begin{remark}[Smaller numbers]\label{rem:rsmall}
+The same prefix argument handles every bound $U\le2^n$. If $a_1,\dots,a_n$ are independent and uniform on $\{1,\dots,U\}$ and $U$ is sufficiently large, apply Algorithm~2 to the first $n'=10\floor{(\log_2U)/10}$ numbers, for which $2^{n'}\le U<2^{10}\cdot2^{n'}$. This gives two distinct subsets with the same sum with probability $\Omega(n^{-2})$ in time $\Ostar(U^{1/5})$ with $\Ostar(U^{1/5})$ cells of QRACM. When $nU<2^n-1$ the inputs are PESS instances. This is of interest only when $\log U=\Theta(n)$: for $U=2^{o(n)}$ the deterministic algorithm of~\cite{BDJRW26} is faster.
+\end{remark}
+
+
+\appendix
+\section{Proofs for random inputs}\label{app:random}
+
+We use the notation of \cref{sec:random}, the distribution conditioned on $\Omega_0$, and the fact that $p_1,p_2>24$ for large $n$.
+
+\begin{lemma}[Boolean vectors]\label{lem:boolrank}
+\begin{enumerate}
+\item Two distinct non-zero vectors in $\{0,1\}^m$ are linearly independent over every field.
+\item A subspace of $\mathbb Q^m$ of dimension $s$ contains at most $2^s$ vectors of $\{0,1\}^m$.
+\item A $0/1$ matrix with at most four rows has the same rank over $\mathbb Q$ and modulo every prime $p>24$.
+\item If two non-zero vectors of $\{-1,0,1\}^m$ are proportional over $\mathbb Q$, they are equal or opposite. If they are linearly independent, the matrix with these two rows has a $2\times2$ minor equal to $\pm1$ or $\pm2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $v=\lambda u$ with $u,v\ne0$, then $\lambda=v_i\in\{0,1\}$ at a position with $u_i=1$, so $\lambda=1$ and $v=u$. (2) Some $s$ coordinates determine the vectors of the subspace, and a $0/1$ vector takes at most $2^s$ values on them. (3) A $j\times j$ minor with $j\le4$ is an integer of absolute value at most $j!\le24$, so it vanishes modulo $p$ only if it vanishes over $\mathbb Q$. (4) In $v=\lambda u$ a position with $u_i\ne0$ forces $\lambda=\pm1$. Otherwise some $2\times2$ minor is non-zero, and it is a difference of two numbers in $\{-1,0,1\}$.
+\end{proof}
+
+\subsection{The first moment}
+
+\begin{lemma}[A small shift]\label{lem:rshift}
+Let $1\le m\le n$, let $\rho\ge8n^{3/2}$, and let $\xi_1,\dots,\xi_m,\zeta_1,\dots,\zeta_m$ be independent and uniform on $\{0,\dots,\rho-1\}$. Then $\Pr\big[\sum_j\xi_j-\sum_j\zeta_j=h\big]\ge1/(8\rho\sqrt n)$ for every integer $h$ with $|h|\le n$.
+\end{lemma}
+
+\begin{proof}
+Let $X=\sum_j\xi_j$ and $p_s=\Pr[X=s]$. Since $\operatorname{Var}X=m(\rho^2-1)/12$, Chebyshev's inequality puts mass at least $11/12$ on an interval of at most $3\rho\sqrt m$ integers, and the Cauchy--Schwarz inequality gives $\Pr\big[X=\sum_j\zeta_j\big]=\sum_sp_s^2\ge(11/12)^2/(3\rho\sqrt m)\ge1/(4\rho\sqrt n)$. The difference $\xi_1-\zeta_1$ has the distribution $f(s)=(\rho-|s|)^+/\rho^2$, which satisfies $|f(s+h)-f(s)|\le|h|/\rho^2$. Convolution with any probability distribution preserves this bound, so the distribution of $X-\sum_j\zeta_j$ has mass at least $1/(4\rho\sqrt n)-n/\rho^2\ge1/(8\rho\sqrt n)$ at $h$.
+\end{proof}
+
+\begin{lemma}[Balanced pairs]\label{lem:rbalanced}
+For all sufficiently large $n=5k$ with $k$ even there are at least $t^9/(16\sqrt n)$ admissible pairs with $|x|=|y|$.
+\end{lemma}
+
+\begin{proof}
+Before admissibility is imposed, the pairs with $x_T=z$ and $|x|=|y|$ number
+\[
+\sum_j\binom{4k}{j}\binom{5k}{j+k/2}=\sum_j\binom{4k}{j}\binom{5k}{9k/2-j}=\binom{9k}{9k/2}
+\]
+by Vandermonde's identity. A binomial distribution with parameters $m$ and $1/2$ puts mass at least $3/4$ on at most $3\sqrt m$ integers around $m/2$, so its largest probability, at the centre, is at least $1/(4\sqrt m)$; with $m=9k<4n$ this gives $\binom{9k}{9k/2}\ge2^{9k}/(4\sqrt{9k})\ge t^9/(8\sqrt n)$. At most $t^8$ of these pairs have $y_T=z$, at most $t^7$ each have $x_R=0$, $y_R=0$ or $x_R=y_R$, and at most $t^6$ have $y_{L^+}=0$. Together these are $o(t^9/\sqrt n)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:rfirst}]
+Take an admissible pair from \cref{lem:rbalanced} and let $\delta=x-y$. Since $|x|=|y|$, the vector $\delta$ has $m$ entries $1$ and $m$ entries $-1$ for some $1\le m\le n$. The filters~\eqref{eq:rfilters} depend only on the low digits and hold with probability $p_1^{-4}p_2^{-2}$. When they hold, $\sigma(x)-\sigma(y)$ is divisible by $p_1$ and by $p_2$, so $\sum_i\delta_ia_i^{\mathrm{lo}}=-hP$ for an integer $h$ with $|h|\le m\le n$, and $\sigma(x)=\sigma(y)$ holds exactly when $\sum_i\delta_ia_i^{\mathrm{hi}}=h$. Given the low digits, the high digits are still independent and uniform, and $\rho=\Theta(t^3)\ge8n^{3/2}$, so \cref{lem:rshift} bounds the conditional probability from below by $1/(8\rho\sqrt n)$. Summing over the pairs of \cref{lem:rbalanced} gives $\Ex Z_{\mathrm{int}}\ge t^9/(16\sqrt n)\cdot p_1^{-4}p_2^{-2}\cdot1/(8\rho\sqrt n)=\mu_0/(128n)$. No independence between different pairs is used.
+\end{proof}
+
+\subsection{The second moment}
+
+\begin{proof}[Proof of \cref{prop:rsecond}]
+$\Ex Z_{\mathrm{mod}}^2$ is the sum, over ordered pairs of admissible pairs $(x,y)$ and $(x',y')$, of the probability that both are counted. For every position $i$ form the pattern $\pi^{(i)}=(x_i,y_i,x'_i,y'_i)\in\{0,1\}^4$; we write $w=(w_1,w_2,w_3,w_4)$ for a generic vector of $\mathbb Q^4$. Let $V_{L^+}$ and $V_R$ be the rational spans of the patterns at the positions of $L^+$ and of $R$, let $V=V_{L^+}+V_R$, and let
+\[
+d_{L^+}=\dim V_{L^+},\qquad d_R=\dim V_R,\qquad d_V=\dim V,\qquad d_\delta=\operatorname{rank}_{\mathbb Q}\begin{pmatrix}x-y\\x'-y'\end{pmatrix}.
+\]
+Admissibility gives $d_{L^+},d_R\ge2$ and $d_\delta\in\{1,2\}$, and $d_V\ge\max\{d_{L^+},d_R\}$. The number $d_\delta$ is the dimension of the image of $V$ under $w\mapsto(w_1-w_2,w_3-w_4)$, so all four numbers are determined by the pair of subspaces.
+
+\emph{Probability for given patterns.} The rank of a system of congruences is the rank of its coefficient rows, which is the dimension of the span of the columns, that is, of the patterns. The eight congruences modulo $p_1$ have rank $d_{L^+}+d_R$, because $L^+$ and $R$ are disjoint, and the four modulo $p_2$ have rank $d_V$; by \cref{lem:boolrank} these ranks do not change modulo primes above $24$. If $d_\delta=1$ the two difference rows are equal or opposite and contain a coefficient $\pm1$; if $d_\delta=2$ they have a $2\times2$ minor $\pm1$ or $\pm2$, which is invertible modulo the odd number $\rho$. In both cases the congruences modulo $\rho$ hold with probability $\rho^{-d_\delta}$. By the independence of the three moduli, both pairs are counted with probability at most
+\begin{equation}\label{eq:rpatprob}
+p_1^{-(d_{L^+}+d_R)}p_2^{-d_V}\rho^{-d_\delta}=O\big(t^{-(d_{L^+}+d_R+d_V+3d_\delta)}\big).
+\end{equation}
+This covers dependent pairs as well; no pairwise independence is assumed.
+
+\emph{Number of pattern sequences.} Fix $V_{L^+}$ and $V_R$, let $\alpha$ and $\beta$ be the numbers of $0/1$ vectors in them, and let $\gamma_s$ be the number of $0/1$ vectors $w\in V_{L^+}$ with $w_1=w_3=s$; put $\gamma=\gamma_0+\gamma_1$. Each of the $2k$ positions of $L$ has at most $\alpha$ patterns and each of the $2k$ positions of $R$ at most $\beta$. On $T$ we have $x_T=x'_T=z$, so the first and third coordinates of $\pi^{(i)}$ are $0$ at the $k/2$ zeros of $z$ and $1$ at its $k/2$ ones. With $\sqrt{\gamma_0\gamma_1}\le\gamma/2$ the number of pattern sequences is at most
+\begin{equation}\label{eq:rpatcount}
+\alpha^{2k}\beta^{2k}\gamma_0^{k/2}\gamma_1^{k/2}\le\Big(\frac{\alpha^2\beta^2\gamma}{2}\Big)^k.
+\end{equation}
+We show that
+\begin{equation}\label{eq:rkey}
+\frac{\alpha^2\beta^2\gamma}{2}\le2^{d_{L^+}+d_R+d_V+3d_\delta}.
+\end{equation}
+If $d_\delta=2$, then $\alpha\le2^{d_{L^+}}$ and $\beta\le2^{d_R}$ by \cref{lem:boolrank}, and $\gamma\le8$ because eight of the sixteen $0/1$ vectors have $w_1=w_3$. So the left-hand side is at most $2^{2d_{L^+}+2d_R+2}$, which is at most $2^{d_{L^+}+d_R+d_V+6}$ because $d_{L^+}+d_R-d_V=\dim(V_{L^+}\cap V_R)\le4$.
+
+If $d_\delta=1$, the difference rows are equal or opposite, so $V$ lies in one of the hyperplanes $w_1-w_2=\pm(w_3-w_4)$. Each contains exactly six $0/1$ vectors,
+\[
+\{0000,0011,0101,1010,1100,1111\}\quad\text{and}\quad\{0000,0011,0110,1001,1100,1111\},
+\]
+of which four, respectively two, have $w_1=w_3$. Hence $2\le d_{L^+},d_R\le d_V\le3$, $\alpha\le\min\{2^{d_{L^+}},6\}$, $\beta\le\min\{2^{d_R},6\}$ and $\gamma\le4$, and the four remaining cases are checked in \cref{tab:rcases}, using the smallest possible $d_V$.
+
+\begin{table}[ht]
+\centering
+\caption{The cases $d_\delta=1$ of~\eqref{eq:rkey}.}\label{tab:rcases}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$(d_{L^+},d_R)$ & least $d_V$ & bound on $\alpha^2\beta^2\gamma/2$ & $2^{d_{L^+}+d_R+d_V+3}$ \\
+\midrule
+$(2,2)$ & $2$ & $4^2\cdot4^2\cdot2=512$ & $512$ \\
+$(2,3)$ & $3$ & $4^2\cdot6^2\cdot2=1152$ & $2048$ \\
+$(3,2)$ & $3$ & $6^2\cdot4^2\cdot2=1152$ & $2048$ \\
+$(3,3)$ & $3$ & $6^2\cdot6^2\cdot2=2592$ & $4096$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Summation.} Every subspace in question is spanned by a subset of the sixteen $0/1$ vectors, so there are at most $2^{32}$ pairs of subspaces, independently of $n$. For each pair, \eqref{eq:rpatcount} and~\eqref{eq:rkey} bound the number of pattern sequences by $t^{d_{L^+}+d_R+d_V+3d_\delta}$, and~\eqref{eq:rpatprob} bounds the probability of each by $O(t^{-(d_{L^+}+d_R+d_V+3d_\delta)})$. Each pair of subspaces therefore contributes $O(1)$, and so does the sum.
+\end{proof}
+
+\subsection{Bucket sizes}
+
+\begin{lemma}[Conditional fibre size]\label{lem:rfib}
+Let $I_{x,y}$ indicate that a fixed admissible pair $(x,y)$ is counted by $Z_{\mathrm{mod}}$. For all sufficiently large $n$, $\Ex[\operatorname{fib}(x_R)\mid I_{x,y}=1]\le1+3/p_2+t^2/P\le2$, and the same holds for $y_R$.
+\end{lemma}
+
+\begin{proof}
+Write $v=x_R$ and $v'=y_R$, and fix $w\in\{0,1\}^R$. Then $w$ is counted in $\operatorname{fib}(v)$ if and only if $\sigma_R(w-v)\equiv0$ modulo $p_1$ and modulo $p_2$. The event $I_{x,y}=1$ is an intersection of events on the residues modulo $p_1$, $p_2$ and $\rho$, so conditioned on it these residues remain independent. For $w=v$ the condition holds. For $w\ne v$ the vector $w-v$ is supported on $R$ and non-zero, and it is not in the span of $x$ and $y$ modulo $p_2$: on $L^+$ a combination $\lambda x+\mu y$ vanishes only for $\lambda=\mu=0$, because $x_{L^+}$ and $y_{L^+}$ are independent. So the congruence modulo $p_2$ raises the rank from two to three and holds with conditional probability $1/p_2$. The rational span of $v$ and $v'$ contains at most four $0/1$ vectors (\cref{lem:boolrank}); for the at most three of them other than $v$ we bound the probability modulo $p_1$ by $1$, and they contribute at most $3/p_2$. For every other $w$ the vectors $v$, $v'$ and $w$ are rationally independent, so their $0/1$ matrix has a non-zero $3\times3$ minor of absolute value at most $6$, which does not vanish modulo $p_1$; replacing $w$ by $w-v$ does not change the rank, so the congruence modulo $p_1$ holds with conditional probability $1/p_1$, and both congruences with probability $1/P$. There are $t^2$ choices of $w$, and $1+3/p_2+t^2/P\le2$ because $P\ge2t^2$ and $p_2\ge2t$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:rtrunc}]
+A pair counted by $Z_{\mathrm{int}}$ but not by $Z_{\mathrm{light}}$ is counted by $Z_{\mathrm{mod}}$ and has $\operatorname{fib}(x_R)>n^4$ or $\operatorname{fib}(y_R)>n^4$. So its indicator is at most $I_{x,y}\big(\operatorname{fib}(x_R)+\operatorname{fib}(y_R)\big)/n^4$, and by \cref{lem:rfib}
+\[
+\Ex[Z_{\mathrm{int}}-Z_{\mathrm{light}}]\le\frac1{n^4}\sum_{(x,y)}\Pr[I_{x,y}=1]\cdot4=\frac4{n^4}\Ex Z_{\mathrm{mod}}\le\frac{4\mu_0}{n^4},
+\]
+where the sum is over admissible pairs. No independence between collisions and bucket sizes is used.
+\end{proof}
+
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

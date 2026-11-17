@@ -4,14 +4,14 @@ The [supplied package](supplied/README.md) belongs to **Sampling the Excess: Fas
 
 ## Random inputs
 
-Two programs added on 17 November 2026 accompany the random-inputs theorem (Section 8 and Appendix D of the paper). They are not part of the supplied files and need only Python 3:
+Two programs added on 17 November 2026 accompany the random-inputs result, which has since moved from the paper into the draft note [notes/random-inputs](../notes/random-inputs/README.md); they are not part of the anonymous ICALP supplement any more. They are not part of the supplied files and need only Python 3:
 
 ```sh
-python3 supplement/random_inputs/exact_audit.py   # finite facts behind Proposition 8.3 and Lemma D.3, exact arithmetic
-python3 supplement/random_inputs/algorithm2_sim.py  # Algorithm 2 run classically on random inputs with 20 and 30 numbers
+python3 supplement/random_inputs/exact_audit.py   # finite facts behind the second moment and the balanced-pair count, exact arithmetic
+python3 supplement/random_inputs/algorithm2_sim.py  # the algorithm of the note run classically on random inputs with 20 and 30 numbers
 ```
 
-The exact audit recounts the 117 Boolean-spanned subspaces of Q^4, checks the key inequality of Appendix D.2 on all 13,066 relevant subspace pairs, the two six-pattern hyperplanes and the balanced-pair counts for `k=2`. The simulation replaces quantum search by exhaustive search and illustrates the algorithm; it does not measure the asymptotic success bound. `make check` and the hosted workflow run both.
+The exact audit recounts the 117 Boolean-spanned subspaces of Q^4, checks the key inequality of the second-moment proof on all 13,066 relevant subspace pairs, the two six-pattern hyperplanes and the balanced-pair counts for `k=2`. The simulation replaces quantum search by exhaustive search and illustrates the algorithm; it does not measure the asymptotic success bound. `make check` and the hosted workflow run both.
 
 ## Checked replay
 

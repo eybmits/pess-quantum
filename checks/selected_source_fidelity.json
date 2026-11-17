@@ -6,54 +6,54 @@
   "selected_pdf_sha256": "c09623681a8e8202cb1bfd2f8c6a9b331cca4cca99c7a5dd89c02a89e48e49b5",
   "selected_pdf_identical_to_preserved_reference": true,
   "supplied_pdf_pages": 30,
-  "current_lipics_pdf_pages": 40,
+  "current_lipics_pdf_pages": 23,
   "sections": {
     "manuscript/PESS_Complete_Paper.tex": {
       "supplied_member": "main.tex",
       "supplied_sha256": "002b041e234b14de2e254941e82340957a351c652fd8a10321af3b5b44c3c24d",
-      "current_sha256": "d30d1245151b68f3dde797fba26baba7dc661c88f8ae38e8b7dbe0e98cb2c60d",
+      "current_sha256": "f81d15e5c6671cd20a10fa7a68833d8544a866d0f3070616fec5b43fa115ceff",
       "unchanged": false
     },
     "manuscript/appendix.tex": {
       "supplied_member": "appendix.tex",
       "supplied_sha256": "98dd904295fa114f3cc05956bd3b2485609db761728013bb03e173427c67a96a",
-      "current_sha256": "b5fb61ac1a69703f0f550bfee66db614c5e8261ac0ca9254ce020ac9ae1665bd",
+      "current_sha256": "d84b812026647c784108cd34c14761059b99d785b0e7861628ccd628f88f2ec5",
       "unchanged": false
     },
     "manuscript/further.tex": {
       "supplied_member": "further.tex",
       "supplied_sha256": "5f55a7b4dd25348046ece5e677bf9ef29ffdac8d213033a21b1788ba16856d2b",
-      "current_sha256": "322fa12ce954d5931be879f32affc04a94ee0f44b482aa771b1286a4e69cab2e",
+      "current_sha256": "034eb725555904243b7ae94cf22e2521b749092d6497e2491ee361d44942d0f6",
       "unchanged": false
     },
     "manuscript/intro.tex": {
       "supplied_member": "intro.tex",
       "supplied_sha256": "c4cbd1a8646f54654be6de18581ead84f6b12b7d51057d8af1994c2038b38062",
-      "current_sha256": "06de8c87c629780292e060773c1232afe6f8150395062584907aee4b4d7556f4",
+      "current_sha256": "ddf6818f15ac3c09a7ec20ecccc99f34c8a7ab21d584cfdf7f7ecbd5b28ac085",
       "unchanged": false
     },
     "manuscript/mainproof.tex": {
       "supplied_member": "mainproof.tex",
       "supplied_sha256": "849f64f81b4a72491e6249ceb75fce907bed322efe8fb6a9530945f5673eda29",
-      "current_sha256": "cab0fd2b4d4e44ab5667aeefee51b8002c14510b9c295a043ee5b0cac642b0ec",
+      "current_sha256": "4742591430e866e25f61de04f58cbb557b542c400ac7e4f61d357bb8806a04fd",
       "unchanged": false
     },
     "manuscript/overview.tex": {
       "supplied_member": "overview.tex",
       "supplied_sha256": "a59b34476630bd88be1edf5ec62b668e04ba05fec205c2beb32fd69efcd9b3d4",
-      "current_sha256": "1edab5477587716eb13936d033263fc1e450a652103b7f72651456a76f0c43a7",
+      "current_sha256": "2d86676938f9651b6dd33ab541398429a19ecb6148b0b9a32ef2f150e6c606d6",
       "unchanged": false
     },
     "manuscript/prelim.tex": {
       "supplied_member": "prelim.tex",
       "supplied_sha256": "6b966c8a14c06869b2853d96a012faeecd06586de10a3b4985e0d54087e6ca63",
-      "current_sha256": "51e8ba1de995eabb9ff9d82a25be09bcd615d360397550da9a922dc03bb5e6e8",
+      "current_sha256": "689aaa54c07e267923be07aaf3464858eba0e62f0d03809f07537cf1406eda8d",
       "unchanged": false
     },
     "manuscript/primitives.tex": {
       "supplied_member": "primitives.tex",
       "supplied_sha256": "3a9ed87c1deacf0bcb3001443f06491b09eef7669c56f3244469f97220c370a6",
-      "current_sha256": "e8a61ff729dfd5c324573cac0fa6f147a2413cd2c1b6e64407ac9d63a2b74cfb",
+      "current_sha256": "9e1659d5b13fdedb4acbf29b8ca35d8f015d41e149ecf0d1852f4c98c07b7d1b",
       "unchanged": false
     },
     "manuscript/refs.bib": {
@@ -65,18 +65,18 @@
     "manuscript/structure.tex": {
       "supplied_member": "structure.tex",
       "supplied_sha256": "6f95297cea20c25e4994f6caadf686a25984a2da96bef2f1e37f160a2f0769c0",
-      "current_sha256": "50526adedb5c47df49754090768b9afdebf3c06ae51ca22e28be2464385a4da2",
+      "current_sha256": "7df3cb3b9c0a6ec23db1d280fedb57b75f9341f51bf01354adce46f68ae79903",
       "unchanged": false
     }
   },
   "source_archive_sha256": "3ee1a6ca74a9556495ce9b720e7f65c01d682efb2ff6dd0c0bdddbb9bf79dd31",
   "method": "Adopt the supplied editable source, retaining the new title and full version; use authentic dependencies and narrowly documented correctness, attribution and hyperlink fixes. Supplied originals and previous version are preserved.",
   "content_inventory": {
-    "main_sections": 9,
-    "appendices": 6,
-    "figures": 6,
-    "tables": 7,
-    "references": 27,
+    "main_sections": 5,
+    "appendices": 9,
+    "figures": 3,
+    "tables": 1,
+    "references": 21,
     "scoped_formalization_appendices": 1
   },
   "intentional_changes": [
@@ -94,11 +94,13 @@
     "2026-11-15: state in the abstract that the modular bound uses as many QRACM cells.",
     "2026-11-17: add Theorem 1.3 (random inputs) with overview Section 2.9, Section 8 and Appendix D from the supplied note of 17 November (reference/2026-11-17), in the paper's notation; update abstract, Table 1, introduction, discussion, notation, tests and AI-use appendices; cite Wagner 2002 and Bonnetain et al. 2020.",
     "2026-11-17: name ChatGPT (OpenAI) as the source of the random-inputs note in Appendix F, as confirmed by the author.",
-    "2026-11-17: exposition revision after a reader report (audits/exposition_revision_2026-11-17.md): Sections 4 and 5 swapped; shorter Section 1.2; exponent discussion folded into Section 2.8; near-binary/far-from-binary branches with a dependency diagram; surplus, witness recovery and cells used consistently; symbol clashes removed; Remark 5.3 links sampler and stability; random-bins lemma; second example; abstract of 275 words. No statement, proof step or constant changed."
+    "2026-11-17: exposition revision after a reader report (audits/exposition_revision_2026-11-17.md): Sections 4 and 5 swapped; shorter Section 1.2; exponent discussion folded into Section 2.8; near-binary/far-from-binary branches with a dependency diagram; surplus, witness recovery and cells used consistently; symbol clashes removed; Remark 5.3 links sampler and stability; random-bins lemma; second example; abstract of 275 words. No statement, proof step or constant changed.",
+    "2026-11-17: short submission version (audits/short_version_2026-11-17.md): six-page main text in five sections with nine proof appendices; random-inputs theorem moved to notes/random-inputs; group |G|^(2/5) bound, vector sums, separable keys, small-total corollary and long sharpness appendix removed (archived); Theorem 1.2 proved directly in the main text; kept statements and proofs compared token by token."
   ],
   "review_record": "audits/selected_version_2026-11-10.md",
   "scope": "Source provenance and bounded AI-assisted review, not exhaustive novelty review or independent human expert verification.",
   "later_review_record": "audits/review_2026-11-15.md",
   "random_inputs_record": "audits/random_inputs_2026-11-17.md",
-  "exposition_record": "audits/exposition_revision_2026-11-17.md"
+  "exposition_record": "audits/exposition_revision_2026-11-17.md",
+  "short_version_record": "audits/short_version_2026-11-17.md"
 }

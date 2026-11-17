@@ -42,28 +42,22 @@
 \maketitle
 
 \begin{abstract}
-Pigeonhole Equal Subset Sum (PESS) is the following search problem: given $n$ positive integers that sum to less than $2^n-1$, find two distinct subsets with the same sum. There are more subsets than possible sums, so a solution always exists; the difficulty is to find one. The best known worst-case running time, classical or quantum, is $\Ostar(2^{n/3})$.
-
-We give a quantum algorithm for PESS that runs in time $\Ostar(2^{n/2}/S)$ with $S\le2^{n/4}$ cells of classical memory that can be read in superposition and polynomially many qubits. This is time $\Ostar(2^{n/4})$ for $S=2^{n/4}$, and time $\Ostar(2^{n/2})$ in polynomial space without quantum-accessible memory, whereas the best known classical bound in polynomial space is $\Ostar(2^{2n/3})$. For the modular variant, in which sums are compared modulo a number $q<2^n$, we obtain time $\Ostar(2^{n/3})$ with as many cells, improving a recent $\Ostar(2^{0.453n})$ bound.
-
-Both results rest on one object: the vector that counts the subsets of each sum, minus one. Its Fourier transform factorises over the input numbers. On the frequency grid it lets a quantum computer sample a sum hit twice in time $\Ostar(\sqrt F)$, where $F$ is the number of surplus subsets. Off the grid it yields a stability theorem: if $F$ is small, the sorted input is close to $1,2,4,\dots,2^{n-1}$, and the search collapses to about $\log F$ numbers. Since a black-box collision finder needs $\Omega(2^{2n/3})$ quantum queries, this structure is essential.
-
-For random inputs, $n$ numbers drawn uniformly from $\{1,\dots,U\}$ with $U=\Theta(2^n)$ and no promise, a different method finds two subsets with the same sum with probability $\Omega(n^{-2})$ in time $\Ostar(2^{n/5})$; the best classical bound in this model is $\Ostar(2^{n/4})$.
+Pigeonhole Equal Subset Sum (PESS) asks, given $n$ positive integers that sum to less than $2^n-1$, for two distinct subsets with the same sum. A solution always exists, but the best known algorithms, classical or quantum, take time $\Ostar(2^{n/3})$. We give quantum algorithms that solve PESS in time $\Ostar(2^{n/4})$ using $\Ostar(2^{n/4})$ cells of classical memory that can be read in superposition, and in time $\Ostar(2^{n/2})$ in polynomial space without such memory, where the best known classical bound is $\Ostar(2^{2n/3})$. For sums modulo a number $q<2^n$ we obtain time $\Ostar(2^{n/3})$, improving a recent $\Ostar(2^{0.453n})$ bound. All three rest on one object, the number of subsets of each sum minus one. Its Fourier transform factorises over the input, which lets a quantum computer sample a sum that is hit twice, and it yields a stability theorem: instances with few collisions are close to $1,2,4,\dots,2^{n-1}$.
 \end{abstract}
 
 \clearpage
 
 \input{intro}
 \input{overview}
+
+\bibliography{refs}
+
+\appendix
 \input{prelim}
 \input{primitives}
 \input{structure}
 \input{mainproof}
 \input{further}
-
-\bibliography{refs}
-
-\appendix
 \input{appendix}
 
 \end{document}

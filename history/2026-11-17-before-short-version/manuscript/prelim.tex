@@ -1,0 +1,29 @@
+\section{Preliminaries}\label{sec:prelim}
+
+\subparagraph*{Instances and counts.}
+The input is a list of positive integers $a_1,\dots,a_n$ in binary; $N=2^n$ and $W=\sum_ia_i$. For $x\in\{0,1\}^n$ let $\sigma(x)=\sum_ia_ix_i$. A \emph{collision} is a pair $x\ne y$ with $\sigma(x)=\sigma(y)$, or with $\sigma(x)\equiv\sigma(y)\pmod q$ in the modular problem. For a function $g$ on a finite domain of $M$ inputs, called a \emph{key}, let $f_v$ be the number of inputs with key $v$. We use
+\[
+F=M-|\supp f|=\sum_v(f_v-1)^+\qquad\text{and}\qquad C_2=\sum_vf_v(f_v-1),
+\]
+the \emph{surplus} and the number of ordered colliding pairs; note $C_2\ge2F$. \Cref{tab:notation} at the start of \cref{sec:overview} lists the symbols that recur. The PESS promise is $W<N-1$; we call it \emph{strict} to stress that $W=N-1$ is excluded.
+
+\subparagraph*{Cost model.}
+Time is the number of elementary classical operations and quantum gates. $\Ostar(\cdot)$ suppresses factors polynomial in the length of the input, including explicitly given budgets; all numbers that occur have polynomially many bits.
+
+\subparagraph*{QRACM.}
+A table $T$ of $m$ cells, each holding polynomially many bits, is built by a classical computation, whose time and space are charged. The algorithm may then apply the map $\ket j\ket z\mapsto\ket j\ket{z\oplus T[j]}$ at polynomial cost. A table is fixed during each quantum search and may be rebuilt classically between searches. No quantum data is ever stored in addressed memory. Apart from the tables our algorithms use polynomially many qubits; this counts active workspace in addition to the ideal QRACM access device. A table with polynomially many cells can be hard-wired into a circuit of polynomial size, so budget $S=1$ means that no QRACM is used.
+
+\subparagraph*{Caps and verification.}
+Every procedure in this paper stops after a number of steps that is fixed in advance by its parameters, and checks every pair it returns by exact arithmetic. So a procedure whose hypothesis fails may return nothing, but it never exceeds its time bound and never returns a wrong pair. This is why procedures whose hypotheses cannot be tested, such as the two routes of \cref{sec:primitives}, can simply all be run. We do not repeat these facts below.
+
+\subparagraph*{Quantum search.}
+We use Grover search and amplitude amplification~\cite{Gro96,BBHT98,BHMT02} in the following form; \cref{app:capped} recalls the details and treats finite precision.
+
+\begin{lemma}[Search with a cap]\label{lem:cap}
+Let $\mathcal Q$ be a quantum circuit of size $c$ that maps $\ket0$ to $\sin\theta\,\ket{\psi_1}\ket1+\cos\theta\,\ket{\psi_0}\ket0$ with $\theta\in[0,\pi/2]$, where the last qubit is a flag. For every integer $L\ge1$ there is a procedure of cost $O(Lc)$ that either fails or returns the flag value $1$ together with the state $\ket{\psi_1}$. If $\sin\theta\ge1/L$ it succeeds with probability at least $1/5$.
+\end{lemma}
+
+In particular, among $K$ candidates of which at least $\tau\ge1$ satisfy an efficiently computable predicate, one that satisfies it is found with constant probability using $O(\sqrt{K/\tau})$ evaluations of the predicate, and a search that has no solution fails within the same number of evaluations.
+
+\subparagraph*{Fourier transform.}
+For a positive integer $q$ the quantum Fourier transform over $\Z_q$ maps $\ket k$ to $q^{-1/2}\sum_{r\in\Z_q}e^{2\pi ikr/q}\ket r$. It can be implemented to precision $\eps$ with a number of gates polynomial in $\log q$ and $\log(1/\eps)$~\cite{Kit95,CW00}.

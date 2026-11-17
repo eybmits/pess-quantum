@@ -6,7 +6,8 @@ For binary inputs, `N=2^n`, `W=∑aᵢ`, and PESS assumes positive integer weigh
 
 | Named statement | Guarantee and scope |
 | --- | --- |
-| Integer sums | Time `O*(√N/S)` with `O*(S)` QRACM records for integer `1≤S≤N^(1/4)`; success at least `2/3`; `S=1` gives polynomial total space without QRACM |
+| Integer sums | Time `O*(√N/S)` with `O*(S)` QRACM cells for integer `1≤S≤N^(1/4)`; success at least `2/3` |
+| Polynomial space | Time `O*(2^(n/2))` with polynomially many qubits and no QRACM, directly from the excess sampler and two Grover searches |
 | Modular sums | Arbitrary integer weights, modulus `q<N`, time `O*(S+√(N/S))`; restricting the input gives time and records `O*(q^(1/3))` |
 | Stability | Sorted positive weights satisfy `A≤(3π+1)D` without a pigeonhole promise or prefix normalization; strict PESS gives `1≤A<21F` |
 | Rank strip; carry weights and lift | Rank differences localize collisions; a positive carry weight has an explicit injective collision lift |
@@ -16,11 +17,7 @@ For binary inputs, `N=2^n`, `W=∑aᵢ`, and PESS assumes positive integer weigh
 | Random bins | Random bins with marginal probability `1/p̄`, pair probability at most `1/(Sp̄)` and accessible preimages give time `O*(S+M/(S√Δ))` when `F≥Δ≥M/S` and `C₂<Δ²/S`; instantiated with residues modulo random primes and with random linear maps |
 | Dense route | Given `M/S≤Δ<M`, time `O*(S+M/(S√Δ))`; constant success when `F≥Δ` without knowledge of actual surplus or pair count |
 | Near-binary inputs | Time `O*(min{A^(1/3),N^(1/4)})` with the respective table budget; `O*(√A)` in polynomial space without QRACM |
-| Random inputs | For `n` numbers uniform on `{1,…,U}` with `2^n/κ≤U≤κ2^n` and no promise: two distinct subsets with equal sum with probability `Ω(n^{-2})` over input and algorithm; time and QRACM records `O*(2^(n/5))` and polynomially many qubits on every input; never a wrong pair. Remark 8.5 gives `O*(U^(1/5))` for every large `U≤2^n`. Not a worst-case or constant-success claim |
-| Small total | Time and QRACM records `O*(W^(1/4))`, or polynomial-space time `O*(W^(1/2))` |
-| Groups | For a product of cyclic groups with `2^n>|G|`, time/records `O*(|G|^(2/5))`; for `G=Z_p^d`, `O*((p|G|)^(1/3))`; polynomial-space time `O*(|G|^(1/2))` |
-| Equal vector sums | The integer bounds for non-negative integer vectors when the enclosing subset-sum box has fewer than `2^n` points |
-| Separable keys | Modular sums of coordinate contributions with explicitly enumerable polynomial-size local domains; polynomial factors depend on the maximum local-domain size |
+| Short integer solutions | For `G=Z_p^d` with `2^n>|G|`, time and QRACM cells `O*((p|G|)^(1/3))`; for `H∈Z_p^{d×n}` with `2^n>p^d`, a ternary SIS solution in time `O*(p^((d+1)/3))` |
 | Black-box barrier | A worst-case query lower bound for arbitrary functions `[M]→[M−1]`; it does not lower-bound the structured PESS algorithm |
 
 ## Scope of the comparisons
@@ -39,6 +36,6 @@ The current [Lean supplement](../supplement/README.md) covers the rank strip, ca
 
 The two historical Lean packages have separate versions, statements and manuscript bindings. Their inventories must not be added to the new file as a completion percentage. A PDF build, finite test suite or source-package reproduction is not a universal mathematical proof, a complete implementation-resource certificate or a novelty assessment. See [verification scope](VERIFICATION.md) and [citation audit](CITATION_AUDIT.md).
 
-## Random inputs
+## Moved and removed results
 
-Theorem 1.3 is an average-case statement in the model of Bhati et al. (arXiv 2610.31056, Theorem 1.3). Its success probability is averaged over the input and is not amplified by repetition on a fixed input, and the inputs are not PESS instances unless `nU<2^n−1`. Its exponent equals that of the quantum 8-sum algorithm of Naya-Plasencia and Schrottenloher for many solutions; the paper says so. The finite audit and the classical simulation in `supplement/random_inputs/` are evidence, not proof; see the [integration audit](../audits/random_inputs_2026-11-17.md).
+The random-inputs theorem now lives in the [draft note](../notes/random-inputs/README.md). The groups `|G|^(2/5)` and polynomial-space group bounds, equal vector sums, separable keys (including Pigeonhole Equal k-SUM), the small-total corollary and the detailed sharpness appendix are not claimed by the short version; their statements and proofs remain in the [archived version](../history/2026-11-17-before-short-version/README.md).
