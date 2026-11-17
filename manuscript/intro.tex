@@ -6,7 +6,7 @@ Take any ten positive integers whose sum is at most $1022$. They have $2^{10}=10
 \textbf{Pigeonhole Equal Subset Sum (PESS).} Given positive integers $a_1,\dots,a_n$ with $\sum_{i}a_i<2^n-1$, find two distinct sets $X,Y\subseteq\{1,\dots,n\}$ such that $\sum_{i\in X}a_i=\sum_{i\in Y}a_i$.
 \end{quote}
 
-In the \emph{modular} variant one is also given a modulus $q<2^n$ and asks for two distinct subsets whose sums agree modulo $q$. PESS is one of the cleanest problems that are easy to state, total, and apparently hard: it is not known to be solvable in polynomial time, nor to be complete for $\mathsf{PPP}$~\cite{BJPPR19,SZZ18}, a class that also contains the collision problems on which lattice-based cryptography rests~\cite{SZZ18}. Meet-in-the-middle~\cite{HS74,AHJKS22} solves PESS in time $\Ostar(2^{n/2})$. Jin and Wu~\cite{JW24} gave the first faster classical algorithm, and Jin, Williams and Zhang~\cite{JWZ25} reached $\Ostar(2^{n/3})$, the best bound known in any model of computation~\cite{CKLM26}. \Cref{tab:results} lists these and the other bounds below.
+In the \emph{modular} variant one is also given a modulus $q<2^n$ and asks for two distinct subsets whose sums agree modulo $q$. PESS is one of the cleanest problems that are easy to state, total, and apparently hard: it is not known to be solvable in polynomial time, nor to be complete for $\mathsf{PPP}$~\cite{BJPPR19,SZZ18}, a class that also contains the collision problems on which lattice-based cryptography rests~\cite{SZZ18}. Meet-in-the-middle~\cite{HS74} solves PESS in time $\Ostar(2^{n/2})$, and so does a dynamic program modulo a prime~\cite{AHJKS22}. Jin and Wu~\cite{JW24} gave the first faster classical algorithm, and Jin, Williams and Zhang~\cite{JWZ25} reached $\Ostar(2^{n/3})$, the best worst-case bound known in any model of computation~\cite{CKLM26}. \Cref{tab:results} lists these and the other bounds below.
 
 \subsection{Results}
 
@@ -21,10 +21,10 @@ PESS can be solved with probability at least $2/3$ in quantum time $\Ostar(2^{n/
 \end{theorem}
 
 \begin{theorem}[Modular sums]\label{thm:modular}
-Let $a_1,\dots,a_n$ be integers and let $q<2^n$ be a positive integer. Two distinct subsets whose sums agree modulo $q$ can be found with probability at least $2/3$ in quantum time $\Ostar(2^{n/3})$, using $\Ostar(2^{n/3})$ cells of QRACM and polynomially many qubits, and also in time $\Ostar(q^{1/3})$ with $\Ostar(q^{1/3})$ cells.
+Let $a_1,\dots,a_n$ be integers and let $q<2^n$ be a positive integer. For every integer $S$ with $1\le S\le2^n$, two distinct subsets whose sums agree modulo $q$ can be found with probability at least $2/3$ in quantum time $\Ostar\big(S+\sqrt{2^n/S}\big)$, using $\Ostar(S)$ cells of QRACM and polynomially many qubits. In particular the problem can be solved in time $\Ostar(2^{n/3})$, and in time $\Ostar(q^{1/3})$.
 \end{theorem}
 
-All three algorithms verify their output and never return a wrong pair. \Cref{thm:main} improves the exponent $1/3$ of~\cite{JWZ25} to $1/4$, which answers an open question of~\cite{JWZ25} for quantum computers. Its memory is read in superposition but never holds quantum data, and \cref{thm:poly} needs none at all: it improves the exponent $2/3$ of the best known classical polynomial-space algorithm~\cite{JWZ25} to $1/2$. \Cref{thm:modular} improves the exponent $0.453$ of~\cite{CKLM26} to $1/3$. The modular problem is hard only when $q$ is close to $2^n$: for $q\le2^{n-1}$ at least half of all subsets collide, and generic collision search~\cite{BHT98} takes time $\Ostar(q^{1/3})$ (\cref{rem:tight}).
+All three algorithms verify their output and never return a wrong pair. \Cref{thm:main} improves the exponent $1/3$ of~\cite{JWZ25} to $1/4$, which answers, for quantum algorithms with QRACM, the question of~\cite{JWZ25} whether the exponent $1/3$ can be improved. Its memory is read in superposition but never holds quantum data, and \cref{thm:poly} needs none at all: it improves the exponent $2/3$ of the best known classical polynomial-space algorithm~\cite{JWZ25} to $1/2$ in the worst case, and \cref{sec:discussion} compares the two instance by instance. \Cref{thm:modular} improves the exponent $0.453$ of~\cite{CKLM26} to $1/3$. The modular problem is hard only when $q$ is close to $2^n$: for $q\le2^{n-1}$ at least half of all subsets collide, and generic collision search~\cite{BHT98} takes time $\Ostar(q^{1/3})$ (\cref{rem:tight}).
 
 \begin{table}[t]
 \centering
@@ -35,6 +35,7 @@ Time & Space & Model & Source \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Integer sums (PESS)}}\\
 $2^{n/2}$ & exponential & classical & \cite{HS74,AHJKS22} \\
+$2^{0.4n}$ & exponential & classical & \cite{JW24} \\
 $2^{n/3}$ & exponential & classical & \cite{JWZ25} \\
 $2^{2n/3}$ & polynomial & classical & \cite{JWZ25} \\
 $2^{2n/5}$ & exponential & quantum, QRAQM & \cite{AHJKS22} \\
@@ -60,10 +61,19 @@ D=\sum_{v=0}^{W}|f_v-1|\qquad\text{and}\qquad A=\sum_{i=1}^{n}\big|a_i-2^{i-1}\b
 Then $A\le(3\pi+1)\,D$. In particular, a PESS instance in which $F$ subsets are surplus, that is, whose $2^n$ subsets have only $2^n-F$ distinct sums, satisfies $1\le A<21F$.
 \end{theorem}
 
-Jin and Wu~\cite[Section~3.1]{JW24} bound each deviation $|a_i-2^{i-1}|$ by about $iF$ under the promise and a normalisation; \cref{thm:stab} bounds their sum, needs neither, and has a half-page proof (\cref{sec:stability}). Structure of this kind is necessary: an algorithm that sees the subset sums only as a black box needs $\Omega(2^{2n/3})$ quantum queries (\cref{prop:bb}), so the bounds $2^{n/3}$ and $2^{n/4}$ use that the function is a sum.
+Jin and Wu~\cite[Section~3.1]{JW24} bound each deviation $|a_i-2^{i-1}|$ by about $iF$ under the promise and a normalisation; \cref{thm:stab} bounds their sum and needs neither. Its proof takes about a page, and we give it in full in \cref{sec:stability}; it evaluates the Fourier transform that our sampler uses, at a different frequency (\cref{rem:onetransform}).
+
+\subparagraph*{Why structure is necessary.}
+One may ask whether these running times could come from a clever generic collision finder. They cannot; \cref{app:bb} gives the proof.
+
+\begin{proposition}[Black-box barrier]\label{prop:bb}
+Any quantum algorithm that finds a collision in every function $f\colon\{1,\dots,M\}\to\{1,\dots,M-1\}$ with probability at least $2/3$, given $f$ only as a black box, makes $\Omega(M^{2/3})$ queries; any classical algorithm makes $\Omega(M)$ queries.
+\end{proposition}
+
+A PESS instance defines such a function on $M=2^n$ subsets, so an algorithm that uses nothing but the pigeonhole principle needs time $2^{2n/3}$. The bounds $2^{n/3}$ and $2^{n/4}$ are possible only because the function is a sum.
 
 \subsection{Related work and the memory model}\label{sec:related}
 
 The structural approach to PESS is due to Jin and Wu~\cite{JW24}, and the reduction of instances with many collisions to small ones is due to Jin, Williams and Zhang~\cite{JWZ25}; our cores are a streamlined form of the latter. Allcock et al.~\cite{AHJKS22} find collisions inside a residue class by element distinctness, and Chukhin, Kulikov, Levitskii and Mihajlin~\cite{CKLM26} reduce the modular problem to $7$-SUM; neither uses the Fourier structure of the counts. Bhati, Dutta, Joux, Rajasree and W\k{e}grzycki~\cite{BDJRW26} solve PESS in time $U^{o(1)}$, up to polynomial factors, when the input numbers are at most $U=2^{o(n)}$, faster than our algorithms in that regime; for $n$ random numbers of size $\Theta(2^n)$ they succeed with probability $\Omega(n^{-2})$ in time $\Ostar(2^{n/4})$, and they conjecture the same bound for the worst case. Further total search problems in the dense pigeonhole regime~\cite{CDSW26} and Equal Subset Sum without a promise~\cite{MNPW19,RW26} concern other settings.
 
-Our algorithms use QRACM: tables that are built classically, with time and space charged, stay fixed during each quantum search, and are read in superposition, as in the collision algorithm of~\cite{BHT98}. This model is weaker than the QRAQM of quantum-walk algorithms~\cite{AHJKS22,CKLM26}, whose memory holds quantum data, and whether either kind of memory can be built at scale is debated~\cite{GLM08}; \cref{thm:poly} needs none. \Cref{sec:stage1,sec:stage2,sec:stage3} explain the algorithms in three stages, \cref{sec:discussion} discusses extensions and limits, and the appendices contain all proofs.
+Our algorithms use QRACM: tables that are built classically, with time and space charged, stay fixed during each quantum search, and are read in superposition, as in the collision algorithm of~\cite{BHT98}. This model is weaker than the QRAQM of quantum-walk algorithms~\cite{AHJKS22,CKLM26}, whose memory holds quantum data, and whether either kind of memory can be built at scale is debated~\cite{GLM08}; \cref{thm:poly} needs none. \Cref{sec:stage1,sec:stage2,sec:stage3} explain the algorithms in three stages and prove the excess sampler and the stability theorem, \cref{sec:discussion} discusses extensions and limits, and the appendices contain the remaining proofs.

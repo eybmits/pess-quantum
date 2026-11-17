@@ -1,0 +1,129 @@
+\section{Stage 1: sampling the excess}\label{sec:stage1}
+
+\begin{center}
+\fbox{\begin{minipage}{0.94\linewidth}
+\textbf{What we use from quantum computing.} (i) A quantum state is a vector of complex amplitudes $(c_k)$ with $\sum_k|c_k|^2=1$; measuring it returns $k$ with probability $|c_k|^2$. (ii) Grover search and amplitude amplification~\cite{Gro96,BHMT02}: among $K$ candidates of which $\tau$ are good, a good one is found with about $\sqrt{K/\tau}$ tests instead of $K/\tau$, and a procedure that succeeds with probability $\alpha$ and announces its success needs about $1/\sqrt\alpha$ runs instead of $1/\alpha$. (iii) The quantum Fourier transform turns the amplitudes $(c_k)_{k\in\Z_q}$ into their Fourier transform at a cost polynomial in $\log q$. Finally, \emph{QRACM} is a classical table, built and paid for classically, that a quantum algorithm may read in superposition.
+\end{minipage}}
+\end{center}
+
+A subset is a vector $x\in\{0,1\}^n$ with sum $\sigma(x)=\sum_ia_ix_i$; there are $N=2^n$ subsets. Let $f_r$ count the subsets with sum $r$, for $0\le r\le W=\sum_ia_i$. The quantity that governs everything below is the \emph{surplus} $F=N-|\{r:f_r\ge1\}|$, the number of subsets one would have to discard to make all sums distinct; the promise says $1\le F<N$.
+
+The key object is the \emph{excess vector} $E_r=f_r-1$. It vanishes on sums that are hit once, is positive on sums that are hit several times, and equals $-1$ on missed sums. With $q=W+1$ and $\omega=e^{2\pi i/q}$, its Fourier transform at every frequency $k\not\equiv0\pmod q$ is
+\begin{equation}\label{eq:ov-X}
+X_k=\sum_{r}E_r\,\omega^{kr}=\prod_{i=1}^{n}\big(1+\omega^{ka_i}\big),
+\end{equation}
+because expanding the product over the input numbers gives the transform of the counts, and the subtracted ones contribute nothing at $k\ne0$. So every $X_k$ is computed in polynomial time, although $E$ has exponentially many entries. In the running example $(1,2,4,7)$ (\cref{fig:sampler}) we have $N=16$ and $q=15$; every sum is hit once except $7=1+2+4$, so $F=1$, $E$ is a single spike at $7$, and $X_k=\omega^{7k}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\begin{scope}[x=0.24cm,y=0.42cm]
+  \draw[-{Stealth[length=4pt]}] (-0.8,0)--(15.6,0) node[right]{$r$};
+  \foreach \r in {0,...,14} \fill[black!30] (\r-0.36,0) rectangle (\r+0.36,1);
+  \fill[black!80] (7-0.36,1) rectangle (7+0.36,2);
+  \foreach \r in {0,7,14} \node[below] at (\r,0) {$\r$};
+  \node[anchor=south] at (7,2.3) {(a) counts $f_r$ for $(1,2,4,7)$};
+\end{scope}
+\begin{scope}[xshift=5.3cm,x=0.24cm,y=0.42cm]
+  \draw[-{Stealth[length=4pt]}] (-0.8,0)--(15.6,0) node[right]{$r$};
+  \fill[black!80] (7-0.36,0) rectangle (7+0.36,1);
+  \foreach \r in {0,7,14} \node[below] at (\r,0) {$\r$};
+  \node[anchor=south] at (7,2.3) {(b) excess $E_r=f_r-1$};
+\end{scope}
+\begin{scope}[xshift=11.9cm,yshift=0.45cm]
+  \draw[black!40] (0,0) circle (0.75cm);
+  \foreach \k in {0,...,14} \fill (360*\k/15:0.75cm) circle (1.1pt);
+  \node[anchor=south] at (0,0.92) {(c) $X_k=\omega^{7k}$};
+\end{scope}
+\draw[-{Stealth[length=5pt]},thick] (4.25,0.5)--(4.95,0.5) node[midway,above]{$-1$};
+\draw[{Stealth[length=5pt]}-{Stealth[length=5pt]},thick] (9.75,0.5)--(10.75,0.5) node[midway,above]{Fourier};
+\end{tikzpicture}
+\caption{Excess sampling on $(1,2,4,7)$, with sums modulo $15$. (a)~Every residue is the sum of exactly one subset, except $7=1+2+4$. (b)~Subtracting one from every count leaves a single spike. (c)~Its Fourier coefficients $X_k=\omega^{7k}$, given by $\prod_i(1+\omega^{ka_i})$ for $k\ne0$, are computed without enumerating subsets, and the inverse Fourier transform of $\sum_kX_k\ket k$ is $\ket7$. For $(1,2,3,8)$ the sums $3$ and $11$ are hit twice and $7$ is missed; then $E$ has two spikes $+1$ and one spike $-1$, and a sample from $E^2$ is a colliding sum with probability $2/3$.}\label{fig:sampler}
+\end{figure}
+
+Sampling from $E^2$ already gives an algorithm with no quantum memory at all.
+
+\begin{proof}[Proof of \cref{thm:poly}]
+Two facts make $E$ useful. Since there are $N>q$ subsets, at most $F$ sums are missed, so at least half of $\sum_rE_r^2$ sits on sums that are hit at least twice. And every coefficient, including $X_0=N-q$, satisfies $|X_k|\le\sum_r|E_r|\le2F$.
+
+Guess a number $F'$ with $F\le F'<2F$; trying $F'=1,2,4,\dots$ costs only a polynomial factor. Prepare the uniform superposition over the frequencies $k\in\Z_q$, compute $X_k$ by~\eqref{eq:ov-X}, and attach a flag that equals $1$ with amplitude $X_k/(4F')$, which has modulus at most $1/2$. By Parseval's identity $\sum_k|X_k|^2=q\sum_rE_r^2\ge qF$, so the flag is $1$ with probability at least $F/(16F'^2)>1/(32F')$, and about $\sqrt{F'}$ rounds of amplitude amplification make this constant. The flagged state has amplitudes proportional to $X_k$; the inverse Fourier transform turns them into amplitudes proportional to $E_r$, and measuring yields a sum $r$ with $f_r\ge2$ with probability at least $1/2$. Given $r$, Grover search over all $N$ subsets finds one with sum $r$ in time $O(\sqrt N)$, and a second search that excludes it finds another. Every test is arithmetic on polynomially many bits, no table is used, and the pair is checked before it is returned. The time is $\Ostar(\sqrt F+\sqrt N)=\Ostar(2^{n/2})$, and a constant number of repetitions gives success probability $2/3$. \Cref{sec:primitives} treats wrong guesses and finite precision.
+\end{proof}
+
+\section{Stage 2: a table, and many collisions}\label{sec:stage2}
+
+With a classical table of $S$ cells both steps of Stage~1 can be improved. Finding two subsets with a \emph{given} sum becomes cheaper: store the sums of all subsets of the first $\log_2S$ numbers in a sorted table and search only over the $N/S$ subsets of the remaining numbers, in time $\sqrt{N/S}$. Sampling, which costs $\sqrt F$, is too slow when $F$ is large; but then collisions are plentiful, and we search for any of them. Pick a prime $p\approx S$ and keep only the subsets whose sum has a fixed residue modulo $p$. Equal sums share a residue, so such a bin of about $N/S$ subsets typically contains a $1/S$ fraction of the surplus, and a dynamic program with about $pn$ cells lets quantum search address the $j$-th subset of a bin~\cite{AHJKS22}. Store about $S$ random subsets of the bin; about $SF/N$ of the bin's subsets share their sum with a stored one, so Grover search finds such a partner in about $N/(S\sqrt F)$ steps, as in the collision algorithm of Brassard, H\o yer and Tapp~\cite{BHT98}. A second-moment argument shows that a random bin behaves typically often enough, unless a few sums carry most of the surplus, and then a direct search over pairs succeeds (\cref{sec:bins}).
+
+The algorithm does not know $F$, but it runs both procedures and checks every answer. Both cost
+\[
+S+\sqrt{N/S},
+\]
+the first when $F\le N/S$ and the second when $F>N/S$. Taking $S=2^{n/3}$ gives time $2^{n/3}$. Nothing here uses that the sums are integers: everything works modulo $q$, which gives \cref{thm:modular} (\cref{sec:modproof}).
+
+\section{Stage 3: structure}\label{sec:stage3}
+
+Integer sums have structure, measured by the \emph{deviation} $A=\sum_i|a_i-2^{i-1}|$ of the sorted input from $1,2,4,\dots,2^{n-1}$. Unlike $F$, the deviation is computable, and \cref{thm:stab} relates the two: $A<21F$, so an input with few collisions is close to the powers of two. Its proof evaluates the Fourier transform of the excess vector of Stage~1 at a frequency halfway between those used by the sampler (\cref{sec:stability}).
+
+Read a subset as a binary number, its \emph{rank} $\sum_i2^{i-1}x_i$. The sum of a subset differs from its rank by at most $A$, so in the plot of sum against rank all $N$ points lie in a strip of width $A$, and two subsets with the same sum have ranks at most $A$ apart (\cref{fig:strip}). Cut the ranks into blocks of $Q$ consecutive numbers, where $Q$ is the power of two between $8A$ and $16A$. A collision lies inside one block or joins two neighbouring blocks, and passing from a block to the next is a carry in a binary counter. Therefore two neighbouring blocks look, up to a common shift, like all subset sums of one small list: the first $\log_2Q\approx\log_2A$ input numbers together with one extra number, the \emph{carry}, which records what the sum gains across the boundary. There are at most $n$ such lists, one for each carry position, and every collision of the input is visible in one of them (\cref{sec:carry}). In the running example $A=1$, $Q=8$, and the list is $(1,2,4)$ with carry $7$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.25cm,y=0.25cm,font=\footnotesize]
+  \fill[black!12] (0,0)--(15,15)--(15,14)--(1,0)--cycle;
+  \draw[-{Stealth[length=4pt]}] (-0.8,0)--(16.6,0) node[right]{rank};
+  \draw[-{Stealth[length=4pt]}] (0,-0.8)--(0,16.4) node[above]{sum};
+  \foreach \r in {0,...,7} \fill (\r,\r) circle (1.3pt);
+  \foreach \r in {8,...,15} \fill (\r,\r-1) circle (1.3pt);
+  \draw[densely dotted] (7.5,-0.6)--(7.5,15.6);
+  \draw[thick] (7,7) circle (3.2pt);
+  \draw[thick] (8,7) circle (3.2pt);
+  \draw[-{Stealth[length=4pt]}] (11.6,3.6)--(8.5,6.5);
+  \node[align=left,anchor=west] at (10.6,2.6) {equal sum $7$,\\ ranks $7$ and $8$};
+  \foreach \r in {0,8,15} \node[below] at (\r,-0.2) {$\r$};
+  \node[anchor=south] at (4.2,15.6) {block $0$};
+  \node[anchor=south] at (11.6,15.6) {block $1$};
+\end{tikzpicture}
+\caption{The $16$ subsets of $(1,2,4,7)$, plotted by binary rank and sum. All points lie in a strip whose width is the deviation $A=1$. The only collision joins ranks $7$ and $8$, across the boundary between two blocks of $Q=8$ ranks.}\label{fig:strip}
+\end{figure}
+
+The same small list is used in two ways, depending on $A$ (\cref{fig:deps}).
+\begin{itemize}
+\item \emph{Near-binary input}, $A\le N/S$. The first $\log_2Q$ numbers, read modulo a suitable carry, form a modular instance with fewer than $16A$ subsets, the \emph{kernel}, and each of its collisions lifts to a collision of the input. Stage~2 solves it in time $S+\sqrt{A/S}\le S+2^{n/2}/S$. In the example the kernel is $(1,2,4)$ modulo $7$; its collision $\emptyset\equiv\{1,2,4\}$ lifts to $\{7\}$ against $\{1,2,4\}$.
+\item \emph{Input far from binary}, $A>N/S$. Then $F>A/21$ is large, and the lists, called \emph{cores}, share this surplus: one of them has about $A$ subsets and surplus about $A^2/N$. The bin search of Stage~2 costs $S+A/\big(S\sqrt{A^2/N}\big)=S+2^{n/2}/S$ on it.
+\end{itemize}
+In both cases the time is $S+2^{n/2}/S$, and $S=2^{n/4}$ proves \cref{thm:main} (\cref{sec:mainproof}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,minimum width=5.3cm},
+  arr/.style={-{Stealth[length=4pt]}}]
+  \node[box,minimum width=6.8cm] (alg) at (0,0) {sort the input and compute the deviation $A$;\\ the surplus $F$ is unknown};
+  \node[box] (near) at (-3.75,-1.55) {$A\le N/S$: \textbf{near-binary}\\ kernel: a prefix modulo a carry,\\ fewer than $16A$ subsets};
+  \node[box] (far) at (3.75,-1.55) {$A>N/S$: \textbf{far from binary}\\ $F>A/21$ (\cref{thm:stab}); cores: small lists,\\ one with surplus about $A^2/N$};
+  \node[box] (mod) at (-3.75,-3.2) {Stage 2 modulo the carry:\\ sampler or bins, both run};
+  \node[box] (bins) at (3.75,-3.2) {Stage 2: search in random bins};
+  \node[box,minimum width=6.8cm] (out) at (0,-4.65) {lift to the input and verify; time $\Ostar(2^{n/2}/S)$};
+  \draw[arr] (alg.south) -- ++(0,-0.3) -| (near.north);
+  \draw[arr] (alg.south) -- ++(0,-0.3) -| (far.north);
+  \draw[arr] (near) -- (mod);
+  \draw[arr] (far) -- (bins);
+  \draw[arr] (mod.south) |- (out.west);
+  \draw[arr] (bins.south) |- (out.east);
+\end{tikzpicture}
+\caption{The algorithm for integer sums (\cref{sec:mainproof}). It branches on the computable deviation $A$ and uses the small lists of \cref{fig:strip} in both branches.}\label{fig:deps}
+\end{figure}
+
+\section{Extensions, limits and open problems}\label{sec:discussion}
+
+\subparagraph*{Extensions.}
+Inputs close to the powers of two are easy: the integer algorithm runs in time $\Ostar(\min\{A^{1/3},2^{n/4}\})$, and in time $\Ostar(\sqrt A)$ in polynomial space (\cref{rem:sqrtA}). Stages~1 and~2 work in any group $\Z_p^d$: for a matrix $\mathbf H\in\Z_p^{d\times n}$ with $2^n>p^d$ they find distinct $x,y\in\{0,1\}^n$ with $\mathbf Hx=\mathbf Hy$ in time $\Ostar(p^{(d+1)/3})$, a solution of the short integer solution problem with ternary entries at the threshold where the pigeonhole principle guarantees one (\cref{thm:groups}).
+
+\subparagraph*{Limits.}
+The bounds of \cref{thm:main,thm:modular} assume QRACM, and \cref{thm:poly} is the only bound that avoids it. For inputs far from binary the time is that of the bin search on a core with about $A$ subsets and surplus about $A^2/N$; it is smallest, about $\sqrt A/(A^2/N)^{1/4}=N^{1/4}$, for a table of that size, whatever $A$ is. Every instance with $A\ge N^{3/4}$ is therefore a worst case for our analysis; this is an optimisation of our upper bound, not a lower bound.
+
+\subparagraph*{Open problems.}
+\begin{enumerate}
+\item Solve PESS in quantum time $\Ostar(2^{(1/4-\eps)n})$. Instances with $\sum_ia_i<2^{n-1}$, where at least half of all subsets are surplus, are the first case to settle.
+\item Solve PESS faster than $2^{n/3}$ on a quantum computer without QRACM, or faster than $2^{n/2}$ in polynomial space.
+\item Solve the modular problem in quantum time $\Ostar(2^{(1/3-\eps)n})$.
+\end{enumerate}

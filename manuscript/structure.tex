@@ -1,59 +1,8 @@
 \section{The structure of pigeonhole instances}\label{sec:structure}
 
-This appendix is classical. Throughout, $a_1\le\dots\le a_n$ are positive integers, $\eta_i=a_i-2^{i-1}$, and $A=\sum_i|\eta_i|$. For $0\le i\le n$ let $W_i=a_1+\dots+a_i$, let $\Sig_i\subseteq\{0,\dots,W_i\}$ be the set of subset sums of $a_1,\dots,a_i$, and let $D_i$ be the discrepancy of this prefix, that is, $D_i=\sum_{v=0}^{W_i}|f^{(i)}_v-1|$ where $f^{(i)}_v$ counts the subsets of $\{1,\dots,i\}$ with sum $v$. Counting the values that are hit and the values that are missed separately gives
-\begin{equation}\label{eq:D}
-D_i=\big(2^i-|\Sig_i|\big)+\big(W_i+1-|\Sig_i|\big)=2^i+W_i+1-2|\Sig_i| .
-\end{equation}
-We write $W=W_n$, $J=W+1$, $D=D_n$ and $F=N-|\Sig_n|$ for the surplus. Since $N-J=\sum_v(f_v-1)$, we have $|N-J|\le D$, and~\eqref{eq:D} reads $D=2F+J-N$.
+This appendix is classical. It uses the notation of \cref{sec:stability}: $a_1\le\dots\le a_n$ are positive integers, $\eta_i=a_i-2^{i-1}$, $A=\sum_i|\eta_i|$, $W_i=a_1+\dots+a_i$, $\Sig_i$ is the set of subset sums of $a_1,\dots,a_i$, $W=W_n$, $J=W+1$, $D$ is the discrepancy and $F=N-|\Sig_n|$ is the surplus, so that $D=2F+J-N$ by~\eqref{eq:D}.
 
-\subsection{Stability}\label{sec:stability}
-
-We prove \cref{thm:stab}. The induction removes the largest number $a_n$; the first lemma controls one such step, and the second handles the lists for which the step is not available.
-
-\begin{lemma}[One step]\label{lem:step}
-For $1\le i\le n$ let $d_i=|\Sig_i|-|\Sig_{i-1}|$. Then
-\[
-D_i-D_{i-1}=2^{i-1}+a_i-2d_i,\qquad d_i\le2^{i-1},\qquad\text{and}\qquad d_i\le a_i\ \text{ if }\ W_{i-1}<2a_i .
-\]
-Consequently $D_i-D_{i-1}\ge|a_i-2^{i-1}|$ whenever $W_{i-1}<2a_i$.
-\end{lemma}
-
-\begin{proof}
-The identity is~\eqref{eq:D}. Since $\Sig_i=\Sig_{i-1}\cup(\Sig_{i-1}+a_i)$, the number $d_i$ counts the $u\in\Sig_{i-1}$ with $u+a_i\notin\Sig_{i-1}$, so $d_i\le|\Sig_{i-1}|\le2^{i-1}$. Assume $W_{i-1}<2a_i$. Then each residue class modulo $a_i$ meets $\{0,\dots,W_{i-1}\}$ in at most two points $v$ and $v+a_i$, and whichever of the two belong to $\Sig_{i-1}$, at most one of them is a $u$ counted by $d_i$: if both belong, $u=v$ is not counted, because $v+a_i\in\Sig_{i-1}$. Hence $d_i\le a_i$. Finally $2^{i-1}+a_i-2\min(a_i,2^{i-1})=|a_i-2^{i-1}|$.
-\end{proof}
-
-\begin{lemma}[No dominant number forces discrepancy]\label{lem:nodom}
-If $3a_n\le W$, then $D>2J/(3\pi)$.
-\end{lemma}
-
-\begin{proof}
-Consider the two real functions
-\[
-\Phi(\theta)=e^{-iW\theta/2}\sum_{v=0}^{W}f_v\,e^{iv\theta}=\prod_{j=1}^{n}2\cos\frac{a_j\theta}{2},
-\qquad
-\Psi(\theta)=e^{-iW\theta/2}\sum_{v=0}^{W}e^{iv\theta}=\frac{\sin(J\theta/2)}{\sin(\theta/2)} .
-\]
-The first equality for $\Phi$ is the product formula $\sum_xe^{i\sigma(x)\theta}=\prod_j(1+e^{ia_j\theta})$. By the triangle inequality $|\Phi(\theta)-\Psi(\theta)|\le\sum_v|f_v-1|=D$ for every $\theta$. Take $\theta_0=3\pi/J$. For every $j$ we have
-$0<a_j\theta_0/2\le3\pi a_n/(2J)\le\pi W/(2J)<\pi/2$, so every cosine is positive and $\Phi(\theta_0)>0$. On the other hand,
-\[
-\Psi(\theta_0)=\frac{\sin(3\pi/2)}{\sin(3\pi/(2J))}=-\frac{1}{\sin(3\pi/(2J))}<-\frac{2J}{3\pi},
-\]
-because $0<3\pi/(2J)\le3\pi/4$ (recall $J\ge2$) and $\sin t<t$ for $t>0$. Therefore $D\ge\Phi(\theta_0)-\Psi(\theta_0)>2J/(3\pi)$.
-\end{proof}
-
-\begin{proof}[Proof of \cref{thm:stab}]
-We show $A\le(3\pi+1)D$ by induction on $n$; for the empty list $A=D=0$. Let $A'=\sum_{i<n}|\eta_i|$ be the deviation of the prefix of length $n-1$, which is again sorted.
-
-If $W_{n-1}<2a_n$, then \cref{lem:step} gives $D-D_{n-1}\ge|\eta_n|\ge0$, and by induction
-\[
-A=A'+|\eta_n|\le(3\pi+1)D_{n-1}+(D-D_{n-1})\le(3\pi+1)D .
-\]
-If $W_{n-1}\ge2a_n$, then $3a_n\le W$ and \cref{lem:nodom} gives $J<\tfrac{3\pi}{2}D$. Using the trivial bound $A\le\sum_i(a_i+2^{i-1})=W+N-1$ and $N\le J+D$,
-\[
-A\le2J+D-2<(3\pi+1)D .
-\]
-For a PESS instance, $J<N$ and hence $D=2F+J-N<2F$, so $A<2(3\pi+1)F<21F$. Finally $A=0$ would mean $a_i=2^{i-1}$ for all $i$ and $W=N-1$, which the strict promise excludes.
-\end{proof}
+\subsection{How sharp is the stability theorem?}\label{sec:sharp}
 
 \begin{remark}[Sharpness]\label{rem:sharp}
 The constant $3\pi+1\approx10.42$ is not optimal: the angle $2x^\ast/J$, where $x^\ast\approx4.493$ is the first positive solution of $\tan x=x$, gives $10.21$. No constant below $3/2$ is possible. For $k\ge1$ and $T=3\cdot2^k$ the list $(3,6,\dots,3\cdot2^{k-1},T-2,T-1,T)$ has $n=k+3$ numbers; the first $k$ have the subset sums $3u$, $0\le u<2^k$, and the last three the eight sums $0,T-2,T-1,T,2T-3,2T-2,2T-1,3T-3$. Sorting the sums $3u+t$ by their residue modulo $3$ shows that $2T-3$ is the only value hit twice, so $F=1$, $D=4\cdot2^k-3$ and $A=6\cdot2^k-5$. Exhaustive searches over about $251$ million lists with at most eight numbers found no ratio $A/D$ above $3/2$.
@@ -63,14 +12,9 @@ The constant $3\pi+1\approx10.42$ is not optimal: the angle $2x^\ast/J$, where $
 Every sorted list of positive integers satisfies $A\le\frac32D$.
 \end{conjecture}
 
-From now on the list is a PESS instance, and we fix
-\[
-C=21,\qquad\text{so that}\qquad1\le A<CF .
-\]
-
 \subsection{Ranks and carries}\label{sec:carry}
 
-The \emph{rank} of $x\in\{0,1\}^n$ is $r(x)=\sum_i2^{i-1}x_i$, a bijection from $\{0,1\}^n$ onto $\{0,\dots,N-1\}$.
+From now on the list is a PESS instance, and $C=21$ as in \cref{sec:ov-carries}, so that $1\le A<CF$. The \emph{rank} of $x\in\{0,1\}^n$ is $r(x)=\sum_i2^{i-1}x_i$, a bijection from $\{0,1\}^n$ onto $\{0,\dots,N-1\}$.
 
 \begin{lemma}[Rank strip]\label{lem:strip}
 For every $x$, $\;-\sum_i(\eta_i)^-\le\sigma(x)-r(x)\le\sum_i(\eta_i)^+$. Consequently, if $\sigma(x)=\sigma(y)$ then $|r(x)-r(y)|\le A$.
@@ -104,16 +48,9 @@ Since $\sum_{\ell<i<j}2^{i-1}=2^{j-1}-2^\ell$, we get $c_j-Q=\eta_j-\sum_{\ell<i
 
 \subsection{Near-binary inputs: the kernel}\label{sec:kernel}
 
-\begin{lemma}[Kernel]\label{lem:kernel}
-For a sorted PESS instance one can compute in polynomial time an index $\ell\le n$ and a modulus $q$ with
-\[
-1\le q<M:=2^\ell\qquad\text{and}\qquad M<16A,
-\]
-together with a polynomial-time map that sends every pair $x\ne y$ in $\{0,1\}^\ell$ with $\sigma_\ell(x)\equiv\sigma_\ell(y)\pmod q$ to a collision of the instance.
-\end{lemma}
+We prove \cref{lem:kernel}, which is stated in \cref{sec:stage3}.
 
-
-\begin{proof}
+\begin{proof}[Proof of \cref{lem:kernel}]
 Let $e_i=\sum_{k\le i}\eta_k=W_i-(2^i-1)$. The promise says $e_n<0$.
 
 \emph{Case 0: $N<8A$.} Take $\ell=n$ and $q=W+1<N$. All sums lie in $\{0,\dots,W\}$, so equality modulo $q$ is equality.
@@ -131,16 +68,9 @@ Take $q=c_j$. By \cref{lem:carry}, $Q-A\le q<Q$. Moreover $W_\ell=Q-1+e_\ell\le 
 
 \subsection{Inputs far from binary: the cores}\label{sec:cores}
 
-\begin{lemma}[Cores]\label{lem:cores}
-For a sorted PESS instance one can compute in polynomial time at most $n$ lists of positive integers, each with fewer than $32A$ subsets, and for each list an injective polynomial-time map that sends its collisions to collisions of the instance, such that at least one of the lists has surplus greater than
-\[
-\frac{A^2}{C^2N}.
-\]
-\end{lemma}
+We prove \cref{lem:cores}, which is stated in \cref{sec:stage3}. A reduction of this kind is the main step of the algorithm of Jin, Williams and Zhang~\cite{JWZ25}, who obtain at most $200n^5$ instances on about $\log_2F$ integers, one of which has surplus at least $2^{2k-n}/(200n^5)$ for $2^k\le F<2^{k+1}$. The version below is phrased through blocks of ranks and loses only constants.
 
-A reduction of this kind is the main step of the algorithm of Jin, Williams and Zhang~\cite{JWZ25}, who obtain an instance on about $\log_2F$ integers with surplus at least $2^{2k-n}/(200n^5)$ for $2^k\le F<2^{k+1}$. The version below is phrased through blocks of ranks and loses only constants.
-
-\begin{proof}
+\begin{proof}[Proof of \cref{lem:cores}]
 If $N<8A$, or if the index $\ell$ of~\eqref{eq:Q} equals $n$, take the instance itself. It has $N<16A$ subsets, and since $A<CF$ and $F<N$ its surplus satisfies $F>A/C>A^2/(C^2N)$.
 
 Now let $\ell<n$. Partition the ranks $\{0,\dots,N-1\}$ into $N/Q\ge2$ blocks of $Q$ consecutive ranks. A block fixes the bits above position $\ell$ and leaves the lower $\ell$ bits free. Let $Z_\nu$ be the set of sums of the subsets in block $\nu$, let $F_\nu=Q-|Z_\nu|$ be the surplus inside the block, and let $I_\nu=|Z_\nu\cap Z_{\nu+1}|$. Two subsets in non-adjacent blocks have ranks more than $Q>A$ apart, so by \cref{lem:strip} their sums differ: $Z_\nu\cap Z_\mu=\emptyset$ for $|\nu-\mu|\ge2$. Inclusion--exclusion is therefore exact,

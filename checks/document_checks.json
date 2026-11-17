@@ -1,36 +1,36 @@
 {
   "PESS_Complete_Paper": {
-    "pages": 23,
+    "pages": 24,
     "unresolved_references": false,
     "blank_pages": false,
     "paper_size": "A4",
     "anonymous_identifier_scan": "PASS",
-    "appendix_start_pdf_page": 8,
-    "appendix_pages": 16,
+    "appendix_start_pdf_page": 12,
+    "appendix_pages": 13,
     "appendix_page_range_inclusive": [
-      8,
-      23
+      12,
+      24
     ],
-    "review_pages_including_title_and_references": 8,
+    "review_pages_including_title_and_references": 12,
     "review_page_range_inclusive": [
       1,
-      8
+      12
     ],
     "reference_pages": 2,
     "reference_page_range_inclusive": [
-      7,
-      8
+      11,
+      12
     ],
     "main_text_start_pdf_page": 2,
-    "references_start_pdf_page": 7,
-    "main_text_pages": 6,
+    "references_start_pdf_page": 11,
+    "main_text_pages": 10,
     "main_text_page_range_inclusive": [
       2,
-      7
+      11
     ],
     "page_count_convention": "Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.",
     "editorial_max_pages": 28,
-    "editorial_max_main_text_pages": 11,
+    "editorial_max_main_text_pages": 10,
     "editorial_max_review_pages": 13,
     "technical_appendices": 9,
     "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
@@ -88,6 +88,7 @@
     "prop:bb",
     "prop:dense",
     "prop:sparse",
+    "rem:onetransform",
     "rem:sharp",
     "rem:sqrtA",
     "rem:tight",
@@ -100,15 +101,17 @@
     "sec:kernel",
     "sec:mainproof",
     "sec:modproof",
+    "sec:ov-carries",
     "sec:prelim",
     "sec:primitives",
     "sec:related",
-    "sec:sampler",
+    "sec:sharp",
     "sec:stability",
     "sec:stage1",
     "sec:stage2",
     "sec:stage3",
     "sec:structure",
+    "tab:regimes",
     "tab:results",
     "thm:groups",
     "thm:main",

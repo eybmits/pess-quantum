@@ -1,36 +1,36 @@
 {
-  "revision": "2026-11-17-short-version",
+  "revision": "2026-11-17-body-revision",
   "date": "2026-11-17",
-  "baseline_commit": "cffe553",
-  "scope": "Short submission version: six-page main text, nine proof appendices; random inputs moved to a separate note; selected side results removed. Kept mathematics unchanged.",
+  "baseline_commit": "6240f18",
+  "scope": "Submission version after two reader reports: a ten-page main text that proves the excess sampler and the stability theorem and states the dense route, kernel, cores and black-box barrier; nine appendices with the remaining proofs. Mathematics unchanged.",
   "pdf_sha256": {
-    "PESS_Complete_Paper.pdf": "1c5a47df5e9a31ed50c6f0e1a68b9f041bd874f2cc802c830ecf32de43d02b5a"
+    "PESS_Complete_Paper.pdf": "68269498141414b2897e066463d0f109bf78c21fb986bd1a6331971923400be4"
   },
   "pages": {
-    "PESS_Complete_Paper.pdf": 23
+    "PESS_Complete_Paper.pdf": 24
   },
-  "appendix_start_pdf_page": 8,
-  "appendix_pages": 16,
+  "appendix_start_pdf_page": 12,
+  "appendix_pages": 13,
   "appendix_page_range_inclusive": [
-    8,
-    23
+    12,
+    24
   ],
-  "review_pages_including_title_and_references": 8,
+  "review_pages_including_title_and_references": 12,
   "review_page_range_inclusive": [
     1,
-    8
+    12
   ],
   "reference_pages": 2,
   "reference_page_range_inclusive": [
-    7,
-    8
+    11,
+    12
   ],
   "main_text_start_pdf_page": 2,
-  "references_start_pdf_page": 7,
-  "main_text_pages": 6,
+  "references_start_pdf_page": 11,
+  "main_text_pages": 10,
   "main_text_page_range_inclusive": [
     2,
-    7
+    11
   ],
   "page_count_convention": "Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.",
   "abstract_words_formula_as_one": 147,
@@ -65,9 +65,10 @@
       20,
       21,
       22,
-      23
+      23,
+      24
     ],
-    "scope": "All 23 pages. Fixed before acceptance: an empty end-of-proof line after the proof of Theorem 1.1; the abstract was shortened to nine lines.",
+    "scope": "All 24 pages, after the body revision. Fixed before acceptance: a compressed cross-reference range in Appendix E that read \"Sections 2–C\".",
     "previous": {
       "status": "PASS",
       "date": "2026-11-17",
@@ -94,118 +95,16 @@
         20,
         21,
         22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40
+        23
       ],
-      "scope": "All 40 pages. Fixed before acceptance: an overfull notation table, an overlapping label in Figure 1, hyphenation and spacing in the dependency diagram, and a stretched page before the long tests table (now ragged bottom from Appendix E on).",
-      "previous": {
-        "status": "PASS",
-        "date": "2026-11-17",
-        "pages_inspected": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          11,
-          12,
-          24,
-          25,
-          26,
-          27,
-          28,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38
-        ],
-        "scope": "All pages with new or changed text (abstract, Theorem 1.3, Table 1, Idea 3, Section 2.9 with its figure, notation table, Section 8, discussion, Appendix D, tests table, AI appendix). Two overfull displays were split before acceptance; no clipping or overlap remains.",
-        "previous": {
-          "status": "PASS",
-          "date": "2026-11-15",
-          "pages_inspected": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            10,
-            23,
-            24,
-            25,
-            26
-          ],
-          "scope": "Every page containing an edited passage and every page whose layout moved (references now run to page 26, where Appendix A starts). Unchanged pages keep the 10 November all-page review.",
-          "previous": {
-            "status": "PASS_WITH_MINOR_PAGINATION_NOTES",
-            "pages_inspected": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              7,
-              8,
-              9,
-              10,
-              11,
-              12,
-              13,
-              14,
-              15,
-              16,
-              17,
-              18,
-              19,
-              20,
-              21,
-              22,
-              23,
-              24,
-              25,
-              26,
-              27,
-              28,
-              29,
-              30
-            ],
-            "scope": "All 30 pages covered. No visible clipping, overlap, missing glyphs, broken formula layout, or illegible figures/tables.",
-            "minor_notes": [
-              "Theorem 1.3 starts with one statement line at bottom of page 3 and continues after Figure 1 on page 4; readable but aesthetically avoidable.",
-              "Underfull vbox at page 29 produces loose vertical spacing while Table 6 remains intact on page 30; no clipping or overlap."
-            ]
-          }
-        },
-        "ai_disclosure_update": "Page 38 re-checked after naming ChatGPT in Appendix F; pagination unchanged."
-      }
+      "scope": "All 23 pages. Fixed before acceptance: an empty end-of-proof line after the proof of Theorem 1.1; the abstract was shortened to nine lines."
     }
   },
   "latex_build": {
     "status": "PASS",
     "record": "build/document_build.json",
     "warnings": [],
-    "layout_notices": [
-      "Underfull \\vbox (badness 1377) has occurred while \\output is active []"
-    ]
+    "layout_notices": []
   },
   "mechanical_preflight": {
     "status": "PASS",
@@ -214,11 +113,11 @@
   "source_package_reproduction": {
     "status": "PASS",
     "source_archive": "dist/PESS_ICALP_sources.zip",
-    "archive_sha256": "5803d1d5649ca82d5d6fc13479a01e88b79bb0c369d5dee49cc7cfd69be37ead",
-    "review_pdf_sha256": "1c5a47df5e9a31ed50c6f0e1a68b9f041bd874f2cc802c830ecf32de43d02b5a",
-    "rebuilt_pdf_sha256": "dfe8892a7fb16a84328939c2d26aa9c420037b8b7f4da2d35d458238af3eb8b7",
+    "archive_sha256": "c7ba3b1481388c04b6583630dd33dc96eb49e09947242e4ff2866ee6ace17560",
+    "review_pdf_sha256": "68269498141414b2897e066463d0f109bf78c21fb986bd1a6331971923400be4",
+    "rebuilt_pdf_sha256": "aa2ef2b79b709bdf731056330929bddd1453edea742c9344efd411aa447fa035",
     "clean_extraction_build": "PASS",
-    "pages": 23,
+    "pages": 24,
     "page_by_page_extracted_text_identical": true,
     "anonymous_identifier_scan": "PASS"
   },
@@ -250,7 +149,8 @@
     "independent_human_review": false,
     "scope": "AI-assisted step-by-step proof check of Theorem 1.3 and line-by-line review of the worst-case proofs, with independent finite checks; no end-to-end certification.",
     "exposition_record": "audits/exposition_revision_2026-11-17.md",
-    "short_version_record": "audits/short_version_2026-11-17.md"
+    "short_version_record": "audits/short_version_2026-11-17.md",
+    "body_revision_record": "audits/body_revision_2026-11-17.md"
   },
   "venue_policy": {
     "record": "docs/ICALP_2027.md",

@@ -6,7 +6,7 @@ The target remains Track A, Algorithms, Complexity and Games. This repository pr
 
 The title is **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. The newly supplied paper uses the official `lipics-v2021` class, anonymous metadata and `plainurl` bibliography style. The source bundle reports local bibliography/package stand-ins used for the supplied PDF; the current rebuild uses genuine recorded template dependencies and installed TeX packages. [Validation](../checks/submission_revision.json) records actual assets, source correspondence and artifact hashes.
 
-The short submission version of 17 November ([audit](../audits/short_version_2026-11-17.md)) has **23 pages**: title and abstract on page 1, a main text in five sections on pages 2–7, references on pages 7–8, and nine appendices with all proofs from page 8 to page 23. There are three figures, one table and 21 bibliography entries; the abstract has 147 words by the formula-as-one count recorded in [document checks](../checks/document_checks.json). These are artifact facts, not confirmed Track A limits.
+The submission version of 17 November ([audit](../audits/body_revision_2026-11-17.md)) has **24 pages**: title and abstract on page 1, a main text in five sections on pages 2–11, references on pages 11–12, and nine appendices with the remaining proofs from page 12 to page 24. The main text proves the excess sampler and the stability theorem. There are three figures, two tables and 22 bibliography entries; the abstract has 147 words by the formula-as-one count recorded in [document checks](../checks/document_checks.json). These are artifact facts, not confirmed Track A limits.
 
 The current source preserves the complete selected version. It presents binary PESS, modular sums, group/vector extensions, a simpler stability proof, a black-box query comparison and the accompanying scoped supplement. The historical general bounded-digit exposition remains archived. No typography compression is used to meet a guessed page limit.
 
@@ -15,7 +15,7 @@ The current source preserves the complete selected version. It presents binary P
 The posted [call](https://icalp.uj.edu.pl/track-b/), which covers both tracks, now states the rules; the [Track A page](https://icalp.uj.edu.pl/track-a/) itself returned 404.
 
 - **Deadline:** Track A has a single round, together with Track B's second round. Its dates are still TBA.
-- **Length:** there is no page limit. The abstract, the references and the first ten pages after the title page are read; anything else only at the committee's discretion. In the current build the whole main text, the references and the first appendices fit into pages 2–11.
+- **Length:** there is no page limit. The abstract, the references and the first ten pages after the title page are read; anything else only at the committee's discretion. In the current build the main text fills pages 2–11 and the references follow on pages 11–12; `checks/document_utils.py` fails the build if the main text grows past page 11.
 - **Format:** readable fonts (e.g. 11 pt), single column, 1-inch margins; the LIPIcs class is recommended.
 - **Anonymity:** submissions are anonymous and own work is cited in the third person. Posting drafts on the web or on arXiv is allowed, and full versions in an online repository are encouraged.
 - **AI tools:** their use for research must be disclosed in the submitted paper, with specific uses described in detail. Appendix E does this.

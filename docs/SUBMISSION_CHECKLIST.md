@@ -2,6 +2,8 @@
 
 Updated 10 November 2026 for the newly supplied paper and supplement. [Current validation](../checks/submission_revision.json) records artifact checks; [venue preparation](ICALP_2027.md) records the policy boundary. A local build or private push is not a conference submission.
 
+**Status, 17 November 2026 (body revision).** Following two reader reports, the excess sampler and the proof of the stability theorem moved into the main text, which now fills the ten pages after the title page (24 pages in all). The dense route, kernel, cores and black-box barrier are stated there, and the modular trade-off, the comparison table, "Why not faster?" and the polynomial-space caveat return from the 40-page version. Every statement and proof was compared by label with both earlier versions, and all 24 pages were inspected ([audit](../audits/body_revision_2026-11-17.md)). AI tools rechecked the black-box proof, which received minor fixes, and every cited source, which led to six citation fixes. The FOCS 2026 entry of Bhati et al. still has no pages or DOI. The author's own reading of every proof and of each cited result remains open.
+
 **Status, 17 November 2026 (short version).** The paper was rewritten into a six-page main text with nine proof appendices (23 pages); every kept statement and proof was compared token by token with the previous version, and all pages were inspected ([audit](../audits/short_version_2026-11-17.md)). The random-inputs theorem moved into a separate note.
 
 **Status, 17 November 2026 (exposition).** A reader report on presentation was acted on without changing any statement or proof ([audit](../audits/exposition_revision_2026-11-17.md)); all 40 pages were inspected after rebuilding.

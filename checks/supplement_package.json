@@ -29,9 +29,5 @@
     "supplied_manifest.json": "9aae2be0ed9faa2debc57e9fb65f83668509f0e1e775ed2c485934ed164a5001"
   },
   "anonymous_text_scan": "PASS",
-  "scope": "Anonymous supplied files plus checked wrapper and dependencies; excludes private audit records and machine paths.",
-  "fresh_extraction_bounded_replay": "PASS",
-  "fresh_extraction_replayed_lean": false,
-  "fresh_lean_record": "checks/supplement_validation.json",
-  "test_table_in_readme": true
+  "scope": "Anonymous supplied files plus checked wrapper and dependencies; excludes private audit records and machine paths."
 }

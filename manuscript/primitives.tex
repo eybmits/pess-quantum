@@ -1,34 +1,6 @@
-\section{The excess sampler and witness recovery}\label{sec:primitives}
+\section{Witness recovery and the sparse route}\label{sec:primitives}
 
-\subparagraph*{Setting.} The domain is $\{0,1\}^\ell$ with $M=2^\ell$ inputs. Let $\beta_1,\dots,\beta_\ell$ be non-negative integers with polynomially many bits. An \emph{integer key} is $g(x)=\sum_j\beta_jx_j$; a \emph{modular key} is $g(x)\bmod q$ for a given modulus $q$. For the input itself $\beta_j=a_j$, $\ell=n$, $M=N$ and $g=\sigma$; in \cref{sec:mainproof} the $\beta_j$ are the numbers of a kernel or a core. This appendix and the next prove \cref{thm:modular} and the tools for \cref{thm:main}. The counts $f_v$, the surplus $F$ and the pair count $C_2$ refer to the key under consideration. All tables are built classically and read through QRACM while they stay fixed.
-
-\subsection{The excess sampler}\label{sec:sampler}
-
-Consider a modular key with $q\le M$. Let $E_r=f_r-1$ for $r\in\Z_q$ be the excess vector, let $h=q-|\supp f|$ be the number of residues that are missed, and let $\En=\sum_rE_r^2$. Since $F=M-|\supp f|$,
-\begin{equation}\label{eq:norms}
-h=F-(M-q)\le F,\qquad \|E\|_1=F+h\le2F,\qquad \En\ge\sum_{r:f_r\ge2}(f_r-1)^2\ge F\ge h .
-\end{equation}
-The last chain says that $\En\ge F$ and that the residues with $f_r\ge2$ carry at least half of $\En$, the missed residues contributing exactly $h$. With $\omega=e^{2\pi i/q}$ the Fourier coefficients of $E$ are
-\begin{equation}\label{eq:X}
-X_k=\sum_{r\in\Z_q}E_r\,\omega^{kr},\qquad X_0=M-q,\qquad X_k=\prod_{j=1}^{\ell}\big(1+\omega^{k\beta_j}\big)\quad(k\ne0),
-\end{equation}
-because $\sum_rf_r\omega^{kr}=\sum_x\omega^{kg(x)}$ factorises over the items and $\sum_r\omega^{kr}=0$ for $k\ne0$.
-
-\begin{lemma}[Excess sampler]\label{lem:sampler}
-Consider a modular key with $q\le M$. For every integer $\Gamma\ge1$ there is a procedure with $\Ostar(\sqrt\Gamma)$ operations and polynomially many qubits that outputs a residue or fails. If $F\le\Gamma<2F$, it outputs a residue with probability at least $1/5$, and conditioned on this the residue $r$ satisfies $f_r\ge2$ with probability at least $2/5$. In exact arithmetic, if $F\le\Gamma<2F$, the output conditional on returning a residue is $r$ with probability $E_r^2/\En$.
-\end{lemma}
-
-\begin{proof}
-Let $q'$ be the least power of two with $q'\ge q$. The circuit $\mathcal Q$ prepares the uniform superposition over $k\in\{0,\dots,q'-1\}$, computes $z_k=\clip_{2\Gamma}(X_k)/(4\Gamma)$ for $k<q$ and $z_k=0$ otherwise, rotates a flag qubit so that the flag has amplitude $z_k$, and uncomputes $z_k$. Here $\clip_{2\Gamma}$ rescales a complex number of modulus above $2\Gamma$ to modulus $2\Gamma$; it guarantees $|z_k|\le1/2$ for every $\Gamma$. By~\eqref{eq:X} each $X_k$ is a product of $\ell$ numbers of modulus at most $2$ and is computed in polynomial time to any polynomial number of bits (\cref{app:capped}).
-
-Assume $F\le\Gamma<2F$. Then $|X_k|\le\|E\|_1\le2F\le2\Gamma$ by~\eqref{eq:norms}, so nothing is clipped, and the flagged part of the state is $\sum_{k<q}X_k\ket k/(4\Gamma\sqrt{q'})$. By Parseval's identity $\sum_k|X_k|^2=q\En$, so the flag is $1$ with probability
-\begin{equation}\label{eq:flag}
-\sin^2\theta=\frac{q\,\En}{16\,q'\,\Gamma^2}\ \ge\ \frac{\En}{32\,\Gamma^2}\ \ge\ \max\Big\{\frac{\En}{128F^2},\ \frac1{64\Gamma}\Big\},
-\end{equation}
-using $q'<2q$, $\Gamma<2F$ and $\En\ge F>\Gamma/2$. Apply \cref{lem:cap} with $L=\ceil{8\sqrt\Gamma}$, which is allowed because $\sin\theta\ge1/(8\sqrt\Gamma)$. With probability at least $1/5$ it returns the normalised state $\sum_{k<q}X_k\ket k/\sqrt{q\En}$. The inverse Fourier transform over $\Z_q$ maps it to $\sum_rE_r\ket r/\sqrt{\En}$, since $E_r=\frac1q\sum_kX_k\omega^{-kr}$. Measure $r$. By~\eqref{eq:norms} the residues with $f_r\ge2$ have total probability at least $1/2$. This describes the procedure in exact arithmetic, where \cref{lem:cap} succeeds with probability at least $1/4$. With the finite precision of \cref{app:capped} the joint distribution of the flag and of the measured residue changes by at most $1/100$ in total variation, which gives the constants $1/5$ and $2/5$ of the statement.
-\end{proof}
-
-\subsection{Witness recovery and the sparse route}
+We use the keys of \cref{sec:stage1}: an integer key $g(x)=\sum_j\beta_jx_j$ or a modular key $g(x)\bmod q$ on the domain $\{0,1\}^\ell$ with $M=2^\ell$ inputs, with counts $f_v$, surplus $F$ and pair count $C_2$, and the excess sampler of \cref{lem:sampler}. This appendix and the next prove \cref{thm:modular} and the tools for \cref{thm:main}. All tables are built classically and read through QRACM while they stay fixed.
 
 \begin{lemma}[Witness recovery]\label{lem:dict}
 Let $1\le S\le M$. In time $\Ostar(S)$ one can build a table of $\Ostar(S)$ cells that either exhibits a collision of the key, or allows the following: for every key value $v$ with $f_v\ge2$, two distinct inputs with key $v$ are found with constant probability in time $\Ostar(\sqrt{M/S})$. This holds for integer and for modular keys.
@@ -113,15 +85,9 @@ Hence $\Ex[Y\,\mathbf 1_{\mathrm{good}}]\ge F/(2\bar p)$, and a second applicati
 In a good bin $sK=256\,\Delta\ge256\,M/S=8\,b_{\max}$, using $\Delta\ge M/S$, so \cref{lem:bin} applies and costs $\Ostar\big(s+b_{\max}/\sqrt{sK}\big)=\Ostar\big(S+M/(S\sqrt\Delta)\big)$. The procedure draws $O(\bar p/S)$ bins, a polynomial number, one after the other in the same memory. For each it builds the table of property~3, discards the bin if it has more than $b_{\max}$ elements, and otherwise runs the search of \cref{lem:bin} with its cap. It cannot test whether $Y\ge K$ and does not need to: by~\eqref{eq:good} some bin is good with constant probability, and then the search succeeds with constant probability.
 \end{proof}
 
-\begin{proposition}[Dense route]\label{prop:dense}
-Consider an integer or a modular key, and let $1\le S\le M$ and $\Delta$ be integers with $M/S\le\Delta<M$. There is a procedure with time
-\begin{equation}\label{eq:densecost}
-\Ostar\Big(S+\frac{M}{S\sqrt\Delta}\Big)
-\end{equation}
-and $\Ostar(S)$ cells that returns a collision with constant probability whenever $F\ge\Delta$. It is given neither $F$ nor $C_2$.
-\end{proposition}
+We now prove \cref{prop:dense}, which is stated in \cref{sec:stage2}.
 
-\begin{proof}
+\begin{proof}[Proof of \cref{prop:dense}]
 For $S=M$ list all inputs; for $S=1$ no $\Delta$ is admissible. Let $1<S<M$, and consider first an integer key. Assume $F\ge\Delta$; the procedure itself does not depend on this assumption. It runs the following two steps one after the other.
 
 \emph{Step 1: many pairs.} Build the table of \cref{lem:dict}; if it exhibits a collision, stop. Otherwise search over pairs $(x,y_R)$, where $x$ is an input and $y_R$ a right part. The table contains at most one left part $y_L$ with $g_L(y_L)=g(x)-g_R(y_R)$; the pair is marked if such a $y_L$ exists and $(y_L,y_R)\ne x$. Each ordered collision $(x,y)$ corresponds to exactly one marked pair, so $C_2$ of the $M^2/M_L<2M^2/S$ candidates are marked. Run this search with cap $O(M/\Delta)$. If $C_2\ge\Delta^2/S$ it succeeds with constant probability, because
