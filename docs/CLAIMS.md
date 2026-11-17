@@ -15,6 +15,7 @@ For binary inputs, `N=2^n`, `W=∑aᵢ`, and PESS assumes positive integer weigh
 | Sparse route | Given `B≥F≥1`, time `O*(S+√B+√(M/S))`; all guesses remain capped |
 | Dense route | Given `M/S≤Δ<M`, time `O*(S+M/(S√Δ))`; constant success when `F≥Δ` without knowledge of actual excess or pair count |
 | Near-binary inputs | Time `O*(min{A^(1/3),N^(1/4)})` with the respective table budget; `O*(√A)` in polynomial space without QRACM |
+| Random inputs | For `n` numbers uniform on `{1,…,U}` with `2^n/κ≤U≤κ2^n` and no promise: two distinct subsets with equal sum with probability `Ω(n^{-2})` over input and algorithm; time and QRACM records `O*(2^(n/5))` and polynomially many qubits on every input; never a wrong pair. Remark 8.5 gives `O*(U^(1/5))` for every large `U≤2^n`. Not a worst-case or constant-success claim |
 | Small total | Time and QRACM records `O*(W^(1/4))`, or polynomial-space time `O*(W^(1/2))` |
 | Groups | For a product of cyclic groups with `2^n>|G|`, time/records `O*(|G|^(2/5))`; for `G=Z_p^d`, `O*((p|G|)^(1/3))`; polynomial-space time `O*(|G|^(1/2))` |
 | Equal vector sums | The integer bounds for non-negative integer vectors when the enclosing subset-sum box has fewer than `2^n` points |
@@ -36,3 +37,7 @@ The former arbitrary binary-encoded bounded-digit theorem and adaptive `min{√A
 The current [Lean supplement](../supplement/README.md) covers the rank strip, carry weight/lift and listed kernel-lifting implications. It omits stability and its analytic lemma, existence of the kernel's chosen carry index, the cores and all quantum results. [Supplement validation](../checks/supplement_validation.json) distinguishes supplied records from fresh checks and states exactly which programs were rerun.
 
 The two historical Lean packages have separate versions, statements and manuscript bindings. Their inventories must not be added to the new file as a completion percentage. A PDF build, finite test suite or source-package reproduction is not a universal mathematical proof, a complete implementation-resource certificate or a novelty assessment. See [verification scope](VERIFICATION.md) and [citation audit](CITATION_AUDIT.md).
+
+## Random inputs
+
+Theorem 1.3 is an average-case statement in the model of Bhati et al. (arXiv 2610.31056, Theorem 1.3). Its success probability is averaged over the input and is not amplified by repetition on a fixed input, and the inputs are not PESS instances unless `nU<2^n−1`. Its exponent equals that of the quantum 8-sum algorithm of Naya-Plasencia and Schrottenloher for many solutions; the paper says so. The finite audit and the classical simulation in `supplement/random_inputs/` are evidence, not proof; see the [integration audit](../audits/random_inputs_2026-11-17.md).

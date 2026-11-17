@@ -52,6 +52,10 @@ jobs:
           python3 checks/check_direct_walk.py
       - name: Check arXiv front matter derives from the ICALP entry point
         run: python3 build_arxiv.py --check
+      - name: Check the finite facts and simulation for random inputs
+        run: |
+          python3 supplement/random_inputs/exact_audit.py
+          python3 supplement/random_inputs/algorithm2_sim.py
 
   paper:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_paper }}

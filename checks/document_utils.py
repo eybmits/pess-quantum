@@ -17,19 +17,20 @@ PRESERVED_REFERENCE_PDFS = {
     'reference/PESS_ICALP_submission.pdf': 'e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618',
     'reference/PESS_STOC_accessible.pdf': '4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558',
 }
-EDITORIAL_MAX_PAGES = 31
-EDITORIAL_MAX_REVIEW_PAGES = 26
-EDITORIAL_MAX_MAIN_PAGES = 24
-# Preserve the selected abstract; this is not a venue rule.
-EDITORIAL_MAX_ABSTRACT_WORDS = 300
-APPENDIX_TITLES = ('Quantum search with a cap, and finite precision', 'Proof of the black-box barrier', 'How sharp is the stability theorem?', 'Test programs and formalisation', 'Use of AI tools')
+# Editorial targets for the version with the random-inputs theorem (17 November 2026).
+# ICALP 2027 Track A sets no page or abstract limit; these only catch accidental growth.
+EDITORIAL_MAX_PAGES = 40
+EDITORIAL_MAX_REVIEW_PAGES = 32
+EDITORIAL_MAX_MAIN_PAGES = 29
+EDITORIAL_MAX_ABSTRACT_WORDS = 330
+APPENDIX_TITLES = ('Quantum search with a cap, and finite precision', 'Proof of the black-box barrier', 'How sharp is the stability theorem?', 'Proofs for random inputs', 'Test programs and formalisation', 'Use of AI tools')
 FIGURE_ASSETS = frozenset()
 INLINE_FIGURE_SOURCES = frozenset({'intro.tex', 'overview.tex'})
-CONTENT_ANCHORS = ('Integer sums', 'Modular sums', 'Stability', 'Rank strip', 'Carry weights and lift', 'Kernel', 'Cores', 'Excess sampler', 'Sparse route', 'Dense route', 'Groups', 'Equal vector sums', 'Use of AI tools')
+CONTENT_ANCHORS = ('Integer sums', 'Modular sums', 'Stability', 'Rank strip', 'Carry weights and lift', 'Kernel', 'Cores', 'Excess sampler', 'Sparse route', 'Dense route', 'Groups', 'Equal vector sums', 'Random inputs', 'Use of AI tools')
 LIPICS_RELEASE = 'v2021.1.3'
 TEMPLATE_ASSETS = ('lipics-v2021.cls', 'plainurl.bst', 'cc-by.pdf',
                    'lipics-logo-bw.pdf', 'orcid.pdf')
-SECTION_TITLES = ('Introduction', 'Technical overview', 'Preliminaries', 'The structure of pigeonhole instances', 'Quantum procedures', 'The algorithm for integer sums', 'Vectors and groups', 'Discussion and open problems')
+SECTION_TITLES = ('Introduction', 'Technical overview', 'Preliminaries', 'The structure of pigeonhole instances', 'Quantum procedures', 'The algorithm for integer sums', 'Vectors and groups', 'Random inputs', 'Discussion and open problems')
 
 
 def uncomment(source):

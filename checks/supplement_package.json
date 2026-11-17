@@ -1,10 +1,12 @@
 {
   "status": "PASS",
   "archive": "dist/PESS_ICALP_supplement.zip",
-  "archive_sha256": "cd54aa99c78f24798d5e8714a3fc2c51c4d78fa9fc3c7184eb31b4c117663b2c",
+  "archive_sha256": "ba216e02568cc453e855e7759a3fa06cb250c2a59a3e44597ac8aedbd0558e19",
   "original_members_unchanged": 19,
   "files": {
-    "README.md": "08622dfc4a77c11ec4c5d7c500c729ba909b329f2ae281f2ba59c7edb8325069",
+    "README.md": "0c9aeb1de3052abba541fd856533c509c764e8a1cdb81d5e50735087ae655aa0",
+    "random_inputs/algorithm2_sim.py": "823bf1ea010e740e9a1e71b9b97ca64d22332078d275049b1fca422561de4194",
+    "random_inputs/exact_audit.py": "1672bfc8fc0cd37ccda9f96b0b5e806418367162db5379e99218862bd251162e",
     "reproduce.py": "db8425f55477bd9519e761f9eaf210ca4c7acacdd4865aa1768c3c03bc46fc5a",
     "requirements.txt": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7",
     "supplied/README.md": "5c715b2b846a24ef64579a0f215a496bbb4af03520a1a4833b3ef912d35412f8",
@@ -32,5 +34,10 @@
   "scope": "Anonymous supplied files plus checked wrapper and dependencies; excludes private audit records and machine paths.",
   "fresh_extraction_bounded_replay": "PASS",
   "fresh_extraction_replayed_lean": false,
-  "fresh_lean_record": "checks/supplement_validation.json"
+  "fresh_lean_record": "checks/supplement_validation.json",
+  "random_inputs_programs": [
+    "random_inputs/exact_audit.py",
+    "random_inputs/algorithm2_sim.py"
+  ],
+  "fresh_extraction_random_inputs_programs": "PASS"
 }

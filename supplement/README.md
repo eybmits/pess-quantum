@@ -2,6 +2,17 @@
 
 The [supplied package](supplied/README.md) belongs to **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**, adopted on 10 November 2026. All **19 supplied files** are preserved byte-for-byte under `supplied/`; the ZIP's 23 entries include four directories. The [manifest](supplied_manifest.json) identifies their original bytes. The original test outputs remain in `supplied/results/`.
 
+## Random inputs
+
+Two programs added on 17 November 2026 accompany the random-inputs theorem (Section 8 and Appendix D of the paper). They are not part of the supplied files and need only Python 3:
+
+```sh
+python3 supplement/random_inputs/exact_audit.py   # finite facts behind Proposition 8.3 and Lemma D.3, exact arithmetic
+python3 supplement/random_inputs/algorithm2_sim.py  # Algorithm 2 run classically on random inputs with 20 and 30 numbers
+```
+
+The exact audit recounts the 117 Boolean-spanned subspaces of Q^4, checks inequality (22) on all 13,066 relevant subspace pairs, the two six-pattern hyperplanes and the balanced-pair counts for `k=2`. The simulation replaces quantum search by exhaustive search and illustrates the algorithm; it does not measure the asymptotic success bound. `make check` and the hosted workflow run both.
+
 ## Checked replay
 
 The [replay wrapper](reproduce.py) copies the supplied files into a fresh temporary working directory, checks each subprocess return code, and verifies the C program's violation counter. The original `run_all.sh` uses background groups followed by bare `wait`, which can conceal a failing background job; use the checked wrapper when failure propagation matters.

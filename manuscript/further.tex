@@ -49,6 +49,103 @@ If some $v_i$ is zero, $\emptyset$ and $\{i\}$ form a solution. Otherwise let $P
 The sampler and the two routes use only that the key is a sum of contributions of the individual coordinates. Let $D_1,\dots,D_m$ be finite sets of polynomial size, let $g_c\colon D_c\to\Z_q$, and consider the key $g(x)=\sum_cg_c(x_c)$ on $D_1\times\dots\times D_m$, with $M=\prod_c|D_c|>q$. The Fourier coefficients of the excess are $X_k=\prod_c\sum_{u\in D_c}\omega^{k\,g_c(u)}$ for $k\ne0$, the dictionary is built from the assignments to a prefix of the coordinates, and the dynamic program of \cref{lem:access} runs over the coordinates. With these changes the proofs of \cref{sec:primitives} give a collision in time $S+\sqrt{M/S}$, up to a factor polynomial in $m$, $\log q$ and $\max_c|D_c|$. An example is the Pigeonhole Equal $k$-SUM problem proposed in~\cite{JWZ25}: given $k$ arrays of $n$ integers in $[0,(n^k-1)/k)$, find two distinct $k$-tuples of positions with the same sum. Every sum then lies in $[0,n^k-1)$, so reduction modulo $q=n^k-1<M$ introduces no wraparound collisions. Here $M=n^k$, and the running time is $n^{k/3+O(1)}$, where the constant in the exponent does not depend on $k$. We have not tried to optimise this constant.
 \end{remark}
 
+\section{Random inputs}\label{sec:random}
+
+\subsection{Statement and scope}
+
+This section proves \cref{thm:random}. The inputs are not PESS instances, and the convention of \cref{sec:structure} that the list is a PESS instance does not apply: for $U=\Theta(2^n)$ the input numbers sum to about $nU/2$, far more than $2^n$, and two subsets with the same sum need not exist. The model is that of Bhati et al.~\cite[Theorem~1.3]{BDJRW26}, whose classical algorithm runs in time $\Ostar(2^{n/4})$ and succeeds with the same probability $\Omega(n^{-2})$. This probability is taken over the input and the algorithm together. We do not claim that most inputs are solved with constant probability, and repeating the algorithm on a fixed input does not by itself increase it. The bounds on time, memory and qubits hold on every input, and every output is verified. The exponent $1/5$ is that of the quantum $k$-sum algorithm of Naya-Plasencia and Schrottenloher~\cite{NS20} for $k=8$ with many solutions, just as $1/4$ is the exponent of Wagner's algorithm~\cite{Wag02} for eight lists. Those algorithms work with independent lists of unbounded length; here the lists consist of subset sums of blocks, which are dependent and of bounded size, and the two subsets must be distinct and have exactly equal integer sums. This is why the analysis below uses first and second moments. The proof uses none of the excess sampler and none of the structure theory; its tools are the residue bins of \cref{lem:access}, quantum search (\cref{lem:cap}) and a second-moment argument.
+
+\subsection{The algorithm}
+
+Until the last step of the proof let $n=5k$ with $k$ even, and put $t=2^k$. Split the positions into blocks $L$, $R$ and $T$ of sizes $2k$, $2k$ and $k$, and put $L^+=L\cup T$. For a block $I$ and $u\in\{0,1\}^I$ write $\sigma_I(u)=\sum_{i\in I}a_iu_i$. Fix $z\in\{0,1\}^T$ with exactly $k/2$ ones, and choose primes $p_1$ and $p_2$ with $t\le p_1<2t$ and $2t\le p_2<4t$; they exist by Bertrand's postulate, and a sieve finds them in time $\Ostar(t)$. The algorithm uses the three residue classes
+\begin{equation}\label{eq:rfam}
+\begin{gathered}
+\mathcal L_z=\{u\in\{0,1\}^L:\sigma_L(u)+\sigma_T(z)\equiv1\},\qquad
+\mathcal R=\{v\in\{0,1\}^R:\sigma_R(v)\equiv1\},\\
+\mathcal L^+=\{w\in\{0,1\}^{L^+}:\sigma_{L^+}(w)\equiv1\},
+\end{gathered}
+\end{equation}
+all congruences modulo $p_1$, and the buckets $\mathcal R_j=\{v\in\mathcal R:\sigma_R(v)\equiv j\pmod{p_2}\}$ for $j\in\Z_{p_2}$. A bucket is \emph{light} if it has at most $n^4$ elements.
+
+\begin{figure}[ht]
+\centering
+\fbox{\begin{minipage}{0.94\linewidth}
+\textbf{Algorithm 2.} \emph{Input:} positive integers $a_1,\dots,a_n$ with $n=5k$ and $k$ even.
+\begin{enumerate}
+\item Choose $t$, the blocks, $z$, $p_1$ and $p_2$ as above. Build the tables of \cref{lem:access} for $\mathcal L_z$, $\mathcal R$ and $\mathcal L^+$. Stop if $|\mathcal L_z|>n^8t$, $|\mathcal R|>n^8t$ or $|\mathcal L^+|>n^8t^2$.
+\item \textbf{Buckets.} List $\mathcal R$, sort it by $\sigma_R(v)\bmod p_2$, and discard every bucket that is not light.
+\item \textbf{Stored family.} For every $u\in\mathcal L_z$ and every $v$ in the bucket $\mathcal R_j$ with $j\equiv-\sigma_L(u)-\sigma_T(z)\pmod{p_2}$, store $x=(u,v,z)$ with its sum $\sigma(x)$. Sort by sum; if two stored elements have the same sum, return them.
+\item \textbf{Search.} Search over the ranks of $\mathcal L^+$ with \cref{lem:cap}. An element $w$ is marked if $w_T\ne z$ and some $v$ in the bucket $\mathcal R_j$ with $j\equiv-\sigma_{L^+}(w)\pmod{p_2}$ makes $\sigma_{L^+}(w)+\sigma_R(v)$ the sum of a stored element $x$. For a marked $w$ return $x$ and $y=(w,v)$.
+\end{enumerate}
+\end{minipage}}
+\caption{The algorithm of \cref{thm:random}.}\label{fig:alg2}
+\end{figure}
+
+\begin{lemma}[Resources]\label{lem:rres}
+On every input Algorithm~2 runs in time $\Ostar(t)=\Ostar(2^{n/5})$, uses $\Ostar(t)$ records of QRACM and polynomially many qubits, and every pair it returns consists of two distinct subsets with the same sum.
+\end{lemma}
+
+\begin{proof}
+The tables of \cref{lem:access} have $O(p_1n)=\Ostar(t)$ records and give the sizes of the three classes before anything is listed. After the size test, $\mathcal L_z$ and $\mathcal R$ are listed by unranking in time $\Ostar(t)$, the bucket table has $p_2$ entries, and the stored family has at most $n^8t\cdot n^4$ elements. The search has at most $n^8t^2$ candidates, so \cref{lem:cap} uses $O(n^4t)$ evaluations of the predicate. Each evaluation unranks $w$, reads at most $n^4$ entries of a bucket and performs as many binary searches among the stored sums; this is reversible in polynomial workspace, and all tables stay fixed during the search. A returned pair has $x_T=z\ne y_T$, so the two subsets are distinct, and their sums are compared exactly.
+\end{proof}
+
+The parameters are balanced as in \cref{sec:ov-random}: about $t$ elements are stored, about $t^2$ are searched, and every stored and searched element already agree modulo $P=p_1p_2\approx t^2$.
+
+\subsection{Three moment bounds}\label{sec:rmoments}
+
+The analysis uses an auxiliary modulus that the algorithm does not need. Let $\rho$ be the largest integer with $\rho\le\floor{U/P}$ and $\gcd(\rho,2P)=1$, and put $U_0=P\rho$. Among six consecutive integers three are odd, and at most one of these is divisible by $p_1$ and at most one by $p_2$; hence $\rho\ge\floor{U/P}-5$, so that $\rho=\Theta(t^3)$ and $0\le U-U_0<6P$. Let $\Omega_0$ be the event that $a_i\le U_0$ for all $i$. Then $\Pr[\Omega_0]\ge1-6nP/U=1-o(1)$, and conditioned on $\Omega_0$ the numbers are independent and uniform on $\{1,\dots,U_0\}$. We use this distribution until the end of the proof. By the Chinese remainder theorem the residues of the $a_i$ modulo $p_1$, $p_2$ and $\rho$ are independent and uniform. Moreover $a_i=a_i^{\mathrm{lo}}+Pa_i^{\mathrm{hi}}$ with independent and uniform digits $a_i^{\mathrm{lo}}\in\{1,\dots,P\}$ and $a_i^{\mathrm{hi}}\in\{0,\dots,\rho-1\}$, and $a_i^{\mathrm{lo}}\equiv a_i\pmod P$.
+
+An ordered pair $(x,y)$ of subsets is \emph{admissible} if $x_T=z\ne y_T$, $y_{L^+}\ne0$, $x_R\ne0$, $y_R\ne0$ and $x_R\ne y_R$; then also $x_{L^+}\ne0$ and $x_{L^+}\ne y_{L^+}$. Its \emph{filters} are
+\begin{equation}\label{eq:rfilters}
+\begin{gathered}
+\sigma_{L^+}(x_{L^+})\equiv\sigma_{L^+}(y_{L^+})\equiv\sigma_R(x_R)\equiv\sigma_R(y_R)\equiv1\pmod{p_1},\\
+\sigma(x)\equiv\sigma(y)\equiv0\pmod{p_2}.
+\end{gathered}
+\end{equation}
+Let $Z_{\mathrm{int}}$ be the number of admissible pairs that pass their filters and have $\sigma(x)=\sigma(y)$, and let $Z_{\mathrm{mod}}$ be the number of admissible pairs that pass their filters and have $\sigma(x)\equiv\sigma(y)\pmod\rho$; then $Z_{\mathrm{int}}\le Z_{\mathrm{mod}}$. For $v\in\{0,1\}^R$ let
+\[
+\operatorname{fib}(v)=\big|\{w\in\{0,1\}^R:\sigma_R(w)\equiv\sigma_R(v)\pmod P\}\big|;
+\]
+for $v\in\mathcal R$ this is the size of the bucket of $v$. Let $Z_{\mathrm{light}}$ count the pairs counted by $Z_{\mathrm{int}}$ with $\operatorname{fib}(x_R)\le n^4$ and $\operatorname{fib}(y_R)\le n^4$.
+
+For an admissible pair the four congruences modulo $p_1$ have the linearly independent coefficient vectors $x_{L^+}$, $y_{L^+}$, $x_R$, $y_R$ (\cref{lem:boolrank}), the two modulo $p_2$ have the independent vectors $x$ and $y$, and $x-y$ has a coefficient $\pm1$. So the pair is counted by $Z_{\mathrm{mod}}$ with probability exactly $p_1^{-4}p_2^{-2}\rho^{-1}$. There are at most $2^{4k}\cdot2^{5k}=t^9$ admissible pairs, and therefore
+\[
+\Ex Z_{\mathrm{mod}}\le\mu_0:=\frac{t^9}{p_1^4p_2^2\rho}=\Theta(1),
+\]
+where the constants depend only on $\kappa$. The proofs of the following three bounds are in \cref{app:random}.
+
+\begin{proposition}[First moment]\label{prop:rfirst}
+For all sufficiently large $n$, $\Ex Z_{\mathrm{int}}\ge\mu_0/(128n)$.
+\end{proposition}
+
+\begin{proposition}[Second moment]\label{prop:rsecond}
+$\Ex Z_{\mathrm{mod}}^2=O(1)$, with a constant that depends only on $\kappa$.
+\end{proposition}
+
+\begin{proposition}[Truncation]\label{prop:rtrunc}
+For all sufficiently large $n$, $\Ex[Z_{\mathrm{int}}-Z_{\mathrm{light}}]\le4\mu_0/n^4$.
+\end{proposition}
+
+The first bound restricts to pairs with $|x|=|y|$; for them the low digits decide the filters, and the high digits must then hit a shift of size at most $n$, which happens with probability $\Omega(1/(\rho\sqrt n))$. The second bound counts pairs of pairs by the patterns $(x_i,y_i,x'_i,y'_i)\in\{0,1\}^4$; the rank of each system of congruences is the dimension of the span of the patterns, and the number of pattern sequences is controlled by the same dimensions. The third bound conditions on a counted pair instead of assuming that collisions and bucket sizes are independent.
+
+\subsection{Proof of \texorpdfstring{\cref{thm:random}}{Theorem 1.3}}
+
+\begin{proof}
+By \cref{prop:rfirst,prop:rtrunc}, $\Ex Z_{\mathrm{light}}\ge\mu_0\big(1/(128n)-4/n^4\big)\ge\mu_0/(256n)$ for large $n$, and $\Ex Z_{\mathrm{light}}^2\le\Ex Z_{\mathrm{mod}}^2=O(1)$ by \cref{prop:rsecond}. For a non-negative random variable $Z$ the Cauchy--Schwarz inequality gives $\Ex Z\le\sqrt{\Ex Z^2\cdot\Pr[Z>0]}$, so
+\[
+\Pr[Z_{\mathrm{light}}>0]\ \ge\ \frac{(\Ex Z_{\mathrm{light}})^2}{\Ex Z_{\mathrm{light}}^2}\ =\ \Omega(n^{-2}).
+\]
+The size test of Algorithm~2 rarely fires. Every non-empty assignment has a sum that is uniform modulo $p_1$; the assignments $(u,z)$ are non-empty, and the empty assignment does not lie in $\mathcal R$ or $\mathcal L^+$. Hence $\Ex|\mathcal L_z|=t^2/p_1\le t$, $\Ex|\mathcal R|=(t^2-1)/p_1\le t$ and $\Ex|\mathcal L^+|=(t^3-1)/p_1\le t^2$, and by Markov's inequality the test fires with probability at most $3n^{-8}$. So with probability $\Omega(n^{-2})-3n^{-8}=\Omega(n^{-2})$ the test passes and there is an admissible pair $(x,y)$ with $\sigma(x)=\sigma(y)$ that passes its filters and has two light buckets.
+
+For such a pair, $x_L\in\mathcal L_z$, $x_R$ lies in the light bucket $\mathcal R_j$ with $j\equiv-\sigma_L(x_L)-\sigma_T(z)\pmod{p_2}$, and so $x$ is stored. Further $y_{L^+}\in\mathcal L^+$ and $y_T\ne z$, and $y_R$ lies in the light bucket with label $-\sigma_{L^+}(y_{L^+})$ modulo $p_2$, so $y_{L^+}$ is marked. Either the algorithm returns two stored elements with the same sum, or the search finds a marked element with probability at least $1/5$. Since the algorithm never returns a wrong pair, the success probability under the original distribution is at least $\Pr[\Omega_0]\cdot\Omega(n^{-2})=\Omega(n^{-2})$.
+
+For general $n$, run Algorithm~2 on the first $n'=10\floor{n/10}$ numbers; then $n'=5k$ with $k$ even, and the retained numbers are still independent and uniform on $\{1,\dots,U\}$ with $2^{n'}/\kappa\le U\le2^9\kappa\,2^{n'}$. The argument applies with $\kappa$ replaced by $2^9\kappa$, the success probability is $\Omega(n'^{-2})=\Omega(n^{-2})$, the time is $\Ostar(2^{n'/5})\le\Ostar(2^{n/5})$, and padding both subsets with zeros gives a pair for the whole input. This proves \cref{thm:random}.
+\end{proof}
+
+\begin{remark}[Smaller numbers]\label{rem:rsmall}
+The same prefix argument handles every bound $U\le2^n$. If $a_1,\dots,a_n$ are independent and uniform on $\{1,\dots,U\}$ and $U$ is sufficiently large, apply Algorithm~2 to the first $n'=10\floor{(\log_2U)/10}$ numbers, for which $2^{n'}\le U<2^{10}\cdot2^{n'}$. This gives two distinct subsets with the same sum with probability $\Omega(n^{-2})$ in time $\Ostar(U^{1/5})$ with $\Ostar(U^{1/5})$ cells of QRACM. When $nU<2^n-1$ the inputs are PESS instances. This is of interest only when $\log U=\Theta(n)$: for $U=2^{o(n)}$ the deterministic algorithm of~\cite{BDJRW26} is faster.
+\end{remark}
+
 \section{Discussion and open problems}\label{sec:discussion}
 
 \subparagraph*{Where the exponent $1/4$ comes from.}
@@ -60,8 +157,8 @@ whatever $A$ is. So the algorithm takes time $\min\{A^{1/3},N^{1/4}\}$, and ever
 
 The present dense-route analysis balances table construction against collision search within a bin. For a table of size $p$, a bin of about $M/p$ inputs and excess $\Delta/p$ gives the cost expression $p+(M^2/(p\Delta))^{1/3}$, minimised up to constant factors at $p=\sqrt M/\Delta^{1/4}$. Combined with the guaranteed core parameters, this yields the quarter exponent. Improving this analysis therefore calls for stronger structural guarantees or a faster procedure within a bin. The calculation is an optimisation of our upper bound, not a lower bound for all algorithms on these structured bins.
 
-\subparagraph*{Random instances.}
-For $n$ integers drawn uniformly from $\{1,\dots,M\}$ with $M=\Theta(2^n)$, Bhati et al.~\cite{BDJRW26} give a classical algorithm that succeeds with probability $\Omega(n^{-2})$ in time $2^{n/4}$ up to polynomial factors, and they conjecture the same bound for the worst case. \Cref{thm:main} achieves this bound in the worst case, on a quantum computer. On random instances a quantum algorithm should do better still. List-merging techniques for random Subset Sum instances combine well with Grover search~\cite{BJLM13,NS20}, and a calculation that treats partial sums modulo random numbers as independent, together with simulations on up to $50$ numbers (\cref{app:artefacts}), suggests time about $2^{n/5}$ for random dense instances. We do not claim this bound.
+\subparagraph*{Random inputs.}
+\Cref{thm:random} gives time $2^{n/5}$ on random inputs with $U=\Theta(2^n)$, with success probability $\Omega(n^{-2})$ averaged over the input; \cref{sec:random} compares its exponent with the $k$-sum algorithms of~\cite{NS20,Wag02}. For random Subset Sum with a target, list merging with representations gives quantum time $2^{0.236n}$ with QRACM~\cite{BBSS20}, and list-merging techniques combine well with Grover search~\cite{BJLM13,NS20}; whether such techniques lower the exponent for equal sums is open. So are a constant success probability on most inputs and a transfer of the two filters to worst-case dense instances.
 
 \subparagraph*{Memory.}
 With $S\le2^{n/4}$ cells of QRACM the algorithm takes time $2^{n/2}/S$, so time multiplied by memory is $2^{n/2}$ along the whole trade-off. The endpoint $S=1$ needs no quantum-accessible memory and takes time $\Ostar(\sqrt A)$ on every instance (\cref{rem:sqrtA}). Its comparison with the classical bound $2^{2n/3}$ in polynomial space should be read instance by instance. The classical polynomial-space algorithm of~\cite{JWZ25} combines a procedure of cost about $F$ for instances with few collisions with one of cost about $2^n/\sqrt F$ for instances with many, so it is slowest for $F\approx2^{2n/3}$. Our bound $\sqrt A<\sqrt{21F}$ never exceeds either cost by more than a constant factor, but it is largest on dense instances, where $F$ is close to $2^n$ and both algorithms take time about $2^{n/2}$. The gain in polynomial space is therefore on instances with fewer collisions. A classical table can also be used without QRACM if every look-up is replaced by a sequential scan, as in the collision algorithm of Chailloux, Naya-Plasencia and Schrottenloher~\cite{CNS17}; we have not optimised this regime, and we do not know how to beat the classical bound $2^{n/3}$ without QRACM.
@@ -71,8 +168,9 @@ Witness recovery (\cref{lem:dict}) is quantum meet-in-the-middle for Subset Sum.
 
 \subparagraph*{Open problems.}
 \begin{enumerate}
-\item Solve PESS in quantum time $\Ostar(2^{(1/4-\eps)n})$. Dense instances, with $\sum_ia_i<2^{n-1}$, are the first case to settle, and random instances are a natural starting point.
+\item Solve PESS in quantum time $\Ostar(2^{(1/4-\eps)n})$. Dense instances, with $\sum_ia_i<2^{n-1}$, are the first case to settle; \cref{thm:random} reaches $2^{n/5}$ only for random inputs.
 \item Solve PESS faster than $2^{n/3}$ on a quantum computer without QRACM, or faster than $2^{n/2}$ in polynomial space.
 \item Is the modular problem solvable in quantum time $\Ostar(2^{(1/3-\eps)n})$? Is the exponent $1/3$ attainable for every finite abelian group?
+\item For random inputs with $U=\Theta(2^n)$, achieve time $\Ostar(2^{n/5})$ with constant success probability on most inputs, or time $\Ostar(2^{(1/5-\eps)n})$.
 \item Prove that $A\le\frac32D$ in \cref{thm:stab} (\cref{conj:threehalves}).
 \end{enumerate}

@@ -110,9 +110,119 @@ $\le8$ & $22$ & $5\,852\,924$ & $43/29$ & $(4,8,15,16,17,18)$ \\
 \end{tabular}
 \end{table}
 
+\section{Proofs for random inputs}\label{app:random}
+
+We use the notation of \cref{sec:random}, the distribution conditioned on $\Omega_0$, and the fact that $p_1,p_2>24$ for large $n$.
+
+\begin{lemma}[Boolean vectors]\label{lem:boolrank}
+\begin{enumerate}
+\item Two distinct non-zero vectors in $\{0,1\}^m$ are linearly independent over every field.
+\item A subspace of $\mathbb Q^m$ of dimension $s$ contains at most $2^s$ vectors of $\{0,1\}^m$.
+\item A $0/1$ matrix with at most four rows has the same rank over $\mathbb Q$ and modulo every prime $p>24$.
+\item If two non-zero vectors of $\{-1,0,1\}^m$ are proportional over $\mathbb Q$, they are equal or opposite. If they are linearly independent, the matrix with these two rows has a $2\times2$ minor equal to $\pm1$ or $\pm2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $v=\lambda u$ with $u,v\ne0$, then $\lambda=v_i\in\{0,1\}$ at a position with $u_i=1$, so $\lambda=1$ and $v=u$. (2) Some $s$ coordinates determine the vectors of the subspace, and a $0/1$ vector takes at most $2^s$ values on them. (3) A $j\times j$ minor with $j\le4$ is an integer of absolute value at most $j!\le24$, so it vanishes modulo $p$ only if it vanishes over $\mathbb Q$. (4) In $v=\lambda u$ a position with $u_i\ne0$ forces $\lambda=\pm1$. Otherwise some $2\times2$ minor is non-zero, and it is a difference of two numbers in $\{-1,0,1\}$.
+\end{proof}
+
+\subsection{The first moment}
+
+\begin{lemma}[A small shift]\label{lem:rshift}
+Let $1\le m\le n$, let $\rho\ge8n^{3/2}$, and let $\xi_1,\dots,\xi_m,\zeta_1,\dots,\zeta_m$ be independent and uniform on $\{0,\dots,\rho-1\}$. Then $\Pr\big[\sum_j\xi_j-\sum_j\zeta_j=h\big]\ge1/(8\rho\sqrt n)$ for every integer $h$ with $|h|\le n$.
+\end{lemma}
+
+\begin{proof}
+Let $X=\sum_j\xi_j$ and $p_s=\Pr[X=s]$. Since $\operatorname{Var}X=m(\rho^2-1)/12$, Chebyshev's inequality puts mass at least $11/12$ on an interval of at most $3\rho\sqrt m$ integers, and the Cauchy--Schwarz inequality gives $\Pr\big[X=\sum_j\zeta_j\big]=\sum_sp_s^2\ge(11/12)^2/(3\rho\sqrt m)\ge1/(4\rho\sqrt n)$. The difference $\xi_1-\zeta_1$ has the distribution $f(s)=(\rho-|s|)^+/\rho^2$, which satisfies $|f(s+h)-f(s)|\le|h|/\rho^2$. Convolution with any probability distribution preserves this bound, so the distribution of $X-\sum_j\zeta_j$ has mass at least $1/(4\rho\sqrt n)-n/\rho^2\ge1/(8\rho\sqrt n)$ at $h$.
+\end{proof}
+
+\begin{lemma}[Balanced pairs]\label{lem:rbalanced}
+For all sufficiently large $n=5k$ with $k$ even there are at least $t^9/(16\sqrt n)$ admissible pairs with $|x|=|y|$.
+\end{lemma}
+
+\begin{proof}
+Before admissibility is imposed, the pairs with $x_T=z$ and $|x|=|y|$ number
+\[
+\sum_j\binom{4k}{j}\binom{5k}{j+k/2}=\sum_j\binom{4k}{j}\binom{5k}{9k/2-j}=\binom{9k}{9k/2}
+\]
+by Vandermonde's identity. A binomial distribution with parameters $m$ and $1/2$ puts mass at least $3/4$ on at most $3\sqrt m$ integers around $m/2$, so its largest probability, at the centre, is at least $1/(4\sqrt m)$; with $m=9k<4n$ this gives $\binom{9k}{9k/2}\ge2^{9k}/(4\sqrt{9k})\ge t^9/(8\sqrt n)$. At most $t^8$ of these pairs have $y_T=z$, at most $t^7$ each have $x_R=0$, $y_R=0$ or $x_R=y_R$, and at most $t^6$ have $y_{L^+}=0$. Together these are $o(t^9/\sqrt n)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:rfirst}]
+Take an admissible pair from \cref{lem:rbalanced} and let $\delta=x-y$. Since $|x|=|y|$, the vector $\delta$ has $m$ entries $1$ and $m$ entries $-1$ for some $1\le m\le n$. The filters~\eqref{eq:rfilters} depend only on the low digits and hold with probability $p_1^{-4}p_2^{-2}$. When they hold, $\sigma(x)-\sigma(y)$ is divisible by $p_1$ and by $p_2$, so $\sum_i\delta_ia_i^{\mathrm{lo}}=-hP$ for an integer $h$ with $|h|\le m\le n$, and $\sigma(x)=\sigma(y)$ holds exactly when $\sum_i\delta_ia_i^{\mathrm{hi}}=h$. Given the low digits, the high digits are still independent and uniform, and $\rho=\Theta(t^3)\ge8n^{3/2}$, so \cref{lem:rshift} bounds the conditional probability from below by $1/(8\rho\sqrt n)$. Summing over the pairs of \cref{lem:rbalanced} gives $\Ex Z_{\mathrm{int}}\ge t^9/(16\sqrt n)\cdot p_1^{-4}p_2^{-2}\cdot1/(8\rho\sqrt n)=\mu_0/(128n)$. No independence between different pairs is used.
+\end{proof}
+
+\subsection{The second moment}
+
+\begin{proof}[Proof of \cref{prop:rsecond}]
+$\Ex Z_{\mathrm{mod}}^2$ is the sum, over ordered pairs of admissible pairs $(x,y)$ and $(x',y')$, of the probability that both are counted. For every position $i$ form the pattern $\pi_i=(x_i,y_i,x'_i,y'_i)\in\{0,1\}^4$. Let $V_{L^+}$ and $V_R$ be the rational spans of the patterns at the positions of $L^+$ and of $R$, let $V=V_{L^+}+V_R$, and let
+\[
+d_{L^+}=\dim V_{L^+},\qquad d_R=\dim V_R,\qquad d_V=\dim V,\qquad d_\delta=\operatorname{rank}_{\mathbb Q}\begin{pmatrix}x-y\\x'-y'\end{pmatrix}.
+\]
+Admissibility gives $d_{L^+},d_R\ge2$ and $d_\delta\in\{1,2\}$, and $d_V\ge\max\{d_{L^+},d_R\}$. The number $d_\delta$ is the dimension of the image of $V$ under $\pi\mapsto(\pi_1-\pi_2,\pi_3-\pi_4)$, so all four numbers are determined by the pair of subspaces.
+
+\emph{Probability for given patterns.} The rank of a system of congruences is the rank of its coefficient rows, which is the dimension of the span of the columns, that is, of the patterns. The eight congruences modulo $p_1$ have rank $d_{L^+}+d_R$, because $L^+$ and $R$ are disjoint, and the four modulo $p_2$ have rank $d_V$; by \cref{lem:boolrank} these ranks do not change modulo primes above $24$. If $d_\delta=1$ the two difference rows are equal or opposite and contain a coefficient $\pm1$; if $d_\delta=2$ they have a $2\times2$ minor $\pm1$ or $\pm2$, which is invertible modulo the odd number $\rho$. In both cases the congruences modulo $\rho$ hold with probability $\rho^{-d_\delta}$. By the independence of the three moduli, both pairs are counted with probability at most
+\begin{equation}\label{eq:rpatprob}
+p_1^{-(d_{L^+}+d_R)}p_2^{-d_V}\rho^{-d_\delta}=O\big(t^{-(d_{L^+}+d_R+d_V+3d_\delta)}\big).
+\end{equation}
+This covers dependent pairs as well; no pairwise independence is assumed.
+
+\emph{Number of pattern sequences.} Fix $V_{L^+}$ and $V_R$, let $\alpha$ and $\beta$ be the numbers of $0/1$ vectors in them, and let $\gamma_s$ be the number of $0/1$ vectors $\pi\in V_{L^+}$ with $\pi_1=\pi_3=s$; put $\gamma=\gamma_0+\gamma_1$. Each of the $2k$ positions of $L$ has at most $\alpha$ patterns and each of the $2k$ positions of $R$ at most $\beta$. On $T$ we have $x_T=x'_T=z$, so $\pi_1=\pi_3=0$ on the $k/2$ zeros of $z$ and $\pi_1=\pi_3=1$ on its $k/2$ ones. With $\sqrt{\gamma_0\gamma_1}\le\gamma/2$ the number of pattern sequences is at most
+\begin{equation}\label{eq:rpatcount}
+\alpha^{2k}\beta^{2k}\gamma_0^{k/2}\gamma_1^{k/2}\le\Big(\frac{\alpha^2\beta^2\gamma}{2}\Big)^k.
+\end{equation}
+We show that
+\begin{equation}\label{eq:rkey}
+\frac{\alpha^2\beta^2\gamma}{2}\le2^{d_{L^+}+d_R+d_V+3d_\delta}.
+\end{equation}
+If $d_\delta=2$, then $\alpha\le2^{d_{L^+}}$ and $\beta\le2^{d_R}$ by \cref{lem:boolrank}, and $\gamma\le8$ because eight of the sixteen patterns have $\pi_1=\pi_3$. So the left-hand side is at most $2^{2d_{L^+}+2d_R+2}$, which is at most $2^{d_{L^+}+d_R+d_V+6}$ because $d_{L^+}+d_R-d_V=\dim(V_{L^+}\cap V_R)\le4$.
+
+If $d_\delta=1$, the difference rows are equal or opposite, so $V$ lies in one of the hyperplanes $\pi_1-\pi_2=\pm(\pi_3-\pi_4)$. Each contains exactly six $0/1$ patterns,
+\[
+\{0000,0011,0101,1010,1100,1111\}\quad\text{and}\quad\{0000,0011,0110,1001,1100,1111\},
+\]
+of which four, respectively two, have $\pi_1=\pi_3$. Hence $2\le d_{L^+},d_R\le d_V\le3$, $\alpha\le\min\{2^{d_{L^+}},6\}$, $\beta\le\min\{2^{d_R},6\}$ and $\gamma\le4$, and the four remaining cases are checked in \cref{tab:rcases}, using the smallest possible $d_V$.
+
+\begin{table}[ht]
+\centering
+\caption{The cases $d_\delta=1$ of~\eqref{eq:rkey}.}\label{tab:rcases}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$(d_{L^+},d_R)$ & least $d_V$ & bound on $\alpha^2\beta^2\gamma/2$ & $2^{d_{L^+}+d_R+d_V+3}$ \\
+\midrule
+$(2,2)$ & $2$ & $4^2\cdot4^2\cdot2=512$ & $512$ \\
+$(2,3)$ & $3$ & $4^2\cdot6^2\cdot2=1152$ & $2048$ \\
+$(3,2)$ & $3$ & $6^2\cdot4^2\cdot2=1152$ & $2048$ \\
+$(3,3)$ & $3$ & $6^2\cdot6^2\cdot2=2592$ & $4096$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Summation.} Every subspace in question is spanned by a subset of the sixteen $0/1$ patterns, so there are at most $2^{32}$ pairs of subspaces, independently of $n$. For each pair, \eqref{eq:rpatcount} and~\eqref{eq:rkey} bound the number of pattern sequences by $t^{d_{L^+}+d_R+d_V+3d_\delta}$, and~\eqref{eq:rpatprob} bounds the probability of each by $O(t^{-(d_{L^+}+d_R+d_V+3d_\delta)})$. Each pair of subspaces therefore contributes $O(1)$, and so does the sum.
+\end{proof}
+
+\subsection{Bucket sizes}
+
+\begin{lemma}[Conditional fibre size]\label{lem:rfib}
+Let $I_{x,y}$ indicate that a fixed admissible pair $(x,y)$ is counted by $Z_{\mathrm{mod}}$. For all sufficiently large $n$, $\Ex[\operatorname{fib}(x_R)\mid I_{x,y}=1]\le1+3/p_2+t^2/P\le2$, and the same holds for $y_R$.
+\end{lemma}
+
+\begin{proof}
+Write $v=x_R$ and $v'=y_R$, and fix $w\in\{0,1\}^R$. Then $w$ is counted in $\operatorname{fib}(v)$ if and only if $\sigma_R(w-v)\equiv0$ modulo $p_1$ and modulo $p_2$. The event $I_{x,y}=1$ is an intersection of events on the residues modulo $p_1$, $p_2$ and $\rho$, so conditioned on it these residues remain independent. For $w=v$ the condition holds. For $w\ne v$ the vector $w-v$ is supported on $R$ and non-zero, and it is not in the span of $x$ and $y$ modulo $p_2$: on $L^+$ a combination $\lambda x+\mu y$ vanishes only for $\lambda=\mu=0$, because $x_{L^+}$ and $y_{L^+}$ are independent. So the congruence modulo $p_2$ raises the rank from two to three and holds with conditional probability $1/p_2$. The rational span of $v$ and $v'$ contains at most four $0/1$ vectors (\cref{lem:boolrank}); for the at most three of them other than $v$ we bound the probability modulo $p_1$ by $1$, and they contribute at most $3/p_2$. For every other $w$ the vectors $v$, $v'$ and $w$ are rationally independent, so their $0/1$ matrix has a non-zero $3\times3$ minor of absolute value at most $6$, which does not vanish modulo $p_1$; replacing $w$ by $w-v$ does not change the rank, so the congruence modulo $p_1$ holds with conditional probability $1/p_1$, and both congruences with probability $1/P$. There are $t^2$ choices of $w$, and $1+3/p_2+t^2/P\le2$ because $P\ge2t^2$ and $p_2\ge2t$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:rtrunc}]
+A pair counted by $Z_{\mathrm{int}}$ but not by $Z_{\mathrm{light}}$ is counted by $Z_{\mathrm{mod}}$ and has $\operatorname{fib}(x_R)>n^4$ or $\operatorname{fib}(y_R)>n^4$. So its indicator is at most $I_{x,y}\big(\operatorname{fib}(x_R)+\operatorname{fib}(y_R)\big)/n^4$, and by \cref{lem:rfib}
+\[
+\Ex[Z_{\mathrm{int}}-Z_{\mathrm{light}}]\le\frac1{n^4}\sum_{(x,y)}\Pr[I_{x,y}=1]\cdot4=\frac4{n^4}\Ex Z_{\mathrm{mod}}\le\frac{4\mu_0}{n^4},
+\]
+where the sum is over admissible pairs. No independence between collisions and bucket sizes is used.
+\end{proof}
+
 \section{Test programs and formalisation}\label{app:artefacts}
 
-The submission is accompanied by an archive with a formalisation of part of \cref{sec:structure} and with test programs. Nothing in it is needed to check the proofs in this paper. Its purpose is to make errors less likely and to document the numerical statements of \cref{app:sharp,sec:discussion}.
+The submission is accompanied by an archive with a formalisation of part of \cref{sec:structure} and with test programs. Nothing in it is needed to check the proofs in this paper. Its purpose is to make errors less likely and to document the numerical statements of \cref{app:sharp,sec:random,sec:discussion}.
 
 \subparagraph*{Formalisation.}
 The file \texttt{PessStructure.lean} is checked by Lean~4 (version 4.24.0). It uses the core library only, contains no \texttt{sorry}, and depends on no axioms beyond the three standard ones of Lean. It proves
@@ -124,7 +234,7 @@ The file \texttt{PessStructure.lean} is checked by Lean~4 (version 4.24.0). It u
 It does not cover \cref{thm:stab} and its two lemmas, the existence of the index $j$ in Case~2, \cref{lem:cores}, or any statement about quantum procedures.
 
 \subparagraph*{Tests.}
-\Cref{tab:tests} lists the programs. All of them use fixed seeds, and a script regenerates their output. The instances are small, with at most $14$ numbers for the structural checks and at most $22$ for the experiments on dense instances, so the tests exercise the statements and their constants but say nothing about asymptotic behaviour.
+\Cref{tab:tests} lists the programs. All of them use fixed seeds, and a script regenerates their output. The instances are small, with at most $14$ numbers for the structural checks and at most $22$ for the experiments on dense instances and at most $30$ for the simulation of Algorithm~2, so the tests exercise the statements and their constants but say nothing about asymptotic behaviour.
 
 \begingroup\nolinenumbers
 \begin{center}
@@ -150,7 +260,11 @@ Random dense instances with $20$ and $22$ numbers: collision search in a bin mod
 \texttt{dense\_moments\_check.py} &
 Structured and random lists with at most $13$ numbers and $S\le64$: the bounds~\eqref{eq:moments} and~\eqref{eq:good}, computed exactly, hold in all $1\,150$ configurations in the few-pairs regime. \\
 \texttt{avgcase\_tree.py} &
-Exploratory: counts the solutions sought by the heuristic algorithm for random instances of \cref{sec:discussion}, on up to $50$ numbers. \\
+Exploratory: counts the solutions sought by an earlier heuristic for random inputs, on up to $50$ numbers; not used in the proof of \cref{thm:random}. \\
+\texttt{exact\_audit.py} &
+The finite facts behind \cref{prop:rsecond,lem:rbalanced}: the $117$ subspaces of $\mathbb Q^4$ spanned by $0/1$ patterns, inequality~\eqref{eq:rkey} for all $13\,066$ pairs of such subspaces whose two difference rows are non-zero, the two six-pattern hyperplanes, and the counts $48\,620$ and $30\,024$ of balanced and of admissible balanced pairs for $k=2$. No failure. \\
+\texttt{algorithm2\_sim.py} &
+Algorithm~2 run classically, with exhaustive search in place of quantum search, on random inputs with $20$ and $30$ numbers: it finds a pair in about $7\%$ of the trials. \\
 \bottomrule
 \end{tabular}
 \end{minipage}
@@ -167,5 +281,8 @@ ChatGPT (OpenAI) was used in the research that led to a first version of this pa
 \subparagraph*{This version.}
 Claude (Anthropic) was used to review the first version and to prepare the present one. Its contributions are the proof of \cref{thm:stab} given in \cref{sec:stability}, with the constant $3\pi+1$ in place of $17$; the results of \cref{app:sharp}; the three-case form of \cref{lem:kernel}; \cref{prop:bb} and its proof; \cref{sec:groups}; the comparison with the literature; the test programs and the Lean formalisation of \cref{app:artefacts}; and the text and figures of this version.
 
+\subparagraph*{Random inputs.}
+\Cref{sec:random} and \cref{app:random} are based on a written proof of \cref{thm:random} that was produced in a conversation with a large language model. Claude checked this proof step by step, wrote the programs \texttt{exact\_audit.py} and \texttt{algorithm2\_sim.py}, translated the proof into the notation of this paper and integrated it.
+
 \subparagraph*{Responsibility.}
-The authors posed the problem, directed the work, and take full responsibility for the content of the paper. The paper contains proofs of all its theorems, propositions, lemmas and corollaries. The statements of \cref{sec:structure} were in addition tested numerically and partly formalised; the tests and the formalisation were themselves written with the help of Claude, and for the formalised statements it is the Lean kernel, not the model, that certifies correctness.
+The author posed the problem, directed the work, and takes full responsibility for the content of the paper. The paper contains proofs of all its theorems, propositions, lemmas and corollaries. The statements of \cref{sec:structure} were in addition tested numerically and partly formalised; the tests and the formalisation were themselves written with the help of Claude, and for the formalised statements it is the Lean kernel, not the model, that certifies correctness.

@@ -17,7 +17,7 @@ for name, expected in manifest['files'].items():
     data = path.read_bytes()
     assert sha(data) == expected, name
     files['supplied/'+name] = data
-for name in ('reproduce.py','requirements.txt'):
+for name in ('reproduce.py','requirements.txt','random_inputs/exact_audit.py','random_inputs/algorithm2_sim.py'):
     files[name] = (sup/name).read_bytes()
 files['supplied_manifest.json'] = (json.dumps({'files':manifest['files']},indent=2)+'\n').encode()
 files['README.md'] = b'''# Anonymous supplementary material
@@ -34,6 +34,11 @@ Install Python 3, a C compiler and the dependencies, then run:
 
 The default bounded profile writes to a fresh temporary directory. Use --output to choose
 another fresh directory; --full runs the expensive complete numerical schedule.
+The two programs for random inputs (Section 8 and Appendix D) need only Python 3:
+
+    python3 random_inputs/exact_audit.py
+    python3 random_inputs/algorithm2_sim.py
+
 To compile the unchanged core-only proof as well, supply Lean 4.24.0:
 
     python3 reproduce.py --lean /path/to/lean-4.24.0/bin/lean

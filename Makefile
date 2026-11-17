@@ -16,6 +16,8 @@ check:
 	$(PYTHON) checks/check_simplification.py
 	$(PYTHON) checks/check_direct_walk.py
 	$(PYTHON) build_arxiv.py --check
+	$(PYTHON) supplement/random_inputs/exact_audit.py
+	$(PYTHON) supplement/random_inputs/algorithm2_sim.py
 
 paper:
 	$(PYTHON) build_paper.py

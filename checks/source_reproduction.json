@@ -1,39 +1,41 @@
 {
   "status": "PASS",
   "source_archive": "dist/PESS_ICALP_sources.zip",
-  "archive_sha256": "9710b16702ab124df5455454673972b71985503524ada3363125b9b264ed497f",
-  "review_pdf_sha256": "75e97d49a47493c28cd42f5f1d874e7e112dc2c3a61741bef19797bf62331135",
-  "rebuilt_pdf_sha256": "3b4de6e402a96dbd58067b3602061cedfbab30e161fe90a94c09341602f75c32",
+  "archive_sha256": "fa7996e63a53b19f3c0701a4d4600b1403447712ed5b4244e342daab09a67c3b",
+  "review_pdf_sha256": "b1d226523e76ca714e79c80f24249d8358357e7d52f2ade6b0bd0a265e6a96bc",
+  "rebuilt_pdf_sha256": "148560aa13357f4fd0bbf806bfc99da78bfe578e2d33526076666bc43ebbcb6c",
   "clean_extraction_build": "PASS",
-  "pages": 31,
-  "appendix_start_pdf_page": 26,
-  "appendix_pages": 6,
+  "pages": 38,
+  "appendix_start_pdf_page": 30,
+  "appendix_pages": 9,
   "appendix_page_range_inclusive": [
-    26,
-    31
+    30,
+    38
   ],
-  "review_pages_including_title_and_references": 26,
+  "review_pages_including_title_and_references": 30,
   "review_page_range_inclusive": [
     1,
-    26
+    30
   ],
   "reference_pages": 3,
   "reference_page_range_inclusive": [
-    24,
-    26
+    28,
+    30
   ],
   "main_text_start_pdf_page": 2,
-  "references_start_pdf_page": 24,
-  "main_text_pages": 23,
+  "references_start_pdf_page": 28,
+  "main_text_pages": 27,
   "main_text_page_range_inclusive": [
     2,
-    24
+    28
   ],
   "page_count_convention": "Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.",
   "latex_warnings": [],
-  "layout_notices": [],
+  "layout_notices": [
+    "Underfull \\vbox (badness 4036) has occurred while \\output is active []"
+  ],
   "page_by_page_extracted_text_identical": true,
   "anonymous_identifier_scan": "PASS",
   "scope": "Fresh source archive rebuild matches current page text and pagination; supplied PDF byte identity and mathematical certification are not claimed.",
-  "date": "2026-11-15"
+  "date": "2026-11-17"
 }

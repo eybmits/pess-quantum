@@ -1,6 +1,6 @@
 \section{Technical overview}\label{sec:overview}
 
-This section explains both algorithms on a running example and derives the exponents $1/3$ and $1/4$. Constants and polynomial factors are suppressed here; precise statements and proofs follow in \cref{sec:structure,sec:primitives,sec:mainproof}.
+This section explains both worst-case algorithms on a running example and derives the exponents $1/3$ and $1/4$; \cref{sec:ov-random} explains the exponent $1/5$ for random inputs. Constants and polynomial factors are suppressed here; precise statements and proofs follow in \cref{sec:structure,sec:primitives,sec:mainproof}.
 
 \subparagraph*{What we use from quantum computing.}
 No background in quantum algorithms is needed beyond three facts, which we use as black boxes.
@@ -168,4 +168,30 @@ Worst case & $N^{1/3}$ & $N^{1/4}$ \\
 \end{tabular}
 \end{table}
 
-\subparagraph*{Why not faster?} At $A\approx N^{3/4}$ and $S=N^{1/4}$ all costs coincide: the kernel has $N^{3/4}$ subsets and may have excess $N^{1/2}$, so that the sampler, the witness search, the table and the dense alternative each cost $N^{1/4}$. For larger $A$ the cost is that of collision search in a bin, and \cref{sec:discussion} shows that our analysis of this step cannot give a smaller exponent; this is not a lower bound for all algorithms. Improving the exponent therefore calls for stronger structural guarantees or a new way of using the additive structure inside a bin.
+\subparagraph*{Why not faster?} At $A\approx N^{3/4}$ and $S=N^{1/4}$ all costs coincide: the kernel has $N^{3/4}$ subsets and may have excess $N^{1/2}$, so that the sampler, the witness search, the table and the dense alternative each cost $N^{1/4}$. For larger $A$ the cost is that of collision search in a bin, and \cref{sec:discussion} shows that our analysis of this step cannot give a smaller exponent; this is not a lower bound for all algorithms. Improving the exponent therefore calls for stronger structural guarantees or a new way of using the additive structure inside a bin. \Cref{sec:ov-random} shows such a way for random inputs, which are not PESS instances.
+
+\subsection{Random inputs and the exponent \texorpdfstring{$1/5$}{1/5}}\label{sec:ov-random}
+
+Now let $a_1,\dots,a_n$ be independent and uniform on $\{1,\dots,U\}$ with $U=\Theta(2^n)$. There is no pigeonhole promise, but subset sums behave like random numbers of size about $2^n$, and pairs with equal sums are plentiful. Put $t=2^{n/5}$, split the positions into blocks $L$, $T$ and $R$ of sizes $2n/5$, $n/5$ and $2n/5$, fix a balanced assignment $z$ of $T$, and choose primes $p_1\approx t$ and $p_2\approx2t$ (\cref{fig:rblocks}). Both families below consist of subsets whose parts on $L\cup T$ and on $R$ each have sum $1$ modulo $p_1$ and whose total sum is $0$ modulo $p_2$.
+\begin{itemize}
+\item \emph{Stored:} the subsets with part $z$ on $T$; there are about $2^{4n/5}/(p_1^2p_2)\approx t$ of them.
+\item \emph{Searched:} the subsets with any other part on $T$; there are about $2^n/(p_1^2p_2)\approx t^2$ of them, and Grover search over their parts on $L\cup T$ reads each part on $R$ from a bucket of typically constant size.
+\end{itemize}
+A stored and a searched subset already agree modulo $P=p_1p_2\approx t^2$, so their sums, of size about $t^5$, coincide with probability about $t^2/t^5$. There are about $t\cdot t^2$ such pairs, and
+\[
+t\cdot t^2\cdot t^2=t^5=2^n
+\]
+says that about one collision is expected. Building the table costs $t$, and the search costs $\sqrt{t^2}=t$, so time and memory are $2^{n/5}$. The difficulty is that the families are far from independent; a second-moment computation over the rank patterns of pairs of pairs shows that a collision exists with probability $\Omega(n^{-2})$ (\cref{sec:random}).
+
+\begin{figure}[ht]
+\centering
+\begin{tabular}{@{}l|c|c|c@{}}
+ & $L$ ($2n/5$ positions) & $T$ ($n/5$) & $R$ ($2n/5$) \\
+\hline
+stored, about $t$ & any part & $z$ & part from a light bucket \\
+searched, about $t^2$ & \multicolumn{2}{c|}{Grover over parts on $L\cup T$ with $T$-part $\ne z$} & part from a light bucket \\
+\hline
+filters & \multicolumn{2}{c|}{sum $\equiv1\pmod{p_1}$} & sum $\equiv1\pmod{p_1}$ \\
+\end{tabular}
+\caption{The three blocks of Algorithm~2. In addition, the total sum of every stored and searched subset is $0$ modulo $p_2$.}\label{fig:rblocks}
+\end{figure}

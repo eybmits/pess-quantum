@@ -2,7 +2,7 @@
 
 **[Read the current paper](build/PESS_Complete_Paper.pdf)** (anonymous ICALP version) · [Named arXiv version](build/PESS_arXiv.pdf) · [Editable LaTeX](manuscript/PESS_Complete_Paper.tex) · [Current supplement](supplement/README.md) · [ICALP preparation](docs/ICALP_2027.md)
 
-Private research repository of Markus Baumann, LMU Munich. The active paper is the new version supplied on **10 November 2026**, under the title above, targeting **ICALP 2027, Track A: Algorithms, Complexity and Games**. Its PDF and source bundle are preserved in [reference/2026-11-10](reference/2026-11-10/); the preceding 26-page paper is [archived](history/2026-11-10-before-new-version/). The supplied PDF has 30 pages; the current rebuild, with the citation and claim corrections of 15 November, has 31. [Current validation](checks/submission_revision.json) records the actual rebuilt pagination and differences from the supplied artifact.
+Private research repository of Markus Baumann, LMU Munich. The active paper is the new version supplied on **10 November 2026**, under the title above, targeting **ICALP 2027, Track A: Algorithms, Complexity and Games**. Its PDF and source bundle are preserved in [reference/2026-11-10](reference/2026-11-10/); the preceding 26-page paper is [archived](history/2026-11-10-before-new-version/). The supplied PDF has 30 pages; the current rebuild, with the citation and claim corrections of 15 November and the random-inputs theorem of 17 November, has 38. [Current validation](checks/submission_revision.json) records the actual rebuilt pagination and differences from the supplied artifact.
 
 ## Results and model
 
@@ -12,7 +12,9 @@ QRACM provides coherent access to tables built classically and fixed during each
 
 The proof combines Fourier sampling of excess with classical structure. The new stability proof gives `A=∑|aᵢ−2^(i−1)|≤(3π+1)D`, hence `1≤A<21F` under PESS. A shared carry construction supplies a modular kernel and small cores retaining collision excess. Sparse and dense quantum routes yield the main bound. The paper also gives modular time `O*(q^(1/3))`, finite-abelian-group and non-negative-vector extensions, and bounds for small total weight or near-binary inputs. Its black-box comparison concerns generic collision queries, not a lower bound for PESS. See [claims and assumptions](docs/CLAIMS.md).
 
-This version has eight main sections and five appendices. It replaces the old binary-encoded bounded-digit exposition with group/vector results and a remark on separable keys with polynomial-size coordinate domains. The arbitrary bounded-digit theorem and earlier adaptive expected-time refinements remain in history; they are not silently carried into the current claims.
+Since 17 November the paper also proves **Theorem 1.3 (random inputs)**: for `n` numbers uniform on `{1,…,U}` with `U=Θ(2^n)` and no promise, two subsets with equal sum are found with probability `Ω(n^{-2})` in time `O*(2^(n/5))` with as many QRACM records, against the classical `O*(2^(n/4))` of Bhati et al. It is proved in Section 8 and Appendix D from a [supplied note](reference/2026-11-17/README.md); see the [integration audit](audits/random_inputs_2026-11-17.md).
+
+This version has nine main sections and six appendices. It replaces the old binary-encoded bounded-digit exposition with group/vector results and a remark on separable keys with polynomial-size coordinate domains. The arbitrary bounded-digit theorem and earlier adaptive expected-time refinements remain in history; they are not silently carried into the current claims.
 
 ## Reproduction
 

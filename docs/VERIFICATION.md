@@ -18,6 +18,10 @@ During adoption, bounded reproduction included 23,866 all-list structural cases,
 
 The tests check finite classical identities and inequalities. They do not simulate a quantum implementation, prove universal stability or the `3/2` conjecture, establish asymptotic resource bounds, or turn the suggested random-instance `2^(n/5)` behavior into a theorem. Time-limited search evaluation counts are hardware-dependent.
 
+## Random inputs (17 November 2026)
+
+Theorem 1.3 has no formal proof. [exact_audit.py](../supplement/random_inputs/exact_audit.py) checks in exact arithmetic the finite facts its second-moment and balanced-pair arguments use, and [algorithm2_sim.py](../supplement/random_inputs/algorithm2_sim.py) runs Algorithm 2 classically on random inputs with 20 and 30 numbers. Neither checks the quantum search, the asymptotic success bound or the moment inequalities for general `n`. See the [integration audit](../audits/random_inputs_2026-11-17.md).
+
 ## Historical Lean 4.35 package
 
 All **1,166 supplied files** remain unchanged under [formalization/verified](../formalization/verified/). Their recorded 25 October 2026 audit uses Lean 4.35.0 and lists 327 PESS modules, 245 vendored modules, 3,549 explicitly declared project theorems/lemmas and 22,256 audited declarations. These are different inventories. [The consistency checker](../checks/check_lean_certificate.py) checks original hashes and recorded audits; it is not a fresh run of this older package.
