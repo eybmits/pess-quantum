@@ -1,4 +1,4 @@
-"""Shared mechanical checks for the anonymous ICALP preparation draft."""
+"""Shared mechanical checks for the paper and its two builds (ICALP anonymous, arXiv named)."""
 from pathlib import Path
 import hashlib
 import json
@@ -6,7 +6,15 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 TITLE = 'Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum'
-SOURCE_KIND = 'User-supplied 10 November ICALP paper and supplement, rebuilt with authentic template dependencies and documented local corrections.'
+SOURCE_KIND = 'One paper in the article class with two builds from the same files: anonymous for ICALP 2027 Track A, named for arXiv.'
+ENTRY = 'PESS_Complete_Paper.tex'
+# The arXiv build reads the author from AUTHOR_FILE; the ICALP build gets ANONYMOUS_AUTHOR_FILE
+# in its place. No other source file may name the author.
+AUTHOR_FILE = 'author.tex'
+ANONYMOUS_AUTHOR_FILE = 'author-anonymous.tex'
+VARIANTS = {'icalp': 'PESS_ICALP', 'arxiv': 'PESS_arXiv'}
+# The only text in which the two PDFs may differ: the author line on the title page.
+AUTHOR_LINES = {'icalp': 'Anonymous author(s)', 'arxiv': 'Markus Baumann LMU Munich, Germany'}
 SUPPLIED_PDF_PATH = 'reference/2026-11-10/PESS_supplied.pdf'
 SUPPLIED_PDF_SHA256 = 'c09623681a8e8202cb1bfd2f8c6a9b331cca4cca99c7a5dd89c02a89e48e49b5'
 SUPPLIED_PDF_PAGES = 30
@@ -17,21 +25,22 @@ PRESERVED_REFERENCE_PDFS = {
     'reference/PESS_ICALP_submission.pdf': 'e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618',
     'reference/PESS_STOC_accessible.pdf': '4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558',
 }
-# Editorial targets for the submission version (17 November 2026): a main text that
-# fills, and must not exceed, the ten pages after the title page that ICALP 2027 Track A
-# reads for sure. The venue sets no page or abstract limit; these only catch accidental growth.
-EDITORIAL_MAX_PAGES = 28
-EDITORIAL_MAX_REVIEW_PAGES = 13
-EDITORIAL_MAX_MAIN_PAGES = 10
-EDITORIAL_MAX_ABSTRACT_WORDS = 170
-APPENDIX_TITLES = ('Model and quantum search', 'Witness recovery and the sparse route', 'Residue bins and the modular algorithm', 'The structure of pigeonhole instances', 'The algorithm for integer sums', 'Groups and short integer solutions', 'The black-box barrier', 'Test programs and formalisation', 'Use of AI tools')
+# Editorial targets (20 November 2026, tutorial revision). ICALP 2027 Track A sets no page or abstract limit and
+# reads the abstract, the references and the ten pages after the title page for sure; these
+# numbers only catch accidental growth.
+EDITORIAL_MAX_PAGES = 38
+EDITORIAL_MAX_ABSTRACT_WORDS = 220
+GUARANTEED_PAGES_AFTER_TITLE = 10
+SECTION_TITLES = ('Introduction', 'Our techniques', 'Preliminaries', 'Sampling the excess', 'A table and bins', 'Structure: proof of Theorem 1.2', 'The structural property with a constant', 'Representations and windows: proof of Theorems 1.1 and 1.3', 'Random inputs: proof of Theorem 1.4', 'Conclusion and open problems')
+APPENDIX_TITLES = ('Proof of Proposition 5.3', 'A lower bound for black-box collision finding', 'Search with a cap, and finite precision', 'Groups and short integer solutions', 'Test programs and formalisation', 'Details on the use of AI tools')
 FIGURE_ASSETS = frozenset()
-INLINE_FIGURE_SOURCES = frozenset({'intro.tex', 'overview.tex'})
-CONTENT_ANCHORS = ('Integer sums', 'Polynomial space', 'Modular sums', 'Stability', 'Rank strip', 'Carry weights and lift', 'Kernel', 'Cores', 'Excess sampler', 'Sparse route', 'Dense route', 'Short integer solutions', 'Black-box barrier', 'One Fourier transform', 'Comparison with the classical algorithms', 'Why not faster?', 'Use of AI tools')
+INLINE_FIGURE_SOURCES = frozenset({'techniques.tex'})
+CONTENT_ANCHORS = ('Our results', 'Open Question 3', 'Ingredient 1: sampling the excess', 'Ingredient 4: representations', 'Ingredient 5: windows', 'Declaration on the use of AI tools', 'Integer sums', 'Time–space trade-off', 'Modular sums', 'Structural property', 'Random inputs', 'Sum and rank', 'Carry weights and lift', 'Reduction for small', 'Reduction for large', 'Excess sampler', 'Random bins', 'Moments', 'Table with representations', 'Many collisions', 'Polynomial space', 'Local limit theorem', 'Short integer solutions', 'Black-box barrier', 'Relation to the sampler', 'Details on the use of AI tools')
+# The proof of the trade-off theorem ends before this heading; its page is recorded.
+MAIN_PROOF_END_MARKER = 'Running time in terms of'
+# The bibliography style is the plainurl.bst of the LIPIcs author kit, unchanged.
 LIPICS_RELEASE = 'v2021.1.3'
-TEMPLATE_ASSETS = ('lipics-v2021.cls', 'plainurl.bst', 'cc-by.pdf',
-                   'lipics-logo-bw.pdf', 'orcid.pdf')
-SECTION_TITLES = ('Introduction', 'Stage 1: sampling the excess', 'Stage 2: a table, and many collisions', 'Stage 3: structure', 'Extensions, limits and open problems')
+TEMPLATE_ASSETS = ('plainurl.bst',)
 
 
 def uncomment(source):
@@ -49,7 +58,7 @@ def manuscript_asset(manuscript, name):
 
 
 def current_sources(root=ROOT):
-    """Read only the entry point's input tree, excluding historical documents."""
+    """Read only the entry point's input tree (which includes AUTHOR_FILE), comments removed."""
     manuscript = root / 'manuscript'
     sources = {}
 
@@ -63,7 +72,7 @@ def current_sources(root=ROOT):
         for stem in re.findall(r'\\(?:input|include)\{([^}]+)\}', sources[path]):
             visit(manuscript_asset(manuscript, stem if stem.endswith('.tex') else stem + '.tex'))
 
-    visit(manuscript / 'PESS_Complete_Paper.tex')
+    visit(manuscript / ENTRY)
     return sources
 
 
@@ -142,23 +151,24 @@ def template_integrity(root=ROOT):
 
 
 def layout_findings(sources):
+    """The format of the call: readable type, one column, one-inch margins, A4."""
     text = '\n'.join(sources.values())
     errors = []
     matches = re.findall(r'\\documentclass(?:\[([^]]*)\])?\{([^}]+)\}', text)
-    if len(matches) != 1 or matches[0][1] != 'lipics-v2021':
-        errors.append('Exactly one official lipics-v2021 document class is required')
-    elif not {'a4paper', 'anonymous'}.issubset(set(matches[0][0].replace(' ', '').split(','))):
-        errors.append('Anonymous A4 class options are required')
-    if r'\hideLIPIcs' not in text:
-        errors.append('Pre-final draft must hide publication metadata with hideLIPIcs')
+    if len(matches) != 1 or matches[0][1] != 'article':
+        errors.append('Exactly one article document class is required')
+    elif set(matches[0][0].replace(' ', '').split(',')) != {'11pt', 'a4paper'}:
+        errors.append('Class options must be 11pt and a4paper (no twocolumn)')
+    if not re.search(r'\\usepackage\[margin=1in\]\{geometry\}', text):
+        errors.append('One-inch margins are required')
     if not re.search(r'\\bibliographystyle\{plainurl\}', text):
-        errors.append('The official plainurl bibliography style is required')
-    disallowed_packages = {'geometry', 'enumitem', 'paralist', 'times', 'newtxtext',
-                           'mathptmx', 'fullpage', 'savetrees', 'titlesec', 'setspace'}
+        errors.append('The plainurl bibliography style is required')
+    disallowed_packages = {'enumitem', 'paralist', 'times', 'newtxtext', 'mathptmx', 'fullpage',
+                           'savetrees', 'titlesec', 'setspace', 'multicol'}
     for packages in re.findall(r'\\usepackage(?:\[[^]]*\])?\{([^}]+)\}', text):
         for package in packages.split(','):
             if package.strip() in disallowed_packages:
-                errors.append('Template override package: ' + package.strip())
+                errors.append('Layout override package: ' + package.strip())
     if re.search(r'\\(?:setlength|addtolength)\s*\{?\\(?:textwidth|textheight|parskip|parindent|baselineskip|oddsidemargin|evensidemargin|topmargin)\b', text):
         errors.append('Custom page or paragraph dimension override')
     if re.search(r'\\(?:renewcommand|renewenvironment)\*?\s*\{?\\?(?:normalsize|small|abstract|maketitle|baselinestretch)\b', text):
@@ -166,39 +176,87 @@ def layout_findings(sources):
     return errors
 
 
-def main_text_page_count(texts):
-    start = next((i for i, text in enumerate(texts) if SECTION_TITLES[0] in normalized(text)), None)
-    references = next((i for i, text in enumerate(texts)
-                       if re.search(r'(?m)^\s*References\s*\d*\s*$', text)), None)
-    appendix = next((i for i, text in enumerate(texts)
-                     if APPENDIX_TITLES[0] in normalized(text)), None)
-    # The supplied complete version shares both boundary pages: closing main
-    # text/references and final references/Appendix A. Count each range honestly.
-    review_end = len(texts) if appendix is None else appendix + 1
-    return {'appendix_start_pdf_page': None if appendix is None else appendix + 1,
-            'appendix_pages': 0 if appendix is None else len(texts) - appendix,
-            'appendix_page_range_inclusive': None if appendix is None else [appendix + 1, len(texts)],
-            'review_pages_including_title_and_references': review_end,
-            'review_page_range_inclusive': [1, review_end],
-            'reference_pages': None if references is None else review_end - references,
-            'reference_page_range_inclusive': None if references is None else [references + 1, review_end],
-            'main_text_start_pdf_page': None if start is None else start + 1,
-            'references_start_pdf_page': None if references is None else references + 1,
-            'main_text_pages': None if start is None or references is None else references - start + 1,
-            'main_text_page_range_inclusive': None if start is None or references is None else [start + 1, references + 1],
-            'page_count_convention': 'Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.'}
+def variant_sources(variant, root=ROOT):
+    """File name -> bytes of the TeX files of one build; the entry point is called main.tex.
+
+    The ICALP build differs from the arXiv build in AUTHOR_FILE alone.
+    """
+    manuscript = root / 'manuscript'
+    entry = (manuscript / ENTRY).resolve()
+    files = {}
+    for path in current_sources(root):
+        name = 'main.tex' if path == entry else path.relative_to(manuscript.resolve()).as_posix()
+        files[name] = path.read_bytes()
+    if AUTHOR_FILE not in files:
+        raise ValueError(f'The entry point must input {AUTHOR_FILE}')
+    if variant == 'icalp':
+        files[AUTHOR_FILE] = manuscript_asset(manuscript, ANONYMOUS_AUTHOR_FILE).read_bytes()
+    elif variant != 'arxiv':
+        raise ValueError(f'Unknown build: {variant}')
+    return files
+
+
+def source_anonymity_findings(root=ROOT):
+    """Leaks in any file of the ICALP build, comments included. Empty means that replacing
+    AUTHOR_FILE is all it takes to make the paper anonymous."""
+    found = {}
+    for name, data in variant_sources('icalp', root).items():
+        findings = anonymity_findings(data.decode('utf-8'))
+        if findings:
+            found[name] = findings
+    return found
+
+
+def build_differences(icalp_texts, arxiv_texts):
+    """Compare the extracted text of the two PDFs page by page.
+
+    Returns a list of differences that are not the author line; empty means the builds are
+    the same paper. Both lists hold one string per page. White space is ignored: the text
+    extraction inserts spaces by a heuristic that depends on the internal names of the fonts,
+    and these names differ between the two builds because their title pages differ.
+    """
+    if len(icalp_texts) != len(arxiv_texts):
+        return [f'page counts differ: ICALP {len(icalp_texts)}, arXiv {len(arxiv_texts)}']
+    found = []
+    for number, (anonymous, named) in enumerate(zip(icalp_texts, arxiv_texts), 1):
+        anonymous, named = normalized(anonymous), normalized(named)
+        if number == 1:
+            if named.count(AUTHOR_LINES['arxiv']) != 1 or anonymous.count(AUTHOR_LINES['icalp']) != 1:
+                found.append('page 1: author line not found exactly once')
+            named = named.replace(AUTHOR_LINES['arxiv'], AUTHOR_LINES['icalp'])
+        if ''.join(anonymous.split()) != ''.join(named.split()):
+            found.append(f'page {number}: text differs')
+    return found
+
+
+def page_layout(texts):
+    """Where the parts of the paper start, in PDF pages (the title page is page 1)."""
+    def first(pattern):
+        return next((i + 1 for i, text in enumerate(texts) if re.search(pattern, text)), None)
+
+    def heading(number, title):
+        words = r'\s+'.join(re.escape(word) for word in title.split())
+        return first(rf'(?m)^\s*{number}\s+{words}\s*$')
+
+    sections = {title: heading(number, title) for number, title in enumerate(SECTION_TITLES, 1)}
+    appendices = {title: heading('ABCDEFGH'[i], title) for i, title in enumerate(APPENDIX_TITLES)}
+    last_read = 1 + GUARANTEED_PAGES_AFTER_TITLE
+    return {'pages': len(texts),
+            'title_page': 1,
+            'section_start_pages': sections,
+            'references_start_page': first(r'(?m)^\s*References\s*$'),
+            'appendix_start_pages': appendices,
+            'pages_read_for_sure': [2, last_read],
+            'tradeoff_theorem_proof_ends_on_page': first(re.escape(MAIN_PROOF_END_MARKER)),
+            'sections_starting_on_pages_read_for_sure': [t for t, page in sections.items() if page and page <= last_read]}
 
 
 def main_section_positions(text):
-    """Locate numbered headings, avoiding prose such as 'The algorithm uses'.
-
-    The optional trailing integer is the LIPIcs review line number extracted
-    next to the heading; it is not part of the section title.
-    """
+    """Locate numbered section headings in the text of the whole PDF, in order."""
     positions = []
     for number, title in enumerate(SECTION_TITLES, 1):
         title_pattern = r'\s+'.join(re.escape(word) for word in title.split())
-        match = re.search(rf'(?m)^\s*{number}\s+{title_pattern}\s*\d*\s*$', text)
+        match = re.search(rf'(?m)^\s*{number}\s+{title_pattern}\s*$', text)
         positions.append(-1 if match is None else match.start())
     return positions
 

@@ -4,14 +4,25 @@ The [supplied package](supplied/README.md) belongs to **Sampling the Excess: Fas
 
 ## Random inputs
 
-Two programs added on 17 November 2026 accompany the random-inputs result, which has since moved from the paper into the draft note [notes/random-inputs](../notes/random-inputs/README.md); they are not part of the anonymous ICALP supplement any more. They are not part of the supplied files and need only Python 3:
+Three programs accompany the theorem on random inputs (Theorem 1.4, Section 9 of the paper). `moment_checks.py` is part of the anonymous supplement. The other two were added on 17 November 2026 for the earlier proof, which is now the draft note [notes/random-inputs](../notes/random-inputs/README.md); they stay in the repository and are not part of the anonymous supplement. None of the three is part of the supplied files, and they need only Python 3:
 
 ```sh
 python3 supplement/random_inputs/exact_audit.py   # finite facts behind the second moment and the balanced-pair count, exact arithmetic
+python3 supplement/random_inputs/moment_checks.py  # random-inputs theorem (Theorem 1.4): counting inequalities exhaustively, local estimate numerically
 python3 supplement/random_inputs/algorithm2_sim.py  # the algorithm of the note run classically on random inputs with 20 and 30 numbers
 ```
 
-The exact audit recounts the 117 Boolean-spanned subspaces of Q^4, checks the key inequality of the second-moment proof on all 13,066 relevant subspace pairs, the two six-pattern hyperplanes and the balanced-pair counts for `k=2`. The simulation replaces quantum search by exhaustive search and illustrates the algorithm; it does not measure the asymptotic success bound. `make check` and the hosted workflow run both.
+The exact audit recounts the 117 Boolean-spanned subspaces of Q^4, checks the key inequality of the second-moment proof on all 13,066 relevant subspace pairs, the two six-pattern hyperplanes and the balanced-pair counts for `k=2`. The simulation replaces quantum search by exhaustive search and illustrates the algorithm; it does not measure the asymptotic success bound. `make check` and the hosted workflow run all three.
+
+## The exponent 7/32
+
+One program, added on 20 November 2026, accompanies Theorem 1.1 (the exponent `7/32`, Section 8 of the paper) and Lemma 6.1. It is part of the anonymous supplement and of `make check`.
+
+```sh
+python3 supplement/exponent_7_32/finite_checks.py
+```
+
+It checks the nine exponents in the proof of the theorem, all of which are at most `0.2186`, and the exponents for the modular problem; Lemma 6.1 on all sorted instances with at most five numbers; the lemma on the reduction for small `A` with many collisions on all instances with at most seven numbers to which it applies and on random ones, including the lifting of every collision; the identities of the sampler with windows on small modular keys; and the table with representations at small scale. It simulates no quantum procedure and tests no asymptotic statement.
 
 ## Checked replay
 

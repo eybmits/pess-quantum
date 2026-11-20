@@ -1,0 +1,5 @@
+# Supplied draft on high success probability — 19 November 2026
+
+[Random_Equal_Subset_Sum_High_Success.pdf](Random_Equal_Subset_Sum_High_Success.pdf) and its [LaTeX source](Random_Equal_Subset_Sum_High_Success.tex) are the user-supplied draft *High success probability for the asymmetric quantum filter on random integer Equal Subset Sum* (6 pages, dated 19 November 2026, "proof draft for independent review"). It was produced with Claude Opus 5.5, by the author's statement of 20 November 2026; this note first said Codex (OpenAI), which had been inferred from the name of the folder the draft was supplied from. The bytes are unchanged; SHA-256 of the PDF: `8636fad4f2922634a6724ff68955c85353014514557ec57845101b0b1efbbcca`.
+
+The draft strengthens the random-inputs theorem of the [earlier note](../2026-11-17/README.md) from success probability `Ω(n^{-2})` to `1−o(1)` at the same exponent `1/5`. It is the source of Theorem 1.6 and Section 6 of the compact paper in `arxiv/`. See the [integration audit](../../audits/random_inputs_high_success_2026-11-19.md).

@@ -1,8 +1,8 @@
 # Reproduction
 
-The [active paper](../manuscript/PESS_Complete_Paper.tex) adopts the PDF, source ZIP and supplement supplied on 10 November 2026. Original PDF and sources are preserved under [reference/2026-11-10](../reference/2026-11-10/); original supplementary files remain under [supplement/supplied](../supplement/supplied/). Current artifacts are identified in [validation](../checks/submission_revision.json).
+The [paper](../manuscript/PESS_Complete_Paper.tex) descends from the PDF, source ZIP and supplement supplied on 10 November 2026. Original PDF and sources are preserved under [reference/2026-11-10](../reference/2026-11-10/); original supplementary files remain under [supplement/supplied](../supplement/supplied/). Current artifacts are identified in [validation](../checks/submission_revision.json).
 
-## Paper and source archive
+## Paper: one source, two builds
 
 Install Python 3.10+, `latexmk`, a full TeX distribution with BibTeX and TikZ, and Poppler. From the repository root:
 
@@ -12,21 +12,15 @@ make paper
 make package
 ```
 
-`make package` exports separate anonymous archives: `dist/PESS_ICALP_sources.zip` and `dist/PESS_ICALP_supplement.zip`. The latter includes the unchanged supplied files under `supplied/`, a checked replay wrapper, pinned NumPy dependency and anonymous instructions; private machine-path audit records are excluded.
+`make paper` runs `build_paper.py`, `checks/validate_documents.py` and `checks/preflight.py --release`. The build script copies the input tree of `manuscript/PESS_Complete_Paper.tex` into `build/icalp/` and `build/arxiv/`, puts `author-anonymous.tex` in the place of `author.tex` for the ICALP build, and compiles both with `latexmk`. It writes `build/PESS_ICALP.pdf` and `build/PESS_arXiv.pdf` and fails
 
-The active source archive has entry point `main.tex`. Extract it into an empty directory and run:
+- on any LaTeX or BibTeX warning or overfull box;
+- if any file of the ICALP build, comments included, or the ICALP PDF (text, metadata, link targets) names the author, the affiliation, the repository or a local path;
+- if the two PDFs differ in page count, or if the extracted text of any page differs in anything but the author line on page 1.
 
-```sh
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-```
+`make package` writes three archives. `dist/PESS_ICALP_sources.zip` and `dist/PESS_arXiv_sources.zip` have entry point `main.tex` and hold the same files except `author.tex`; the arXiv archive also carries the supplement as ancillary files under `anc/` (`python3 checks/package_sources.py --no-ancillary` leaves them out). Each archive is extracted into an empty directory, compiled three times with `pdflatex` and no BibTeX, as arXiv does, and its text is compared page by page with the built PDF; [the record](../checks/source_package.json) lists files and hashes. `dist/PESS_ICALP_supplement.zip` includes the unchanged supplied files under `supplied/`, a checked replay wrapper, the check program for random inputs, a pinned NumPy dependency and anonymous instructions; private machine-path audit records are excluded.
 
-The supplied README explains that its PDF was built with local stand-ins for `soul.sty` and `plainurl.bst`. The repository rebuild uses installed TeX packages and its genuine recorded publisher bibliography style. Bibliography rendering or pagination may therefore differ from the supplied PDF. Intentional editorial/correctness clarifications and the exact source comparison are recorded in [source fidelity](../checks/selected_source_fidelity.json).
-
-A clean archive rebuild is compared with the current reading copy, not asserted to reproduce the supplied PDF byte-for-byte. [Source reproduction](../checks/source_reproduction.json) records hashes and actual checks. Equal extracted text does not imply byte identity. Inspect rendered pages, embedded fonts, links and metadata as well.
-
-## Named arXiv version
-
-`make arxiv` runs `build_arxiv.py --package`. It derives `build/PESS_arXiv.tex` from the ICALP entry point (author metadata instead of anonymous placeholders, no line numbers, no separate title page), builds `build/PESS_arXiv.pdf`, and writes `dist/PESS_arXiv_sources.zip` with entry point `main.tex` and the bibliography as `main.bbl`. The script extracts that archive into an empty directory and compiles it three times with `pdflatex` and no BibTeX, as arXiv does, and fails on undefined references or a page count different from the build. `python3 build_arxiv.py --check` only verifies the derivation and needs no TeX.
+Equal extracted text does not imply byte identity: PDFs carry build times. Inspect rendered pages, embedded fonts, links and metadata as well.
 
 ## Current supplement
 
@@ -36,7 +30,7 @@ After installing `supplement/requirements.txt`, `make supplement` runs the bound
 
 The current Lean file uses **Lean 4.24.0 with the core library only**. Use the explicit matching executable when reproducing it. The [validation report](../checks/supplement_validation.json) identifies the executable, source hashes, observed outcome and tested scope. Compilation of this file concerns the statements it contains, not stability, the core lemma or the quantum algorithm.
 
-The random-instance tree program is exploratory. A simulation output is not an average-case theorem or an asymptotic complexity measurement.
+The random-instance tree program is exploratory. A simulation output is not an average-case theorem or an asymptotic complexity measurement; `random_inputs/moment_checks.py` checks finite facts used in the proof of Theorem 1.4 (random inputs) and nothing more.
 
 ## Repository and historical checks
 

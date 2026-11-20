@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       build_paper:
-        description: Rebuild the anonymous ICALP draft and check the official LIPIcs profile
+        description: Rebuild both builds of the paper (ICALP anonymous, arXiv named) and check that they are the same paper
         type: boolean
         default: false
       check_lean:
@@ -38,6 +38,7 @@ jobs:
         run: |
           python3 -m pip install -r requirements.txt
           python3 checks/test_submission_safety.py
+          python3 checks/compare_statements.py
       - name: Check previous binary structure on finite instances
         run: python3 checks/check_binary_structure.py
       - name: Replay current bounded supplement
@@ -50,12 +51,12 @@ jobs:
           python3 checks/check_unified_binning.py
           python3 checks/check_simplification.py
           python3 checks/check_direct_walk.py
-      - name: Check arXiv front matter derives from the ICALP entry point
-        run: python3 build_arxiv.py --check
       - name: Check the finite facts and simulation for random inputs
         run: |
           python3 supplement/random_inputs/exact_audit.py
           python3 supplement/random_inputs/algorithm2_sim.py
+          python3 supplement/random_inputs/moment_checks.py
+          python3 supplement/exponent_7_32/finite_checks.py
 
   paper:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_paper }}
@@ -70,7 +71,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra lmodern texlive-science poppler-utils
           python3 -m pip install pypdf==6.10.0
-      - name: Rebuild the anonymous ICALP preparation draft
+      - name: Build the ICALP and arXiv PDFs and compare them page by page
         run: python3 build_paper.py
       - name: Check rendered-document content
         run: |

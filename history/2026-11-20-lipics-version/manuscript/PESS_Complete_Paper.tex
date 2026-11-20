@@ -1,0 +1,63 @@
+\documentclass[a4paper,UKenglish,cleveref,autoref,anonymous,numberwithinsect]{lipics-v2021}
+% Submission version: anonymous, with line numbers, LIPIcs series information hidden.
+\hideLIPIcs
+
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\bibliographystyle{plainurl}
+
+\title{Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum}
+\titlerunning{Sampling the Excess}
+
+\author{Anonymous author(s)}{Anonymous affiliation}{}{}{}
+\authorrunning{Anonymous author(s)}
+\Copyright{Anonymous author(s)}
+
+\ccsdesc[500]{Theory of computation~Quantum computation theory}
+\ccsdesc[500]{Theory of computation~Design and analysis of algorithms}
+
+\keywords{Pigeonhole Equal Subset Sum, quantum algorithms, Fourier sampling, total search problems, PPP, collision finding, time--space trade-offs}
+
+\supplement{Test programs and a Lean~4 formalisation of part of \cref{sec:structure} accompany this submission in anonymised form; see \cref{app:artefacts}.}
+
+% ---------------------------------------------------------------- macros
+\newcommand{\Ostar}{O^{*}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\En}{\mathcal{E}}
+\newcommand{\Sig}{\mathcal V}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\clip}{clip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+
+\AtBeginDocument{\hypersetup{pdfsubject={Anonymous manuscript prepared for ICALP 2027 Track A}}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Pigeonhole Equal Subset Sum (PESS) asks, given $n$ positive integers that sum to less than $2^n-1$, for two distinct subsets with the same sum. A solution always exists, but the best known algorithms, classical or quantum, take time $\Ostar(2^{n/3})$. We give quantum algorithms that solve PESS in time $\Ostar(2^{n/4})$ using $\Ostar(2^{n/4})$ cells of classical memory that can be read in superposition, and in time $\Ostar(2^{n/2})$ in polynomial space without such memory, where the best known classical bound is $\Ostar(2^{2n/3})$. For sums modulo a number $q<2^n$ we obtain time $\Ostar(2^{n/3})$, improving a recent $\Ostar(2^{0.453n})$ bound. All three rest on one object, the number of subsets of each sum minus one. Its Fourier transform factorises over the input, which lets a quantum computer sample a sum that is hit twice, and it yields a stability theorem: instances with few collisions are close to $1,2,4,\dots,2^{n-1}$.
+\end{abstract}
+
+\clearpage
+
+\input{intro}
+\input{overview}
+
+\bibliography{refs}
+
+\appendix
+\input{prelim}
+\input{primitives}
+\input{structure}
+\input{mainproof}
+\input{further}
+\input{appendix}
+
+\end{document}

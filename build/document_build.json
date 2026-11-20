@@ -1,13 +1,28 @@
 {
-  "PESS_Complete_Paper": {
-    "pdf": "build/PESS_Complete_Paper.pdf",
+  "PESS_ICALP": {
+    "pdf": "build/PESS_ICALP.pdf",
+    "pages": 37,
+    "author": "anonymous",
     "latex_warnings": [],
     "layout_notices": [],
-    "compiled": true,
-    "source_kind": "User-supplied 10 November ICALP paper and supplement, rebuilt with authentic template dependencies and documented local corrections.",
-    "target_venue": "ICALP 2027 Track A",
-    "final_track_a_compliance_verified": false,
-    "supplied_pdf": "reference/2026-11-10/PESS_supplied.pdf",
-    "supplied_pdf_byte_identity_claimed": false
-  }
+    "compiled": true
+  },
+  "PESS_arXiv": {
+    "pdf": "build/PESS_arXiv.pdf",
+    "pages": 37,
+    "author": "named",
+    "latex_warnings": [],
+    "layout_notices": [],
+    "compiled": true
+  },
+  "same_paper": {
+    "page_by_page_extracted_text_identical_except_author_line": true,
+    "white_space_of_the_text_extraction_ignored": true,
+    "pages_after_the_title_page_with_identical_drawing_instructions": "36 of 36",
+    "only_differing_source_file": "author.tex",
+    "anonymous_identifier_scan_of_icalp_sources_and_pdf": "PASS"
+  },
+  "source_kind": "One paper in the article class with two builds from the same files: anonymous for ICALP 2027 Track A, named for arXiv.",
+  "target_venue": "ICALP 2027 Track A",
+  "final_track_a_compliance_verified": false
 }

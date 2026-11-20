@@ -4,6 +4,8 @@ The 10 November 2026 version has a **new, partial Lean 4.24 supplement**, separa
 
 ## Current structural formalization
 
+The programs and the Lean file keep the names of earlier versions of the paper: *surplus* for the `F`-value, *deviation* for `A`, *stability* for the structural property (Theorem 7.1), *rank strip* for the lemma on sum and rank, *kernel* for the modular instance of the reduction for small `A`, *cores* for the lists of the reduction for large `A`, and *sparse* and *dense route* for the procedures for small and large `F`.
+
 The file [PessStructure.lean](../supplement/supplied/lean/PessStructure.lean) uses Lean's core library. The fresh run exited successfully, and its ten printed axiom-audit results matched the supplied record. The only reported dependencies were the standard `propext`, `Classical.choice` and `Quot.sound` axioms.
 
 Its statements cover the rank strip; the carry-weight bound, sum identity, injectivity and collision lift; and the explicitly listed arithmetic and lifting arguments for the kernel. These results include hypotheses displayed in the Lean statements. The file does **not** prove the analytic stability theorem or its two lemmas, existence of the selected carry index, the core family's existence/excess, or any quantum procedure or running-time/space bound.
@@ -17,6 +19,14 @@ The original [supplement files and results](../supplement/supplied/) remain byte
 During adoption, bounded reproduction included 23,866 all-list structural cases, 3,689 PESS instances, a C exhaustive sweep of 593,774 lists with at most six weights bounded by 24, the full sampler checks, and all 1,150 dense-moment configurations. Reduced dense-bin, exploratory average-case and time-limited search runs are recorded with their actual parameters. These do not reproduce every large experiment or certify the supplied claim of approximately 251 million exhaustive cases. See the report for exact commands and outcomes.
 
 The tests check finite classical identities and inequalities. They do not simulate a quantum implementation, prove universal stability or the `3/2` conjecture, establish asymptotic resource bounds, or turn the suggested random-instance `2^(n/5)` behavior into a theorem. Time-limited search evaluation counts are hardware-dependent.
+
+## The exponent 7/32 (20 November 2026)
+
+Theorem 1.1 and the present form of Theorem 1.3 are proved in Section 8 of the paper. They have no formal proof, and no human expert has read the section. What was done ([audit](../audits/exponent_7_32_2026-11-20.md)): the five-page draft from which the section was written was checked line by line by an independent AI reading, which found no false step; the finite ingredients were tested by programs written for the purpose (the nine exponents, the lemma on the reduction with many collisions on more than two million small instances, the table with representations and the window identities at small scale); the section as written was then checked by a further independent AI reading, and the passages changed after that check were checked again. One program in the paper's notation, `supplement/exponent_7_32/finite_checks.py`, is part of the supplement and of `make check`; the larger test programs of the numerical reading are not kept. The asymptotic statements, in particular the running times, rest on the written proofs alone.
+
+## Random inputs, high success (19 November 2026)
+
+The random-inputs theorem (Theorem 1.4, proved in Section 8; Theorem 1.6 before 20 November) has no formal proof and no human expert check. Its proof was checked step by step by AI tools ([audit](../audits/random_inputs_high_success_2026-11-19.md)). [moment_checks.py](../supplement/random_inputs/moment_checks.py), run by `make check`, verifies the counting inequalities of the second-moment argument exhaustively over all 117 subspaces of `Q^4` spanned by 0/1 vectors (10,002 admissible pairs of spaces) and compares the local estimate with exact probabilities for `d=1` and `d=2`; these are finite checks, not a proof of the asymptotic statement.
 
 ## Random inputs (17 November 2026)
 

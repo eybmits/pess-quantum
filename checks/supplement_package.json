@@ -1,10 +1,12 @@
 {
   "status": "PASS",
   "archive": "dist/PESS_ICALP_supplement.zip",
-  "archive_sha256": "c8e8f3c17170acebd77406c0b028136d68adf4c72426ac4e81a49425f7d65709",
+  "archive_sha256": "9405416df85fb756233b2920929e8391a12a98b18c0387ef5d0c832be457aa12",
   "original_members_unchanged": 19,
   "files": {
-    "README.md": "0346ca21e48e3119d72ea771b95a8e5d7a5cea35dc40bd3bdc82287bdc02a911",
+    "README.md": "b55bfd096c79c502e71c6350035566732be787c280122384edd8e7b2964cd641",
+    "exponent_7_32/finite_checks.py": "cc349336866b28814e90f1b50b4afaf5d697bae41deeeaa71cfbdd18cad4f3c3",
+    "random_inputs/moment_checks.py": "cadc474bfd5b95074f79e48f912cf7c9da92b96f7700561db56d6e0781497540",
     "reproduce.py": "db8425f55477bd9519e761f9eaf210ca4c7acacdd4865aa1768c3c03bc46fc5a",
     "requirements.txt": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7",
     "supplied/README.md": "5c715b2b846a24ef64579a0f215a496bbb4af03520a1a4833b3ef912d35412f8",
@@ -29,5 +31,5 @@
     "supplied_manifest.json": "9aae2be0ed9faa2debc57e9fb65f83668509f0e1e775ed2c485934ed164a5001"
   },
   "anonymous_text_scan": "PASS",
-  "scope": "Anonymous supplied files plus checked wrapper and dependencies; excludes private audit records and machine paths."
+  "scope": "Anonymous supplied files, the checked wrapper with its dependencies and the check programs for random inputs and for the exponent 7/32; excludes private audit records and machine paths. The arXiv source archive carries the same files under anc/."
 }

@@ -6,12 +6,13 @@ authors:
   - family-names: Baumann
     given-names: Markus
 abstract: >-
-  Anonymous LIPIcs manuscript and reproducible research artifacts for Pigeonhole
-  Equal Subset Sum. The binary algorithm has time O*(sqrt(N)/S) with O*(S)
-  QRACM records for 1 <= S <= N^(1/4), giving a quarter-exponent endpoint and
-  a polynomial-space square-root endpoint without QRACM. The paper combines
-  Fourier excess sampling with sorted stability and carry reductions, and
-  treats modular sums, finite abelian groups, vectors and separable keys.
+  Manuscript (one paper with an anonymous build for ICALP and a named build for
+  arXiv) and reproducible research artifacts for Pigeonhole Equal Subset Sum. The main algorithm has time and QRACM size O*(2^(7n/32)); a second one has
+  time O*(sqrt(N)/S) with O*(S) QRACM records for 1 <= S <= N^(1/4), with a
+  polynomial-space square-root endpoint without QRACM. The paper combines
+  Fourier excess sampling with sorted stability and carry reductions, treats
+  modular sums and finite abelian groups, and gives time O*(2^(n/5)) with
+  success probability 1-o(1) on random inputs.
   The current Lean 4.24 supplement formalizes specified rank, carry and
   kernel-lifting arguments only; finite diagnostics and exploratory random
   experiments have their stated bounded scope. Two older Lean packages remain

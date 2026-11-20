@@ -1,0 +1,85 @@
+% Sampling the Excess: the one paper of this repository, in the plain article class.
+%
+% Two builds come from these files (python3 build_paper.py):
+%   build/PESS_ICALP.pdf   anonymous, for submission to ICALP 2027 Track A
+%   build/PESS_arXiv.pdf   with the author's name, for arXiv
+% They differ in one file only. The arXiv build reads the author from author.tex; for the
+% ICALP build the script puts author-anonymous.tex in its place. No other file may name the
+% author, and build_paper.py fails if the two PDFs differ in anything but the author line.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{wrapfig}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+\newcommand{\crefrangeconjunction}{--}
+
+% Theorem-like environments share one counter per section. Each gets an alias of that
+% counter, so that cleveref names a lemma "Lemma" and not "Theorem".
+\usepackage{aliascnt}
+\newcommand{\sharedtheorem}[2]{%
+  \newaliascnt{#1}{theorem}\newtheorem{#1}[#1]{#2}\aliascntresetthe{#1}%
+  \crefname{#1}{#2}{#2s}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\sharedtheorem{lemma}{Lemma}
+\sharedtheorem{proposition}{Proposition}
+\sharedtheorem{corollary}{Corollary}
+\sharedtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\sharedtheorem{remark}{Remark}
+
+% Run-in paragraph headings without indentation, and compact lists: the space between two
+% items is 2pt (article default: 8pt). The space around a list is unchanged.
+\makeatletter
+\def\@listi{\leftmargin\leftmargini \parsep\z@ \topsep 8\p@ \@plus2\p@ \@minus4\p@ \itemsep 2\p@ \@plus1\p@}
+\let\@listI\@listi \@listi
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\z@}%
+  {1.5ex \@plus .5ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\input{macros}
+
+\title{Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum}
+\hypersetup{pdftitle={Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum}}
+\input{author}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\input{abstract}
+\clearpage % title page: title, author and abstract only
+
+\input{intro}
+\input{prelim}
+\input{stage1}
+\input{stage2}
+\input{stage3}
+\input{random}
+\input{discussion}
+
+{\small
+\bibliographystyle{plainurl}
+\bibliography{refs}
+}
+
+\appendix
+\crefalias{section}{appendix}
+\crefalias{subsection}{subappendix}
+\input{blackbox}
+\input{details}
+\input{groups}
+\input{closing}
+
+\end{document}

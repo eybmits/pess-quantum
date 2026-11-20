@@ -1,63 +1,93 @@
-\documentclass[a4paper,UKenglish,cleveref,autoref,anonymous,numberwithinsect]{lipics-v2021}
-% Submission version: anonymous, with line numbers, LIPIcs series information hidden.
-\hideLIPIcs
+% Sampling the Excess: the one paper of this repository, in the plain article class.
+%
+% Two builds come from these files (python3 build_paper.py):
+%   build/PESS_ICALP.pdf   anonymous, for submission to ICALP 2027 Track A
+%   build/PESS_arXiv.pdf   with the author's name, for arXiv
+% They differ in one file only. The arXiv build reads the author from author.tex; for the
+% ICALP build the script puts author-anonymous.tex in its place. No other file may name the
+% author, and build_paper.py fails if the two PDFs differ in anything but the author line.
+\documentclass[11pt,a4paper]{article}
 
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{wrapfig}
+\usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+\newcommand{\crefrangeconjunction}{--}
 
-\bibliographystyle{plainurl}
+% Theorem-like environments share one counter per section. Each gets an alias of that
+% counter, so that cleveref names a lemma "Lemma" and not "Theorem".
+\usepackage{aliascnt}
+\newcommand{\sharedtheorem}[2]{%
+  \newaliascnt{#1}{theorem}\newtheorem{#1}[#1]{#2}\aliascntresetthe{#1}%
+  \crefname{#1}{#2}{#2s}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\sharedtheorem{lemma}{Lemma}
+\sharedtheorem{proposition}{Proposition}
+\sharedtheorem{corollary}{Corollary}
+\sharedtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\sharedtheorem{remark}{Remark}
+% Open questions quoted from the literature have their own counter.
+\theoremstyle{plain}
+\newtheorem{question}{Open Question}
+\crefname{question}{Open Question}{Open Questions}
+
+% Run-in paragraph headings without indentation, and compact lists: the space between two
+% items is 2pt (article default: 8pt). The space around a list is unchanged.
+\makeatletter
+\def\@listi{\leftmargin\leftmargini \parsep\z@ \topsep 8\p@ \@plus2\p@ \@minus4\p@ \itemsep 2\p@ \@plus1\p@}
+\let\@listI\@listi \@listi
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\z@}%
+  {1.5ex \@plus .5ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\input{macros}
 
 \title{Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum}
-\titlerunning{Sampling the Excess}
-
-\author{Anonymous author(s)}{Anonymous affiliation}{}{}{}
-\authorrunning{Anonymous author(s)}
-\Copyright{Anonymous author(s)}
-
-\ccsdesc[500]{Theory of computation~Quantum computation theory}
-\ccsdesc[500]{Theory of computation~Design and analysis of algorithms}
-
-\keywords{Pigeonhole Equal Subset Sum, quantum algorithms, Fourier sampling, total search problems, PPP, collision finding, time--space trade-offs}
-
-\supplement{Test programs and a Lean~4 formalisation of part of \cref{sec:structure} accompany this submission in anonymised form; see \cref{app:artefacts}.}
-
-% ---------------------------------------------------------------- macros
-\newcommand{\Ostar}{O^{*}}
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\Ex}{\mathbb{E}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\ket}[1]{|#1\rangle}
-\newcommand{\En}{\mathcal{E}}
-\newcommand{\Sig}{\mathcal V}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\clip}{clip}
-\newcommand{\ceil}[1]{\lceil #1\rceil}
-\newcommand{\floor}[1]{\lfloor #1\rfloor}
-
-\AtBeginDocument{\hypersetup{pdfsubject={Anonymous manuscript prepared for ICALP 2027 Track A}}}
+\hypersetup{pdftitle={Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum}}
+\input{author}
+\date{}
 
 \begin{document}
 
 \maketitle
 
-\begin{abstract}
-Pigeonhole Equal Subset Sum (PESS) asks, given $n$ positive integers that sum to less than $2^n-1$, for two distinct subsets with the same sum. A solution always exists, but the best known algorithms, classical or quantum, take time $\Ostar(2^{n/3})$. We give quantum algorithms that solve PESS in time $\Ostar(2^{n/4})$ using $\Ostar(2^{n/4})$ cells of classical memory that can be read in superposition, and in time $\Ostar(2^{n/2})$ in polynomial space without such memory, where the best known classical bound is $\Ostar(2^{2n/3})$. For sums modulo a number $q<2^n$ we obtain time $\Ostar(2^{n/3})$, improving a recent $\Ostar(2^{0.453n})$ bound. All three rest on one object, the number of subsets of each sum minus one. Its Fourier transform factorises over the input, which lets a quantum computer sample a sum that is hit twice, and it yields a stability theorem: instances with few collisions are close to $1,2,4,\dots,2^{n-1}$.
-\end{abstract}
-
-\clearpage
+\input{abstract}
+\clearpage % title page: title, author and abstract only
 
 \input{intro}
-\input{overview}
+\input{techniques}
+\input{prelim}
+\input{stage1}
+\input{stage2}
+\input{stage3}
+\input{stability}
+\input{fast}
+\input{random}
+\input{discussion}
 
+{\small
+\bibliographystyle{plainurl}
 \bibliography{refs}
+}
 
 \appendix
-\input{prelim}
-\input{primitives}
-\input{structure}
-\input{mainproof}
-\input{further}
-\input{appendix}
+\crefalias{section}{appendix}
+\crefalias{subsection}{subappendix}
+\input{dense}
+\input{blackbox}
+\input{details}
+\input{groups}
+\input{closing}
 
 \end{document}

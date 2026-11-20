@@ -1,0 +1,139 @@
+\section{Structure: proof of \texorpdfstring{Theorem~\ref*{thm:main}}{Theorem 1.2}}\label{sec:stage3}
+
+Throughout this section $a_1\le\dots\le a_n$ is a PESS instance. Let $\eta_i=a_i-2^{i-1}$ and $A=\sum_i|\eta_i|$, let $W_i=a_1+\dots+a_i$ and $W=W_n$, and let $F$ be the $F$-value of the instance. For a number $\eta$ we write $\eta^+=\max\{\eta,0\}$ and $\eta^-=\max\{-\eta,0\}$. By the promise $W<N-1$, not all $a_i$ equal $2^{i-1}$, so $A\ge1$. The next lemma combines two inequalities of Jin and Wu~\cite[Section~3.1]{JW24}.
+
+\begin{lemma}[after~\cite{JW24}]\label{lem:elementary}
+Every PESS instance $a_1\le\dots\le a_n$ satisfies $A\le(2n+1)F$.
+\end{lemma}
+
+\begin{proof}
+The $N-F$ distinct subset sums lie among the $W+1<N$ integers $0,\dots,W$, so fewer than $F$ of these integers are not subset sums. A subset with sum smaller than $a_i$ contains none of $a_i,\dots,a_n$, so at most $2^{i-1}$ of the integers $0,\dots,a_i-1$ are subset sums; hence $\eta_i<F$ for every $i$. Moreover $\sum_i\eta_i=W-(N-1)\ge-F$, because $W+1\ge N-F$. Since $|\eta_i|=2\eta_i^+-\eta_i$, summing over $i$ gives $A\le2nF+F$.
+\end{proof}
+
+In the rest of this section $C\ge1$ is a number, polynomial in $n$ and known to the algorithm, such that $A<CF$ for every PESS instance with $n$ numbers. It enters the running times as a factor. \Cref{lem:elementary} allows $C=2n+2$, which suffices for \cref{thm:main}, and \cref{thm:stab} allows $C=21$.
+
+\subsection{Ranks and carries}\label{sec:carry}
+
+The \emph{rank} of $x\in\{0,1\}^n$ is the integer $r(x)=\sum_i2^{i-1}x_i$ that $x$ represents in binary. The map $r$ is a bijection from $\{0,1\}^n$ onto $\{0,\dots,N-1\}$. The next lemma is the approximation of subset sums by binary numbers that is used in~\cite[Lemma~7]{JW24} and~\cite[Lemma~9]{JWZ25}.
+
+\begin{lemma}[Sum and rank]\label{lem:strip}
+For every $x$, $\;-\sum_i(\eta_i)^-\le\sigma(x)-r(x)\le\sum_i(\eta_i)^+$. Consequently, if $\sigma(x)=\sigma(y)$ then $|r(x)-r(y)|\le A$.
+\end{lemma}
+
+\begin{proof}
+$\sigma(x)-r(x)=\sum_i\eta_ix_i$, and the two bounds are attained by the subsets that consist of the positions with $\eta_i<0$, respectively $\eta_i>0$. The interval between them has length $A$.
+\end{proof}
+
+When $N\ge8A$ let $\ell\le n$ be the index with
+\begin{equation}\label{eq:Q}
+8A\le Q:=2^\ell<16A .
+\end{equation}
+Write $\sigma_\ell(x)=\sum_{i\le\ell}a_ix_i$ for $x\in\{0,1\}^\ell$, and for $j>\ell$ define the \emph{carry weight}
+\begin{equation}\label{eq:carry}
+c_j=a_j-m_j,\qquad m_j=\sum_{\ell<i<j}a_i .
+\end{equation}
+The number $c_j$ is what the sum gains when a binary counter carries into position $j$: bit $j$ is switched on and bits $\ell+1,\dots,j-1$ are switched off. The next lemma also gives a map $\varphi_j$, the \emph{lift}, from the subsets of the list $(a_1,\dots,a_\ell,c_j)$ to subsets of the instance. This list is the instance $W_{X,Y}$ of~\cite[Lemma~10]{JWZ25} for $X=\{j\}$ and $Y=\{\ell+1,\dots,j-1\}$, with $\ell$ in place of their $k$, and the lift is their map between solutions.
+
+\begin{lemma}[Carry weights and lift]\label{lem:carry}
+Let $j>\ell$. Then $|c_j-Q|\le A$; in particular $c_j\ge7A>0$. Define $\varphi_j\colon\{0,1\}^\ell\times\{0,1\}\to\{0,1\}^n$ by letting $\varphi_j(x,z)$ agree with $x$ on positions $1,\dots,\ell$, equal $1-z$ on positions $\ell<i<j$, equal $z$ on position $j$, and equal $0$ above $j$. Then $\varphi_j$ is injective and
+\begin{equation}\label{eq:lift}
+\sigma\big(\varphi_j(x,z)\big)=m_j+\sigma_\ell(x)+z\,c_j .
+\end{equation}
+Consequently $\varphi_j$ maps every collision of the list $(a_1,\dots,a_\ell,c_j)$ to a collision of $(a_1,\dots,a_n)$.
+\end{lemma}
+
+\begin{proof}
+Since $\sum_{\ell<i<j}2^{i-1}=2^{j-1}-2^\ell$, we get $c_j-Q=\eta_j-\sum_{\ell<i<j}\eta_i$, whose absolute value is at most $A$; and $Q\ge8A$. Positions $1,\dots,\ell$ of $\varphi_j(x,z)$ determine $x$ and position $j$ determines $z$, so $\varphi_j$ is injective. Its sum is $\sigma_\ell(x)+(1-z)m_j+za_j$, which is~\eqref{eq:lift}. The sum of the subset $(x,z)$ of the list $(a_1,\dots,a_\ell,c_j)$ is $\sigma_\ell(x)+zc_j$, so equal sums there give equal sums in~\eqref{eq:lift}.
+\end{proof}
+
+\subsection{Reduction for small \texorpdfstring{$A$}{A}}\label{sec:kernel}
+
+The first reduction yields one modular instance on the first $\ell$ numbers. In one case its modulus $q$ is larger than every sum of the prefix, so that nothing wraps around. The prefix is then itself a PESS instance. For a proper prefix this is the case that Jin and Wu~\cite{JW24} exclude by their assumption on prefix sums. In the other case, which is new, $q$ is a carry weight $c_j$, so that two sums that differ by $q$ form a collision of the list $(a_1,\dots,a_\ell,c_j)$, which \cref{lem:carry} lifts.
+
+\begin{lemma}[Reduction for small $A$]\label{lem:kernel}
+For a sorted PESS instance one can compute in polynomial time an index $\ell\le n$ and a modulus $q$ with
+\[
+1\le q<M:=2^\ell\qquad\text{and}\qquad M<16A,
+\]
+together with a polynomial-time map that sends every pair $x\ne y$ in $\{0,1\}^\ell$ with $\sigma_\ell(x)\equiv\sigma_\ell(y)\pmod q$ to a collision of the instance.
+\end{lemma}
+
+\begin{proof}
+Let $e_i=\sum_{k\le i}\eta_k=W_i-(2^i-1)$. The promise says $e_n<0$.
+
+\emph{Case 0: $N<8A$.} Take $\ell=n$ and $q=W+1<N$. All sums lie in $\{0,\dots,W\}$, so equality modulo $q$ is equality.
+
+Otherwise choose $\ell$ and $Q$ by~\eqref{eq:Q}, so that $M=Q<16A$.
+
+\emph{Case 1: $e_\ell<0$,} that is, $W_\ell<Q-1$. Take $q=W_\ell+1<Q$. Again nothing wraps around: a collision of the prefix modulo $q$ is an integer collision of the prefix, and padding both subsets with zeros gives a collision of the instance.
+
+\emph{Case 2: $e_\ell\ge0$.} Then $\ell<n$. Let $j>\ell$ be the first index with $e_j<e_\ell$; it exists because $e_n<0\le e_\ell$. By the choice of $j$ we have $e_{j-1}\ge e_\ell>e_j$, and by the proof of \cref{lem:carry}
+\[
+c_j-Q=\eta_j-\sum_{\ell<i<j}\eta_i=(e_j-e_{j-1})-(e_{j-1}-e_\ell)<0 .
+\]
+Take $q=c_j$. By \cref{lem:carry}, $Q-A\le q<Q$. Moreover $W_\ell=Q-1+e_\ell\le Q-1+A<2q$, because $Q\ge8A$. So all prefix sums lie in $\{0,\dots,2q-1\}$, and two prefix sums that agree modulo $q$ differ by $0$ or by $\pm q$. If $\sigma_\ell(x)=\sigma_\ell(y)$, pad with zeros. If $\sigma_\ell(x)+c_j=\sigma_\ell(y)$, then $(x,1)$ and $(y,0)$ collide in the list $(a_1,\dots,a_\ell,c_j)$, and $\varphi_j(x,1)$, $\varphi_j(y,0)$ is a collision of the instance by \cref{lem:carry}.
+\end{proof}
+
+For the input $(1,2,4,7)$ we have $A=1$, $Q=8$ and $\ell=3$. The prefix $(1,2,4)$ has $e_3=0$, so Case~2 applies with $j=4$ and $q=c_4=7$. Modulo $7$ the subsets $\emptyset$ and $\{1,2,4\}$ of the prefix collide, their sums differ by $q$, and the lift returns $\{7\}$ and $\{1,2,4\}$.
+
+\subsection{Reduction for large \texorpdfstring{$A$}{A}}\label{sec:cores}
+
+\begin{lemma}[Reduction for large $A$]\label{lem:cores}
+For a sorted PESS instance one can compute in polynomial time at most $n$ lists of positive integers, each with fewer than $32A$ subsets, and for each list an injective polynomial-time map that sends its collisions to collisions of the instance, such that at least one of the lists has $F$-value greater than
+\[
+\frac{A^2}{C^2N}.
+\]
+\end{lemma}
+
+A reduction of this kind is the main step of the algorithm of Jin, Williams and Zhang~\cite{JWZ25}, who divide the positions at $\log_2F$ for a guessed $F$ and lose a factor of order $n^5$ when they pass to one instance. The version below divides at $\log_2Q$, where $Q$ is computed from $A$, and avoids this loss. The factor $C^2$ in the statement comes from $A<CF$.
+
+\begin{proof}
+If $N<8A$, or if the index $\ell$ of~\eqref{eq:Q} equals $n$, take the instance itself. It has $N<16A$ subsets, and since $A<CF$ and $F<N$ its $F$-value satisfies $F>A/C>A^2/(C^2N)$.
+
+Now let $\ell<n$. Partition the ranks $\{0,\dots,N-1\}$ into $N/Q\ge2$ blocks of $Q$ consecutive ranks. A block fixes the bits above position $\ell$ and leaves the lower $\ell$ bits free. Let $Z_\nu$ be the set of sums of the subsets in block $\nu$, let $F_\nu=Q-|Z_\nu|$ be the $F$-value of the block, and let $I_\nu=|Z_\nu\cap Z_{\nu+1}|$. Two subsets in non-adjacent blocks have ranks more than $Q>A$ apart, so by \cref{lem:strip} their sums differ: $Z_\nu\cap Z_\mu=\emptyset$ for $|\nu-\mu|\ge2$. Inclusion--exclusion is therefore exact,
+\begin{equation}\label{eq:blocks}
+F=N-\Big|\bigcup_\nu Z_\nu\Big|=\sum_{\nu=1}^{N/Q}F_\nu+\sum_{\nu=1}^{N/Q-1}I_\nu .
+\end{equation}
+The union of the two blocks $\nu,\nu+1$ has $2Q$ subsets and $|Z_\nu|+|Z_{\nu+1}|-I_\nu$ distinct sums, so its $F$-value is $F_\nu+F_{\nu+1}+I_\nu$. Summing over the $N/Q-1$ boundaries counts every term of~\eqref{eq:blocks} at least once, so some boundary has $F$-value at least $F/(N/Q-1)>FQ/N$.
+
+Consider the boundary between blocks $\nu$ and $\nu+1$. Passing from the last rank of block $\nu$ to the first rank of block $\nu+1$, exactly one bit $j>\ell$ changes from $0$ to $1$, the bits strictly between $\ell$ and $j$ change from $1$ to $0$, and the bits above $j$ do not change; let $u$ be their contribution to the sum. The subsets of block $\nu$ have sums $u+m_j+\sigma_\ell(x)$ and those of block $\nu+1$ have sums $u+a_j+\sigma_\ell(x)=u+m_j+\sigma_\ell(x)+c_j$, for $x\in\{0,1\}^\ell$. Together these are the sums of the list $(a_1,\dots,a_\ell,c_j)$, shifted by $u+m_j$. So this list has the same $F$-value as the union of the two blocks; it has $2Q<32A$ subsets, positive entries, and the lift $\varphi_j$ of \cref{lem:carry}. It depends on the boundary only through $j$, so the $n-\ell$ lists $(a_1,\dots,a_\ell,c_j)$, $\ell<j\le n$, cover all boundaries, and one of them has $F$-value greater than
+\[
+\frac{FQ}{N}>\frac{A}{C}\cdot\frac{8A}{N}>\frac{A^2}{C^2N}.\qedhere
+\]
+\end{proof}
+
+\subsection{The algorithm}\label{sec:mainproof}
+
+\subparagraph*{Algorithm 1.} \emph{Input:} positive integers $a_1,\dots,a_n$ with $\sum_ia_i<2^n-1$, and a table size $S$ with $1\le S\le N^{1/4}$.
+\begin{enumerate}
+\item Sort the input and compute $A=\sum_i|a_i-2^{i-1}|$. Let $A^\ast=32\,C^2N/S$.
+\item \textbf{Small $A$.} If $A\le A^\ast$: compute $(\ell,q)$ by \cref{lem:kernel}, and let $M=2^\ell$. Run the algorithm of \cref{cor:modular} on $(a_1,\dots,a_\ell)$ modulo $q$ with table size $\min\{S,M\}$, and lift its output.
+\item \textbf{Large $A$.} If $A>A^\ast$: compute the lists of \cref{lem:cores} and let $\Delta=\ceil{A^2/(C^2N)}$. For each list with more than $\Delta$ subsets, run the procedure of \cref{prop:dense} with table size $S$ and threshold $\Delta$, and lift its output.
+\item Return the lifted pair. Repeat from step~2 a constant number of times if no pair was found.
+\end{enumerate}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Step~1 of Algorithm~1 takes polynomial time.
+
+\emph{Small $A$.} By \cref{lem:kernel} the prefix $(a_1,\dots,a_\ell)$ modulo $q$ is a modular instance with $q<M$, so \cref{cor:modular} returns a collision of it with probability at least $2/3$, and the lifting map turns it into a collision of the instance. Since $M<16A\le16A^\ast=512\,C^2N/S$, the running time is
+\[
+\Ostar\Big(S+\sqrt{M/S}\Big)=\Ostar\big(S+2^{n/2}/S\big)
+\]
+if $S\le M$, and $\Ostar(M)=\Ostar(S)$ otherwise. Inside this algorithm the procedures of both \cref{prop:sparse} and \cref{prop:dense} are run, because the instance may itself have a large $F$-value.
+
+\emph{Large $A$.} By \cref{lem:cores} one of the lists has $F$-value greater than $A^2/(C^2N)$, hence at least $\Delta$. Fix such a list and let $M_c$ be its number of subsets, which is the same for all lists. Its $F$-value is smaller than $M_c$, so $\Delta<M_c$ and the algorithm does not skip it. Moreover $M_c<32A$ and $A>A^\ast$ give
+\[
+\Delta\ \ge\ \frac{A}{C^2N}\cdot A\ >\ \frac{A}{C^2N}\cdot\frac{32\,C^2N}{S}\ =\ \frac{32A}{S}\ >\ \frac{M_c}{S}.
+\]
+Finally $S\le M_c$: the list is the whole instance, or it has $2Q\ge16A>N^{3/4}\ge S$ subsets. So the hypotheses $M_c/S\le\Delta<M_c$ and $F\ge\Delta$ of \cref{prop:dense} hold for this list, and the procedure returns a collision with constant probability. On every list that is not skipped its running time is at most
+\[
+\Ostar\Big(S+\frac{M_c}{S\sqrt\Delta}\Big)=\Ostar\Big(S+\frac{32A}{S}\cdot\frac{C\sqrt N}{A}\Big)=\Ostar\big(S+2^{n/2}/S\big),
+\]
+and there are at most $n$ lists.
+
+In both branches the time is $\Ostar(S+2^{n/2}/S)$, which is $\Ostar(2^{n/2}/S)$ for $S\le N^{1/4}$; the memory is $\Ostar(S)$ cells and polynomially many qubits; and a constant number of repetitions gives success probability $2/3$. For $S=1$ the memory is polynomial, so no QRACM is needed (\cref{sec:prelim}).
+\end{proof}
+
+\begin{remark}[Running time in terms of $A$]\label{rem:sqrtA}
+The branch for small $A$ is correct for every value of $A$, and the threshold $A^\ast$ only decides which branch is faster. Run with table size $1$, it solves PESS in time $\Ostar(\sqrt A)$ with polynomial space and without QRACM. Run with table size $\ceil{A^{1/3}}$, it takes time $\Ostar(A^{1/3})$. So the algorithms of this section solve PESS in time $\Ostar(\min\{A^{1/3},2^{n/4}\})$. Instances close to the powers of two are easy for them, and the hardest instances are those with $A\ge2^{3n/4}$.
+\end{remark}

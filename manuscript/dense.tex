@@ -1,0 +1,82 @@
+\section{Proof of \texorpdfstring{Proposition~\ref*{prop:dense}}{Proposition 5.3}}\label{app:dense}
+
+Keys, $F$-values and collisions are as in \cref{sec:stage1}: a key is $g(x)=\sum_j\beta_jx_j$ on the $M=2^\ell$ inputs $x\in\{0,1\}^\ell$, reduced modulo $q$ for a modular key, $f_v$ is the number of inputs with key value $v$, and $F=M-|\supp f|$. The proof of \cref{prop:dense} at the end of this appendix uses the notation of the proof of \cref{lem:dict}: left and right parts, $g_L$, $g_R$ and $M_L$. To run quantum search over a set of inputs we must pass efficiently between an element and its number in the set, its \emph{rank}; for the set of all subsets in binary order this is the rank of \cref{sec:carry}. We call a set $U\subseteq\{0,1\}^\ell$ \emph{accessible} if, after a classical precomputation, its size $b$ is known and there is a bijection between $\{0,\dots,b-1\}$ and $U$ that can be computed in superposition, in both directions, with polynomially many operations and table reads.
+
+\begin{lemma}[Ranking and unranking in a residue bin~\cite{AHJKS22}]\label{lem:access}
+For an integer key $g$, a prime $p$ and a residue $r_0$, the bin $\{x:g(x)\equiv r_0\pmod p\}$ is accessible with a table of $O(p\ell)$ cells, built in time $O(p\ell)$.
+\end{lemma}
+
+\begin{proof}
+For $1\le j\le\ell+1$ and $r\in\Z_p$ let $T_j(r)$ be the number of assignments to $x_j,\dots,x_\ell$ with $\sum_{i\ge j}\beta_ix_i\equiv r\pmod p$. Then $T_{\ell+1}(r)=[r=0]$ and
+\begin{equation}\label{eq:dp}
+T_j(r)=T_{j+1}(r)+T_{j+1}\big((r-\beta_j)\bmod p\big).
+\end{equation}
+The bin has $T_1(r_0)$ elements. To find its element of a given rank, keep a target residue $r$, initially $r_0$, and go through $j=1,\dots,\ell$: if the rank is below $T_{j+1}(r)$, the number of completions with $x_j=0$, set $x_j=0$; otherwise set $x_j=1$, subtract $T_{j+1}(r)$ from the rank, and replace $r$ by $(r-\beta_j)\bmod p$. This is a bijection onto the bin; it uses $\ell$ table reads, and recording the branch choices makes it reversible in polynomial workspace.
+\end{proof}
+
+The next lemma is the collision algorithm of~\cite{BHT98}, carried out inside an accessible set.
+
+\begin{lemma}[Collision search in a bin]\label{lem:bin}
+Let $U$ be an accessible set with $b\le b_{\max}$ elements on which the key has $F$-value at least $K>0$, and let $s$ be an integer with $sK\ge8\,b_{\max}$. Then a collision inside $U$ is found with constant probability in time $\Ostar\big(s+b_{\max}/\sqrt{sK}\big)$, using $\Ostar(s)$ cells in addition to the table that gives access to $U$.
+\end{lemma}
+
+\begin{proof}
+If $b\le2s$, list $U$ and sort it by key. Otherwise draw $s$ distinct ranks uniformly at random, compute the corresponding elements and their keys, and sort them by key; if two of them have the same key we are done. This is the method of~\cite{BHT98}. Let $U'\subseteq U$ be the set of elements that share their key with another element of $U$; then $|U'|>K$. Let $Z$ be the number of sampled elements in $U'$. It is hypergeometric with mean $\mu=s|U'|/b\ge sK/b_{\max}\ge8$ and variance at most $\mu$, so $Z\ge\mu/2$ with probability at least $1/2$ by Chebyshev's inequality. If no two sampled elements share a key, each of the $Z$ sampled elements in $U'$ has a partner with the same key outside the sample, and these partners are distinct. So at least $sK/(2b)$ of the $b$ elements of $U$ satisfy the predicate ``not in the sample, and its key is the key of a sampled element''. A Grover search over the ranks of $U$ finds one with $O(b/\sqrt{sK})$ evaluations, each of which unranks an element, computes its key and looks it up in the sorted sample.
+\end{proof}
+
+The next lemma treats the second case of the proof of \cref{prop:dense}, in which there are fewer than $\Delta^2/S$ ordered colliding pairs. It is stated for any random bins with three properties, because \cref{prop:dense} uses residue bins modulo random primes and \cref{thm:groups} uses preimages of random linear maps. The proof is a second-moment argument of the same kind as that of Jin and Wu~\cite[Lemma~9]{JW24}. In the lemma a \emph{fibre} is the set of all inputs with one key value, $\Delta$ is a lower bound on $F$ that the procedure is given, $\bar p$ is the number of bin labels, and $C_2=\sum_vf_v(f_v-1)$ is the number of ordered colliding pairs.
+
+\begin{lemma}[Random bins]\label{lem:hashbins}
+Let $1\le S\le M$, $\Delta$ and $\bar p=\Ostar(S)$ be integers, and suppose that the key has $F\ge\Delta\ge M/S$ and $C_2<\Delta^2/S$. Suppose further that a random set $U$ of inputs, a \emph{bin}, can be drawn classically such that
+\begin{enumerate}
+\item $U$ is a union of fibres of the key, and every key value lies in $U$ with probability exactly $1/\bar p$;
+\item two distinct key values lie in $U$ together with probability at most $1/(S\bar p)$;
+\item every bin is accessible with a table of $\Ostar(S)$ cells, built in time $\Ostar(S)$.
+\end{enumerate}
+Then a collision is found with constant probability in time $\Ostar\big(S+M/(S\sqrt\Delta)\big)$ using $\Ostar(S)$ cells.
+\end{lemma}
+
+\begin{proof}
+For each occupied key value $v$ put $w_v=f_v-1$. Then
+\begin{equation}\label{eq:weights}
+\sum_vw_v=F\qquad\text{and}\qquad\sum_vw_v^2=C_2-F<\frac{F^2}{S}.
+\end{equation}
+Let $b$ be the size of a random bin and $Y$ the $F$-value of the key on it; since the bin consists of whole fibres, $Y=\sum_{v\in U}w_v$. By properties~1 and~2,
+\begin{equation}\label{eq:moments}
+\Ex\,b=\frac M{\bar p},\qquad\Ex\,Y=\frac F{\bar p},\qquad
+\Ex\,Y^2\le\frac1{\bar p}\Big(\sum_vw_v^2+\frac1S\sum_{v\ne v'}w_vw_{v'}\Big)\le\frac{2F^2}{S\bar p}.
+\end{equation}
+Set
+\begin{equation}\label{eq:params}
+b_{\max}=\frac{32M}{S},\qquad K=\frac{\Delta}{4\bar p},\qquad s=1024\,\bar p ,
+\end{equation}
+and call a bin \emph{good} if $b\le b_{\max}$ and $Y\ge K$. By Markov's inequality $\Pr[b>b_{\max}]\le S/(32\bar p)$, so by the Cauchy--Schwarz inequality and~\eqref{eq:moments},
+\[
+\Ex\big[Y\,\mathbf 1_{b>b_{\max}}\big]\le\sqrt{\Ex Y^2\cdot\Pr[b>b_{\max}]}\le\frac{F}{4\bar p},
+\qquad
+\Ex\big[Y\,\mathbf 1_{Y<K}\big]\le K\le\frac{F}{4\bar p}.
+\]
+Hence $\Ex[Y\,\mathbf 1_{\mathrm{good}}]\ge F/(2\bar p)$, and a second application of Cauchy--Schwarz gives
+\begin{equation}\label{eq:good}
+\Pr[\mathrm{good}]\ \ge\ \frac{\big(\Ex[Y\,\mathbf 1_{\mathrm{good}}]\big)^2}{\Ex\,Y^2}\ \ge\ \frac{S}{8\bar p}.
+\end{equation}
+In a good bin $sK=256\,\Delta\ge256\,M/S=8\,b_{\max}$, using $\Delta\ge M/S$, so \cref{lem:bin} applies and costs $\Ostar\big(s+b_{\max}/\sqrt{sK}\big)=\Ostar\big(S+M/(S\sqrt\Delta)\big)$. The procedure draws $O(\bar p/S)$ bins, a polynomial number, one after the other in the same memory. For each it builds the table of property~3, discards the bin if it has more than $b_{\max}$ elements, and otherwise runs the search of \cref{lem:bin} with its cap. It cannot test whether $Y\ge K$ and does not need to: by~\eqref{eq:good} some bin is good with constant probability, and then the search succeeds with constant probability.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:dense}]
+For $S=M$ list all inputs; for $S=1$ no $\Delta$ is admissible. Let $1<S<M$, and consider first an integer key. Assume $F\ge\Delta$; the procedure itself does not depend on this assumption. It runs the following two steps one after the other.
+
+\emph{Step 1: many pairs.} Build the table of \cref{lem:dict}; if it exhibits a collision, stop. Otherwise search over pairs $(x,y_R)$, where $x$ is an input and $y_R$ a right part. The table contains at most one left part $y_L$ with $g_L(y_L)=g(x)-g_R(y_R)$; the pair is marked if such a $y_L$ exists and $(y_L,y_R)\ne x$. Each ordered collision $(x,y)$ corresponds to exactly one marked pair, so $C_2$ of the $M^2/M_L<2M^2/S$ candidates are marked. Run this search with cap $O(M/\Delta)$. If $C_2\ge\Delta^2/S$ it succeeds with constant probability, because
+\[
+\sqrt{\frac{2M^2/S}{\Delta^2/S}}=\frac{\sqrt2\,M}{\Delta}\le\sqrt2\,S ,
+\]
+where the inequality uses $\Delta\ge M/S$.
+
+\emph{Step 2: few pairs.} Now assume $C_2<\Delta^2/S$. Fix an integer $\lambda$, polynomial in the input length, with $2^\lambda>\sum_j\beta_j$; a non-zero difference of two keys has fewer than $\lambda$ distinct prime divisors. Let $\mathcal P$ be the set of the first $2^{\ceil{\log_2(S\lambda)}}$ primes, and let $\bar p$ be the least power of two that is at least $\max\mathcal P$; then $\bar p=\Ostar(S)$, and $\mathcal P$ is computed by a sieve in time $\Ostar(S)$. Draw a bin as follows: choose $p\in\mathcal P$ and a label $r\in\{0,\dots,\bar p-1\}$ uniformly and independently, and let $U=\{x:g(x)\equiv r\pmod p\}$, which is empty if $r\ge p$. A key value $v$ lies in $U$ exactly when $r=v\bmod p$, which has probability $1/\bar p$ whatever $p$ is; letting the labels range up to $\bar p$ rather than $p$, at the price of empty bins, makes this probability, and so~\eqref{eq:moments}, exact. Two distinct key values lie in $U$ together only if $p$ divides their difference, which happens for at most $\lambda$ of the $|\mathcal P|\ge S\lambda$ primes, so with probability at most $1/(S\bar p)$. \Cref{lem:access} makes every bin accessible with $O(p\ell)$ cells. So \cref{lem:hashbins} applies and gives the claim.
+
+\emph{Modular keys.} If $q=1$ return any two inputs. Otherwise reduce every $\beta_j$ modulo $q$, so that the integer key $g$ satisfies $0\le g(x)<\ell q$. Let $H$ be the power of two with $2\ell\le H<4\ell$ and adjoin $\log_2H$ further coefficients $q,2q,4q,\dots,(H/2)q$. The inputs of the new integer key are pairs $(x,\eta)$ with $0\le\eta<H$, and its value is $g(x)+\eta q$. Write $g(x)=v+\kappa q$ with $0\le v<q$ and $0\le\kappa\le\ell-1$. For every residue $v$ and every level $\ell-1\le u<H$ the integer $v+uq$ is the key of exactly $f_v$ pairs, one for each $x$ with $g(x)\equiv v$, namely with $\eta=u-\kappa$. Therefore the new key has $M'$ inputs and $F$-value $F'$, where
+\[
+M'=HM\qquad\text{and}\qquad F'\ge(H-\ell+1)F .
+\]
+Apply the integer procedure with $S'=2S$ and $\Delta'=(H-\ell+1)\Delta$. Since $H-\ell+1\ge H/2$, we have $M'/S'\le\Delta'<M'$ and $F'\ge\Delta'$, and the cost is~\eqref{eq:densecost} up to a factor polynomial in $\ell$. If $(x,\eta)\ne(x',\eta')$ have equal keys, then $g(x)\equiv g(x')\pmod q$, and $x\ne x'$ because $x=x'$ would force $\eta=\eta'$. So every output projects to a collision of the modular key.
+\end{proof}

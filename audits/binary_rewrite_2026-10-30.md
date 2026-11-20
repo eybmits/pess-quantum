@@ -34,7 +34,7 @@ The paper's QRACM bound distinguishes classical table records from polynomial ac
 
 ## Artifact validation and formalization scope
 
-All 26 pages were visually inspected by the editing agents. The build has no LaTeX warnings, unresolved references or layout notices. Anonymous PDF/source checks and the source-package negative controls are separate from this visual review. The source archive rebuilds from a clean extraction and reproduces the page count and page-by-page extracted text. Current hashes and detailed results are in [submission_revision.json](../checks/submission_revision.json) and [source_reproduction.json](../checks/source_reproduction.json).
+All 26 pages were visually inspected by the editing agents. The build has no LaTeX warnings, unresolved references or layout notices. Anonymous PDF/source checks and the source-package negative controls are separate from this visual review. The source archive rebuilds from a clean extraction and reproduces the page count and page-by-page extracted text. Current hashes and detailed results are in [submission_revision.json](../checks/submission_revision.json) and [source_reproduction.json](../history/2026-11-20-lipics-version/checks/source_reproduction.json).
 
 All 1,166 supplied formalization files remain unchanged. The recorded-evidence consistency check is not a new Lean kernel run. The supplied certificate is bound to an [older PDF](../history/2026-10-26-before-lean-note/PESS_Complete_Paper.pdf); it does not certify the new sorted proof or this rewritten manuscript. The active paper therefore makes no Lean-certification claim. Earlier component evidence and the supplied full package remain available with their original scope in [the verification documentation](../docs/VERIFICATION.md).
 

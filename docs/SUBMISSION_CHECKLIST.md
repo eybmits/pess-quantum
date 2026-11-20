@@ -2,6 +2,16 @@
 
 Updated 10 November 2026 for the newly supplied paper and supplement. [Current validation](../checks/submission_revision.json) records artifact checks; [venue preparation](ICALP_2027.md) records the policy boundary. A local build or private push is not a conference submission.
 
+**Status, 20 November 2026 (11 pt).** The author asked for the standard format. The call names 11 pt as its example of a readable font, so the paper is now set in 11 pt with one-inch margins: 37 pages, where the 10 pt version had 32. Nothing in the text changed except the place of the results table (top of page 3) and the page break before the last appendix, which is gone. Page numbers in the entries below refer to the 10 pt version.
+
+**Status, 20 November 2026 (exponent 7/32).** The author supplied a five-page proof draft of a quantum algorithm for PESS with exponent `7/32` and asked for it to become the headline result, with four main results in all. It is now Theorem 1.1; the former main theorem is the trade-off Theorem 1.2; Theorem 1.3 has the exponent `11/40`; Theorem 1.4 is unchanged. Section 8 (14–19) contains the proofs, written out from the draft. The paper has 32 pages ([audit](../audits/exponent_7_32_2026-11-20.md)). **Open for the author:** Section 8 has been checked by AI tools only and is the least examined part of the paper; read it, or have it read, before submission. The author stated on 20 November that the draft was produced with Claude Opus 5.5, and the AI declaration says so; by a further statement of the author the strengthening of the random-inputs result was also produced with Claude Opus 5.5, and the declaration says so.
+
+**Status, 20 November 2026 (short version).** At the author's request, and in response to a critical reading supplied by the author, the paper was rewritten in the form of Bhati et al. (FOCS 2026): 25 pages, standard terms, as little mathematics as possible before the proofs, an AI declaration on page 3. The proof of Theorem 1.1 now ends on page 11 and uses only `A≤(2n+1)F`, which follows from two inequalities of Jin and Wu; the structural property with the constant 21 is Section 7. Credits were added for the random-prime bins (Jin and Wu) and for the plan of the random-input analysis (Bhati et al.). All 60 statements and proofs of the tutorial version are in the paper, changed only by 61 declared replacements (terms and wording, one correction in a remark, one sentence deleted, one clause added), and one lemma was added ([audit](../audits/short_version_2026-11-20.md)). Open for the author: say in the AI declaration which proofs you have verified yourself; confirm the attribution of the exponent `1/5` for eight lists to Grassi et al. and Naya-Plasencia and Schrottenloher in their papers; an expert reading of Section 8.3; the type size.
+
+**Status, 20 November 2026 (tutorial revision; superseded the same day).** At the author's request the paper was rewritten to read like a tutorial: a table of four results (previous against new bound), the technique on a running example, three quantum tools as the only background, and for every stage a goal, the idea, the proofs and a summary. All 60 statements and proofs are unchanged; the random-inputs theorem is now Theorem 1.4, so that the four main results are Theorems 1.1 to 1.4. The paper has 29 pages ([audit](../audits/tutorial_revision_2026-11-20.md)).
+
+**Status, 20 November 2026 (one paper, two builds).** At the author's request the ICALP submission and the arXiv version are now the same paper: 24 pages in the `article` class, four main results, every proof where it is used. The anonymous build is the file to submit; the named build differs in the author line only, and the build fails otherwise ([audit](../audits/one_paper_two_builds_2026-11-20.md)). The LIPIcs version with three results is archived. Open for the author: an expert reading of the random-inputs proof (Section 6.3 then, Section 6.4 now), the choice of 10 pt type (the call names 11 pt as an example of a readable font), and the items below.
+
 **Status, 17 November 2026 (body revision).** Following two reader reports, the excess sampler and the proof of the stability theorem moved into the main text, which now fills the ten pages after the title page (24 pages in all). The dense route, kernel, cores and black-box barrier are stated there, and the modular trade-off, the comparison table, "Why not faster?" and the polynomial-space caveat return from the 40-page version. Every statement and proof was compared by label with both earlier versions, and all 24 pages were inspected ([audit](../audits/body_revision_2026-11-17.md)). AI tools rechecked the black-box proof, which received minor fixes, and every cited source, which led to six citation fixes. The FOCS 2026 entry of Bhati et al. still has no pages or DOI. The author's own reading of every proof and of each cited result remains open.
 
 **Status, 17 November 2026 (short version).** The paper was rewritten into a six-page main text with nine proof appendices (23 pages); every kept statement and proof was compared token by token with the previous version, and all pages were inspected ([audit](../audits/short_version_2026-11-17.md)). The random-inputs theorem moved into a separate note.
@@ -16,8 +26,9 @@ Updated 10 November 2026 for the newly supplied paper and supplement. [Current v
 
 - [ ] Review the Fourier sampler, correct-guess conditional distribution, finite precision and capped wrong-guess behavior.
 - [ ] Review dense-route pair counting, joint bin moments, access/unranking and all cap preconditions.
-- [ ] Review the simpler stability proof, rank strip, carry lift, kernel cases and core fallbacks.
-- [ ] Review modular, group, vector and separable-key scope, including boundary budgets and the Equal k-SUM interval promise.
+- [ ] Review the proof of the structural property (Section 7), the lemmas on sum and rank and on carry weights, the three cases of the reduction for small `A` and the reduction for large `A` (Section 6).
+- [ ] Review modular and group scope, including boundary budgets.
+- [ ] Review the random-inputs proof: local estimate, counting of pairs of pairs, truncation to light buckets.
 - [ ] Review black-box lower-bound assumptions and primary-source theorem references; keep them distinct from PESS lower bounds.
 - [ ] Review QRACM construction/storage and active-workspace accounting, plus the no-QRACM endpoint.
 - [ ] Keep the sharpness conjecture and random-instance simulations distinct from proved theorems.
@@ -29,7 +40,7 @@ Updated 10 November 2026 for the newly supplied paper and supplement. [Current v
 
 - [ ] Recheck the final Track A deadline, portal, format, anonymity, page counting and disclosure requirements.
 - [ ] Reconcile current full-paper and abstract length with those actual rules.
-- [ ] Inspect every page, equation, diagram, table and reference in the genuine official class.
+- [ ] Inspect every page, equation, diagram, table and reference in both builds.
 - [ ] Check anonymity in PDF text, metadata, links, source comments, bibliography and separate supplement.
 - [ ] Rebuild the source archive in an empty directory; record hashes and comparison with the current reading copy.
 - [ ] Include only intended anonymous files in each archive; exclude private worksheets and historical named artifacts.

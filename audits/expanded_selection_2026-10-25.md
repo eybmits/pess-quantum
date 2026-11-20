@@ -18,7 +18,7 @@ This task did not establish mathematical correctness end to end. Existing Lean m
 
 ## Artifact validation and preservation
 
-The reviewed build has 16 A4 pages: one title/abstract, fourteen main text and one references. All pages were rendered and visually inspected; build logs contain no warnings or overfull/underfull notices. The source archive is rebuilt in a fresh directory and compared page by page against the reading PDF. Exact hashes and executed results belong to [current validation](../checks/submission_revision.json), [source correspondence](../checks/selected_source_fidelity.json) and [source reproduction](../checks/source_reproduction.json).
+The reviewed build has 16 A4 pages: one title/abstract, fourteen main text and one references. All pages were rendered and visually inspected; build logs contain no warnings or overfull/underfull notices. The source archive is rebuilt in a fresh directory and compared page by page against the reading PDF. Exact hashes and executed results belong to [current validation](../checks/submission_revision.json), [source correspondence](../history/2026-11-20-lipics-version/checks/selected_source_fidelity.json) and [source reproduction](../history/2026-11-20-lipics-version/checks/source_reproduction.json).
 
 The preceding state is commit `112af6a2958773e642f9257af669c2600738cd37`. Its PDF, reports and affected documentation are in [the pre-adoption snapshot](../history/2026-10-25-before-expanded/). Inactive proof/figure files are retained there when historical links need a readable destination; the full original source tree remains recoverable from that commit. Both earlier supplied PDFs remain byte-identical.
 

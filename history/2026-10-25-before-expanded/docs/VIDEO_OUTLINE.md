@@ -14,6 +14,6 @@ The project now targets [ICALP 2027, Track A](ICALP_2027.md). No video obligatio
 | 18–22 min | Structural reduction and `3/11` | Balance `k/2=(3n−2k)/7` and reach the sparse reduced-instance regime |
 | 22–25 min | Novelty and scope | Credit primitives; derived `5/18` comparison; QRAQM resources and verification boundaries |
 
-The current [paper](../../../build/PESS_Complete_Paper.pdf) is authoritative for technical statements. Separate tables per scale are allowed; fixed-table amplification does not mean one table must be shared by every scale. The `5/18` comparison is a derived hybrid, not a published record. The Lean companion covers components rather than the whole algorithm. No video may supply a proof missing from the paper.
+The current [paper](../../../build/PESS_ICALP.pdf) is authoritative for technical statements. Separate tables per scale are allowed; fixed-table amplification does not mean one table must be shared by every scale. The `5/18` comparison is a derived hybrid, not a published record. The Lean companion covers components rather than the whole algorithm. No video may supply a proof missing from the paper.
 
 See the [historical STOC note](STOC_2027.md) for the corrected old policy status. Any future talk preparation should follow the actual invitation or accepted-paper instructions.

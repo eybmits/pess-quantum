@@ -1,0 +1,74 @@
+\section{The structural property with a constant}\label{sec:stability}
+
+\begin{theorem}[Structural property]\label{thm:stab}
+Let $a_1\le\dots\le a_n$ be positive integers with sum $W$, let $f_v$ be the number of subsets with sum $v$, and put
+\[
+D=\sum_{v=0}^{W}|f_v-1|\qquad\text{and}\qquad A=\sum_{i=1}^{n}\big|a_i-2^{i-1}\big| .
+\]
+Then $A\le(3\pi+1)\,D$. In particular, a PESS instance whose $2^n$ subsets have only $2^n-F$ distinct sums satisfies $1\le A<21F$.
+\end{theorem}
+
+For PESS instances this replaces the factor $2n+1$ of \cref{lem:elementary} by a constant, and the first inequality needs no promise. The proof is by induction, removing the largest number $a_n$. If $a_n$ exceeds half the sum of the other numbers, adding it to the list creates at most $\min(a_n,2^{n-1})$ new sums, and $D$ grows by at least $|a_n-2^{n-1}|$ (\cref{lem:step}). Otherwise no number dominates the list, and $D$ is at least a constant fraction of the total sum (\cref{lem:nodom}).
+
+Let $a_1\le\dots\le a_n$ be positive integers, $\eta_i=a_i-2^{i-1}$, and $A=\sum_i|\eta_i|$. For $0\le i\le n$ let $W_i=a_1+\dots+a_i$, let $\Sig_i\subseteq\{0,\dots,W_i\}$ be the set of subset sums of $a_1,\dots,a_i$, and let $D_i$ be the value of $D$ for this prefix, that is, $D_i=\sum_{v=0}^{W_i}|f^{(i)}_v-1|$ where $f^{(i)}_v$ counts the subsets of $\{1,\dots,i\}$ with sum $v$. Counting the values that are attained and those that are not separately gives
+\begin{equation}\label{eq:D}
+D_i=\big(2^i-|\Sig_i|\big)+\big(W_i+1-|\Sig_i|\big)=2^i+W_i+1-2|\Sig_i| .
+\end{equation}
+We write $W=W_n$, $J=W+1$, $D=D_n$ and $F=N-|\Sig_n|$. Since $N-J=\sum_v(f_v-1)$, we have $|N-J|\le D$, and~\eqref{eq:D} reads $D=2F+J-N$.
+
+\begin{lemma}[One step]\label{lem:step}
+For $1\le i\le n$ let $d_i=|\Sig_i|-|\Sig_{i-1}|$. Then
+\[
+D_i-D_{i-1}=2^{i-1}+a_i-2d_i,\qquad d_i\le2^{i-1},\qquad\text{and}\qquad d_i\le a_i\ \text{ if }\ W_{i-1}<2a_i .
+\]
+Consequently $D_i-D_{i-1}\ge|a_i-2^{i-1}|$ whenever $W_{i-1}<2a_i$.
+\end{lemma}
+
+\begin{proof}
+The identity is~\eqref{eq:D}. Since $\Sig_i=\Sig_{i-1}\cup(\Sig_{i-1}+a_i)$, the number $d_i$ counts the $u\in\Sig_{i-1}$ with $u+a_i\notin\Sig_{i-1}$, so $d_i\le|\Sig_{i-1}|\le2^{i-1}$. Assume $W_{i-1}<2a_i$. Then each residue class modulo $a_i$ meets $\{0,\dots,W_{i-1}\}$ in at most two points $v$ and $v+a_i$, and whichever of the two belong to $\Sig_{i-1}$, at most one of them is a $u$ counted by $d_i$: if both belong, $u=v$ is not counted, because $v+a_i\in\Sig_{i-1}$. Hence $d_i\le a_i$. Finally $2^{i-1}+a_i-2\min(a_i,2^{i-1})=|a_i-2^{i-1}|$.
+\end{proof}
+
+\begin{lemma}[Lists without a dominant number]\label{lem:nodom}
+If $3a_n\le W$, then $D>2J/(3\pi)$.
+\end{lemma}
+
+\begin{proof}
+Consider the two real functions
+\[
+\Phi(\theta)=e^{-iW\theta/2}\sum_{v=0}^{W}f_v\,e^{iv\theta}=\prod_{j=1}^{n}2\cos\frac{a_j\theta}{2},
+\qquad
+\Psi(\theta)=e^{-iW\theta/2}\sum_{v=0}^{W}e^{iv\theta}=\frac{\sin(J\theta/2)}{\sin(\theta/2)} .
+\]
+The first equality for $\Phi$ is the product formula $\sum_xe^{i\sigma(x)\theta}=\prod_j(1+e^{ia_j\theta})$. By the triangle inequality $|\Phi(\theta)-\Psi(\theta)|\le\sum_v|f_v-1|=D$ for every $\theta$. Take $\theta_0=3\pi/J$. For every $j$ we have
+$0<a_j\theta_0/2\le3\pi a_n/(2J)\le\pi W/(2J)<\pi/2$, so every cosine is positive and $\Phi(\theta_0)>0$. On the other hand,
+\[
+\Psi(\theta_0)=\frac{\sin(3\pi/2)}{\sin(3\pi/(2J))}=-\frac{1}{\sin(3\pi/(2J))}<-\frac{2J}{3\pi},
+\]
+because $0<3\pi/(2J)\le3\pi/4$ (as $J=W+1\ge2$) and $\sin t<t$ for $t>0$. Therefore $D\ge\Phi(\theta_0)-\Psi(\theta_0)>2J/(3\pi)$.
+\end{proof}
+
+\begin{remark}[Relation to the sampler]\label{rem:onetransform}
+\Cref{lem:nodom} uses the excess of \cref{sec:stage1}. Take the modulus $q=J$, so that sums do not wrap around; then $E_v=f_v-1$ for $0\le v\le W$, and $D=\|E\|_1=F+h$, where $h$ counts the values in $\{0,\dots,W\}$ that are not subset sums. The difference $\Phi(\theta)-\Psi(\theta)=e^{-iW\theta/2}\sum_vE_ve^{iv\theta}$ is, up to a phase, the Fourier transform of $E$ at the real frequency $\theta$. At the grid points $\theta=2\pi k/J$ with $k\not\equiv0$ we have $\Psi(\theta)=0$ and $|\Phi(\theta)|=|X_k|$, the coefficients that the excess sampler prepares, and $|\Phi-\Psi|\le D$ is the bound $|X_k|\le\|E\|_1$ used in the proof of \cref{lem:sampler}. \Cref{lem:nodom} evaluates the same transform at $\theta_0=3\pi/J$, halfway between the grid points $2\pi/J$ and $4\pi/J$, where the all-ones part $\Psi$ does not cancel.
+\end{remark}
+
+\begin{proof}[Proof of \cref{thm:stab}]
+We show $A\le(3\pi+1)D$ by induction on $n$; for the empty list $A=D=0$. Let $A'=\sum_{i<n}|\eta_i|$ be the value of $A$ for the prefix of length $n-1$, which is again sorted.
+
+If $W_{n-1}<2a_n$, then \cref{lem:step} gives $D-D_{n-1}\ge|\eta_n|\ge0$, and by induction
+\[
+A=A'+|\eta_n|\le(3\pi+1)D_{n-1}+(D-D_{n-1})\le(3\pi+1)D .
+\]
+If $W_{n-1}\ge2a_n$, then $3a_n\le W$ and \cref{lem:nodom} gives $J<\tfrac{3\pi}{2}D$. Using the trivial bound $A\le\sum_i(a_i+2^{i-1})=W+N-1$ and $N\le J+D$,
+\[
+A\le2J+D-2<(3\pi+1)D .
+\]
+For a PESS instance, $J<N$ and hence $D=2F+J-N<2F$, so $A<2(3\pi+1)F<21F$. Finally $A=0$ would mean $a_i=2^{i-1}$ for all $i$ and $W=N-1$, which the strict promise excludes.
+\end{proof}
+
+\begin{remark}[Sharpness]\label{rem:sharp}
+The constant $3\pi+1\approx10.42$ is not optimal: the angle $2x^\ast/J$, where $x^\ast\approx4.493$ is the first positive solution of $\tan x=x$, gives $10.21$. No constant below $3/2$ is possible. For $k\ge1$ and $T=3\cdot2^k$ the list $(3,6,\dots,3\cdot2^{k-1},T-2,T-1,T)$ has $n=k+3$ numbers; the first $k$ have the subset sums $3u$, $0\le u<2^k$, and the last three the eight sums $0,T-2,T-1,T,2T-3,2T-2,2T-1,3T-3$. Sorting the sums $3u+t$ by their residue modulo $3$ shows that $2T-3$ is the only value hit twice, so $F=1$, $D=4\cdot2^k-3$ and $A=6\cdot2^k-5$. Exhaustive searches over about $251$ million lists with at most eight numbers found no ratio $A/D$ above $3/2$.
+\end{remark}
+
+\begin{conjecture}\label{conj:threehalves}
+Every sorted list of positive integers satisfies $A\le\frac32D$.
+\end{conjecture}

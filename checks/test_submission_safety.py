@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 from pypdf import PdfWriter
 from pypdf.generic import DictionaryObject, NameObject, DecodedStreamObject
-from document_utils import TEMPLATE_ASSETS, pdf_anonymity_findings
+from document_utils import TEMPLATE_ASSETS, build_differences, pdf_anonymity_findings
 from package_sources import collect_source_files
 
 
@@ -25,11 +25,15 @@ class SubmissionSafety(unittest.TestCase):
         (self.manuscript/'template').mkdir()
         (self.root/'build').mkdir()
         (self.manuscript/'PESS_Complete_Paper.tex').write_text(
-            r'\documentclass[a4paper,anonymous]{lipics-v2021}' + '\n' +
-            r'\input{body}\bibliographystyle{plainurl}\bibliography{references}' + '\n')
+            r'\documentclass[10pt,a4paper]{article}' + '\n' +
+            r'\input{author}\input{body}\bibliographystyle{plainurl}\bibliography{references}' + '\n')
+        (self.manuscript/'author.tex').write_text(r'\author{Markus Baumann}' + '\n')
+        (self.manuscript/'author-anonymous.tex').write_text(r'\author{Anonymous author(s)}' + '\n')
         (self.manuscript/'body.tex').write_text('Anonymous research text.\n')
         (self.manuscript/'references.bib').write_text('@misc{public, title={Public source}}\n')
-        (self.root/'build/PESS_Complete_Paper.bbl').write_text(r'\begin{thebibliography}{1}\end{thebibliography}')
+        for variant in ('icalp', 'arxiv'):
+            (self.root/'build'/variant).mkdir()
+            (self.root/'build'/variant/'main.bbl').write_text(r'\begin{thebibliography}{1}\end{thebibliography}')
         files = {}
         for name in (*TEMPLATE_ASSETS, 'LICENSE.md'):
             relative = 'template/LICENSE.md' if name == 'LICENSE.md' else name
@@ -42,13 +46,40 @@ class SubmissionSafety(unittest.TestCase):
     def tearDown(self):
         self.temporary.cleanup()
 
+    def test_builds_differ_in_the_author_file_alone(self):
+        anonymous, _ = collect_source_files(self.root)
+        named, _ = collect_source_files(self.root, variant='arxiv')
+        self.assertEqual(set(anonymous), set(named))
+        self.assertEqual([n for n in anonymous if anonymous[n] != named[n]], ['author.tex'])
+        self.assertEqual(anonymous['author.tex'], (self.manuscript/'author-anonymous.tex').read_bytes())
+        self.assertIn(b'Markus Baumann', named['author.tex'])
+
+    def test_author_named_outside_the_author_file_is_rejected_in_both_builds(self):
+        (self.manuscript/'body.tex').write_text('Text by Markus Baumann.\n')
+        for variant in ('icalp', 'arxiv'):
+            with self.assertRaisesRegex(ValueError, 'Identity leak'):
+                collect_source_files(self.root, variant=variant)
+
+    def test_anonymous_author_file_cannot_name_the_author(self):
+        (self.manuscript/'author-anonymous.tex').write_text(r'\author{M. Baumann}' + '\n')
+        with self.assertRaisesRegex(ValueError, 'Identity leak'):
+            collect_source_files(self.root)
+
+    def test_page_comparison_allows_only_the_author_line(self):
+        named = ['Title Markus Baumann LMU Munich, Germany Abstract text', 'Body text']
+        anonymous = ['Title Anonymous author(s) Abstract text', 'Body text']
+        self.assertEqual(build_differences(anonymous, named), [])
+        self.assertEqual(build_differences(anonymous, [named[0], 'Body text, changed']), ['page 2: text differs'])
+        self.assertTrue(build_differences(anonymous, named + ['Extra page']))
+        self.assertTrue(build_differences(['Title Abstract text', 'Body text'], named))
+
     def test_source_comments_cannot_leak_author(self):
         (self.manuscript/'body.tex').write_text('Text.\n% Contact Markus Baumann\n')
         with self.assertRaisesRegex(ValueError, 'Identity leak'):
             collect_source_files(self.root)
 
     def test_bibliography_notes_and_built_bbl_are_scanned(self):
-        for target in (self.manuscript/'references.bib', self.root/'build/PESS_Complete_Paper.bbl'):
+        for target in (self.manuscript/'references.bib', self.root/'build/icalp/main.bbl'):
             original = target.read_bytes()
             target.write_text('Hidden note: https://github.com/eybmits/pess-quantum\n')
             with self.assertRaisesRegex(ValueError, 'Identity leak'):
@@ -60,8 +91,8 @@ class SubmissionSafety(unittest.TestCase):
         (self.manuscript/'author-version.pdf').write_bytes(b'private author PDF')
         (self.manuscript/'extra.png').write_bytes(b'private picture')
         files, _ = collect_source_files(self.root)
-        self.assertEqual({n for n in files if n.endswith('.pdf')},
-                         {'cc-by.pdf', 'lipics-logo-bw.pdf', 'orcid.pdf'})
+        self.assertEqual({n for n in files if n.endswith('.pdf')}, set())
+        self.assertNotIn('author-anonymous.tex', files)
         self.assertNotIn('private-notes.tex', files)
         self.assertNotIn('extra.png', files)
         self.assertNotIn('template/UPSTREAM.json', files)

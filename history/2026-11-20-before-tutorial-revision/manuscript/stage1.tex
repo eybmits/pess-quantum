@@ -1,0 +1,69 @@
+\section{Stage 1: sampling the excess}\label{sec:stage1}
+
+A subset is a vector $x\in\{0,1\}^n$ with sum $\sigma(x)=\sum_ia_ix_i$; there are $N=2^n$ subsets. Let $f_r$ count the subsets with sum $r$, for $0\le r\le W=\sum_ia_i$. The quantity that governs everything below is the \emph{surplus} $F=N-|\{r:f_r\ge1\}|$, the number of subsets one would have to discard to make all sums distinct; the promise says $1\le F<N$.
+
+The key object is the \emph{excess vector} $E_r=f_r-1$. It vanishes on sums that are hit once, is positive on sums that are hit several times, and equals $-1$ on missed sums. With $q=W+1$ and $\omega=e^{2\pi i/q}$, its Fourier transform at every frequency $k\not\equiv0\pmod q$ is
+\begin{equation}\label{eq:ov-X}
+X_k=\sum_{r}E_r\,\omega^{kr}=\prod_{i=1}^{n}\big(1+\omega^{ka_i}\big),
+\end{equation}
+because expanding the product over the input numbers gives the transform of the counts, and the subtracted ones contribute nothing at $k\ne0$. So every $X_k$ is computed in polynomial time, although $E$ has exponentially many entries. In the running example $(1,2,4,7)$ (\cref{fig:sampler}) we have $N=16$ and $q=15$; every sum is hit once except $7=1+2+4$, so $F=1$, $E$ is a single spike at $7$, and $X_k=\omega^{7k}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\begin{scope}[x=0.24cm,y=0.42cm]
+  \draw[-{Stealth[length=4pt]}] (-0.8,0)--(15.6,0) node[right]{$r$};
+  \foreach \r in {0,...,14} \fill[black!30] (\r-0.36,0) rectangle (\r+0.36,1);
+  \fill[black!80] (7-0.36,1) rectangle (7+0.36,2);
+  \foreach \r in {0,7,14} \node[below] at (\r,0) {$\r$};
+  \node[anchor=south] at (7,2.3) {(a) counts $f_r$ for $(1,2,4,7)$};
+\end{scope}
+\begin{scope}[xshift=5.3cm,x=0.24cm,y=0.42cm]
+  \draw[-{Stealth[length=4pt]}] (-0.8,0)--(15.6,0) node[right]{$r$};
+  \fill[black!80] (7-0.36,0) rectangle (7+0.36,1);
+  \foreach \r in {0,7,14} \node[below] at (\r,0) {$\r$};
+  \node[anchor=south] at (7,2.3) {(b) excess $E_r=f_r-1$};
+\end{scope}
+\begin{scope}[xshift=11.9cm,yshift=0.45cm]
+  \draw[black!40] (0,0) circle (0.75cm);
+  \foreach \k in {0,...,14} \fill (360*\k/15:0.75cm) circle (1.1pt);
+  \node[anchor=south] at (0,0.92) {(c) $X_k=\omega^{7k}$};
+\end{scope}
+\draw[-{Stealth[length=5pt]},thick] (4.25,0.5)--(4.95,0.5) node[midway,above]{$-1$};
+\draw[{Stealth[length=5pt]}-{Stealth[length=5pt]},thick] (9.75,0.5)--(10.75,0.5) node[midway,above]{Fourier};
+\end{tikzpicture}
+\caption{Excess sampling on $(1,2,4,7)$, with sums modulo $15$. (a)~Every residue is the sum of exactly one subset, except $7=1+2+4$. (b)~Subtracting one from every count leaves a single spike. (c)~Its Fourier coefficients $X_k=\omega^{7k}$, given by $\prod_i(1+\omega^{ka_i})$ for $k\ne0$, are computed without enumerating subsets, and the inverse Fourier transform of $\sum_kX_k\ket k$ is $\ket7$. For $(1,2,3,8)$ the sums $3$ and $11$ are hit twice and $7$ is missed; then $E$ has two spikes $+1$ and one spike $-1$, and a sample from $E^2$ is a colliding sum with probability $2/3$.}\label{fig:sampler}
+\end{figure}
+
+\subparagraph*{The sampler.}
+Stages~2 and~3 run the same procedures on small lists derived from the input, so we state them in general. Let $\beta_1,\dots,\beta_\ell$ be non-negative integers with polynomially many bits, on the domain $\{0,1\}^\ell$ with $M=2^\ell$ inputs. An \emph{integer key} is $g(x)=\sum_j\beta_jx_j$; a \emph{modular key} is $g(x)\bmod q$ for a given modulus $q$. For the input itself $\beta_j=a_j$, $\ell=n$, $M=N$ and $g=\sigma$; in Stage~3 the $\beta_j$ are the numbers of a kernel or a core. The counts $f_v$, the surplus $F=M-|\supp f|$ and the number $C_2=\sum_vf_v(f_v-1)$ of ordered colliding pairs refer to the key under consideration, and a \emph{collision} of a key is a pair of distinct inputs with the same key value.
+
+Consider a modular key with $q\le M$. Let $E_r=f_r-1$ for $r\in\Z_q$ be the excess vector, let $h=q-|\supp f|$ be the number of residues that are missed, and let $\En=\sum_rE_r^2$. Since $F=M-|\supp f|$,
+\begin{equation}\label{eq:norms}
+h=F-(M-q)\le F,\qquad \|E\|_1=F+h\le2F,\qquad \En\ge\sum_{r:f_r\ge2}(f_r-1)^2\ge F\ge h .
+\end{equation}
+The last chain says that $\En\ge F$ and that the residues with $f_r\ge2$ carry at least half of $\En$, the missed residues contributing exactly $h$. With $\omega=e^{2\pi i/q}$ the Fourier coefficients of $E$ are
+\begin{equation}\label{eq:X}
+X_k=\sum_{r\in\Z_q}E_r\,\omega^{kr},\qquad X_0=M-q,\qquad X_k=\prod_{j=1}^{\ell}\big(1+\omega^{k\beta_j}\big)\quad(k\ne0),
+\end{equation}
+because $\sum_rf_r\omega^{kr}=\sum_x\omega^{kg(x)}$ factorises over the items and $\sum_r\omega^{kr}=0$ for $k\ne0$.
+
+\begin{lemma}[Excess sampler]\label{lem:sampler}
+Consider a modular key with $q\le M$. For every integer $\Gamma\ge1$ there is a procedure with $\Ostar(\sqrt\Gamma)$ operations and polynomially many qubits that outputs a residue or fails. If $F\le\Gamma<2F$, it outputs a residue with probability at least $1/5$, and conditioned on this the residue $r$ satisfies $f_r\ge2$ with probability at least $2/5$. In exact arithmetic, if $F\le\Gamma<2F$, the output conditional on returning a residue is $r$ with probability $E_r^2/\En$.
+\end{lemma}
+
+\begin{proof}
+Let $q'$ be the least power of two with $q'\ge q$. The circuit $\mathcal Q$ prepares the uniform superposition over $k\in\{0,\dots,q'-1\}$, computes $z_k=\clip_{2\Gamma}(X_k)/(4\Gamma)$ for $k<q$ and $z_k=0$ otherwise, rotates a flag qubit so that the flag has amplitude $z_k$, and uncomputes $z_k$. Here $\clip_{2\Gamma}$ rescales a complex number of modulus above $2\Gamma$ to modulus $2\Gamma$; it guarantees $|z_k|\le1/2$ for every $\Gamma$. By~\eqref{eq:X} each $X_k$ is a product of $\ell$ numbers of modulus at most $2$ and is computed in polynomial time to any polynomial number of bits (\cref{app:capped}).
+
+Assume $F\le\Gamma<2F$. Then $|X_k|\le\|E\|_1\le2F\le2\Gamma$ by~\eqref{eq:norms}, so nothing is clipped, and the flagged part of the state is $\sum_{k<q}X_k\ket k/(4\Gamma\sqrt{q'})$. By Parseval's identity $\sum_k|X_k|^2=q\En$, so the flag is $1$ with probability
+\begin{equation}\label{eq:flag}
+\sin^2\theta=\frac{q\,\En}{16\,q'\,\Gamma^2}\ \ge\ \frac{\En}{32\,\Gamma^2}\ \ge\ \max\Big\{\frac{\En}{128F^2},\ \frac1{64\Gamma}\Big\},
+\end{equation}
+using $q'<2q$, $\Gamma<2F$ and $\En\ge F>\Gamma/2$. Apply \cref{lem:cap} with $L=\ceil{8\sqrt\Gamma}$, which is allowed because $\sin\theta\ge1/(8\sqrt\Gamma)$. With probability at least $1/5$ it returns the normalised state $\sum_{k<q}X_k\ket k/\sqrt{q\En}$. The inverse Fourier transform over $\Z_q$ maps it to $\sum_rE_r\ket r/\sqrt{\En}$, since $E_r=\frac1q\sum_kX_k\omega^{-kr}$. Measure $r$. By~\eqref{eq:norms} the residues with $f_r\ge2$ have total probability at least $1/2$. This describes the procedure in exact arithmetic, where \cref{lem:cap} succeeds with probability at least $1/4$. With the finite precision of \cref{app:capped} the joint distribution of the flag and of the measured residue changes by at most $1/100$ in total variation, which gives the constants $1/5$ and $2/5$ of the statement.
+\end{proof}
+
+Sampling from $E^2$ already gives an algorithm with no quantum memory at all.
+
+\begin{proof}[Proof of \cref{thm:poly}]
+Since $W<N-1$, the modulus $q=W+1$ satisfies $q<N$, and the modular key $\sigma\bmod q$ is the integer key $\sigma$ itself, because no sum reaches $q$. For $\Gamma=1,2,4,\dots,N$ run the sampler of \cref{lem:sampler}. For the $\Gamma$ with $F\le\Gamma<2F$ it returns, with probability at least $2/25$, a sum $r$ that is hit at least twice. Given $r$, Grover search over all $N$ subsets (\cref{lem:cap}) finds one with sum $r$ in time $O(\sqrt N)$, and a second search that excludes it finds another. Every test is arithmetic on polynomially many bits, no table is used, and the pair is checked before it is returned. The time is $\Ostar(\sqrt N)=\Ostar(2^{n/2})$, and a constant number of repetitions gives success probability $2/3$.
+\end{proof}

@@ -1,6 +1,6 @@
 # Breaking the 2^(n/3) Barrier for Pigeonhole Equal Subset Sum with Quantum Walks
 
-**[Read the current paper](../../build/PESS_Complete_Paper.pdf)** · [Editable LaTeX](../../manuscript/PESS_Complete_Paper.tex) · [ICALP preparation](docs/ICALP_2027.md)
+**[Read the current paper](../../build/PESS_ICALP.pdf)** · [Editable LaTeX](../../manuscript/PESS_Complete_Paper.tex) · [ICALP preparation](docs/ICALP_2027.md)
 
 Private research repository of Markus Baumann, LMU Munich. The active target is **ICALP 2027, Track A: Algorithms, Complexity and Games**. The current manuscript develops the author's [selected ICALP version](../../reference/PESS_ICALP_submission.pdf) with stronger framing and an explicit modularity theorem. It uses the official, unmodified LIPIcs class and anonymous metadata. Actual pagination and build checks are recorded in [current validation](checks/submission_revision.json); final Track A length requirements remain to be checked.
 

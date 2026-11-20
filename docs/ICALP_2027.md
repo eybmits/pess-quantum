@@ -2,25 +2,27 @@
 
 The target remains Track A, Algorithms, Complexity and Games. This repository prepares an anonymous paper and supplement; it does not record a conference submission or final eligibility certification.
 
-## Current paper — 10 November 2026
+## Current paper — 20 November 2026
 
-The title is **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. The newly supplied paper uses the official `lipics-v2021` class, anonymous metadata and `plainurl` bibliography style. The source bundle reports local bibliography/package stand-ins used for the supplied PDF; the current rebuild uses genuine recorded template dependencies and installed TeX packages. [Validation](../checks/submission_revision.json) records actual assets, source correspondence and artifact hashes.
+The title is **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. There is one paper with two builds from the same files ([audit](../audits/one_paper_two_builds_2026-11-20.md)):
 
-The submission version of 17 November ([audit](../audits/body_revision_2026-11-17.md)) has **24 pages**: title and abstract on page 1, a main text in five sections on pages 2–11, references on pages 11–12, and nine appendices with the remaining proofs from page 12 to page 24. The main text proves the excess sampler and the stability theorem. There are three figures, two tables and 22 bibliography entries; the abstract has 147 words by the formula-as-one count recorded in [document checks](../checks/document_checks.json). These are artifact facts, not confirmed Track A limits.
+- `build/PESS_ICALP.pdf`, anonymous: the file for submission;
+- `build/PESS_arXiv.pdf`, with the author's name: the same pages and the same text, different only in the author line on the title page.
 
-The current source preserves the complete selected version. It presents binary PESS, modular sums, group/vector extensions, a simpler stability proof, a black-box query comparison and the accompanying scoped supplement. The historical general bounded-digit exposition remains archived. No typography compression is used to meet a guessed page limit.
+The paper has **37 pages** in the plain `article` class (11 pt Latin Modern, A4, one column, one-inch margins, `plainurl` bibliography): title and abstract on page 1; ten sections on pages 2–29; references on pages 29–31; six appendices on pages 31–37. It has four main results, two figures, two tables and an abstract of 219 words by the formula-as-one count recorded in [document checks](../checks/document_checks.json). The headline result is Theorem 1.1, the exponent `7/32` ([audit](../audits/exponent_7_32_2026-11-20.md)); the form follows Bhati et al. (FOCS 2026) ([audit](../audits/short_version_2026-11-20.md)). [Validation](../checks/submission_revision.json) records artifact hashes. The LIPIcs version of 17 November, with three results and a ten-page main text, is [archived](../history/2026-11-20-lipics-version/README.md).
 
-## Latest policy check — 15 November 2026
+## Latest policy check — 20 November 2026
 
-The posted [call](https://icalp.uj.edu.pl/track-b/), which covers both tracks, now states the rules; the [Track A page](https://icalp.uj.edu.pl/track-a/) itself returned 404.
+The posted [call](https://icalp.uj.edu.pl/track-b/) covers both tracks; its guidelines are headed "for Track B", and no separate Track A guidelines exist yet. Reread on 20 November:
 
-- **Deadline:** Track A has a single round, together with Track B's second round. Its dates are still TBA.
-- **Length:** there is no page limit. The abstract, the references and the first ten pages after the title page are read; anything else only at the committee's discretion. In the current build the main text fills pages 2–11 and the references follow on pages 11–12; `checks/document_utils.py` fails the build if the main text grows past page 11.
-- **Format:** readable fonts (e.g. 11 pt), single column, 1-inch margins; the LIPIcs class is recommended.
-- **Anonymity:** submissions are anonymous and own work is cited in the third person. Posting drafts on the web or on arXiv is allowed, and full versions in an online repository are encouraged.
-- **AI tools:** their use for research must be disclosed in the submitted paper, with specific uses described in detail. Appendix E does this.
+- **Deadline:** Track A has a single round, together with Track B's second round. All its dates are still TBA.
+- **Title page:** a submission starts with a title page consisting of the title, no author information and an abstract. Page 1 of both builds is exactly this; the author line of the ICALP build reads "Anonymous author(s)".
+- **Length:** there is no page limit. The abstract, the references and the first ten pages after the title page are read; anything else at the committee's discretion. Within those ten pages the call asks for a clear presentation of the paper's merits, contributions and key ideas. In the current build pages 2–11 hold the introduction with all four theorems, the comparison with the conjecture of Bhati et al. and the AI declaration, the techniques with all five ingredients and a paragraph on how the exponent `7/32` arises, the preliminaries, Sections 4 and 5 and the first page of Section 6; `make paper` fails if the techniques do not end within these pages. The proof of the headline theorem is Section 8, on pages 16–23, outside the ten pages; the proof of Theorem 1.2 ends on page 14.
+- **Format:** readable fonts (the call's example is 11 pt), one column, single line spacing, one-inch margins; the LIPIcs class is recommended for submissions and required only for accepted papers. The paper uses 11 pt, the size that the call names, with single line spacing and one-inch margins. Until 20 November it was set in 10 pt (32 pages). Asked to choose, the author wrote "use what is standard and the best approach"; the call was reread that day, and its sentence is: "The submission should be typeset using readable fonts (e.g. 11-point), in a single-column format with ample spacing throughout (e.g. single-space between lines and 1-inch margins all around)." At 11 pt the paper has 37 pages, and the techniques still end on page 7. The results table is set in the smaller size that tables usually have, so that it fits the line.
+- **Anonymity:** submissions are anonymous and must not reveal the authors in any way; own work is cited in the third person. Posting drafts on the web or on arXiv is allowed.
+- **AI tools:** their use for research must be disclosed in the submitted paper, with specific uses described in detail. Section 1.2 (page 3) states it in one paragraph and Appendix F describes the uses in detail, in both builds. Neither says which proofs the author has verified personally; only the author can add that.
 
-The named [arXiv build](../build_arxiv.py) is therefore compatible with the call. It is derived from the same sources and never enters the anonymous package. The [15 November review](../audits/review_2026-11-15.md) records the four citation and claim corrections applied that day and the minor clarity points that remain open.
+The [15 November review](../audits/review_2026-11-15.md) records the four citation and claim corrections applied that day and the minor clarity points that remain open.
 
 ## Policy check — 10 November 2026
 

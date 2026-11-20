@@ -1,0 +1,15 @@
+\section{Extensions, limits and open problems}\label{sec:discussion}
+
+\subparagraph*{Extensions.}
+Stages~1 and~2 work in any group $\Z_p^d$: for a matrix $\mathbf H\in\Z_p^{d\times n}$ with $2^n>p^d$ they find distinct $x,y\in\{0,1\}^n$ with $\mathbf Hx=\mathbf Hy$ in time $\Ostar(p^{(d+1)/3})$ (\cref{thm:groups}). The difference $x-y$ is a non-zero vector with entries in $\{-1,0,1\}$ and $\mathbf H(x-y)=0$, that is, a solution of the short integer solution problem, and $2^n>p^d$ is the weakest condition under which the pigeonhole principle guarantees one.
+
+\subparagraph*{Limits.}
+The bounds of \cref{thm:main,thm:modular,thm:random} assume QRACM, and \cref{thm:poly} is the only bound that avoids it. Its comparison with the classical bound $2^{2n/3}$ in polynomial space should be read instance by instance. The classical polynomial-space algorithm of~\cite{JWZ25} combines a procedure of cost about $F$ for instances with few collisions with one of cost about $2^n/\sqrt F$ for instances with many, so it is slowest for $F\approx2^{2n/3}$. Our polynomial-space bound $\sqrt A<\sqrt{21F}$ (\cref{rem:sqrtA}) never exceeds either cost by more than a constant factor, but it is largest when $F$ is close to $2^n$, where both algorithms take time about $2^{n/2}$. The gain in polynomial space is therefore on instances with fewer collisions. A classical table can also be used without QRACM if every look-up is replaced by a sequential scan, as in the collision algorithm of Chailloux, Naya-Plasencia and Schrottenloher~\cite{CNS17}; we have not optimised this regime.
+
+\subparagraph*{Open problems.}
+\begin{enumerate}
+\item Solve PESS in quantum time $\Ostar(2^{(1/4-\eps)n})$; \cref{thm:random} suggests $\Ostar(2^{n/5})$ as the target. Instances with $\sum_ia_i<2^{n-1}$, where at least half of all subsets are surplus, are the first case to settle.
+\item Solve PESS faster than $2^{n/3}$ on a quantum computer without QRACM, or faster than $2^{n/2}$ in polynomial space.
+\item Solve the modular problem in quantum time $\Ostar(2^{(1/3-\eps)n})$.
+\item Extend \cref{thm:random} to other input distributions, for instance to a uniformly random PESS instance, or match its success probability $1-o(1)$ classically in time $\Ostar(2^{n/4})$.
+\end{enumerate}

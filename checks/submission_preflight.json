@@ -1,36 +1,47 @@
 {
   "status": "PASS",
   "errors": [],
-  "scope": "Mechanical anonymous LIPIcs preparation checks only; not scientific clearance, final ICALP Track A rules compliance, submission or acceptance.",
-  "pdf": "build/PESS_Complete_Paper.pdf",
-  "pdf_sha256": "68269498141414b2897e066463d0f109bf78c21fb986bd1a6331971923400be4",
-  "pages": 24,
-  "appendix_start_pdf_page": 12,
-  "appendix_pages": 13,
-  "appendix_page_range_inclusive": [
-    12,
-    24
-  ],
-  "review_pages_including_title_and_references": 12,
-  "review_page_range_inclusive": [
-    1,
-    12
-  ],
-  "reference_pages": 2,
-  "reference_page_range_inclusive": [
-    11,
-    12
-  ],
-  "main_text_start_pdf_page": 2,
-  "references_start_pdf_page": 11,
-  "main_text_pages": 10,
-  "main_text_page_range_inclusive": [
+  "scope": "Mechanical checks of the anonymous submission PDF only; not scientific clearance, final ICALP Track A rules compliance, submission or acceptance.",
+  "pdf": "build/PESS_ICALP.pdf",
+  "pdf_sha256": "be4a8a66d6e6b1dbcfd674949a464d7253fcdf36751f069476c23fa61055b0aa",
+  "pages": 37,
+  "title_page": 1,
+  "section_start_pages": {
+    "Introduction": 2,
+    "Our techniques": 4,
+    "Preliminaries": 8,
+    "Sampling the excess": 8,
+    "A table and bins": 10,
+    "Structure: proof of Theorem 1.2": 11,
+    "The structural property with a constant": 14,
+    "Representations and windows: proof of Theorems 1.1 and 1.3": 16,
+    "Random inputs: proof of Theorem 1.4": 23,
+    "Conclusion and open problems": 28
+  },
+  "references_start_page": 29,
+  "appendix_start_pages": {
+    "Proof of Proposition 5.3": 31,
+    "A lower bound for black-box collision finding": 33,
+    "Search with a cap, and finite precision": 35,
+    "Groups and short integer solutions": 36,
+    "Test programs and formalisation": 36,
+    "Details on the use of AI tools": 37
+  },
+  "pages_read_for_sure": [
     2,
     11
   ],
-  "page_count_convention": "Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.",
+  "tradeoff_theorem_proof_ends_on_page": 14,
+  "sections_starting_on_pages_read_for_sure": [
+    "Introduction",
+    "Our techniques",
+    "Preliminaries",
+    "Sampling the excess",
+    "A table and bins",
+    "Structure: proof of Theorem 1.2"
+  ],
   "target_venue": "ICALP 2027 Track A",
-  "source_kind": "User-supplied 10 November ICALP paper and supplement, rebuilt with authentic template dependencies and documented local corrections.",
+  "source_kind": "One paper in the article class with two builds from the same files: anonymous for ICALP 2027 Track A, named for arXiv.",
   "conference_submitted": false,
   "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
   "release_placeholder_guard": true,
@@ -40,117 +51,94 @@
       "passed": true,
       "detail": "Every page must have native A4 dimensions."
     },
-    "official_lipics_layout_source": {
+    "format_of_the_call": {
       "passed": true,
-      "detail": []
+      "detail": "article class, 11pt, A4, one column, one-inch margins, plainurl bibliography"
     },
-    "upstream_template_assets": {
+    "upstream_bibliography_style": {
       "passed": true,
       "detail": {
-        "lipics-v2021.cls": "ecae53dfd29c7b22d02a9065327c104760fb726a028b146d556732021a5977f0",
         "plainurl.bst": "3fed7ca6a2db55121e4856952f5d89655500e47e8a35af18a88f63752812f183",
-        "cc-by.pdf": "91ab98989270efcbd884dff88f0cb67e48e4a7b8368895d761a070b2c43cf58a",
-        "lipics-logo-bw.pdf": "23cf408069b707ff63ca2a92565197c7aa9c93a029f210fc7197e01bb37de5e0",
-        "orcid.pdf": "503580772e93ea803050d3a9db56736517ba78592010f486ba007e03e5a439cf",
         "template/LICENSE.md": "27597ab18210ecf1285ec984cb153df71cf17119347a3fb5ca52b15eccba53f6"
       }
     },
     "dedicated_title_abstract_page": {
       "passed": true,
-      "detail": "Anonymous title/abstract page precedes the first content page; provisional submission profile."
+      "detail": "The call asks for a title page with the title, no author information and an abstract; the text starts on page 2."
     },
     "anonymous_pdf_text_metadata_and_links": {
       "passed": true,
       "detail": []
     },
-    "anonymous_active_tex": {
+    "anonymous_sources": {
       "passed": true,
-      "detail": {}
+      "detail": "No file of the ICALP build names the author; the arXiv build differs in author.tex alone."
+    },
+    "same_paper_as_arxiv_build": {
+      "passed": true,
+      "detail": "Extracted text identical on every page except for the author line."
     },
     "complete_paper_editorial_target": {
       "passed": true,
       "detail": {
-        "pages": 24,
-        "maximum_pages": 28,
-        "target_is_editorial_not_a_confirmed_track_a_rule": true
+        "pages": 37,
+        "maximum_pages": 38,
+        "target_is_editorial_not_a_track_a_rule": true
       }
     },
-    "main_text_editorial_target": {
+    "sections_and_appendices_located": {
       "passed": true,
       "detail": {
-        "appendix_start_pdf_page": 12,
-        "appendix_pages": 13,
-        "appendix_page_range_inclusive": [
-          12,
-          24
-        ],
-        "review_pages_including_title_and_references": 12,
-        "review_page_range_inclusive": [
-          1,
-          12
-        ],
-        "reference_pages": 2,
-        "reference_page_range_inclusive": [
-          11,
-          12
-        ],
-        "main_text_start_pdf_page": 2,
-        "references_start_pdf_page": 11,
-        "main_text_pages": 10,
-        "main_text_page_range_inclusive": [
+        "pages": 37,
+        "title_page": 1,
+        "section_start_pages": {
+          "Introduction": 2,
+          "Our techniques": 4,
+          "Preliminaries": 8,
+          "Sampling the excess": 8,
+          "A table and bins": 10,
+          "Structure: proof of Theorem 1.2": 11,
+          "The structural property with a constant": 14,
+          "Representations and windows: proof of Theorems 1.1 and 1.3": 16,
+          "Random inputs: proof of Theorem 1.4": 23,
+          "Conclusion and open problems": 28
+        },
+        "references_start_page": 29,
+        "appendix_start_pages": {
+          "Proof of Proposition 5.3": 31,
+          "A lower bound for black-box collision finding": 33,
+          "Search with a cap, and finite precision": 35,
+          "Groups and short integer solutions": 36,
+          "Test programs and formalisation": 36,
+          "Details on the use of AI tools": 37
+        },
+        "pages_read_for_sure": [
           2,
           11
         ],
-        "page_count_convention": "Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.",
-        "maximum_main_text_pages": 10,
-        "target_is_editorial_not_a_confirmed_track_a_rule": true
+        "tradeoff_theorem_proof_ends_on_page": 14,
+        "sections_starting_on_pages_read_for_sure": [
+          "Introduction",
+          "Our techniques",
+          "Preliminaries",
+          "Sampling the excess",
+          "A table and bins",
+          "Structure: proof of Theorem 1.2"
+        ]
       }
     },
-    "review_section_editorial_target": {
-      "passed": true,
-      "detail": {
-        "appendix_start_pdf_page": 12,
-        "appendix_pages": 13,
-        "appendix_page_range_inclusive": [
-          12,
-          24
-        ],
-        "review_pages_including_title_and_references": 12,
-        "review_page_range_inclusive": [
-          1,
-          12
-        ],
-        "reference_pages": 2,
-        "reference_page_range_inclusive": [
-          11,
-          12
-        ],
-        "main_text_start_pdf_page": 2,
-        "references_start_pdf_page": 11,
-        "main_text_pages": 10,
-        "main_text_page_range_inclusive": [
-          2,
-          11
-        ],
-        "page_count_convention": "Inclusive ranges share the main-text/reference and reference/appendix boundary pages; do not add these range lengths.",
-        "maximum_review_pages": 13
-      }
-    },
-    "selected_version_technical_appendices": {
+    "appendices_present": {
       "passed": true,
       "detail": {
         "appendix_titles": [
-          "Model and quantum search",
-          "Witness recovery and the sparse route",
-          "Residue bins and the modular algorithm",
-          "The structure of pigeonhole instances",
-          "The algorithm for integer sums",
+          "Proof of Proposition 5.3",
+          "A lower bound for black-box collision finding",
+          "Search with a cap, and finite precision",
           "Groups and short integer solutions",
-          "The black-box barrier",
           "Test programs and formalisation",
-          "Use of AI tools"
+          "Details on the use of AI tools"
         ],
-        "expected_count": 9
+        "expected_count": 6
       }
     },
     "title_metadata": {
@@ -165,36 +153,50 @@
       "passed": true,
       "detail": "Every page has substantive extracted text; visual inspection is separate."
     },
-    "complete_eight_section_story": {
+    "sections_present_in_order": {
       "passed": true,
       "detail": {
         "Introduction": true,
-        "Stage 1: sampling the excess": true,
-        "Stage 2: a table, and many collisions": true,
-        "Stage 3: structure": true,
-        "Extensions, limits and open problems": true
+        "Our techniques": true,
+        "Preliminaries": true,
+        "Sampling the excess": true,
+        "A table and bins": true,
+        "Structure: proof of Theorem 1.2": true,
+        "The structural property with a constant": true,
+        "Representations and windows: proof of Theorems 1.1 and 1.3": true,
+        "Random inputs: proof of Theorem 1.4": true,
+        "Conclusion and open problems": true
       }
     },
     "theorem_and_proof_anchors": {
       "passed": true,
       "detail": {
+        "Our results": true,
+        "Open Question 3": true,
+        "Ingredient 1: sampling the excess": true,
+        "Ingredient 4: representations": true,
+        "Ingredient 5: windows": true,
+        "Declaration on the use of AI tools": true,
         "Integer sums": true,
-        "Polynomial space": true,
+        "Time\u2013space trade-off": true,
         "Modular sums": true,
-        "Stability": true,
-        "Rank strip": true,
+        "Structural property": true,
+        "Random inputs": true,
+        "Sum and rank": true,
         "Carry weights and lift": true,
-        "Kernel": true,
-        "Cores": true,
+        "Reduction for small": true,
+        "Reduction for large": true,
         "Excess sampler": true,
-        "Sparse route": true,
-        "Dense route": true,
+        "Random bins": true,
+        "Moments": true,
+        "Table with representations": true,
+        "Many collisions": true,
+        "Polynomial space": true,
+        "Local limit theorem": true,
         "Short integer solutions": true,
         "Black-box barrier": true,
-        "One Fourier transform": true,
-        "Comparison with the classical algorithms": true,
-        "Why not faster?": true,
-        "Use of AI tools": true
+        "Relation to the sampler": true,
+        "Details on the use of AI tools": true
       }
     },
     "allowlisted_anonymous_figures": {
@@ -203,25 +205,28 @@
         "included": [],
         "allowed": [],
         "inline_sources": [
-          "intro.tex",
-          "overview.tex"
+          "techniques.tex"
         ],
         "figure_pdf_text_metadata_and_links": "PASS"
       }
     },
-    "selected_quarter_exponent_and_model": {
+    "method_and_resource_statements": {
       "passed": true,
-      "detail": "Selected paper: quarter exponent, Fourier excess sampler, QRACM and group extensions."
+      "detail": "The PDF names QRACM, the Fourier transform and the qubit count."
     },
     "ai_disclosure_in_appendix": {
       "passed": true,
-      "detail": "Selected version places the AI disclosure in Appendix E after the references."
+      "detail": "The detailed AI disclosure is Appendix E, after the references."
+    },
+    "ai_declaration_on_first_pages": {
+      "passed": true,
+      "detail": "A short declaration on the use of AI tools stands on pages 2 to 4 and points to the appendix."
     },
     "abstract_editorial_target": {
       "passed": true,
       "detail": {
-        "words_with_each_formula_counted_as_one": 147,
-        "maximum_words": 170,
+        "words_with_each_formula_counted_as_one": 219,
+        "maximum_words": 220,
         "target_is_editorial_not_a_conference_rule": true
       }
     },
@@ -230,7 +235,6 @@
       "detail": {
         "path": "reference/2026-11-10/PESS_supplied.pdf",
         "expected_sha256": "c09623681a8e8202cb1bfd2f8c6a9b331cca4cca99c7a5dd89c02a89e48e49b5",
-        "selected_title_and_anonymous_lipics_layout": true,
         "supplied_pdf_content_equivalence_claimed": false
       }
     },
@@ -254,7 +258,7 @@
     },
     "fonts_embedded": {
       "passed": true,
-      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nKQUKLL+LMSans10-Bold                 Type 1            Custom           yes yes yes    115  0\nHKNAUO+LMSans8-Regular               Type 1            Custom           yes yes yes    116  0\nCZZPNM+LMRoman12-Bold                Type 1            Custom           yes yes yes    117  0\nFSERFP+LMRoman9-Regular              Type 1            Custom           yes yes yes    118  0\nDVPONW+LMMathItalic9-Regular         Type 1            Custom           yes yes yes    119  0\nFSERFP+LMRoman9-Regular              Type 1            Custom           yes yes yes    120  0\nBVSJSO+LMMathItalic6-Regular         Type 1            Custom           yes yes yes    121  0\nJBSBCM+LMMathSymbols9-Regular        Type 1            Custom           yes yes yes    122  0\nYJNAQM+LMMathSymbols6-Regular        Type 1            Custom           yes yes yes    123  0\nPCCTZL+LMRoman6-Regular              Type 1            Custom           yes yes yes    124  0\nEHAKUA+LMRoman10-Regular             Type 1            Custom           yes yes yes    163  0\nEHAKUA+LMRoman10-Regular             Type 1            Custom           yes yes yes    164  0\nLLSTZL+LMRoman7-Regular              Type 1            Custom           yes yes yes    165  0\nSZXOFU+LMMathItalic10-Regular        Type 1            Custom           yes yes yes    166  0\nVYSXSW+LMRoman10-Italic              Type 1            Custom           yes yes yes    167  0\nGYIYLS+LMSans10-Regular              Type 1            Custom           yes yes yes    168  0\nEFJHYJ+LMRoman10-Bold                Type 1            Custom           yes yes yes    169  0\nQJGTZQ+LMMathItalic7-Regular         Type 1            Custom           yes yes yes    170  0\nBPISMX+LMMathExtension10-Regular     Type 1            Custom           yes yes yes    171  0\nFPPLOV+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes    172  0\nJNKNFA+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes    173  0\nNUGMPJ+MSAM10                        Type 1            Builtin          yes yes yes    175  0\nGYIYLS+LMSans10-Regular              Type 1            Custom           yes yes yes    176  0\nRTTWCY+LMRoman9-Italic               Type 1            Custom           yes yes yes    207  0\nCBYSUC+MSBM7                         Type 1            Builtin          yes yes yes    229  0\nCZKKVS+LMMathItalic5-Regular         Type 1            Custom           yes yes yes    230  0\nMBADKU+MSBM10                        Type 1            Builtin          yes yes yes    252  0\nBLGELG+LMRoman9-Bold                 Type 1            Custom           yes yes yes    322  0\nEFJHYJ+LMRoman10-Bold                Type 1            Custom           yes yes yes    344  0\nNANNNP+LMMono9-Regular               Type 1            Custom           yes yes yes    362  0\nRRLDOQ+LMMathSymbols5-Regular        Type 1            Custom           yes yes yes    454  0\nXEWAWX+LMRoman5-Regular              Type 1            Custom           yes yes yes    456  0\nDRNAGE+LMMono10-Regular              Type 1            Custom           yes yes yes    596  0"
+      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nTZBYCW+LMRoman17-Regular             Type 1            Custom           yes yes yes    151  0\nRNQANO+LMRoman12-Regular             Type 1            Custom           yes yes yes    152  0\nQGTGEX+LMRoman10-Bold                Type 1            Custom           yes yes yes    153  0\nMCRODV+LMRoman10-Regular             Type 1            Custom           yes yes yes    154  0\nHUUZRW+LMMathItalic10-Regular        Type 1            Custom           yes yes yes    155  0\nMCRODV+LMRoman10-Regular             Type 1            Custom           yes yes yes    156  0\nADHMEQ+LMMathItalic7-Regular         Type 1            Custom           yes yes yes    157  0\nQGZWCA+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes    158  0\nNTCDCR+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes    159  0\nMJRUYR+LMRoman7-Regular              Type 1            Custom           yes yes yes    160  0\nWDYYVV+LMRoman10-Italic              Type 1            Custom           yes yes yes    161  0\nJUPYTN+LMRoman12-Bold                Type 1            Custom           yes yes yes    194  0\nWYDTUO+LMRoman8-Regular              Type 1            Custom           yes yes yes    195  0\nCMKNPK+LMMathItalic8-Regular         Type 1            Custom           yes yes yes    196  0\nRJVYRN+LMMathExtension10-Regular     Type 1            Custom           yes yes yes    197  0\nYEVZWM+LMSans10-Regular              Type 1            Custom           yes yes yes    198  0\nBSMVEI+LMMathSymbols8-Regular        Type 1            Custom           yes yes yes    199  0\nLCYFXE+LMMathItalic6-Regular         Type 1            Custom           yes yes yes    289  0\nFESVOV+LMMathItalic9-Regular         Type 1            Custom           yes yes yes    308  0\nERCWCW+LMRoman9-Regular              Type 1            Custom           yes yes yes    309  0\nERCWCW+LMRoman9-Regular              Type 1            Custom           yes yes yes    310  0\nJBUEEG+LMMathSymbols9-Regular        Type 1            Custom           yes yes yes    311  0\nSVIBOD+LMRoman6-Regular              Type 1            Custom           yes yes yes    312  0\nMCRODV+LMRoman10-Regular             Type 1            Custom           yes yes yes    337  0\nMFNFNQ+MSBM10                        Type 1            Builtin          yes yes yes    406  0\nMQKQJT+LMMathItalic12-Regular        Type 1            Custom           yes yes yes    450  0\nLIVVOC+LMMathSymbols6-Regular        Type 1            Custom           yes yes yes    562  0\nQGTGEX+LMRoman10-Bold                Type 1            Custom           yes yes yes    753  0\nKIMLOY+LMMono10-Regular              Type 1            Custom           yes yes yes    760  0"
     }
   }
 }

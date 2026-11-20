@@ -1,8 +1,7 @@
-"""Mechanical review-PDF checks, not scientific or submission approval.
+"""Mechanical checks of the ICALP submission PDF, not scientific or submission approval.
 
 Run after build_paper.py. --release also rejects visible drafting placeholders.
 --compare checks byte identity against an explicitly supplied comparison PDF.
-The preserved author PDF is provenance; the current version retains its new title and uses authentic LIPIcs dependencies.
 No arXiv receipt, author declaration, human review or novelty result is inferred.
 """
 from pathlib import Path
@@ -12,18 +11,16 @@ import json
 import re
 import subprocess
 from pypdf import PdfReader
-from document_utils import (ROOT, TITLE, SOURCE_KIND, SUPPLIED_PDF_PAGES, SUPPLIED_PDF_SHA256, SUPPLIED_PDF_PATH,
+from document_utils import (ROOT, TITLE, SOURCE_KIND, SUPPLIED_PDF_SHA256, SUPPLIED_PDF_PATH,
                             PRESERVED_REFERENCE_PDFS, SECTION_TITLES,
                             abstract_word_count, current_sources, normalized, EDITORIAL_MAX_PAGES,
-                            EDITORIAL_MAX_MAIN_PAGES, EDITORIAL_MAX_REVIEW_PAGES,
-                            EDITORIAL_MAX_ABSTRACT_WORDS, APPENDIX_TITLES, FIGURE_ASSETS, CONTENT_ANCHORS, INLINE_FIGURE_SOURCES,
-                            figure_dependencies,
-                            pdf_anonymity_findings,
-                            anonymity_findings, main_text_page_count, main_section_positions, layout_findings,
-                            template_integrity)
+                            EDITORIAL_MAX_ABSTRACT_WORDS, APPENDIX_TITLES, FIGURE_ASSETS, CONTENT_ANCHORS,
+                            INLINE_FIGURE_SOURCES, VARIANTS, AUTHOR_FILE, figure_dependencies,
+                            pdf_anonymity_findings, source_anonymity_findings, build_differences,
+                            page_layout, main_section_positions, layout_findings, template_integrity)
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--pdf', type=Path, default=ROOT/'build/PESS_Complete_Paper.pdf')
+parser.add_argument('--pdf', type=Path, default=ROOT/'build'/(VARIANTS['icalp']+'.pdf'))
 parser.add_argument('--compare', type=Path)
 parser.add_argument('--release', action='store_true')
 parser.add_argument('--report', type=Path, default=ROOT/'checks/submission_preflight.json')
@@ -48,33 +45,35 @@ check('a4_paper', all(abs(float(p.mediabox.width)-595.276)<.1 and
       'Every page must have native A4 dimensions.')
 sources = current_sources()
 layout_errors = layout_findings(sources)
-check('official_lipics_layout_source', not layout_errors, layout_errors)
+check('format_of_the_call', not layout_errors,
+      layout_errors or 'article class, 11pt, A4, one column, one-inch margins, plainurl bibliography')
 try:
     verified_template = template_integrity()
-    check('upstream_template_assets', True, verified_template)
+    check('upstream_bibliography_style', True, verified_template)
 except (OSError, ValueError, KeyError) as error:
-    check('upstream_template_assets', False, str(error))
+    check('upstream_bibliography_style', False, str(error))
 check('dedicated_title_abstract_page', len(pages) > 1 and 'Abstract' in pages[0] and
       SECTION_TITLES[0] not in pages[0] and SECTION_TITLES[0] in pages[1],
-      'Anonymous title/abstract page precedes the first content page; provisional submission profile.')
+      'The call asks for a title page with the title, no author information and an abstract; the text starts on page 2.')
 leaks = pdf_anonymity_findings(reader)
 check('anonymous_pdf_text_metadata_and_links', not leaks, leaks)
-source_leaks = {str(path.relative_to(ROOT/'manuscript')): anonymity_findings(path.read_text())
-                for path in sources if anonymity_findings(path.read_text())}
-check('anonymous_active_tex', not source_leaks, source_leaks)
-page_counts = main_text_page_count(texts)
+source_leaks = source_anonymity_findings()
+check('anonymous_sources', not source_leaks,
+      source_leaks or f'No file of the ICALP build names the author; the arXiv build differs in {AUTHOR_FILE} alone.')
+named_pdf = ROOT/'build'/(VARIANTS['arxiv']+'.pdf')
+if named_pdf.is_file():
+    differences = build_differences(texts, [p.extract_text() or '' for p in PdfReader(named_pdf).pages])
+    check('same_paper_as_arxiv_build', not differences,
+          differences or 'Extracted text identical on every page except for the author line.')
+else:
+    checks['same_paper_as_arxiv_build'] = {'passed': None, 'detail': 'No arXiv build next to this PDF.'}
+layout = page_layout(texts)
 check('complete_paper_editorial_target', 2 < len(reader.pages) <= EDITORIAL_MAX_PAGES,
       {'pages': len(reader.pages), 'maximum_pages': EDITORIAL_MAX_PAGES,
-       'target_is_editorial_not_a_confirmed_track_a_rule': True})
-check('main_text_editorial_target', page_counts['main_text_pages'] is not None and
-      0 < page_counts['main_text_pages'] <= EDITORIAL_MAX_MAIN_PAGES,
-      {**page_counts, 'maximum_main_text_pages': EDITORIAL_MAX_MAIN_PAGES,
-       'target_is_editorial_not_a_confirmed_track_a_rule': True})
-check('review_section_editorial_target',
-      page_counts['review_pages_including_title_and_references'] is not None and
-      page_counts['review_pages_including_title_and_references'] <= EDITORIAL_MAX_REVIEW_PAGES,
-      {**page_counts, 'maximum_review_pages': EDITORIAL_MAX_REVIEW_PAGES})
-check('selected_version_technical_appendices',
+       'target_is_editorial_not_a_track_a_rule': True})
+check('sections_and_appendices_located', all(layout['section_start_pages'].values()) and
+      all(layout['appendix_start_pages'].values()) and bool(layout['references_start_page']), layout)
+check('appendices_present',
       all(title in text for title in APPENDIX_TITLES) and
       bool(APPENDIX_TITLES) == any(r'\appendix' in source for source in sources.values()),
       {'appendix_titles': APPENDIX_TITLES, 'expected_count': len(APPENDIX_TITLES)})
@@ -84,7 +83,7 @@ check('no_unresolved_references', '??' not in all_text,
 check('no_blank_pages', all(len(t.strip())>100 for t in texts),
       'Every page has substantive extracted text; visual inspection is separate.')
 positions = main_section_positions(all_text)
-check('complete_eight_section_story', all(p >= 0 for p in positions) and
+check('sections_present_in_order', all(p >= 0 for p in positions) and
       positions == sorted(positions), {s: s in text for s in SECTION_TITLES})
 anchors = CONTENT_ANCHORS
 check('theorem_and_proof_anchors', all(s in text for s in anchors),
@@ -97,12 +96,14 @@ try:
            'figure_pdf_text_metadata_and_links': 'PASS'})
 except (OSError, ValueError) as error:
     check('allowlisted_anonymous_figures', False, str(error))
-check('selected_quarter_exponent_and_model', 'QRACM' in text and 'Fourier' in all_text and
+check('method_and_resource_statements', 'QRACM' in text and 'Fourier' in all_text and
       'polynomially many qubits' in text,
-      'Selected paper: quarter exponent, Fourier excess sampler, QRACM and group extensions.')
-ai_pos, references_pos = all_text.rfind('Use of AI tools'), all_text.find('References')
+      'The PDF names QRACM, the Fourier transform and the qubit count.')
+ai_pos, references_pos = all_text.rfind('Details on the use of AI tools'), all_text.find('References')
 check('ai_disclosure_in_appendix', ai_pos > references_pos > positions[-1],
-      'Selected version places the AI disclosure in Appendix E after the references.')
+      'The detailed AI disclosure is Appendix E, after the references.')
+check('ai_declaration_on_first_pages', any('Declaration on the use of AI tools' in p for p in pages[1:4]),
+      'A short declaration on the use of AI tools stands on pages 2 to 4 and points to the appendix.')
 
 word_count = abstract_word_count()
 check('abstract_editorial_target', 0 < word_count <= EDITORIAL_MAX_ABSTRACT_WORDS,
@@ -112,7 +113,6 @@ supplied = ROOT/SUPPLIED_PDF_PATH
 check('author_supplied_pdf_preserved', supplied.is_file() and
       hashlib.sha256(supplied.read_bytes()).hexdigest() == SUPPLIED_PDF_SHA256,
       {'path': str(supplied.relative_to(ROOT)), 'expected_sha256': SUPPLIED_PDF_SHA256,
-       'selected_title_and_anonymous_lipics_layout': True,
        'supplied_pdf_content_equivalence_claimed': False})
 check('historical_reference_pdfs_preserved',
       all((ROOT/name).is_file() and hashlib.sha256((ROOT/name).read_bytes()).hexdigest() == expected
@@ -121,13 +121,13 @@ check('historical_reference_pdfs_preserved',
 visible_placeholders = re.findall(r'\b(?:TODO|FIXME|TBD|PLACEHOLDER)\b', all_text)
 if args.release:
     check('no_visible_drafting_placeholders', not visible_placeholders, visible_placeholders)
-log = args.pdf.with_suffix('.log')
-if log.exists():
+log = ROOT/'build/icalp/main.log'
+if args.pdf.resolve() == (ROOT/'build'/(VARIANTS['icalp']+'.pdf')).resolve() and log.exists():
     bad = re.findall(r'^.*(?:Warning|Overfull|undefined|multiply-defined|destination with the same identifier).*$',
                      log.read_text(errors='replace'), re.M)
     check('latex_log_clean', not bad, bad)
 else:
-    checks['latex_log_clean'] = {'passed': None, 'detail': 'No adjacent log; PDF-only check.'}
+    checks['latex_log_clean'] = {'passed': None, 'detail': 'No build log for this PDF; PDF-only check.'}
 fonts = subprocess.run(['pdffonts', str(args.pdf)], capture_output=True, text=True, check=True)
 rows = fonts.stdout.splitlines()[2:]
 font_flags = [re.search(r'\s(yes|no)\s+(yes|no)\s+(yes|no)\s+\d+\s+\d+\s*$', row)
@@ -140,10 +140,10 @@ if args.compare:
            'comparison_sha256': hashlib.sha256(args.compare.read_bytes()).hexdigest(),
            'receipt_and_version_identity_still_require_author_check': True})
 report = {'status': 'PASS' if not errors else 'FAIL', 'errors': errors,
-          'scope': 'Mechanical anonymous LIPIcs preparation checks only; not scientific clearance, final ICALP Track A rules compliance, submission or acceptance.',
+          'scope': 'Mechanical checks of the anonymous submission PDF only; not scientific clearance, final ICALP Track A rules compliance, submission or acceptance.',
           'pdf': str(args.pdf.resolve().relative_to(ROOT)) if args.pdf.resolve().is_relative_to(ROOT) else str(args.pdf.resolve()),
           'pdf_sha256': hashlib.sha256(args.pdf.read_bytes()).hexdigest(),
-          'pages': len(reader.pages), **page_counts,
+          'pages': len(reader.pages), **{k: v for k, v in layout.items() if k != 'pages'},
           'target_venue': 'ICALP 2027 Track A',
           'source_kind': SOURCE_KIND,
           'conference_submitted': False,

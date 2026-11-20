@@ -11,15 +11,15 @@ Updated **10 November 2026**. This named worksheet is excluded from the anonymou
 | Author order / additional authors | Author to confirm; no additional author inferred |
 | Contact email / ORCID | Author to provide |
 | Corresponding / submitting author | Author to designate |
-| Abstract | Use the abstract in `manuscript/PESS_Complete_Paper.tex`; expand custom macros and inspect the portal preview |
-| Suggested keywords | Quantum algorithms; Pigeonhole Equal Subset Sum; Fourier sampling; excess sampling; time–space tradeoffs; sorted stability; QRACM |
+| Abstract | Use the abstract in `manuscript/abstract.tex`; expand custom macros and inspect the portal preview |
+| Suggested keywords | Quantum algorithms; Pigeonhole Equal Subset Sum; Fourier sampling; excess sampling; representation technique; time–space tradeoffs; QRACM |
 | Exact submission deadline / portal | Pending the final Track A call; see [ICALP preparation](ICALP_2027.md) |
 | Conference submission identifier | Not assigned in this preparation |
 | Prior or simultaneous submissions | Author to provide the actual record |
 | Student-award eligibility | Author to determine from the actual rules and status |
 | Funding / acknowledgments | Author to provide approved details; unknown does not mean absent |
 | Conflicts of interest | Author to declare privately under the final Track A rules |
-| AI methodologies | Substantive ChatGPT and Claude assistance as described by the supplied version, plus the adoption clarifications; inspect Appendix E in `manuscript/appendix.tex` |
+| AI methodologies | Substantive ChatGPT and Claude assistance as described by the supplied version, plus the adoption clarifications; the strengthening of the random-inputs result and the algorithm of Section 8 with a draft of the proof of Theorem 1.1 come from Claude Opus 5.5 (author's statements of 20 November); inspect Section 1.2 and Appendix F (`manuscript/intro.tex`, `manuscript/closing.tex`) |
 | Required declarations / consents | Author to inspect and decide in the final form; no consent recorded here |
 | DOI / proceedings volume / article number | Unassigned; do not populate the review draft with invented values |
 | Publication license | Not selected for the research; do not infer from the template's separate license |
@@ -33,7 +33,7 @@ Policy entry points: [conference website](https://icalp.uj.edu.pl/home/), [dated
 | Evidence | Value after the relevant action |
 | --- | --- |
 | Repository commit | Full hash of the final authorized release |
-| Review PDF | Actual upload filename, SHA-256, page count and anonymity checks |
+| Review PDF | `build/PESS_ICALP.pdf`: actual upload filename, SHA-256, page count and anonymity checks |
 | Source archive | Filename, SHA-256 and fresh-build comparison |
 | Build provenance | Tool versions, clean build log, preflight and hosted check result |
 | Conference receipt | Actual submission time, submission ID and final uploaded PDF hash |

@@ -1,0 +1,112 @@
+\section{Stage 1: sampling the excess}\label{sec:stage1}
+
+\subparagraph*{Goal.}
+Find two subsets with the same sum in time about $2^{n/2}$, with no memory beyond polynomially many qubits (\cref{thm:poly}). The procedure that achieves this, the excess sampler, is the technique on which Stages~2 and~3 build.
+
+\subsection{The idea}\label{sec:s1idea}
+
+\subparagraph*{Counts and surplus.}
+A subset is a vector $x\in\{0,1\}^n$ with sum $\sigma(x)=\sum_ia_ix_i$; there are $N=2^n$ subsets. Let $W=\sum_ia_i$ be the largest sum, and let $f_r$ count the subsets with sum $r$, for $0\le r\le W$. A \emph{collision} is a pair of distinct subsets with the same sum. The quantity that governs everything below is the \emph{surplus} $F=N-|\{r:f_r\ge1\}|$, the number of subsets one would have to discard to make all sums distinct. The promise $W<N-1$ says that there are fewer possible sums than subsets, so $1\le F<N$. We keep the example $1,2,4,7$ of \cref{sec:technique}: there $N=16$ and $W=14$, and $F=1$ because $7$ is the only sum that is hit twice.
+
+
+\subparagraph*{A first attempt, and why it fails.}
+A quantum computer can prepare the uniform superposition of all $N$ subsets and compute the sum of each, which gives the state $N^{-1/2}\sum_x\ket x\ket{\sigma(x)}$. Measuring the second register returns the sum $r$ with probability $f_r/N$. That is of no use: if collisions are rare, almost every outcome is a sum that is hit once. We want to be shown only the sums at which something happens.
+
+\subparagraph*{Subtract one.}
+The \emph{excess vector} is $E_r=f_r-1$. It vanishes on sums that are hit once, is positive on sums that are hit several times, and equals $-1$ on missed sums. Suppose we could sample a sum $r$ with probability proportional to $E_r^2$. Then a sum that is hit once would never be returned. A missed sum could be returned, but fewer than $F$ sums are missed, because $N-F$ of the fewer than $N$ possible sums are hit, and each of them has $E_r^2=1$. The sums that are hit at least twice have total weight $\sum_{r:f_r\ge2}(f_r-1)^2\ge\sum_{r:f_r\ge2}(f_r-1)=F$. So such a sum would be returned at least half of the time, and $\sum_rE_r^2\ge F$. In the example $E$ is a single spike at $7$ (\cref{fig:sampler}), and the sample would be $7$ with certainty.
+
+\subparagraph*{The Fourier transform of the excess is a product.}
+Let $q=W+1$ be the number of possible sums and $\omega=e^{2\pi i/q}$. The Fourier transform of the counts at a frequency $k$ is
+\[
+\sum_rf_r\,\omega^{kr}=\sum_{x\in\{0,1\}^n}\omega^{k\sigma(x)}=\prod_{i=1}^{n}\big(1+\omega^{ka_i}\big).
+\]
+The first equality sorts the subsets by their sum. The second holds because a subset decides for every $i$ separately whether it contains $a_i$, which contributes the factor $\omega^{ka_i}$, or not, which contributes the factor $1$: multiplying out the product gives one term for every subset. Subtracting one from every count subtracts $\sum_r\omega^{kr}$, and this geometric sum is zero unless $k$ is a multiple of $q$. Hence the Fourier transform of the excess at every frequency $k\not\equiv0\pmod q$ is
+\begin{equation}\label{eq:ov-X}
+X_k=\sum_{r}E_r\,\omega^{kr}=\prod_{i=1}^{n}\big(1+\omega^{ka_i}\big),
+\end{equation}
+and $X_0=N-q$. So every $X_k$ is computed with $n$ multiplications, although $E$ has exponentially many entries, none of which we know. Stages~1 to~3 rest on this fact. In the example $q=15$ and $X_k=\omega^{7k}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\begin{scope}[x=0.24cm,y=0.42cm]
+  \draw[-{Stealth[length=4pt]}] (-0.8,0)--(15.6,0) node[right]{$r$};
+  \foreach \r in {0,...,14} \fill[black!30] (\r-0.36,0) rectangle (\r+0.36,1);
+  \fill[black!80] (7-0.36,1) rectangle (7+0.36,2);
+  \foreach \r in {0,7,14} \node[below] at (\r,0) {$\r$};
+  \node[anchor=south] at (7,2.3) {(a) counts $f_r$ for $(1,2,4,7)$};
+\end{scope}
+\begin{scope}[xshift=5.3cm,x=0.24cm,y=0.42cm]
+  \draw[-{Stealth[length=4pt]}] (-0.8,0)--(15.6,0) node[right]{$r$};
+  \fill[black!80] (7-0.36,0) rectangle (7+0.36,1);
+  \foreach \r in {0,7,14} \node[below] at (\r,0) {$\r$};
+  \node[anchor=south] at (7,2.3) {(b) excess $E_r=f_r-1$};
+\end{scope}
+\begin{scope}[xshift=11.9cm,yshift=0.45cm]
+  \draw[black!40] (0,0) circle (0.75cm);
+  \foreach \k in {0,...,14} \fill (360*\k/15:0.75cm) circle (1.1pt);
+  \node[anchor=south] at (0,0.92) {(c) $X_k=\omega^{7k}$};
+\end{scope}
+\draw[-{Stealth[length=5pt]},thick] (4.25,0.5)--(4.95,0.5) node[midway,above]{$-1$};
+\draw[{Stealth[length=5pt]}-{Stealth[length=5pt]},thick] (9.75,0.5)--(10.75,0.5) node[midway,above]{Fourier};
+\end{tikzpicture}
+\caption{Excess sampling on $(1,2,4,7)$, with sums modulo $15$. (a)~Every residue is the sum of exactly one subset, except $7$, the sum of $\{7\}$ and of $\{1,2,4\}$. (b)~Subtracting one from every count leaves a single spike. (c)~Its Fourier coefficients $X_k=\omega^{7k}$, fifteen points on the unit circle, are computed without enumerating subsets, and the inverse Fourier transform of $\sum_kX_k\ket k$ is $\ket7$. For $(1,2,3,8)$ the sums $3$ and $11$ are hit twice and $7$ is missed; then $E$ has two spikes $+1$ and one spike $-1$, and a sample is a colliding sum with probability $2/3$.}\label{fig:sampler}
+\end{figure}
+
+\subparagraph*{From the coefficients to a sample.}
+The sampler has three steps.
+\begin{enumerate}
+\item \emph{Load.} Prepare a quantum state whose amplitudes are proportional to the coefficients: the state $\sum_kX_k\ket k$, up to normalisation.
+\item \emph{Transform.} Apply the inverse quantum Fourier transform (Tool~3). It turns the amplitudes $X_k$ into the amplitudes $E_r$.
+\item \emph{Measure.} The outcome is $r$ with probability $E_r^2/\En$, where $\En=\sum_rE_r^2$ is the \emph{energy} of the excess.
+\end{enumerate}
+All the cost is in step~1. Start from the uniform superposition over the frequencies $k$ and compute $X_k$ next to $k$, which is cheap. A flag (\cref{sec:prelim}) turns the computed number into an amplitude, for which its modulus must be at most $1/2$. Now $|X_k|\le\sum_r|E_r|<2F$, because the positive entries of $E$ add up to $F$ and fewer than $F$ entries equal $-1$. So we add a flag with $z_k=X_k/(4F)$ and erase the computed value by running its computation backwards. The part of the state with flag $1$ is the state of step~1, and the flag is $1$ with probability equal to the average of $|X_k|^2/(16F^2)$ over $k$. By Parseval's identity the average of $|X_k|^2$ is $\En$, so this probability is
+\[
+\frac{\En}{16F^2}\ \ge\ \frac1{16F},
+\]
+because $\En\ge F$. Amplification (Tool~2) therefore needs about $\sqrt F$ runs to set the flag, and it hands over the state of step~1. So the sampler costs about $\sqrt F$, if $F$ is known.
+
+The surplus $F$ is not known, so the sampler works with a guess $\Gamma$ in its place and is run for $\Gamma=1,2,4,\dots$ up to a bound $B$. A run with guess $\Gamma$ costs about $\sqrt\Gamma$ whether or not the guess is right, and a wrong guess wastes only this time, because every answer is checked. So all guesses together cost about $\sqrt B$, and one of them is right up to a factor $2$ if $F\le B$.
+
+\subsection{The sampler in general}\label{sec:s1sampler}
+
+Stages~2 and~3 apply the sampler to shorter lists that are derived from the input, and to sums modulo a number $q$, so we state it in a slightly more general setting. A reader may keep the input itself in mind, for which $\ell=n$, $\beta_j=a_j$, $M=N$ and $g=\sigma$ below.
+
+Let $\beta_1,\dots,\beta_\ell$ be non-negative integers with polynomially many bits. An \emph{integer key} is the function $g(x)=\sum_j\beta_jx_j$ on the $M=2^\ell$ vectors $x\in\{0,1\}^\ell$, its \emph{inputs}; a \emph{modular key} is $g(x)\bmod q$ for a given modulus $q$. In Stage~3 the $\beta_j$ are the numbers of a short list derived from the input. For a key, $f_v$ is the number of inputs with key value $v$, $\supp f$ is the set of key values that occur, and the surplus is $F=M-|\supp f|$. A \emph{collision} of the key is a pair of distinct inputs with the same key value.
+
+Consider a modular key with $q\le M$. Let $E_r=f_r-1$ for $r\in\Z_q$ be the excess vector, let $h=q-|\supp f|$ be the number of residues that are missed, and let $\En=\sum_rE_r^2$. Since $F=M-|\supp f|$,
+\begin{equation}\label{eq:norms}
+h=F-(M-q)\le F,\qquad \|E\|_1=F+h\le2F,\qquad \En\ge\sum_{r:f_r\ge2}(f_r-1)^2\ge F\ge h .
+\end{equation}
+As in \cref{sec:s1idea}, the last chain says that $\En\ge F$ and that the residues with $f_r\ge2$ carry at least half of $\En$. With $\omega=e^{2\pi i/q}$ the Fourier coefficients of $E$ are
+\begin{equation}\label{eq:X}
+X_k=\sum_{r\in\Z_q}E_r\,\omega^{kr},\qquad X_0=M-q,\qquad X_k=\prod_{j=1}^{\ell}\big(1+\omega^{k\beta_j}\big)\quad(k\ne0),
+\end{equation}
+by the argument of \cref{sec:s1idea}.
+
+\begin{lemma}[Excess sampler]\label{lem:sampler}
+Consider a modular key with $q\le M$. For every integer $\Gamma\ge1$ there is a procedure with $\Ostar(\sqrt\Gamma)$ operations and polynomially many qubits that outputs a residue or fails. If $F\le\Gamma<2F$, it outputs a residue with probability at least $1/5$, and conditioned on this the residue $r$ satisfies $f_r\ge2$ with probability at least $2/5$. In exact arithmetic, if $F\le\Gamma<2F$, the output conditional on returning a residue is $r$ with probability $E_r^2/\En$.
+\end{lemma}
+
+The proof follows the three steps of \cref{sec:s1idea}. It adds the guess $\Gamma$ in the place of $F$, a clipping that keeps the amplitudes bounded when the guess is wrong, and a power of two $q'\ge q$, over which the uniform superposition is prepared.
+
+\begin{proof}
+Let $q'$ be the least power of two with $q'\ge q$. The circuit $\mathcal Q$ prepares the uniform superposition over $k\in\{0,\dots,q'-1\}$, computes $z_k=\clip_{2\Gamma}(X_k)/(4\Gamma)$ for $k<q$ and $z_k=0$ otherwise, rotates a flag qubit so that the flag has amplitude $z_k$, and uncomputes $z_k$. Here $\clip_{2\Gamma}$ rescales a complex number of modulus above $2\Gamma$ to modulus $2\Gamma$; it guarantees $|z_k|\le1/2$ for every $\Gamma$. By~\eqref{eq:X} each $X_k$ is a product of $\ell$ numbers of modulus at most $2$ and is computed in polynomial time to any polynomial number of bits (\cref{app:capped}).
+
+Assume $F\le\Gamma<2F$. Then $|X_k|\le\|E\|_1\le2F\le2\Gamma$ by~\eqref{eq:norms}, so nothing is clipped, and the flagged part of the state is $\sum_{k<q}X_k\ket k/(4\Gamma\sqrt{q'})$. By Parseval's identity $\sum_k|X_k|^2=q\En$, so the flag is $1$ with probability
+\begin{equation}\label{eq:flag}
+\sin^2\theta=\frac{q\,\En}{16\,q'\,\Gamma^2}\ \ge\ \frac{\En}{32\,\Gamma^2}\ \ge\ \max\Big\{\frac{\En}{128F^2},\ \frac1{64\Gamma}\Big\},
+\end{equation}
+using $q'<2q$, $\Gamma<2F$ and $\En\ge F>\Gamma/2$. Apply \cref{lem:cap} with $L=\ceil{8\sqrt\Gamma}$, which is allowed because $\sin\theta\ge1/(8\sqrt\Gamma)$. With probability at least $1/5$ it returns the normalised state $\sum_{k<q}X_k\ket k/\sqrt{q\En}$. The inverse Fourier transform over $\Z_q$ maps it to $\sum_rE_r\ket r/\sqrt{\En}$, since $E_r=\frac1q\sum_kX_k\omega^{-kr}$. Measure $r$. By~\eqref{eq:norms} the residues with $f_r\ge2$ have total probability at least $1/2$. This describes the procedure in exact arithmetic, where \cref{lem:cap} succeeds with probability at least $1/4$. With the finite precision of \cref{app:capped} the joint distribution of the flag and of the measured residue changes by at most $1/100$ in total variation, which gives the constants $1/5$ and $2/5$ of the statement.
+\end{proof}
+
+\subsection{First result: polynomial space}\label{sec:s1poly}
+
+The sampler returns a sum that is hit at least twice, but not the two subsets. For these, quantum search (Tool~1) over all $N$ subsets is enough, and this already gives an algorithm that needs no table at all.
+
+\begin{proof}[Proof of \cref{thm:poly}]
+Since $W<N-1$, the modulus $q=W+1$ satisfies $q<N$, and the modular key $\sigma\bmod q$ is the integer key $\sigma$ itself, because no sum reaches $q$. For $\Gamma=1,2,4,\dots,N$ run the sampler of \cref{lem:sampler}. For the $\Gamma$ with $F\le\Gamma<2F$ it returns, with probability at least $2/25$, a sum $r$ that is hit at least twice. Given $r$, Grover search over all $N$ subsets (\cref{lem:cap}) finds one with sum $r$ in time $O(\sqrt N)$, and a second search that excludes it finds another. Every test is arithmetic on polynomially many bits, no table is used, and the pair is checked before it is returned. The time is $\Ostar(\sqrt N)=\Ostar(2^{n/2})$, and a constant number of repetitions gives success probability $2/3$.
+\end{proof}
+
+\subparagraph*{Summary of Stage 1.}
+Sampling a sum that is hit twice costs about $\sqrt F$, or $\sqrt B$ when only a bound $B\ge F$ is known. Finding two subsets with this sum costs $\sqrt N$, which is the larger cost. Stage~2 lowers it with a table, and then it must also deal with the cost of sampling, which is small only when collisions are rare.

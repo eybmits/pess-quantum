@@ -28,7 +28,7 @@ The reconstruction was compared independently across front and back sections. Al
 
 ## Validation and evidence boundaries
 
-The paper compiles without LaTeX warnings, unresolved references or layout notices. All pages were visually checked; the anonymous PDF and source package pass identity scans. A clean extraction of the source ZIP reproduces the page count and page-by-page extracted text. Exact current hashes and reports are in [submission_revision.json](../checks/submission_revision.json), [source fidelity](../checks/selected_source_fidelity.json), and [source reproduction](../checks/source_reproduction.json).
+The paper compiles without LaTeX warnings, unresolved references or layout notices. All pages were visually checked; the anonymous PDF and source package pass identity scans. A clean extraction of the source ZIP reproduces the page count and page-by-page extracted text. Exact current hashes and reports are in [submission_revision.json](../checks/submission_revision.json), [source fidelity](../history/2026-11-20-lipics-version/checks/selected_source_fidelity.json), and [source reproduction](../history/2026-11-20-lipics-version/checks/source_reproduction.json).
 
 All 1,166 supplied Lean files remain unchanged. The recorded-evidence consistency check is separate from fresh kernel compilation; no new Lean kernel run occurred. The certificate remains bound to the preserved [earlier PDF](../history/2026-10-26-before-lean-note/PESS_Complete_Paper.pdf), not the new layout. The main integer/binary specification is retained, but neither the new PDF nor all secondary results are thereby certified. The resource-counter and implementation-refinement limitations in [verification scope](../docs/VERIFICATION.md) remain unchanged.
 

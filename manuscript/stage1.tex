@@ -1,0 +1,41 @@
+\section{Sampling the excess}\label{sec:stage1}
+
+We state the excess sampler in a setting that covers its later uses, where it is applied to lists derived from the instance and to sums modulo a number $q$. For the instance itself, $\ell=n$, $\beta_j=a_j$, $M=N$ and $g=\sigma$ below.
+
+Let $\beta_1,\dots,\beta_\ell$ be non-negative integers with polynomially many bits, and let $M=2^\ell$. Their \emph{integer key} is the subset-sum function $g(x)=\sum_j\beta_jx_j$ on $\{0,1\}^\ell$, and a \emph{modular key} is $g(x)\bmod q$ for a given modulus $q$. We call the vectors $x$ the \emph{inputs} of the key and its values the \emph{key values}, and the key value of an input is also called its key. These are the subsets and the sums of \cref{sec:techniques}. For a key, $f_v$ is the number of inputs with key value $v$, $\supp f$ is the set of key values that are attained, and $F=M-|\supp f|$ is the \emph{$F$-value}, as in~\cite{JWZ25}. On a set $U$ of inputs, the $F$-value is $|U|$ minus the number of key values attained on $U$. A \emph{collision} is a pair of distinct inputs with the same key value. For a list of non-negative integers all these notions refer to its integer key, and always $0\le F<M$. A collision of the instance $(a_1,\dots,a_n)$ is a solution.
+
+Consider a modular key with $q\le M$. Let $E_r=f_r-1$ for $r\in\Z_q$ be the excess, let $h=q-|\supp f|$ be the number of residues that are not attained, and let $\En=\sum_rE_r^2$. Since $F=M-|\supp f|$,
+\begin{equation}\label{eq:norms}
+h=F-(M-q)\le F,\qquad \|E\|_1=F+h\le2F,\qquad \En\ge\sum_{r:f_r\ge2}(f_r-1)^2\ge F\ge h .
+\end{equation}
+The last chain says that $\En\ge F$ and that the residues with $f_r\ge2$ carry at least half of $\En$. With $\omega=e^{2\pi i/q}$ the Fourier coefficients of $E$ are
+\begin{equation}\label{eq:X}
+X_k=\sum_{r\in\Z_q}E_r\,\omega^{kr},\qquad X_0=M-q,\qquad X_k=\prod_{j=1}^{\ell}\big(1+\omega^{k\beta_j}\big)\quad(k\ne0),
+\end{equation}
+because $\sum_rf_r\omega^{kr}=\sum_x\omega^{kg(x)}$ factorises over the coordinates of $x$ and $\sum_r\omega^{kr}=0$ for $k\ne0$.
+
+\begin{lemma}[Excess sampler]\label{lem:sampler}
+Consider a modular key with $q\le M$. For every integer $\Gamma\ge1$ there is a procedure with $\Ostar(\sqrt\Gamma)$ operations and polynomially many qubits that outputs a residue or fails. If $F\le\Gamma<2F$, it outputs a residue with probability at least $1/5$, and conditioned on this the residue $r$ satisfies $f_r\ge2$ with probability at least $2/5$. In exact arithmetic, if $F\le\Gamma<2F$, the output conditional on returning a residue is $r$ with probability $E_r^2/\En$.
+\end{lemma}
+
+In the proof a guess $\Gamma$ takes the place of the unknown $F$, and a clipping keeps the amplitudes bounded when the guess is wrong.
+
+\begin{proof}
+Let $q'$ be the least power of two with $q'\ge q$. The circuit $\mathcal Q$ prepares the uniform superposition over $k\in\{0,\dots,q'-1\}$, computes $z_k=\clip_{2\Gamma}(X_k)/(4\Gamma)$ for $k<q$ and $z_k=0$ otherwise, rotates a flag qubit so that the flag has amplitude $z_k$, and uncomputes $z_k$. Here $\clip_{2\Gamma}$ rescales a complex number of modulus above $2\Gamma$ to modulus $2\Gamma$; it guarantees $|z_k|\le1/2$ for every $\Gamma$. By~\eqref{eq:X} each $X_k$ is a product of $\ell$ numbers of modulus at most $2$ and is computed in polynomial time to any polynomial number of bits (\cref{app:capped}).
+
+Assume $F\le\Gamma<2F$. Then $|X_k|\le\|E\|_1\le2F\le2\Gamma$ by~\eqref{eq:norms}, so nothing is clipped, and the flagged part of the state is $\sum_{k<q}X_k\ket k/(4\Gamma\sqrt{q'})$. By Parseval's identity $\sum_k|X_k|^2=q\En$, so the flag is $1$ with probability
+\begin{equation}\label{eq:flag}
+\sin^2\theta=\frac{q\,\En}{16\,q'\,\Gamma^2}\ \ge\ \frac{\En}{32\,\Gamma^2}\ \ge\ \max\Big\{\frac{\En}{128F^2},\ \frac1{64\Gamma}\Big\},
+\end{equation}
+using $q'<2q$, $\Gamma<2F$ and $\En\ge F>\Gamma/2$. Apply \cref{lem:cap} with $L=\ceil{8\sqrt\Gamma}$, which is allowed because $\sin\theta\ge1/(8\sqrt\Gamma)$. With probability at least $1/5$ it returns the normalised state $\sum_{k<q}X_k\ket k/\sqrt{q\En}$. The inverse Fourier transform over $\Z_q$ maps it to $\sum_rE_r\ket r/\sqrt{\En}$, since $E_r=\frac1q\sum_kX_k\omega^{-kr}$. Measure $r$. By~\eqref{eq:norms} the residues with $f_r\ge2$ have total probability at least $1/2$. This describes the procedure in exact arithmetic, where \cref{lem:cap} succeeds with probability at least $1/4$. With the finite precision of \cref{app:capped} the joint distribution of the flag and of the measured residue changes by at most $1/100$ in total variation, which gives the constants $1/5$ and $2/5$ of the statement.
+\end{proof}
+
+The sampler and two Grover searches solve PESS in polynomial space. This is the case $S=1$ of \cref{thm:main}, with a direct proof.
+
+\begin{theorem}[Polynomial space]\label{thm:poly}
+PESS can be solved with probability at least $2/3$ in quantum time $\Ostar(2^{n/2})$ with polynomially many qubits and no QRACM.
+\end{theorem}
+
+\begin{proof}[Proof of \cref{thm:poly}]
+Since $W<N-1$, the modulus $q=W+1$ satisfies $q<N$, and the modular key $\sigma\bmod q$ is the integer key $\sigma$ itself, because no sum reaches $q$. For $\Gamma=1,2,4,\dots,N$ run the sampler of \cref{lem:sampler}. For the $\Gamma$ with $F\le\Gamma<2F$ it returns, with probability at least $2/25$, a sum $r$ that is hit at least twice. Given $r$, Grover search over all $N$ subsets (\cref{lem:cap}) finds one with sum $r$ in time $O(\sqrt N)$, and a second search that excludes it finds another. Every test is arithmetic on polynomially many bits, no table is used, and the pair is checked before it is returned. The time is $\Ostar(\sqrt N)=\Ostar(2^{n/2})$, and a constant number of repetitions gives success probability $2/3$.
+\end{proof}

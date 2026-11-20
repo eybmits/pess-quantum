@@ -1,6 +1,6 @@
 # Reproduction
 
-The [current source](../../../manuscript/PESS_Complete_Paper.tex) targets an anonymous ICALP 2027 Track A draft in the official LIPIcs class. The [current PDF](../../../build/PESS_Complete_Paper.pdf) is the single active paper. The immutable [supplied PDF](../../../reference/PESS_ICALP_submission.pdf) is the baseline before stronger framing; the reconstruction at `7205604` and preceding validation records remain in history.
+The [current source](../../../manuscript/PESS_Complete_Paper.tex) targets an anonymous ICALP 2027 Track A draft in the official LIPIcs class. The [current PDF](../../../build/PESS_ICALP.pdf) is the single active paper. The immutable [supplied PDF](../../../reference/PESS_ICALP_submission.pdf) is the baseline before stronger framing; the reconstruction at `7205604` and preceding validation records remain in history.
 
 Actual build results are in [current validation](../checks/submission_revision.json), with the stronger framing and added transfer/corollary statements described in the [framing audit](../../../audits/stronger_framing_2026-10-14.md). The manuscript retains six sections, two appendices and three figures. Reproduction compares the packaged sources against the current reading PDF, not against the supplied PDF: the current text intentionally adds to that baseline. Equal extracted text does not imply PDF byte identity.
 

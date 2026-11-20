@@ -1,6 +1,6 @@
 # Accessible revision — 13 October 2026
 
-The author requested adoption of `PESS_STOC_accessible.pdf` and explicitly chose reconstruction from the PDF when no editable source was supplied. The unchanged input is [preserved here](../reference/PESS_STOC_accessible.pdf); [current LaTeX](../manuscript/PESS_Complete_Paper.tex) produces the [current paper](../build/PESS_Complete_Paper.pdf). The earlier source/PDF version is [archived](../history/2026-09-21/).
+The author requested adoption of `PESS_STOC_accessible.pdf` and explicitly chose reconstruction from the PDF when no editable source was supplied. The unchanged input is [preserved here](../reference/PESS_STOC_accessible.pdf); [current LaTeX](../manuscript/PESS_Complete_Paper.tex) produces the [current paper](../build/PESS_ICALP.pdf). The earlier source/PDF version is [archived](../history/2026-09-21/).
 
 ## Reconstruction and mathematical delta
 

@@ -1,79 +1,76 @@
 \section{Introduction}\label{sec:intro}
 
-Take any ten positive integers whose sum is at most $1022$. They have $2^{10}=1024$ subsets, but every subset sum is one of the $1023$ numbers $0,1,\dots,1022$, so two different subsets have the same sum. The proof is one line long, and it says nothing about where the two subsets are. Finding them is the \emph{Pigeonhole Equal Subset Sum} problem, which Papadimitriou~\cite{Pap94} introduced as a natural member of $\mathsf{PPP}$, the class of search problems whose solutions are guaranteed by the pigeonhole principle.
+Given positive integers $a_1,\dots,a_n$ that satisfy the \emph{promise} $\sum_ia_i<2^n-1$, there are $2^n$ subsets of $\{1,\dots,n\}$ but fewer than $2^n$ possible subset sums, so two distinct subsets have the same sum. The \emph{Pigeonhole Equal Subset Sum} problem (PESS), introduced by Papadimitriou~\cite{Pap94}, asks to find two such subsets. It belongs to $\mathsf{PPP}$, the class of search problems in which a solution exists by the pigeonhole principle. It is not known to be solvable in polynomial time, nor to be $\mathsf{PPP}$-complete~\cite{BJPPR19,SZZ18}. In the \emph{modular} variant~\cite{AHJKS22} the input consists of arbitrary integers $a_1,\dots,a_n$ and a modulus $q<2^n$, and the task is to find two distinct subsets whose sums agree modulo $q$.
 
-\begin{quote}
-\textbf{Pigeonhole Equal Subset Sum (PESS).} Given positive integers $a_1,\dots,a_n$ with $\sum_{i}a_i<2^n-1$, find two distinct sets $X,Y\subseteq\{1,\dots,n\}$ such that $\sum_{i\in X}a_i=\sum_{i\in Y}a_i$.
-\end{quote}
+PESS can be solved in time $\Ostar(2^{n/2})$, either by binary search combined with meet-in-the-middle~\cite{HS74} (see~\cite[Section~2]{JW24}) or by a dynamic program modulo $2^{n/2}$~\cite{AHJKS22}. Here $\Ostar(\cdot)$ hides factors polynomial in the input length. Jin and Wu~\cite{JW24} gave the first improvement, to $\Ostar(2^{0.4n})$. They showed that in an instance with few solutions, that is, with few pairs of subsets with equal sums, the sorted input numbers are close to the powers of two $1,2,4,\dots,2^{n-1}$. Jin, Williams and Zhang~\cite{JWZ25} used this property for instances with many solutions as well and obtained $\Ostar(2^{n/3})$. No better worst-case bound in terms of $n$ is known, classical or quantum~\cite{CKLM26}. The quantum algorithm of Allcock et al.~\cite{AHJKS22} for PESS runs in time $\Ostar(2^{2n/5})$. For the modular variant the best known classical bound is $\Ostar(2^{n/2})$~\cite{AHJKS22}. Among the open questions of Jin, Williams and Zhang are the following two. The second goes back to Jin and Wu~\cite{JW24}.
 
-In the \emph{modular} variant one is also given a modulus $q<2^n$ and asks for two distinct subsets whose sums agree modulo $q$. PESS is one of the cleanest problems that are easy to state, total, and apparently hard: it is not known to be solvable in polynomial time, nor to be complete for $\mathsf{PPP}$~\cite{BJPPR19,SZZ18}, a class that also contains the collision problems on which lattice-based cryptography rests~\cite{SZZ18}. Meet-in-the-middle~\cite{HS74} solves PESS in time $\Ostar(2^{n/2})$, and so does a dynamic program modulo a prime~\cite{AHJKS22}. Jin and Wu~\cite{JW24} gave the first faster classical algorithm, and Jin, Williams and Zhang~\cite{JWZ25} reached $\Ostar(2^{n/3})$, the best worst-case bound known in any model of computation~\cite{CKLM26}. \Cref{tab:results} lists these and the other bounds below.
+\begin{question}[\cite{JWZ25}]\label{q:third}
+Can we improve the $\Ostar(2^{n/3})$ time complexity for Pigeonhole Equal Subset Sum?
+\end{question}
 
-\subsection{Results}
+\begin{question}[\cite{JWZ25}]\label{q:modular}
+Can we improve the $\Ostar(2^{n/2})$ time complexity for Modular Pigeonhole Equal Subset Sum?
+\end{question}
 
-Throughout, $\Ostar(\cdot)$ hides factors polynomial in the input length, and QRACM is classical memory that a quantum algorithm may read in superposition (\cref{sec:related}).
+For the second question, Chukhin, Kulikov, Levitskii and Mihajlin~\cite{CKLM26} gave a quantum algorithm with running time $\Ostar(2^{0.453n})$. Bhati, Dutta, Joux, Rajasree and W\k{e}grzycki~\cite{BDJRW26} solved PESS in time $\Ostar(U^{o(1)})$ when all input numbers are at most $U=2^{o(n)}$, and showed that an algorithm with running time $2^{o(n/\log n)}$ would contradict a hypothesis on lattice problems. For $n$ integers drawn independently and uniformly from $\{1,\dots,U\}$ with $U=\Theta(2^n)$ they gave a deterministic algorithm with running time $\Ostar(2^{n/4})$ that succeeds with probability $\Omega(n^{-2})$ over the input, and they conjecture that random choices in the algorithm raise this probability to $1-o(1)$. They ask:
 
-\begin{theorem}[Integer sums]\label{thm:main}
-PESS can be solved with probability at least $2/3$ in quantum time $\Ostar(2^{n/4})$, using $\Ostar(2^{n/4})$ cells of QRACM and polynomially many qubits. More generally, for every integer $1\le S\le2^{n/4}$ it can be solved in time $\Ostar(2^{n/2}/S)$ with $\Ostar(S)$ cells.
+\begin{question}[\cite{BDJRW26}]\label{q:average}
+Can we improve the average-case running time exponent of $\Ostar(2^{n/4})$ below $1/4$?
+\end{question}
+
+We give quantum algorithms that improve on the bound in each of the three questions. For classical algorithms all three questions remain open.
+
+\subsection{Our results}\label{sec:results}
+
+Our algorithms may query a classical table in superposition, and the size of the table is counted as space. This is quantum random-access classical memory (QRACM), the memory model of the collision algorithm of Brassard, H\o yer and Tapp~\cite{BHT98}. It is weaker than quantum random-access quantum memory (QRAQM), which the quantum algorithms of~\cite{AHJKS22,CKLM26} use. \Cref{sec:prelim} gives the precise model.
+
+\begin{theorem}[Integer sums]\label{thm:fast}
+PESS can be solved with probability at least $2/3$ in quantum time $\Ostar(2^{7n/32})$, using $\Ostar(2^{7n/32})$ cells of QRACM and polynomially many qubits.
 \end{theorem}
 
-\begin{theorem}[Polynomial space]\label{thm:poly}
-PESS can be solved with probability at least $2/3$ in quantum time $\Ostar(2^{n/2})$ with polynomially many qubits and no QRACM.
+For quantum algorithms with QRACM this improves the exponent $1/3$ of \cref{q:third} to $7/32$. This is below $1/4$, the exponent that Bhati et al.~\cite[Section~8]{BDJRW26} conjecture to be attainable by a classical algorithm in the worst case. No lower bound is known that excludes a classical algorithm with this running time. The proof gives the exponent $0.2186$, which we round up to $7/32=0.21875$, and its parameters are not optimised (\cref{sec:fastproof}). If all input numbers are at most $U$, discarding the largest numbers as long as the promise holds, as in~\cite{BDJRW26}, gives running time $\Ostar(U^{7/32})$. For $U=2^{o(n)}$ the classical algorithm of~\cite{BDJRW26}, with running time $\Ostar(U^{o(1)})$, is faster. With a smaller table we have the following trade-off.
+
+\begin{theorem}[Time--space trade-off]\label{thm:main}
+For every integer $1\le S\le2^{n/4}$, PESS can be solved with probability at least $2/3$ in quantum time $\Ostar(2^{n/2}/S)$, using $\Ostar(S)$ cells of QRACM and polynomially many qubits. For $S=1$ no QRACM is used.
 \end{theorem}
 
-\begin{theorem}[Modular sums]\label{thm:modular}
-Let $a_1,\dots,a_n$ be integers and let $q<2^n$ be a positive integer. For every integer $S$ with $1\le S\le2^n$, two distinct subsets whose sums agree modulo $q$ can be found with probability at least $2/3$ in quantum time $\Ostar\big(S+\sqrt{2^n/S}\big)$, using $\Ostar(S)$ cells of QRACM and polynomially many qubits. In particular the problem can be solved in time $\Ostar(2^{n/3})$, and in time $\Ostar(q^{1/3})$.
-\end{theorem}
-
-All three algorithms verify their output and never return a wrong pair. \Cref{thm:main} improves the exponent $1/3$ of~\cite{JWZ25} to $1/4$, which answers, for quantum algorithms with QRACM, the question of~\cite{JWZ25} whether the exponent $1/3$ can be improved. Its memory is read in superposition but never holds quantum data, and \cref{thm:poly} needs none at all: it improves the exponent $2/3$ of the best known classical polynomial-space algorithm~\cite{JWZ25} to $1/2$ in the worst case, and \cref{sec:discussion} compares the two instance by instance. \Cref{thm:modular} improves the exponent $0.453$ of~\cite{CKLM26} to $1/3$. The modular problem is hard only when $q$ is close to $2^n$: for $q\le2^{n-1}$ at least half of all subsets collide, and generic collision search~\cite{BHT98} takes time $\Ostar(q^{1/3})$ (\cref{rem:tight}).
+For $S\ge2^{7n/32}$ the algorithm of \cref{thm:fast} is faster. For $2^{n/6}<S<2^{7n/32}$ the algorithm of \cref{thm:main} is faster than the classical algorithm of~\cite{JWZ25}, which uses exponential space. For $S=1$ it runs in time $\Ostar(2^{n/2})$ and polynomial space, where the best known classical algorithm takes time $\Ostar(2^{2n/3})$~\cite{JWZ25}. On instances with very many solutions that classical algorithm also takes time about $2^{n/2}$ (\cref{sec:discussion}). Without QRACM we do not improve on the classical running time $\Ostar(2^{n/3})$.
 
 \begin{table}[t]
 \centering
-\caption{Worst-case running times for $n$ input numbers, with $\Ostar$ factors omitted. QRACM and QRAQM are explained in \cref{sec:related}.}\label{tab:results}
-\begin{tabular}{@{}llll@{}}
+\caption{Running times of the best previous algorithms and of ours, and one conjectured bound, up to factors polynomial in $n$. The bound $2^{n/4}$ for PESS is conjectured in~\cite{BDJRW26}, not proved. Our algorithms are quantum, and the memory is a classical table queried in superposition (QRACM). The previous quantum algorithms use QRAQM. On random inputs the previous algorithm succeeds with probability $\Omega(n^{-2})$ and ours with probability $1-o(1)$.}\label{tab:results}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lllll@{}}
 \toprule
-Time & Space & Model & Source \\
+Setting & Previous & This paper & Memory & Theorem \\
 \midrule
-\multicolumn{4}{@{}l}{\emph{Integer sums (PESS)}}\\
-$2^{n/2}$ & exponential & classical & \cite{HS74,AHJKS22} \\
-$2^{0.4n}$ & exponential & classical & \cite{JW24} \\
-$2^{n/3}$ & exponential & classical & \cite{JWZ25} \\
-$2^{2n/3}$ & polynomial & classical & \cite{JWZ25} \\
-$2^{2n/5}$ & exponential & quantum, QRAQM & \cite{AHJKS22} \\
-$2^{n/4}$ & $2^{n/4}$ & quantum, QRACM & \cref{thm:main} \\
-$2^{n/2}$ & polynomial & quantum, no QRAM & \cref{thm:poly} \\
-\midrule
-\multicolumn{4}{@{}l}{\emph{Modular sums}}\\
-$2^{n/2}$ & exponential & classical & \cite{AHJKS22} \\
-$3^{2n/7}\approx2^{0.453n}$ & exponential & quantum, QRAQM & \cite{CKLM26} \\
-$2^{n/3}$ & $2^{n/3}$ & quantum, QRACM & \cref{thm:modular} \\
+Integer sums (PESS) & $2^{n/3}$, classical~\cite{JWZ25} & $2^{7n/32}$ & $2^{7n/32}$ cells & \ref{thm:fast} \\
+ & $2^{2n/5}$, quantum~\cite{AHJKS22} & & & \\
+ & $2^{n/4}$, classical, conjectured~\cite{BDJRW26} & & & \\
+PESS, smaller table & $2^{2n/3}$, classical, polynomial space~\cite{JWZ25} & $2^{n/2}/S$ & $S<2^{7n/32}$ cells & \ref{thm:main} \\
+Sums modulo $q<2^n$ & $2^{n/2}$, classical~\cite{AHJKS22} & $2^{11n/40}$ & $2^{11n/40}$ cells & \ref{thm:modular} \\
+ & $2^{0.453n}$, quantum~\cite{CKLM26} & & & \\
+Random inputs & $2^{n/4}$, classical~\cite{BDJRW26} & $2^{n/5}$ & $2^{n/5}$ cells & \ref{thm:random} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subparagraph*{A structural theorem.}
-The integer algorithm rests on a statement about subset sums that needs no pigeonhole promise and may be of independent interest. Only the list $1,2,4,\dots,2^{n-1}$ has the property that its subset sums take every value of an interval exactly once, and this characterisation is stable.
-
-\begin{theorem}[Stability]\label{thm:stab}
-Let $a_1\le\dots\le a_n$ be positive integers with sum $W$, let $f_v$ be the number of subsets with sum $v$, and put
-\[
-D=\sum_{v=0}^{W}|f_v-1|\qquad\text{and}\qquad A=\sum_{i=1}^{n}\big|a_i-2^{i-1}\big| .
-\]
-Then $A\le(3\pi+1)\,D$. In particular, a PESS instance in which $F$ subsets are surplus, that is, whose $2^n$ subsets have only $2^n-F$ distinct sums, satisfies $1\le A<21F$.
+\begin{theorem}[Modular sums]\label{thm:modular}
+Let $a_1,\dots,a_n$ be integers and let $q<2^n$ be a positive integer. Two distinct subsets whose sums agree modulo $q$ can be found with probability at least $2/3$ in quantum time $\Ostar(2^{11n/40})$, using $\Ostar(2^{11n/40})$ cells of QRACM and polynomially many qubits. The same holds with $\Ostar(q^{11/40})$ in place of $\Ostar(2^{11n/40})$.
 \end{theorem}
 
-Jin and Wu~\cite[Section~3.1]{JW24} bound each deviation $|a_i-2^{i-1}|$ by about $iF$ under the promise and a normalisation; \cref{thm:stab} bounds their sum and needs neither. Its proof takes about a page, and we give it in full in \cref{sec:stability}; it evaluates the Fourier transform that our sampler uses, at a different frequency (\cref{rem:onetransform}).
+This improves the exponent $0.453$ of the quantum algorithm of~\cite{CKLM26} to $11/40$. The best known classical bound remains $\Ostar(2^{n/2})$. With a smaller table of $S$ cells, time $\Ostar(\sqrt{2^n/S})$ suffices (\cref{cor:modular}). On uniformly random numbers with a modulus of size $\Theta(2^n)$ the classical algorithm of~\cite{BDJRW26} is faster than that of \cref{thm:modular}. It takes time $\Ostar(2^{n/4})$ and succeeds with probability $\Omega(n^{-2})$, and with constant probability if the modulus is a product of three pairwise coprime integers, two of them of size $\Theta(2^{n/4})$~\cite[Theorems~1.3 and~1.4]{BDJRW26}.
 
-\subparagraph*{Why structure is necessary.}
-One may ask whether these running times could come from a clever generic collision finder. They cannot; \cref{app:bb} gives the proof.
+\begin{theorem}[Random inputs]\label{thm:random}
+Fix $\kappa\ge1$ and let $2^n/\kappa\le U\le\kappa2^n$. If $a_1,\dots,a_n$ are drawn independently and uniformly from $\{1,\dots,U\}$, a quantum algorithm outputs two distinct subsets with the same sum with probability $1-o(1)$ as $n\to\infty$, over the input and its own randomness. On every input it runs in time $\Ostar(2^{n/5})$, uses $\Ostar(2^{n/5})$ cells of QRACM and polynomially many qubits, and never outputs a wrong pair.
+\end{theorem}
 
-\begin{proposition}[Black-box barrier]\label{prop:bb}
-Any quantum algorithm that finds a collision in every function $f\colon\{1,\dots,M\}\to\{1,\dots,M-1\}$ with probability at least $2/3$, given $f$ only as a black box, makes $\Omega(M^{2/3})$ queries; any classical algorithm makes $\Omega(M)$ queries.
-\end{proposition}
+For quantum algorithms with QRACM this improves the exponent $1/4$ of \cref{q:average} to $1/5$. The input distribution is that of~\cite[Theorem~1.3]{BDJRW26}. Such inputs need not satisfy the promise. The same bound holds for uniformly random numbers up to $(2^n-2)/n$, which always satisfy it (\cref{rem:rsmall}). The theorem also covers the modular problem on uniformly random numbers with a modulus $q=\Theta(2^n)$, because subsets with equal sums have equal sums modulo~$q$.
 
-A PESS instance defines such a function on $M=2^n$ subsets, so an algorithm that uses nothing but the pigeonhole principle needs time $2^{2n/3}$. The bounds $2^{n/3}$ and $2^{n/4}$ are possible only because the function is a sum.
+We also strengthen the structural property of Jin and Wu. Let $F$ be the number of subsets minus the number of distinct subset sums, so that an instance with small $F$ has few solutions. Two inequalities of Jin and Wu~\cite[Section~3.1]{JW24} imply that the sorted numbers of a PESS instance differ from the powers of two $1,2,\dots,2^{n-1}$ by at most $(2n+1)F$ in total (\cref{lem:elementary}), and the proof of \cref{thm:main} needs no stronger bound. We replace the factor $2n+1$ by the constant $21$ and prove a version of the bound that needs no promise (\cref{thm:stab}). The proof of \cref{thm:fast} applies this version to a prefix of the input that does not satisfy the promise.
 
-\subsection{Related work and the memory model}\label{sec:related}
+\Cref{sec:stage1,sec:stage2,sec:stage3} prove \cref{thm:main}. \Cref{sec:fast} proves \cref{thm:fast,thm:modular}, using \cref{thm:main}, the reductions of \cref{sec:stage3} and \cref{thm:stab}. \Cref{sec:random} proves \cref{thm:random} and can be read on its own.
 
-The structural approach to PESS is due to Jin and Wu~\cite{JW24}, and the reduction of instances with many collisions to small ones is due to Jin, Williams and Zhang~\cite{JWZ25}; our cores are a streamlined form of the latter. Allcock et al.~\cite{AHJKS22} find collisions inside a residue class by element distinctness, and Chukhin, Kulikov, Levitskii and Mihajlin~\cite{CKLM26} reduce the modular problem to $7$-SUM; neither uses the Fourier structure of the counts. Bhati, Dutta, Joux, Rajasree and W\k{e}grzycki~\cite{BDJRW26} solve PESS in time $U^{o(1)}$, up to polynomial factors, when the input numbers are at most $U=2^{o(n)}$, faster than our algorithms in that regime; for $n$ random numbers of size $\Theta(2^n)$ they succeed with probability $\Omega(n^{-2})$ in time $\Ostar(2^{n/4})$, and they conjecture the same bound for the worst case. Further total search problems in the dense pigeonhole regime~\cite{CDSW26} and Equal Subset Sum without a promise~\cite{MNPW19,RW26} concern other settings.
+\subsection{Declaration on the use of AI tools}\label{sec:aideclaration}
 
-Our algorithms use QRACM: tables that are built classically, with time and space charged, stay fixed during each quantum search, and are read in superposition, as in the collision algorithm of~\cite{BHT98}. This model is weaker than the QRAQM of quantum-walk algorithms~\cite{AHJKS22,CKLM26}, whose memory holds quantum data, and whether either kind of memory can be built at scale is debated~\cite{GLM08}; \cref{thm:poly} needs none. \Cref{sec:stage1,sec:stage2,sec:stage3} explain the algorithms in three stages and prove the excess sampler and the stability theorem, \cref{sec:discussion} discusses extensions and limits, and the appendices contain the remaining proofs.
+Generative AI tools were used substantially in this work. A first version of the paper, with the algorithms of \cref{sec:stage1,sec:stage2,sec:stage3}, their proofs and the text, was developed with ChatGPT (OpenAI). The algorithm for random inputs and a first version of its analysis also come from ChatGPT. The strengthening of that analysis to success probability $1-o(1)$, and the algorithm of \cref{sec:fast} with a draft of the proof of \cref{thm:fast}, come from Claude (Anthropic; Opus~5.5). Claude (Opus~5.5 and Fable~5.2) was also used to check and rework the proofs, to compare the results with the literature and to write this version. It produced the proof of \cref{thm:stab} given in \cref{sec:stability}, the proof of \cref{thm:modular}, the material of \cref{app:bb,sec:groups}, the test programs and the formalisation. The author posed the problem, directed the work and takes full responsibility for the paper. \Cref{app:ai} lists the uses in detail.
