@@ -1,7 +1,7 @@
 {
   "PESS_ICALP": {
     "pdf": "build/PESS_ICALP.pdf",
-    "pages": 37,
+    "pages": 36,
     "author": "anonymous",
     "latex_warnings": [],
     "layout_notices": [],
@@ -9,7 +9,7 @@
   },
   "PESS_arXiv": {
     "pdf": "build/PESS_arXiv.pdf",
-    "pages": 37,
+    "pages": 36,
     "author": "named",
     "latex_warnings": [],
     "layout_notices": [],
@@ -18,7 +18,7 @@
   "same_paper": {
     "page_by_page_extracted_text_identical_except_author_line": true,
     "white_space_of_the_text_extraction_ignored": true,
-    "pages_after_the_title_page_with_identical_drawing_instructions": "36 of 36",
+    "pages_after_the_title_page_with_identical_drawing_instructions": "35 of 35",
     "only_differing_source_file": "author.tex",
     "anonymous_identifier_scan_of_icalp_sources_and_pdf": "PASS"
   },

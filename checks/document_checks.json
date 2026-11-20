@@ -2,12 +2,12 @@
   "builds": {
     "PESS_ICALP": {
       "pdf": "build/PESS_ICALP.pdf",
-      "pages": 37,
+      "pages": 36,
       "author": "anonymous"
     },
     "PESS_arXiv": {
       "pdf": "build/PESS_arXiv.pdf",
-      "pages": 37,
+      "pages": 36,
       "author": "named"
     }
   },
@@ -17,28 +17,27 @@
     "anonymous_identifier_scan_of_icalp_sources_and_pdf": "PASS"
   },
   "layout": {
-    "pages": 37,
+    "pages": 36,
     "title_page": 1,
     "section_start_pages": {
       "Introduction": 2,
       "Our techniques": 4,
-      "Preliminaries": 8,
+      "Preliminaries": 7,
       "Sampling the excess": 8,
       "A table and bins": 10,
       "Structure: proof of Theorem 1.2": 11,
       "The structural property with a constant": 14,
       "Representations and windows: proof of Theorems 1.1 and 1.3": 16,
-      "Random inputs: proof of Theorem 1.4": 23,
+      "Random inputs: proof of Theorem 1.4": 22,
       "Conclusion and open problems": 28
     },
-    "references_start_page": 29,
+    "references_start_page": 28,
     "appendix_start_pages": {
-      "Proof of Proposition 5.3": 31,
+      "Proof of Proposition 5.3": 30,
       "A lower bound for black-box collision finding": 33,
-      "Search with a cap, and finite precision": 35,
-      "Groups and short integer solutions": 36,
-      "Test programs and formalisation": 36,
-      "Details on the use of AI tools": 37
+      "Search with a cap, and finite precision": 34,
+      "Groups and short integer solutions": 35,
+      "Test programs and formalisation": 36
     },
     "pages_read_for_sure": [
       2,
@@ -59,7 +58,7 @@
   "paper_size": "A4",
   "editorial_max_pages": 38,
   "sections": 10,
-  "appendices": 6,
+  "appendices": 5,
   "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
   "allowlisted_figure_assets": [],
   "inline_figure_sources": [
@@ -68,7 +67,6 @@
   "source_kind": "One paper in the article class with two builds from the same files: anonymous for ICALP 2027 Track A, named for arXiv.",
   "abstract_words_formula_as_one": 219,
   "manuscript_labels": [
-    "app:ai",
     "app:artefacts",
     "app:bb",
     "app:capped",

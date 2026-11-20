@@ -99,11 +99,8 @@ except (OSError, ValueError) as error:
 check('method_and_resource_statements', 'QRACM' in text and 'Fourier' in all_text and
       'polynomially many qubits' in text,
       'The PDF names QRACM, the Fourier transform and the qubit count.')
-ai_pos, references_pos = all_text.rfind('Details on the use of AI tools'), all_text.find('References')
-check('ai_disclosure_in_appendix', ai_pos > references_pos > positions[-1],
-      'The detailed AI disclosure is Appendix E, after the references.')
 check('ai_declaration_on_first_pages', any('Declaration on the use of AI tools' in p for p in pages[1:4]),
-      'A short declaration on the use of AI tools stands on pages 2 to 4 and points to the appendix.')
+      'The declaration on the use of AI tools stands on pages 2 to 4.')
 
 word_count = abstract_word_count()
 check('abstract_editorial_target', 0 < word_count <= EDITORIAL_MAX_ABSTRACT_WORDS,

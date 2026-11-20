@@ -41,7 +41,6 @@ for variant, reader in readers.items():
     assert all(title in text for title in APPENDIX_TITLES), 'Missing appendix'
     for anchor in (*CONTENT_ANCHORS, 'References'):
         assert anchor in text, ('missing content anchor', anchor)
-    assert text.rfind('Details on the use of AI tools') > text.find('References'), 'The detailed AI disclosure is the last appendix'
     assert any('Declaration on the use of AI tools' in normalized(t) for t in texts[1:4]), 'The AI declaration belongs on the first pages'
     assert 'QRACM' in text and 'Fourier' in text and 'polynomially many qubits' in text, 'Missing method or resource statement'
 

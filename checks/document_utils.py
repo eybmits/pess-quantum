@@ -32,10 +32,10 @@ EDITORIAL_MAX_PAGES = 38
 EDITORIAL_MAX_ABSTRACT_WORDS = 220
 GUARANTEED_PAGES_AFTER_TITLE = 10
 SECTION_TITLES = ('Introduction', 'Our techniques', 'Preliminaries', 'Sampling the excess', 'A table and bins', 'Structure: proof of Theorem 1.2', 'The structural property with a constant', 'Representations and windows: proof of Theorems 1.1 and 1.3', 'Random inputs: proof of Theorem 1.4', 'Conclusion and open problems')
-APPENDIX_TITLES = ('Proof of Proposition 5.3', 'A lower bound for black-box collision finding', 'Search with a cap, and finite precision', 'Groups and short integer solutions', 'Test programs and formalisation', 'Details on the use of AI tools')
+APPENDIX_TITLES = ('Proof of Proposition 5.3', 'A lower bound for black-box collision finding', 'Search with a cap, and finite precision', 'Groups and short integer solutions', 'Test programs and formalisation')
 FIGURE_ASSETS = frozenset()
 INLINE_FIGURE_SOURCES = frozenset({'techniques.tex'})
-CONTENT_ANCHORS = ('Our results', 'Open Question 3', 'Ingredient 1: sampling the excess', 'Ingredient 4: representations', 'Ingredient 5: windows', 'Declaration on the use of AI tools', 'Integer sums', 'Time–space trade-off', 'Modular sums', 'Structural property', 'Random inputs', 'Sum and rank', 'Carry weights and lift', 'Reduction for small', 'Reduction for large', 'Excess sampler', 'Random bins', 'Moments', 'Table with representations', 'Many collisions', 'Polynomial space', 'Local limit theorem', 'Short integer solutions', 'Black-box barrier', 'Relation to the sampler', 'Details on the use of AI tools')
+CONTENT_ANCHORS = ('Our results', 'Open Question 3', 'Ingredient 1: sampling the excess', 'Ingredient 4: representations', 'Ingredient 5: windows', 'Declaration on the use of AI tools', 'Integer sums', 'Time–space trade-off', 'Modular sums', 'Structural property', 'Random inputs', 'Sum and rank', 'Carry weights and lift', 'Reduction for small', 'Reduction for large', 'Excess sampler', 'Random bins', 'Moments', 'Table with representations', 'Many collisions', 'Polynomial space', 'Local limit theorem', 'Short integer solutions', 'Black-box barrier', 'Relation to the sampler')
 # The proof of the trade-off theorem ends before this heading; its page is recorded.
 MAIN_PROOF_END_MARKER = 'Running time in terms of'
 # The bibliography style is the plainurl.bst of the LIPIcs author kit, unchanged.

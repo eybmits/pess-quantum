@@ -5,21 +5,21 @@
   "archives": {
     "icalp": {
       "archive": "dist/PESS_ICALP_sources.zip",
-      "archive_sha256": "aed39d4389e4b8384f3c4c7c8676fd493c3f030a973eb475cbb23337ccd0b596",
+      "archive_sha256": "32aad4ed33c29b85d93b0ff9f76017720c661786a3a7fc53489754c2024ebfa6",
       "author": "anonymous",
       "pdf": "build/PESS_ICALP.pdf",
-      "pdf_sha256": "be4a8a66d6e6b1dbcfd674949a464d7253fcdf36751f069476c23fa61055b0aa",
+      "pdf_sha256": "7808cebca6532564ac0536a5ec487e47ac53449e6bfc8c0f20d608cb5aa3e806",
       "files": {
         "abstract.tex": "278712c9f02d20bca03dd1d912c7295e9e1f61f2d229403c73323870cc51a807",
         "author.tex": "812417da29127619e6fd328512c46e236e798a7b400e16b91d075d1a0cb828dc",
         "blackbox.tex": "86ffe2d5bac49419dc0663a6079d643030857f0ddceb87e3bd2ff2bc036d6067",
-        "closing.tex": "047ffe81ed731201aebffd88aee5b6ce97d6b90a778def37d0bb9c8235232250",
+        "closing.tex": "92c83a06df474436b4b8fa073312e6c3af35942dba9df6c52168315787cffc20",
         "dense.tex": "cbcb1b17b7874a5c777122c5f9f078f7a3a3bc815dde822b69efaaa06f578491",
         "details.tex": "5de7635009294905cd38a2c03cae1e69cce25c237878ce09166bd0021dccae07",
         "discussion.tex": "1d039e1464177b86ca654f901191aec063f78ed273525f88403514752623ace3",
         "fast.tex": "ee2b3e90c6b9296bd10da4b9f9464f0ae1b0e42d539fed06561a788d4e36375c",
         "groups.tex": "8803c13fc06bf75ec902e71df8475061217109fe19f13a3ccee4e49e4ff03ddd",
-        "intro.tex": "84c007dbb2657b17183e694a96794a07a5e86b4a001f3941452f40001f84894a",
+        "intro.tex": "187aa753383ff2700118859775fefbc6a297250394bd87b74c5af3541aa5d6a8",
         "macros.tex": "aef8312d61c02fbde4f454c466e9a5726e9ef8f119dbcce4c1b1e33a8b212ec4",
         "main.bbl": "eda4569c945c614734bc878ee5db44a3bd74adbd971e7787650812be49823912",
         "main.tex": "4a36f5f4129e2ac3d5fbb8c3a5c1c6762f69537ddbbcb0b4df8e6ef6b298c5f4",
@@ -38,27 +38,27 @@
       "clean_extraction_build": {
         "status": "PASS",
         "compiler": "pdflatex, three runs, no BibTeX",
-        "pages": 37,
+        "pages": 36,
         "page_by_page_extracted_text_identical_to_build": true
       }
     },
     "arxiv": {
       "archive": "dist/PESS_arXiv_sources.zip",
-      "archive_sha256": "1e56408b21fc5767a450f41172f07f336daefa06046819247b9704bfcb712437",
+      "archive_sha256": "8790eb88feaf2c12f7c94d1b8270986c31c320cd19d646ad381fb1dae763b0e0",
       "author": "named",
       "pdf": "build/PESS_arXiv.pdf",
-      "pdf_sha256": "99c0d10ce3466bd80ddeb8f27ac8570885e613e6bb896f1c1b6c7678d001dcdd",
+      "pdf_sha256": "744438b66f0f677e88da6ed65f289999bf6131becb74478d4af405b74c77a1bc",
       "files": {
         "abstract.tex": "278712c9f02d20bca03dd1d912c7295e9e1f61f2d229403c73323870cc51a807",
         "author.tex": "8f3f76c9553dd612c309db96f4c4ecc7003affdd3a85f4d2ef3655bc0b3bf31a",
         "blackbox.tex": "86ffe2d5bac49419dc0663a6079d643030857f0ddceb87e3bd2ff2bc036d6067",
-        "closing.tex": "047ffe81ed731201aebffd88aee5b6ce97d6b90a778def37d0bb9c8235232250",
+        "closing.tex": "92c83a06df474436b4b8fa073312e6c3af35942dba9df6c52168315787cffc20",
         "dense.tex": "cbcb1b17b7874a5c777122c5f9f078f7a3a3bc815dde822b69efaaa06f578491",
         "details.tex": "5de7635009294905cd38a2c03cae1e69cce25c237878ce09166bd0021dccae07",
         "discussion.tex": "1d039e1464177b86ca654f901191aec063f78ed273525f88403514752623ace3",
         "fast.tex": "ee2b3e90c6b9296bd10da4b9f9464f0ae1b0e42d539fed06561a788d4e36375c",
         "groups.tex": "8803c13fc06bf75ec902e71df8475061217109fe19f13a3ccee4e49e4ff03ddd",
-        "intro.tex": "84c007dbb2657b17183e694a96794a07a5e86b4a001f3941452f40001f84894a",
+        "intro.tex": "187aa753383ff2700118859775fefbc6a297250394bd87b74c5af3541aa5d6a8",
         "macros.tex": "aef8312d61c02fbde4f454c466e9a5726e9ef8f119dbcce4c1b1e33a8b212ec4",
         "main.bbl": "eda4569c945c614734bc878ee5db44a3bd74adbd971e7787650812be49823912",
         "main.tex": "4a36f5f4129e2ac3d5fbb8c3a5c1c6762f69537ddbbcb0b4df8e6ef6b298c5f4",
@@ -103,7 +103,7 @@
       "clean_extraction_build": {
         "status": "PASS",
         "compiler": "pdflatex, three runs, no BibTeX",
-        "pages": 37,
+        "pages": 36,
         "page_by_page_extracted_text_identical_to_build": true
       }
     }
