@@ -1,3 +1,7 @@
+# Citation check and reading guide — 21 November 2026
+
+The paper is unchanged. The exponent `1/5` of the quantum algorithms for eight lists, the one statement about earlier work that had not been checked against its source, was verified in both cited papers. `docs/READING_GUIDE_SECTION_8.md` is a guide for a human reading of Sections 8 and 9.3, which is still outstanding.
+
 # The exponent 7/32 — 20 November 2026
 
 The author supplied a five-page proof draft, produced with Claude Opus 5.5 according to the author, of a quantum algorithm for PESS with running time and table size `O*(2^(7n/32))`, together with advice on how to present it, and asked for four main results and for the comparison with the classical exponent `1/4` conjectured by Bhati et al.

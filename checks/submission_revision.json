@@ -228,13 +228,15 @@
   "earlier_record": "audits/short_version_2026-11-20.md",
   "independent_ai_readings_for_this_revision": 5,
   "correction_to_a_statement_about_prior_work": "Allcock et al.: the classical 2^(n/2) algorithm uses a dynamic program modulo 2^(n/2), not modulo a prime",
-  "not_checked_in_full_text": [
-   "exponent 1/5 of the quantum algorithms for eight lists (GNS18, NS20)",
-   "the two quantum algorithms for random Subset Sum with representations (BJLM13, BBSS20); described from web searches"
-  ],
+  "not_checked_in_full_text": [],
   "independent_human_review": false,
   "origin_of_the_draft": "Claude Opus 5.5, by the statement of the author on 2026-11-20; the draft and all readings of it are from Claude models, in separate sessions",
-  "origin_of_the_random_inputs_strengthening": "Claude Opus 5.5, by the statement of the author on 2026-11-20 (earlier records said Codex, inferred from a folder name)"
+  "origin_of_the_random_inputs_strengthening": "Claude Opus 5.5, by the statement of the author on 2026-11-20 (earlier records said Codex, inferred from a folder name)",
+  "citations_verified_in_the_sources_2026-11-21": [
+   "exponent 1/5 for eight lists: GNS18 (introduction) and NS20 (Theorem 1), open-access full texts",
+   "BJLM13 and BBSS20: authors' abstracts"
+  ],
+  "reading_guide_for_the_author": "docs/READING_GUIDE_SECTION_8.md"
  },
  "declared_term_replacements": 60,
  "statements_added": [
