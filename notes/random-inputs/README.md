@@ -1,6 +1,6 @@
 # Random inputs: draft note
 
-**Superseded on 19 November 2026.** The paper now contains a stronger theorem, with success probability `1−o(1)` (the random-inputs theorem, now Theorem 1.4, and Section 8; see the [audit](../../audits/random_inputs_high_success_2026-11-19.md)). This note keeps the earlier `Ω(n^{-2})` version and its longer proof.
+**Superseded on 19 November 2026.** The paper now contains a stronger theorem, with success probability `1−o(1)` (the random-inputs theorem, now Theorem 1.4, and Section 6; see the [audit](../../audits/random_inputs_high_success_2026-11-19.md)). This note keeps the earlier `Ω(n^{-2})` version and its longer proof.
 
 Theorem (random inputs): for `n` numbers drawn uniformly from `{1,…,U}` with `U=Θ(2^n)` and no pigeonhole promise, a quantum algorithm finds two subsets with equal sum with probability `Ω(n^{-2})` in time `O*(2^(n/5))` with as many QRACM cells.
 

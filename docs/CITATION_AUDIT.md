@@ -2,6 +2,11 @@
 
 The active paper's bibliography and comparisons come from the newly supplied version. The title and technical scope now include modular sums, groups and vectors. Adoption and compilation do not constitute a fresh exhaustive novelty search. Version-specific source checks are identified below; earlier audits keep their original dates and scope.
 
+## Recheck of 22 November 2026 (20-page version)
+
+- Chukhin et al., arXiv:2608.07309, HTML full text: Theorem 4.2 gives `O*(3^(2n/7))=O*(2^(0.453n))` for the modular problem by a reduction to k-SUM, in a model with coherent read-write QRAQM (their Section 2.3), and the paper states that nothing faster than `2^(n/3)` is known for PESS, also quantumly. This is what the introduction says.
+- Allcock et al., arXiv:2111.07059, abstract of v2: classical `2^(n/2)` and quantum `2^(2n/5)` for PESS and classical `2^(n/2)` for the modular problem, as Table 1 says.
+
 ## Recheck of 20 November 2026 (exponent 7/32)
 
 - Bhati et al., FOCS 2026: the worst-case conjecture was read again in their concluding section (Section 8). They conjecture that the structural insights of Jin, Williams and Zhang and their own average-case analysis can be combined into a worst-case algorithm with running time `O*(2^(n/4))`. This is a conjectured classical upper bound. The paper compares its quantum exponent `7/32` with it, in the abstract and after Theorem 1.1, and does not call it a limit or a barrier. Their remark that their Theorem 1.3 also solves the modular problem with success probability `Ω(n^-2)` was read as well; the paper's paragraph after Theorem 1.3 relies on it.

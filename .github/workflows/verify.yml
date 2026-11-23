@@ -71,7 +71,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra lmodern texlive-science poppler-utils
           python3 -m pip install pypdf==6.10.0
-      - name: Build the ICALP and arXiv PDFs and compare them page by page
+      - name: Build the ICALP and arXiv PDFs and compare their numbering
         run: python3 build_paper.py
       - name: Check rendered-document content
         run: |

@@ -1,104 +1,27 @@
 \section{Our techniques}\label{sec:techniques}
 
-Let $N=2^n$, let $f_r$ be the number of subsets with sum $r$, and recall that $F$, the parameter of~\cite{JW24,JWZ25}, is the number of subsets minus the number of distinct subset sums. The promise gives $1\le F<N$. More generally, the \emph{$F$-value} of a set of subsets is its size minus the number of distinct sums that it attains.
-
-\subsection{The worst-case algorithms}\label{sec:worstcase}
+Let $N=2^n$, let $f_r$ be the number of subsets with sum $r$, and let $F$, the parameter of~\cite{JW24,JWZ25}, be $N$ minus the number of distinct sums.
 
 \subparagraph*{Ingredient 1: sampling the excess.}
-The sum of a uniformly random subset is $r$ with probability proportional to $f_r$. When $F$ is small this is of no use, because almost every subset has a sum that no other subset attains. We therefore subtract one from every count. We call the vector $E$ with entries $E_r=f_r-1$, for $0\le r\le\sum_ia_i$, the \emph{excess}. Our procedure, the \emph{excess sampler}, returns a sum $r$ with probability proportional to its weight $E_r^2$. A sum attained exactly once has weight zero. The sums that are not attained have weight one, and there are fewer than $F$ of them, while the sums attained at least twice have total weight at least $F$. Hence with probability at least $1/2$ the sample is attained by at least two subsets.
-
-The vector $E$ has exponentially many entries, but each of its Fourier coefficients can be computed in polynomial time. Let $q=1+\sum_ia_i$ and $\omega=e^{2\pi i/q}$. For every $k\not\equiv0\pmod q$,
+A random subset has sum $r$ with probability proportional to $f_r$, which is of no use when $F$ is small. We subtract one from every count and call $E_r=f_r-1$ the \emph{excess}. A sum attained once then has weight $E_r^2=0$, and the sums attained at least twice carry at least half of the weight. With $q=1+\sum_ia_i$ and $\omega=e^{2\pi i/q}$ the Fourier coefficients are, for $k\not\equiv0\pmod q$,
 \begin{equation}\label{eq:ov-X}
-X_k:=\sum_rE_r\,\omega^{kr}=\prod_{i=1}^{n}\big(1+\omega^{ka_i}\big).
+X_k=\sum_rE_r\omega^{kr}=\prod_{i=1}^n\big(1+\omega^{ka_i}\big),
 \end{equation}
-The product is the generating function of the counts $f_r$ evaluated at $\omega^k$, as in the polynomial-space algorithm for Subset Sum of Lokshtanov and Nederlof~\cite{LN10}, and subtracting the all-ones vector changes the transform only at $k=0$. Amplitude amplification prepares the state whose amplitudes are proportional to the $X_k$, as in~\cite{Gro00,ORR13}. The number of rounds is proportional to the largest $|X_k|$, which is less than $2F$, divided by their root mean square, which is at least $\sqrt F$ by Parseval's identity. So $O(\sqrt F)$ rounds suffice. The inverse quantum Fourier transform and a measurement then return $r$ with probability proportional to its weight (\cref{lem:sampler}). Since $F$ is not known, we try the guesses $1,2,4,\dots$ for it. \Cref{fig:sampler} shows an example.
+the generating function of the counts, as in~\cite{LN10}. They can be loaded by amplitude amplification~\cite{Gro00,ORR13} in about $\sqrt F$ rounds, and the inverse Fourier transform samples $r$ with probability proportional to $E_r^2$.
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[font=\footnotesize]
-\begin{scope}[x=0.24cm,y=0.42cm]
-  \draw[-{Stealth[length=4pt]}] (-0.8,0)--(15.6,0) node[right]{$r$};
-  \foreach \r in {0,...,14} \fill[black!30] (\r-0.36,0) rectangle (\r+0.36,1);
-  \fill[black!80] (7-0.36,1) rectangle (7+0.36,2);
-  \foreach \r in {0,7,14} \node[below] at (\r,0) {$\r$};
-  \node[anchor=south] at (7,2.3) {(a) counts $f_r$ for $(1,2,4,7)$};
-\end{scope}
-\begin{scope}[xshift=5.3cm,x=0.24cm,y=0.42cm]
-  \draw[-{Stealth[length=4pt]}] (-0.8,0)--(15.6,0) node[right]{$r$};
-  \fill[black!80] (7-0.36,0) rectangle (7+0.36,1);
-  \foreach \r in {0,7,14} \node[below] at (\r,0) {$\r$};
-  \node[anchor=south] at (7,2.3) {(b) excess $E_r=f_r-1$};
-\end{scope}
-\begin{scope}[xshift=11.9cm,yshift=0.45cm]
-  \draw[black!40] (0,0) circle (0.75cm);
-  \foreach \k in {0,...,14} \fill (360*\k/15:0.75cm) circle (1.1pt);
-  \node[anchor=south] at (0,0.92) {(c) $X_k=\omega^{7k}$};
-\end{scope}
-\draw[-{Stealth[length=5pt]},thick] (4.25,0.5)--(4.95,0.5) node[midway,above]{$-1$};
-\draw[{Stealth[length=5pt]}-{Stealth[length=5pt]},thick] (9.75,0.5)--(10.75,0.5) node[midway,above]{Fourier};
-\end{tikzpicture}
-\caption{The excess sampler on the input $(1,2,4,7)$. (a)~Every sum from $0$ to $14$ is attained by exactly one subset, except $7$, the sum of $\{7\}$ and of $\{1,2,4\}$. (b)~Subtracting one from every count leaves a single non-zero entry. (c)~Its Fourier coefficients $X_k=\omega^{7k}$, fifteen points on the unit circle, are computed without enumerating subsets, and their inverse Fourier transform is the vector in~(b).}\label{fig:sampler}
-\end{figure}
+\subparagraph*{Ingredient 2: representations and windows.}
+The product over a window of $h$ positions can be prepared directly: take the superposition of its $2^h$ subsets, compute their sums modulo $q$, erase the subsets and apply the Fourier transform. Among the cyclic windows, one leaves a product of absolute value at most $|X_k|^{1-h/n}$ to be loaded by a rotation, so the sampler needs about $2^{h/2}F^{1/2-h/n}$ preparations. To erase, we need a subset from its sum. A plain table of $S=2^h$ cells does this and gives time $\Ostar(S+\sqrt{N/S})$ for the modular problem. A smaller table uses representations~\cite{HGJ10,BCJ11}: write $x=u+z$, where the subset $u$ of the window differs from $x$ in $h/10$ positions, and store only the $u$ in one residue class modulo a prime of about $2^{0.47h}$. The table has about $2^{0.53h}$ cells and finds $x$ from its sum by a search over $2^{h/10}$ candidates, and a subset of all $n$ positions by a search over about $N/2^{0.9h}$ candidates. For $h=n/2$ all costs are at most $2^{11n/40}$, which gives \cref{thm:modular} (\cref{prop:window}).
 
-Given such a sum $r$, two Grover searches over all $N$ subsets find two subsets with sum $r$ in time $\Ostar(\sqrt N)$. This is the case $S=1$ of \cref{thm:main}.
+\subparagraph*{Ingredient 3: many solutions.}
+If $F\ge\Delta$, we restrict to the subsets whose sum has one residue modulo a number of size $2^h$, which the same table makes searchable, store samples of them, with representations each found by a short Grover search, and search for a further one that collides with a stored one, as in~\cite{BHT98,CNS17} (\cref{prop:core}). With a plain table this takes time $\Ostar(S+N/(S\sqrt\Delta))$ for $\Delta\ge N/S$.
 
-\subparagraph*{Ingredient 2: collision finding in a bin.}
-A table of $S$ cells speeds up these searches. We store the sums of all subsets of the first $\log_2S$ numbers and search only over the subsets of the remaining numbers, in time $\Ostar(\sqrt{N/S})$. Together with the sampler this solves instances with $F\le N/S$ in time $\Ostar(S+\sqrt{N/S})$.
+\subparagraph*{Ingredient 4: structure.}
+Sort the input and let $A=\sum_i|a_i-2^{i-1}|$. The argument of~\cite{JW24} gives $A\le(2n+1)F$ (\cref{lem:elementary}), and subsets with equal sums have ranks, read as binary numbers, that differ by at most $A$. With segments of $Q=\Theta(A)$ consecutive ranks this gives two reductions. If $A$ is small, one modular instance on the first $\log_2Q$ numbers suffices. Either these numbers form a PESS instance, or the modulus can be chosen so that the $F$-value is at least about $A^2/N$ (\cref{lem:kernel}). If $A$ is large, one of $n$ integer instances with $O(A)$ subsets has $F$-value at least about $A^2/N$, as in~\cite{JWZ25} (\cref{lem:cores}).
 
-If $F>N/S$ the sampler is too slow, but there are many solutions. For this case we combine known ingredients. The collision algorithm of Brassard, H\o yer and Tapp~\cite{BHT98} stores $S$ random elements and searches for a further element that collides with a stored one. On all $N$ subsets it is too slow, so we apply it inside a \emph{bin}, the set of subsets whose sum has a fixed residue modulo a random prime $p\approx S$. Jin and Wu~\cite{JW24} use such bins in their algorithm for instances with many solutions. A typical bin has about $N/S$ subsets. Subsets with equal sums lie in the same bin, so its $F$-value is about $F/S$. The dynamic program modulo $p$ of Allcock et al.~\cite{AHJKS22} gives access to the $j$-th subset of a bin. If $F\ge\Delta$ for a given $\Delta\ge N/S$, the running time is $\Ostar\big(S+N/(S\sqrt\Delta)\big)$ (\cref{prop:dense}), which is $\Ostar(S+\sqrt{N/S})$ for $\Delta=N/S$. As in~\cite{JW24}, a second-moment argument shows that a random bin is typical with inverse-polynomial probability. The argument requires that there are not too many pairs of subsets with equal sums. If there are, a Grover search finds such a pair directly.
+For \cref{thm:main} use plain tables. The two cases cost $\sqrt{A/S}$ and $A/(S\sqrt{A^2/N})$, which is at most $2^{n/2}/S$ with the threshold $A=N/S$. For \cref{thm:fast} use representations. With $h=\frac12\log_2A$, large $A$ needs about $N/A$ samples of cost $2^{h/20}$ each and small $A$ costs about $A^{11/40}$, so the two cases meet at about $2^{0.22n}$ for $A=N^{0.8}$. A window slightly longer than half of the positions makes the sampler cheaper the larger $F$ is, and with the threshold $A=N^{0.802}$ all costs are at most $2^{0.2186n}$. The excess sampler, the windows and the choice of the modulus are new.
 
-Both procedures also work for sums modulo $q$, and since $F$ is not known we run both. With $S=2^{n/3}$ this solves the modular problem in time $\Ostar(2^{n/3})$ (\cref{cor:modular}).
+\subparagraph*{Random inputs.}
+Let $t=2^{n/5}$. Bhati et al.~\cite{BDJRW26} filter subsets by residues modulo two integers of size $2^{n/4}$, as in Wagner's algorithm~\cite{Wag02}. We use two primes of size about $t$ in the arrangement of the quantum algorithms for $k$-XOR with eight lists~\cite{GNS18,NS20}: store about $t$ filtered subsets with a fixed middle part $z$ and run Grover search over $t^2$ others. The second-moment analysis follows~\cite{BDJRW26}. To raise its success probability from $\Omega(n^{-2})$ to $1-o(1)$ we shrink the primes by a polynomial factor, repeat for $\log n$ random choices of $z$, and determine the first moment and bound the mixed second moment for two choices of $z$, both up to a factor $1+o(1)$.
 
-\subparagraph*{Ingredient 3: structure.}
-For integer sums the search can be restricted to much smaller instances. We sort the input and let $A=\sum_i|a_i-2^{i-1}|$ be its distance from the powers of two. Unlike $F$, the number $A$ can be computed from the input, and $A\le(2n+1)F$ (\cref{lem:elementary}).
-
-The \emph{rank} of a subset $x\in\{0,1\}^n$ is the integer that $x$ represents in binary, with $x_1$ as the lowest bit. For the powers of two the sum of a subset equals its rank, and in general the difference between sum and rank lies in a fixed interval of length $A$. Hence two subsets with the same sum have ranks that differ by at most $A$ (\cref{fig:strip}). We divide the ranks into blocks of $Q$ consecutive integers, where $Q>A$ is a power of two of order $A$. The subsets of one block agree in all but the $\log_2Q$ lowest positions, so their sums are, up to a common shift, the subset sums of the first $\log_2Q$ input numbers. The sums of two consecutive blocks are, up to a shift, the subset sums of these numbers and one further number, which accounts for the carry between the blocks. Every solution lies in one block or in two consecutive blocks. Jin and Wu~\cite[Lemma~7]{JW24} use this division into low and high positions to count the subsets with sum at most a given threshold. It gives two reductions.
-\begin{itemize}
-\item \emph{Small $A$.} The instance reduces to a single modular instance on the first $\log_2Q$ numbers whose solutions give solutions of the input (\cref{lem:kernel}). It has $O(A)$ subsets, so by Ingredient~2 it is solved in time $\Ostar(S+\sqrt{A/S})$, which is $\Ostar(S+\sqrt N/S)$ for $A=\Ostar(N/S)$.
-\item \emph{Large $A$.} If $A$ is large, then so is $F\ge A/(2n+1)$. There are fewer than $N/Q$ pairs of consecutive blocks, and their $F$-values add up to at least $F$, so some pair has $F$-value at least $FQ/N$. This gives at most $n$ instances with $O(A)$ subsets each, one of which has this $F$-value (\cref{lem:cores}). It is at least $\Delta=A^2/(3nN)$, so the procedure of Ingredient~2 for many solutions solves the instance in time $\Ostar\big(S+A/(S\sqrt\Delta)\big)=\Ostar(S+\sqrt N/S)$.
-\end{itemize}
-In both cases the running time is $\Ostar(S+2^{n/2}/S)$, which gives \cref{thm:main}. The classical algorithms~\cite{JW24,JWZ25} have the same shape, with cases according to a guess for $F$ instead of $A$. For few solutions they use binary search over a counting procedure, in whose place we use the sampler, and for many solutions sub-sampling, in whose place we use quantum collision finding. The second reduction follows Jin, Williams and Zhang~\cite{JWZ25}.
-
-\begin{figure}[t]
-\begin{minipage}[c]{0.34\textwidth}\centering
-\begin{tikzpicture}[x=0.24cm,y=0.24cm,font=\footnotesize]
-  \fill[black!12] (0,0)--(15,15)--(15,14)--(1,0)--cycle;
-  \draw[-{Stealth[length=4pt]}] (-0.8,0)--(16.6,0) node[right]{rank};
-  \draw[-{Stealth[length=4pt]}] (0,-0.8)--(0,16.4) node[above]{sum};
-  \foreach \r in {0,...,7} \fill (\r,\r) circle (1.3pt);
-  \foreach \r in {8,...,15} \fill (\r,\r-1) circle (1.3pt);
-  \draw[densely dotted] (7.5,-0.6)--(7.5,15.6);
-  \draw[thick] (7,7) circle (3.2pt);
-  \draw[thick] (8,7) circle (3.2pt);
-  \draw[-{Stealth[length=4pt]}] (11.6,3.6)--(8.5,6.5);
-  \node[align=left,anchor=west] at (10.6,2.6) {equal sum $7$,\\ ranks $7$ and $8$};
-  \foreach \r in {0,8,15} \node[below] at (\r,-0.2) {$\r$};
-  \node[anchor=south] at (4.2,15.6) {block $1$};
-  \node[anchor=south] at (11.6,15.6) {block $2$};
-\end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.62\textwidth}
-\caption{The $16$ subsets of $(1,2,4,7)$, plotted by rank and sum. All points lie in a strip of width $A=1$. The only two subsets with the same sum have ranks $7$ and $8$, on the two sides of the boundary between two blocks of $Q=8$ ranks. Block~$1$ contains the subset sums of $(1,2,4)$, and block~$2$ contains these sums shifted by~$7$.}\label{fig:strip}
-\end{minipage}
-\end{figure}
-
-\subparagraph*{Ingredient 4: representations.}
-With the table of Ingredient~2, a subset is found from its sum by a search over $N/S$ candidates. The representation technique of Howgrave-Graham and Joux~\cite{HGJ10}, with signed digits as in~\cite{BCJ11}, needs fewer candidates. Fix a set of $h$ positions. If two of its subsets have the same sum, a search over the vectors in $\{-1,0,1\}^h$ finds them in time $3^{h/3}$ (\cref{lem:relation}), so assume that they do not. Write a subset $x$ as $x=u+z$, where $u$ is a subset of the $h$ positions that differs from $x$ in $h/10$ of them. Then $z$ has entries in $\{-1,0,1\}$, and $x$ has about $2^{0.47h}$ such representations, one for each choice of the $h/10$ positions. Store only the subsets $u$ whose sum has a fixed residue modulo a prime of size about $2^{0.47h}$. This table has about $2^{0.53h}$ cells, and a typical $x$ still has a representation with a stored $u$. Given the sum of $x$, a search over the vectors $z$ with the right residue, of which there are about $N/2^{0.9h}$, finds $x$. So a table of $S$ cells replaces a search over $N/S$ candidates by one over about $N/S^{1.7}$ (\cref{lem:reptable}).
-
-\subparagraph*{Ingredient 5: windows.}
-The sampler of Ingredient~1 computes each coefficient $X_k$ and sets the amplitude of a flag qubit by a rotation, which costs about $\sqrt F$ rounds of amplitude amplification. A part of the product~\eqref{eq:ov-X} can be prepared directly. Take a window of $h$ consecutive positions, prepare the uniform superposition over its $2^h$ subsets, compute their sums, and erase the subsets. Erasing is possible because Ingredient~4, applied to the window, finds a subset from its sum by a search over about $2^{h/10}$ candidates. The Fourier transform of the resulting state has amplitudes proportional to the product over the window, and only the product over the other positions is set by a rotation. There are $n$ windows, one for each starting position, taken cyclically. Every position lies outside $n-h$ of them, so for every $k$ some window has a product over the other positions of absolute value at most $|X_k|^{1-h/n}$. For $h=n/2$ the sampler then needs about $2^{n/4}$ preparations for every $F$, where the sampler of Ingredient~1 needs up to $2^{n/2}$ rounds. A preparation costs about $2^{n/40}$, the search inside the window, and finding two subsets with the sampled sum by Ingredient~4 costs about $\sqrt{N/2^{0.9h}}=2^{11n/40}$. So the modular problem is solved in time $\Ostar(2^{11n/40})$ (\cref{thm:modular}).
-
-\subparagraph*{The exponent $7/32$.}
-For integer sums we combine Ingredients~3 to~5. If $A\le N^{0.802}$, the first reduction gives a modular instance with $O(A)$ subsets, which Ingredient~5 solves in time about $A^{11/40}$. Unless the numbers of this instance form a PESS instance, which \cref{thm:main} solves, the modulus can be chosen such that the $F$-value is at least about $A^2/N$ (\cref{lem:kernelF}, which uses \cref{thm:stab}). A window slightly longer than half of the positions then makes the sampler cheaper the larger $F$ is. If $A>N^{0.802}$, the second reduction gives instances with $F$-value at least about $A^2/N$. For these we use the table of Ingredient~4 to list the subsets whose sum has a given residue modulo a number of size about $2^h$. About $N/A<2^{0.2n}$ such subsets are needed. We draw them by Grover searches of cost about $2^{0.02n}$ each, store them, and search for a further subset with the sum of a stored one, as in the collision algorithms of~\cite{BHT98,CNS17} (\cref{prop:core}). With $h=\frac12\log_2A$, both cases cost about $2^{0.22n}$ at $A=N^{0.8}$. With slightly larger $h$ and the threshold $N^{0.802}$ all costs are at most $2^{0.2186n}<2^{7n/32}$ (\cref{sec:fastproof}).
-
-Of these ingredients, the excess sampler, the windows and the choice of the modulus in the first reduction are new.
-
-\subsection{Random inputs}\label{sec:toverview}
-
-Let $t=2^{n/5}$. Bhati et al.~\cite{BDJRW26} filter the subsets by the residues of their sums modulo two integers of size about $2^{n/4}$, as in Wagner's algorithm~\cite{Wag02}, and bound the number of collisions among the remaining subsets by the second-moment method. We filter modulo two primes $p_1,p_2\approx t$ and arrange the remaining subsets as in the quantum algorithms for the $k$-XOR and $k$-SUM problems with eight lists~\cite{GNS18,NS20}, whose exponent is $1/5$, compared with $1/4$ for Wagner's algorithm. We split the positions into three parts of sizes $2n/5$, $n/5$ and $2n/5$. We keep the subsets whose partial sums over the first two parts and over the third part have prescribed residues modulo $p_1$, and whose sum has a prescribed residue modulo $p_2$. About $t^2$ subsets remain, and about $t$ of them have a given middle part $z$. We store these $t$ in a table and use Grover search over the other $t^2$ to find one with the same sum as a stored subset. Two such sums agree modulo $p_1p_2\approx t^2$ and are of size about $t^5$, so they are equal with probability about $t^{-3}$, and there are $t^3$ pairs. Hence one collision is expected, and the table and the search each cost about $t$.
-
-The analysis follows that of~\cite{BDJRW26}. Every input number is split into a low digit modulo $p_1p_2$ and a high digit, a local limit theorem controls the sums of the high digits (\cref{lem:rlocal}), and the second moment is bounded by counting pairs of pairs of subsets according to the linear relations among them. Their bounds give success probability $\Omega(n^{-2})$. To reach $1-o(1)$ we choose the primes smaller by a polynomial factor, so that many collisions are expected, and repeat for about $\log n$ independent random choices of $z$. This requires the first moment of the number of collisions, and the mixed second moment for two independent choices of $z$, up to a factor $1+o(1)$ (\cref{prop:rmoments}).
-
-\subsection{Related work}\label{sec:related}
-
-Allcock et al.~\cite{AHJKS22} find collisions inside a residue class by element distinctness, and Chukhin et al.~\cite{CKLM26} reduce the modular problem to $7$-SUM. Neither algorithm uses the Fourier transform of the counts. For random instances of Subset Sum, representations have been combined with quantum walks~\cite{BJLM13} and with quantum search and QRACM~\cite{BBSS20}. Black-box collision finding needs $\Omega(2^{2n/3})$ quantum queries and so cannot give our worst-case bounds (\cref{app:bb}). Equal Subset Sum without the promise is studied in~\cite{MNPW19,RW26}, and other total search problems in the dense pigeonhole regime in~\cite{CDSW26}.
+\subparagraph*{Related work.}
+The quantum algorithms of~\cite{AHJKS22,CKLM26} use element distinctness in a residue class and a reduction to $7$-SUM, respectively. For random Subset Sum, representations have been combined with quantum walks~\cite{BJLM13} and with quantum search~\cite{BBSS20}. Equal Subset Sum without the promise is studied in~\cite{MNPW19,RW26}.

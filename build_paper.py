@@ -1,12 +1,12 @@
-"""Build the paper twice from the same files and prove that the two PDFs are the same paper.
+"""Build the paper twice from the same files.
 
-    build/PESS_ICALP.pdf   anonymous, for submission to ICALP 2027 Track A
-    build/PESS_arXiv.pdf   with the author's name, for arXiv
+    build/PESS_ICALP.pdf   anonymous, in the official LIPIcs class, for ICALP 2027 Track A
+    build/PESS_arXiv.pdf   with the author's name, in the article class, for arXiv
 
 Both builds compile copies of manuscript/ in build/icalp/ and build/arxiv/. The only file that
-differs is author.tex: the ICALP build gets manuscript/author-anonymous.tex in its place. The
-script fails on any LaTeX warning, on any identifying text in the ICALP sources or PDF, and if
-the extracted text of the two PDFs differs on any page in anything but the author line.
+differs is the frame (class and front matter): the ICALP build gets manuscript/frame-icalp.tex
+in place of frame.tex. The script fails on any LaTeX warning, on any identifying text in the
+ICALP sources or PDF, and if a label or a citation has a different number in the two builds.
 """
 from pathlib import Path
 import json
@@ -17,8 +17,9 @@ import sys
 
 root = Path(__file__).resolve().parent
 sys.path.insert(0, str(root / 'checks'))
-from document_utils import (AUTHOR_FILE, SOURCE_KIND, VARIANTS, build_differences,  # noqa: E402
-                            pdf_anonymity_findings, source_anonymity_findings, variant_sources)
+from document_utils import (AUTHOR_FILE, SOURCE_KIND, VARIANTS, VARIANT_ASSETS, build_differences,  # noqa: E402
+                            built_aux, pdf_anonymity_findings, source_anonymity_findings, template_integrity,
+                            variant_sources)
 from pypdf import PdfReader  # noqa: E402
 
 WARNINGS = r'^.*(?:Warning|Overfull|undefined|multiply-defined|destination with the same identifier).*$'
@@ -34,7 +35,7 @@ def compile_variant(variant):
     stage.mkdir()
     for name, data in variant_sources(variant).items():
         (stage / name).write_bytes(data)
-    for name in ('refs.bib', 'plainurl.bst'):
+    for name in ('refs.bib', *VARIANT_ASSETS[variant]):
         shutil.copy(manuscript / name, stage / name)
     with (stage / 'console.log').open('w') as output:
         subprocess.run(['latexmk', '-pdf', '-interaction=nonstopmode', '-halt-on-error', 'main.tex'],
@@ -49,16 +50,16 @@ def compile_variant(variant):
     return re.findall(r'^.*Underfull.*$', log, re.M)
 
 
+template_integrity()
 leaks = source_anonymity_findings()
 if leaks:
     raise RuntimeError(f'Only {AUTHOR_FILE} may name the author; found {leaks}')
 notices = {variant: compile_variant(variant) for variant in VARIANTS}
 readers = {variant: PdfReader(build / (name + '.pdf')) for variant, name in VARIANTS.items()}
-texts = {variant: [page.extract_text() or '' for page in reader.pages] for variant, reader in readers.items()}
 findings = pdf_anonymity_findings(readers['icalp'])
 if findings:
     raise RuntimeError(f'The ICALP PDF reveals: {findings}')
-differences = build_differences(texts['icalp'], texts['arxiv'])
+differences = build_differences(built_aux('icalp'), built_aux('arxiv'))
 if differences:
     raise RuntimeError('The two builds are not the same paper:\n' + '\n'.join(differences))
 if not pdf_anonymity_findings(readers['arxiv']):
@@ -75,23 +76,9 @@ report = {
     } for variant, name in VARIANTS.items()
 }
 
-
-def page_description(page):
-    """A page's drawing instructions, with the internal names of fonts replaced by the fonts."""
-    fonts = page['/Resources'].get('/Font', {})
-    names = {key: str(value.get_object()['/BaseFont']) for key, value in fonts.items()}
-    data = page.get_contents().get_data().decode('latin1')
-    return re.sub(r'/F\d+', lambda match: names.get(match.group(0), match.group(0)), data)
-
-
-# Recorded, not enforced: beyond the title page the two PDFs should draw every page with the
-# same instructions. The text comparison above is the test that fails the build.
-later_pages = list(zip(readers['icalp'].pages, readers['arxiv'].pages))[1:]
-same_drawing = sum(page_description(a) == page_description(b) for a, b in later_pages)
 report['same_paper'] = {
-    'page_by_page_extracted_text_identical_except_author_line': True,
-    'white_space_of_the_text_extraction_ignored': True,
-    'pages_after_the_title_page_with_identical_drawing_instructions': f'{same_drawing} of {len(later_pages)}',
+    'same_sources_except_frame': True,
+    'same_numbers_for_every_label_and_citation': True,
     'only_differing_source_file': AUTHOR_FILE,
     'anonymous_identifier_scan_of_icalp_sources_and_pdf': 'PASS',
 }

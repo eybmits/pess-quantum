@@ -1,6 +1,6 @@
 \section{Random inputs: proof of \texorpdfstring{Theorem~\ref*{thm:random}}{Theorem 1.4}}\label{sec:random}
 
-Let $a_1,\dots,a_n$ be independent and uniform on $\{1,\dots,U\}$ with $U=\Theta(2^n)$, the model of~\cite[Theorem~1.3]{BDJRW26}. This section uses neither the excess sampler nor \cref{thm:stab}, only residue bins (\cref{lem:access}) and quantum search (\cref{lem:cap}), and its notation is local.
+Let $a_1,\dots,a_n$ be independent and uniform on $\{1,\dots,U\}$ with $U=\Theta(2^n)$, the model of~\cite[Theorem~1.3]{BDJRW26}. This section uses only \cref{lem:access,lem:cap}, and its notation is local.
 
 \subsection{The algorithm}
 
@@ -14,7 +14,7 @@ Until the last step of the proof let $n=5k$ with $k$ even, and let $t=2^k$ and $
 \end{equation}
 all congruences modulo $p_1$, and the buckets $\mathcal R_j=\{v\in\mathcal R:\sigma_R(v)\equiv j\pmod{p_2}\}$ for $j\in\Z_{p_2}$. A bucket is \emph{light} if it has at most $n^{12}$ elements.
 
-\subparagraph*{Algorithm 2.} \emph{Input:} positive integers $a_1,\dots,a_n$ with $n=5k$ and $k$ even. Repeat the following steps for $\ceil{\log_2n}$ independent, uniformly random balanced $z$.
+\subparagraph*{Algorithm 1.} \emph{Input:} positive integers $a_1,\dots,a_n$ with $n=5k$ and $k$ even. Repeat the following steps for $\ceil{\log_2n}$ independent, uniformly random balanced $z$.
 \begin{enumerate}
 \item Build the tables of \cref{lem:access} for $\mathcal L_z$, $\mathcal R$ and $\mathcal J$. Skip this $z$ if $|\mathcal L_z|>n^{12}t$, $|\mathcal R|>n^{12}t$ or $|\mathcal J|>n^{12}t^2$.
 \item \textbf{Buckets.} List $\mathcal R$, sort it by $\sigma_R(v)\bmod p_2$, and discard every bucket that is not light.
@@ -23,7 +23,7 @@ all congruences modulo $p_1$, and the buckets $\mathcal R_j=\{v\in\mathcal R:\si
 \end{enumerate}
 
 \begin{lemma}[Resources]\label{lem:rres}
-On every input Algorithm~2 runs in time $\Ostar(t)=\Ostar(2^{n/5})$, uses $\Ostar(t)$ cells of QRACM and polynomially many qubits, and every pair it returns consists of two distinct subsets with the same sum.
+On every input Algorithm~1 runs in time $\Ostar(t)=\Ostar(2^{n/5})$, uses $\Ostar(t)$ cells of QRACM and polynomially many qubits, and every pair it returns consists of two distinct subsets with the same sum.
 \end{lemma}
 
 \begin{proof}
@@ -32,7 +32,7 @@ A balanced $z$ is drawn by sampling uniform strings until one is balanced; each 
 
 \subsection{Analysis}\label{sec:ranalysis}
 
-We use the second-moment method, following the plan of~\cite{BDJRW26} described in \cref{sec:toverview}. Let $Y$ be the number of pairs with equal sums that the algorithm can find, summed over its choices of $z$ and defined precisely below. Then $\Pr[Y>0]\ge(\Ex Y)^2/\Ex Y^2$, and \cref{prop:rmoments} bounds both moments.
+We use the second-moment method, following the plan of~\cite{BDJRW26} described in \cref{sec:techniques}. Let $Y$ be the number of pairs with equal sums that the algorithm can find, summed over its choices of $z$ and defined precisely below. Then $\Pr[Y>0]\ge(\Ex Y)^2/\Ex Y^2$, and \cref{prop:rmoments} bounds both moments.
 
 The analysis uses an auxiliary modulus that the algorithm does not need. Let $\rho$ be the largest integer with $\rho\le\floor{U/P}$ and $\gcd(\rho,2P)=1$. Among six consecutive integers three are odd, and at most one of these is divisible by $p_1$ and at most one by $p_2$; hence $\rho\ge\floor{U/P}-5$, so that $\rho=\Theta(t^3\Lambda^2)$ and $0\le U-P\rho<6P$. Let $\Omega_0$ be the event that $a_i\le P\rho$ for all $i$. Then $\Pr[\Omega_0]\ge1-6nP/U=1-o(1)$, and conditioned on $\Omega_0$ the numbers are independent and uniform on $\{1,\dots,P\rho\}$. We use this distribution until the end of the proof. By the Chinese remainder theorem the residues of the $a_i$ modulo $p_1$, $p_2$ and $\rho$ are independent and uniform. Moreover $a_i=l_i+Ph_i$ with independent and uniform digits $l_i\in\{1,\dots,P\}$ and $h_i\in\{0,\dots,\rho-1\}$, and $l_i\equiv a_i\pmod P$.
 
@@ -64,7 +64,7 @@ As $n\to\infty$, at rates that depend only on $\kappa$:
 \Cref{app:random} contains the proof.
 
 \begin{proof}[Proof of \cref{thm:random}]
-Let $z_1,\dots,z_K$ with $K=\ceil{\log_2n}$ be the strings drawn by Algorithm~2, and let $Y=\sum_jY_{z_j}$. By \cref{prop:rmoments}, $\Ex Y\ge(1-o(1))K\mu$ and
+Let $z_1,\dots,z_K$ with $K=\ceil{\log_2n}$ be the strings drawn by Algorithm~1, and let $Y=\sum_jY_{z_j}$. By \cref{prop:rmoments}, $\Ex Y\ge(1-o(1))K\mu$ and
 \[
 \Ex Y^2\le\sum_j\Ex Z_{z_j}^2+\sum_{j\ne j'}\Ex\big[Z_{z_j}Z_{z_{j'}}\big]\le O(K\mu^2)+(1+o(1))K^2\mu^2 .
 \]
@@ -74,18 +74,16 @@ Since $Y\ge0$, the Cauchy--Schwarz inequality gives $(\Ex Y)^2\le\Ex Y^2\cdot\Pr
 \]
 The strings are drawn except with probability $e^{-\Omega(\sqrt n)}$. If $Y>0$, then for some $z=z_j$ the size test passes and there is an admissible pair $(x,y)$ with $\sigma(x)=\sigma(y)$ that passes its filters and has two light buckets. For such a pair, $x_L\in\mathcal L_z$, and $x_R$ lies in the light bucket $\mathcal R_j$ with $j\equiv-\sigma_L(x_L)-\sigma_T(z)\pmod{p_2}$, so $x$ is stored. Further $y_{J}\in\mathcal J$ and $y_T\ne z$, and $y_R$ lies in the light bucket with label $-\sigma_{J}(y_{J})$ modulo $p_2$, so $y_{J}$ is marked. Then the algorithm returns two stored elements with the same sum, or one of its $n$ searches for this $z$ finds a marked element, except with probability $(4/5)^n$. Since the algorithm never returns a wrong pair, the success probability under the original distribution is at least $\Pr[\Omega_0]\,(1-o(1))=1-o(1)$.
 
-For general $n$, run Algorithm~2 on the first $n'=10\floor{n/10}$ numbers; then $n'=5k$ with $k$ even, and the retained numbers are independent and uniform on $\{1,\dots,U\}$ with $2^{n'}/\kappa\le U\le2^9\kappa\,2^{n'}$. The argument applies with $2^9\kappa$ in place of $\kappa$, the time is $\Ostar(2^{n'/5})\le\Ostar(2^{n/5})$, and padding both subsets with zeros gives a pair for the whole input.
+For general $n$, run Algorithm~1 on the first $n'=10\floor{n/10}$ numbers; then $n'=5k$ with $k$ even, and the retained numbers are independent and uniform on $\{1,\dots,U\}$ with $2^{n'}/\kappa\le U\le2^9\kappa\,2^{n'}$. The argument applies with $2^9\kappa$ in place of $\kappa$, the time is $\Ostar(2^{n'/5})\le\Ostar(2^{n/5})$, and padding both subsets with zeros gives a pair for the whole input.
 \end{proof}
 
-\begin{remark}[Scope, and random PESS instances]\label{rem:rsmall}
-The probability in \cref{thm:random} is over the input and the algorithm together. If $e(a)$ is the failure probability on the input $a$, then $\Ex_a e(a)=o(1)$, and by Markov's inequality all inputs outside a set of probability $o(1)$ are solved with probability $1-o(1)$; nothing is claimed for any fixed input. The same prefix argument handles every bound $U\le2^n$: if $a_1,\dots,a_n$ are independent and uniform on $\{1,\dots,U\}$, apply Algorithm~2 to the first $n'=10\floor{(\log_2U)/10}$ numbers, for which $2^{n'}\le U<2^{10}\cdot2^{n'}$. This gives two distinct subsets with the same sum with probability $1-o(1)$ as $U\to\infty$, in time $\Ostar(U^{1/5})$ with $\Ostar(U^{1/5})$ cells of QRACM. For $U=\floor{(2^n-2)/n}$ every such input is a PESS instance, so this product distribution on PESS instances is solved in time $\Ostar(2^{n/5})$. Other distributions, such as a uniformly random PESS instance, need their own analysis.
+\begin{remark}[Smaller numbers]\label{rem:rsmall}
+For $U\le2^n$ let $n'=10\floor{(\log_2U)/10}$ and apply Algorithm~1 to the first $n'$ numbers, where now $U<2^{n'+10}$. This gives success probability $1-o(1)$ as $U\to\infty$ in time and space $\Ostar(U^{1/5})$. For $U=\floor{(2^n-2)/n}$ every input is a PESS instance.
 \end{remark}
 
 \subsection{Proof of the moment bounds}\label{app:random}
 
 We prove \cref{prop:rmoments} after two lemmas. The proof follows Sections~6 and~7 of~\cite{BDJRW26}: the auxiliary modulus $\rho$ and the comparison with collisions modulo $\rho$, the classification of pairs of pairs of subsets by ranks and the way a class is counted from its ranks, the bound~\eqref{eq:rprob}, the count for $c'=\pm c$ and part~3 of \cref{lem:rrank} are theirs. New are the local limit theorem with an error factor $1+o(1)$, also for two equations at once, the treatment of the class of full rank, and parts~3 and~4 of \cref{prop:rmoments}.
-
-The filters depend on the low digits only. Once these are fixed, two subsets whose sums agree modulo $P$ have equal sums exactly when one linear equation $\sum_ic_ih_i=u$ holds in the independent uniform high digits, where $c\in\{-1,0,1\}^n$ is the difference of the two subsets. The first lemma gives the probability of this event, about $1/(\rho\sqrt n)$. It covers one equation ($d=1$), for the first moment, and two equations at once ($d=2$), for the second.
 
 \begin{lemma}[Local limit theorem]\label{lem:rlocal}
 Let $d\in\{1,2\}$ and $0<\gamma\le1$. Let $c_1,\dots,c_n\in\{-1,0,1\}^d$ with $\sum_ic_i=0$ be such that, for each $j\le d$, at least $\gamma n$ indices $i$ have $c_i=e_j$, the $j$-th unit vector, and such that all eigenvalues of $G=\frac1n\sum_ic_ic_i^{\top}$ are at least $\gamma$. Let $h_1,\dots,h_n$ be independent and uniform on $\{0,\dots,\rho-1\}$, where $\rho\ge n$. Then for every $u\in\Z^d$ with $\|u\|_\infty\le n$,
@@ -96,7 +94,7 @@ where $o(1)$ tends to $0$ as $n\to\infty$ at a rate that depends only on $\gamma
 \end{lemma}
 
 \begin{proof}
-Let $f(s)=\sin(\pi\rho s)/(\rho\sin(\pi s))$, extended continuously. Since $\Ex e^{2\pi ish_i}=e^{\pi i(\rho-1)s}f(s)$ and $\sum_ic_i=0$, Fourier inversion on $\Z^d$ gives
+Let $f(s)=\sin(\pi\rho s)/(\rho\sin(\pi s))$, with $f(0)=1$ and extended continuously. Since $\Ex e^{2\pi ish_i}=e^{\pi i(\rho-1)s}f(s)$ and $\sum_ic_i=0$, Fourier inversion on $\Z^d$ gives
 \[
 \Pr\Big[\sum_ic_ih_i=u\Big]=\int_{[-1/2,1/2]^d}\ \prod_{i=1}^nf(c_i^{\top}v)\ e^{-2\pi iu^{\top}v}\,dv .
 \]
@@ -104,8 +102,9 @@ We use three bounds for $|s|\le1/2$. First, $|f(s)|\le1$. Second, if $|s|\le1/(2
 
 Let $m=\ceil{\gamma n}$ and $\tau=\log n/(\rho\sqrt n)$, and let $n$ be large. The second and third bounds give
 \[
-\int_{-1/2}^{1/2}|f(s)|^m\,ds=O\Big(\frac1{\rho\sqrt n}\Big)\qquad\text{and}\qquad\int_{\tau\le|s|\le1/2}|f(s)|^m\,ds\le\frac{\eps_n}{\rho\sqrt n},\quad\eps_n=O\big(e^{-\gamma(\log n)^2/2}\big).
+\int_{-1/2}^{1/2}|f(s)|^m\,ds=O\Big(\frac1{\rho\sqrt n}\Big)\quad\text{and}\quad\int_{\tau\le|s|\le1/2}|f(s)|^m\,ds\le\frac{\eps_n}{\rho\sqrt n},
 \]
+where $\eps_n=O(e^{-\gamma(\log n)^2/2})$.
 \emph{Tail.} Let $Q$ be the box $|v_j|\le\tau$ for all $j$. For each $j$ there are $m$ indices with $c_i=e_j$, so $\big|\prod_if(c_i^{\top}v)\big|\le\prod_j|f(v_j)|^m$, and the integral over the complement of $Q$ is at most $d\,\eps_n\cdot O((\rho\sqrt n)^{-d})$.
 
 \emph{Centre.} For $v\in Q$ the numbers $s_i=c_i^{\top}v$ satisfy $|s_i|\le2\tau$. From $\log(\sin\vartheta/\vartheta)=-\vartheta^2/6+O(\vartheta^4)$ for $|\vartheta|\le1$ we get $\log f(s)=-\frac{\pi^2}6(\rho^2-1)s^2+O(\rho^4s^4)$ for $|s|\le2\tau$. Substitute $v=w/(\rho\sqrt n)$. Then $\sum_is_i^2=w^{\top}Gw/\rho^2$ and $\sum_i\rho^4s_i^4\le16(\log n)^4/n$, so
@@ -118,8 +117,6 @@ and $|u^{\top}v|\le2n\tau\le2\log n/\sqrt n$ because $\rho\ge n$. Hence the inte
 \]
 the last step extends the integral to $\mathbb R^d$, which changes it by a factor $1+o(1)$ because $G\ge\gamma$. Since $\det G\le1$, the tail is of smaller order than this main term.
 \end{proof}
-
-The second lemma collects the facts from linear algebra with which pairs of pairs of subsets are counted.
 
 \begin{lemma}[Rank of $0/1$ matrices]\label{lem:rrank}
 Let $p>24$ be a prime and let $\rho$ be odd.
@@ -170,5 +167,5 @@ By~\eqref{eq:rprob}, \eqref{eq:rcount}, $p_1,p_2\ge t/\Lambda$ and $\rho=\Theta(
 
 \emph{(4)} For $v\in\{0,1\}^R$ let $\operatorname{fib}(v)$ be the number of $w\in\{0,1\}^R$ with $\sigma_R(w)\equiv\sigma_R(v)\pmod P$; for $v\in\mathcal R$ this is the size of the bucket of $v$. Let $(x,y)$ be a balanced admissible pair and condition on the event that it is counted modulo $\rho$. Let $w\in\{0,1\}^R$ with $w\ne x_R$. The row that is $0$ on $J$ and $w-x_R$ on $R$ is not in the span of $x$ and $y$, because $x_{J}$ and $y_{J}$ are independent; so $\sigma_R(w)\equiv\sigma_R(x_R)\pmod{p_2}$ has conditional probability $1/p_2$. If $w$ is not in the span of $x_R$ and $y_R$, then $\sigma_R(w)\equiv\sigma_R(x_R)\pmod{p_1}$ has conditional probability $1/p_1$ as well, independently; at most three vectors $w\ne x_R$ of $\{0,1\}^R$ lie in this span. Hence $\Ex[\operatorname{fib}(x_R)\mid\text{counted modulo }\rho]\le1+3/p_2+t^2/P\le\Lambda^2$, the same holds for $y_R$, and by Markov's inequality one of the two buckets is not light with conditional probability at most $2\Lambda^2/n^{12}=2n^{-6}$. Summing over the at most $t^9$ pairs, the expected number of counted pairs with a bucket that is not light is at most $2t^9\phi/(\rho\,n^6)=o(\mu)$.
 
-Finally, every non-empty assignment has a sum that is uniform modulo $p_1$, so $\Ex|\mathcal L_z|$ and $\Ex|\mathcal R|$ are at most $t^2/p_1\le\Lambda t$ and $\Ex|\mathcal J|\le\Lambda t^2$, and the size test fires with probability at most $3\Lambda/n^{12}=3n^{-9}$. By the Cauchy--Schwarz inequality and (2), the pairs lost in this way have expected number at most $\sqrt{\Ex Z_z^2\cdot3n^{-9}}=o(\mu)$.
+Finally, every non-empty assignment has a sum that is uniform modulo $p_1$, so $\Ex|\mathcal L_z|$ and $\Ex|\mathcal R|$ are at most $t^2/p_1\le\Lambda t$ and $\Ex|\mathcal J|\le\Lambda t^2$, and the size test fires with probability at most $3\Lambda/n^{12}=3n^{-9}$. By the Cauchy--Schwarz inequality and part~2, the pairs lost in this way have expected number at most $\sqrt{\Ex Z_z^2\cdot3n^{-9}}=o(\mu)$.
 \end{proof}

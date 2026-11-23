@@ -1,3 +1,7 @@
+# Twenty pages, LIPIcs template — 22 November 2026
+
+The ICALP build uses the official LIPIcs class and has 19 pages, everything included; the arXiv build has 19 in the article class. The four theorems are unchanged. The worst-case proofs were merged into one table, one sampler and one collision procedure with an elementary structural lemma. The structural constant 21, the black-box bound, the groups, the figures and the appendices moved to `history/2026-11-22-36-page-version`. See `audits/twenty_pages_lipics_2026-11-22.md`.
+
 # Citation check and reading guide — 21 November 2026
 
 The paper is unchanged. The exponent `1/5` of the quantum algorithms for eight lists, the one statement about earlier work that had not been checked against its source, was verified in both cited papers. `docs/READING_GUIDE_SECTION_8.md` is a guide for a human reading of Sections 8 and 9.3, which is still outstanding.

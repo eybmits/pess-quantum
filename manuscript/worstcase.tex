@@ -1,0 +1,84 @@
+\section{Integer sums: proof of \texorpdfstring{Theorems~\ref*{thm:fast} and~\ref*{thm:main}}{Theorems 1.1 and 1.2}}\label{sec:worst}
+
+Let $a_1\le\dots\le a_n$ be a PESS instance, $\eta_i=a_i-2^{i-1}$, $A=\sum_i|\eta_i|\ge1$, $W_i=a_1+\dots+a_i$, $e_i=\sum_{k\le i}\eta_k=W_i-(2^i-1)$, and $F$ its $F$-value. The next lemma is a variant of the structural property of Jin and Wu~\cite[Section~3.1]{JW24}, proved in the same way, that needs neither the promise nor their assumption on prefix sums.
+
+\begin{lemma}[Structure, after~\cite{JW24}]\label{lem:elementary}
+Let $a_1\le\dots\le a_\ell$ be positive integers and $F'$ the $F$-value of this list, with $\eta_i$, $W_i$ and $e_i$ defined as above. Then $\sum_{i\le\ell}|\eta_i|\le2\ell(F'+e_\ell)-e_\ell$. In particular, every PESS instance has $A\le(2n+1)F$.
+\end{lemma}
+
+\begin{proof}
+Exactly $m=W_\ell+1-(2^\ell-F')=F'+e_\ell\ge0$ of the integers $0,\dots,W_\ell$ are not subset sums. As the list is sorted, a subset with sum below $a_i$ contains only elements before $a_i$. So at most $2^{i-1}$ of $0,\dots,a_i-1$ are subset sums, at least $\eta_i$ of them are not, and $\eta_i\le m$. Now sum $|\eta_i|=2\max\{\eta_i,0\}-\eta_i$. For a PESS instance $-F\le e_n<0$.
+\end{proof}
+
+If $N\ge8A$ let $\ell\le n$ and $Q$ be given by $8A\le Q=2^\ell<16A$. For $j>\ell$ let $m_j=\sum_{\ell<i<j}a_i$, let $c_j=a_j-m_j$ be the \emph{carry weight}, and let $\sigma_\ell(x)=\sum_{i\le\ell}a_ix_i$. The \emph{lift} $\varphi_j(x,z)$ equals $x$ on positions $1,\dots,\ell$, $1-z$ between $\ell$ and $j$, $z$ at $j$, and $0$ above $j$. It is injective, and, as in~\cite[Lemma~10]{JWZ25},
+\begin{equation}\label{eq:lift}
+\sigma(\varphi_j(x,z))=m_j+\sigma_\ell(x)+zc_j,\qquad c_j-Q=\eta_j-\sum_{\ell<i<j}\eta_i .
+\end{equation}
+So $|c_j-Q|\le A$, and collisions of the list $(a_1,\dots,a_\ell,c_j)$ lift to the instance.
+
+\begin{lemma}[Reduction for small $A$]\label{lem:kernel}
+In polynomial time one can compute $\ell\le n$, a modulus $q<M=2^\ell<16A$ and a map from collisions of the modular key $\sigma_\ell\bmod q$ to collisions of the instance, such that either $(a_1,\dots,a_\ell)$ is itself a PESS instance, or this key has $F$-value greater than $M^2/(48nN)$.
+\end{lemma}
+
+\begin{proof}
+If $N<8A$ take $\ell=n$ and $q=W_n+1$. If $N\ge8A$ and $e_\ell<0$ take $q=W_\ell+1$. In both cases the prefix is a PESS instance and nothing wraps around. Now let $e_\ell\ge0$, so $\ell<n$. Let $c_j$ be the smallest carry weight, $q=c_j$, $\delta=Q-q$, and $\xi_i=e_\ell-e_i$ for $i\ge\ell$. By~\eqref{eq:lift}
+\begin{equation}\label{eq:xrec}
+\xi_\ell=0,\qquad\xi_i=2\xi_{i-1}+Q-c_i\le2\xi_{i-1}+\delta,\qquad\xi_n>e_\ell\ge0 .
+\end{equation}
+So $\xi_i\le(2^{i-\ell}-1)\delta$, hence $\delta>0$, and $\xi_i>-\delta$, as a value $\le-\delta$ would persist up to $\xi_n$. Thus $|\xi_i|<2^{i-\ell}\delta$, and as $\eta_i=\xi_{i-1}-\xi_i$ this gives $\sum_{i>\ell}|\eta_i|<3N\delta/Q$ and $e_\ell<\xi_n<N\delta/Q$. The $F$-value $F_q$ of the key is at least $\delta$, as there are only $q$ residues, and at least the $F$-value $F'$ of the prefix. Split $A$ at $\ell$ and bound $F'$ and $\delta$ by $F_q$. As $\ell<n$ and $N/Q\ge2$, \cref{lem:elementary} then gives
+\[
+\frac Q{16}<A\le2\ell\Big(F_q+\frac{NF_q}{Q}\Big)+\frac{3NF_q}{Q}\le\frac{3nNF_q}{Q}.
+\]
+Finally $Q-A\le q<Q$ and $W_\ell\le Q-1+A<2q$. So two prefix sums that agree modulo $q$ are equal or differ by $q=c_j$. In the first case pad with zeros, in the second lift the collision of $(a_1,\dots,a_\ell,c_j)$.
+\end{proof}
+
+\begin{lemma}[Reduction for large $A$, after~\cite{JWZ25}]\label{lem:cores}
+Let $C=2n+2$. In polynomial time one can compute at most $n$ lists of positive integers with lifts of their collisions to the instance, all with the same number $M'<32A$ of subsets, where $M'=N$ or $M'\ge16A$, such that one of them has $F$-value greater than $A^2/(C^2N)$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:elementary}, $A<CF$. If $N<8A$ or $\ell=n$, the instance itself will do, as $N<16A$ and $A/C<F<N$, so $F>A^2/(C^2N)$. Otherwise let the rank of $x$ be $\sum_i2^{i-1}x_i$. For every $x$, $\sigma(x)$ minus the rank is $\sum_i\eta_ix_i$, which ranges over an interval of length $A$. So two subsets with equal sums have ranks at most $A$ apart. Divide the ranks into $N/Q$ \emph{segments} of $Q$ consecutive ranks. As $Q>A$, sums of non-adjacent segments differ, so every term of
+\[
+F=\sum_\nu F_\nu+\sum_\nu I_\nu,
+\]
+where $F_\nu$ is the $F$-value of segment $\nu$ and $I_\nu$ the number of sums common to segments $\nu$ and $\nu+1$, occurs in the $F$-value $F_\nu+F_{\nu+1}+I_\nu$ of the union of some pair of adjacent segments. There are fewer than $N/Q$ pairs, so one of these values is greater than $FQ/N>A^2/(C^2N)$. At the boundary some bit $j>\ell$ switches on and the bits between $\ell$ and $j$ switch off, so their union has, up to a common shift, the sums of $(a_1,\dots,a_\ell,c_j)$, by~\eqref{eq:lift}. Return these $n-\ell$ lists, each with $2Q$ subsets.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $A^\ast=32C^2N/S$. If $A\le A^\ast$, apply \cref{cor:modular} with table size $\min\{S,M\}$ to the key of \cref{lem:kernel}. As $M<16A^\ast$, this takes time $\Ostar(S+\sqrt{M/S})=\Ostar(2^{n/2}/S)$. If $A>A^\ast$, apply \cref{prop:core} to each list of \cref{lem:cores}, whose key has $M'$ inputs, with $d=0$, $h=\floor{\log_2S}$ and $\Delta=\ceil{A^2/(C^2N)}$. Then $\psi SK\le\psi\sqrt N<M'$ for large $n$, as $M'\ge\min\{N,16A\}$ and $A>N^{3/4}$, and $S\Delta\ge32A>M'$. As $M'<32A$ and $K>S/2$, the time is
+\[
+\Ostar\Big(S+\frac{M'}{\sqrt{KS\Delta}}\Big)=\Ostar(2^{n/2}/S).
+\]
+Both cases use $\Ostar(S)$ cells. For $S=1$ this is polynomial, so no QRACM is needed. Every output is checked, and constantly many repetitions give probability $2/3$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:fast}]
+Let $\alpha=0.802$, $\kappa=0.512\alpha$ and $\zeta =(32C)^2$.
+
+\emph{Small $A\le N^\alpha$.} Let $(\ell,q)$ be given by \cref{lem:kernel}, so $\ell\le\alpha n+4$. If $\ell\le100$, list all inputs. If the prefix is a PESS instance, apply \cref{thm:main} to it with $S=\floor{2^{\ell/4}}$. Otherwise apply \cref{prop:window} with $h=\floor{0.512\ell}$, $d=\floor{h/10}$ and $\Phi=\max\{1,M^2/(48nN)\}$.
+
+\emph{Large $A>N^\alpha$.} Apply \cref{prop:core} to each list of \cref{lem:cores} with $h=\floor{\kappa n}$, $d=\floor{h/10}$, $S=\zeta \,2^{\ceil{0.2186n}}$ and $\Delta=\ceil{M'^2/(\zeta N)}$. One list has $F\ge\Delta$ as $M'<32A$. Moreover $2^h\le M'$ and $2^{d/2}\le S$, as required. Also $\psi SK=\Ostar(2^{0.63n})<M'$ and
+\[
+\frac{S\Delta}{2^{d/2}M'}\ge2^{(0.2186+\alpha-1-\kappa/20)n}>1,
+\]
+as $\alpha-1-\kappa/20=-0.2185312$, so~\eqref{eq:corecond} holds.
+
+\emph{Running time.} By~\eqref{eq:Rsize}, all costs are $\Ostar(2^{\gamma n})$ with the following $\gamma$, rounded up.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Cost & $\gamma$ & Value\\
+\midrule
+PESS prefix, $2^{\ell/4}$ & $\alpha/4$ & $0.20050$\\
+Test of a block, $3^{h/3}$ & $\kappa\log_2(3)/3$ & $0.21695$\\
+Table, $R$ & $\kappa H_2(1/10)$ & $0.19259$\\
+Table, $K/R$ & $\kappa(1-H_2(1/10))$ & $0.21805$\\
+Small $A$, sampler & $0.2816\alpha-0.012(2\alpha-1)$ & $0.21860$\\
+Small $A$, two inputs & $\alpha(1-0.9\cdot0.512)/2$ & $0.21622$\\
+Large $A$, samples $S$ & $0.2186$ & $0.21860$\\
+Large $A$, partner & $(1+3\kappa/20-\kappa-0.2186)/2$ & $0.21619$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the sampler, $2^{(h+d)/2}\le2^{0.2816\ell}$, and, as $1/2\le h/\ell$ and $h/\ell\ge0.512-1/\ell$, every $\Gamma$ with $\Phi\le\Gamma\le2M$ has $\Gamma^{1/2-h/\ell}\le2\Phi^{-0.012}=\Ostar(2^{-0.012(2\ell-n)})$. Here $\Phi^{1/\ell}\le2$ as $\Phi\le M$, and the product increases with $\ell$. For the partner, $\sqrt{2^{d/2}M'L_0/(S\Delta)}\le\sqrt{\zeta N2^{3d/2}/(KS)}$. All exponents are at most $0.2186<7/32$, and the cells are bounded in the same way. Repetition gives probability $2/3$.
+\end{proof}

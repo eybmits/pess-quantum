@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 from pypdf import PdfWriter
 from pypdf.generic import DictionaryObject, NameObject, DecodedStreamObject
-from document_utils import TEMPLATE_ASSETS, build_differences, pdf_anonymity_findings
+from document_utils import CLASS_ASSETS, TEMPLATE_ASSETS, build_differences, pdf_anonymity_findings
 from package_sources import collect_source_files
 
 
@@ -26,9 +26,9 @@ class SubmissionSafety(unittest.TestCase):
         (self.root/'build').mkdir()
         (self.manuscript/'PESS_Complete_Paper.tex').write_text(
             r'\documentclass[10pt,a4paper]{article}' + '\n' +
-            r'\input{author}\input{body}\bibliographystyle{plainurl}\bibliography{references}' + '\n')
-        (self.manuscript/'author.tex').write_text(r'\author{Markus Baumann}' + '\n')
-        (self.manuscript/'author-anonymous.tex').write_text(r'\author{Anonymous author(s)}' + '\n')
+            r'\input{frame}\input{body}\bibliographystyle{plainurl}\bibliography{references}' + '\n')
+        (self.manuscript/'frame.tex').write_text(r'\author{Markus Baumann}' + '\n')
+        (self.manuscript/'frame-icalp.tex').write_text(r'\author{Anonymous author(s)}' + '\n')
         (self.manuscript/'body.tex').write_text('Anonymous research text.\n')
         (self.manuscript/'references.bib').write_text('@misc{public, title={Public source}}\n')
         for variant in ('icalp', 'arxiv'):
@@ -49,10 +49,10 @@ class SubmissionSafety(unittest.TestCase):
     def test_builds_differ_in_the_author_file_alone(self):
         anonymous, _ = collect_source_files(self.root)
         named, _ = collect_source_files(self.root, variant='arxiv')
-        self.assertEqual(set(anonymous), set(named))
-        self.assertEqual([n for n in anonymous if anonymous[n] != named[n]], ['author.tex'])
-        self.assertEqual(anonymous['author.tex'], (self.manuscript/'author-anonymous.tex').read_bytes())
-        self.assertIn(b'Markus Baumann', named['author.tex'])
+        self.assertEqual(set(anonymous) - set(CLASS_ASSETS), set(named))
+        self.assertEqual([n for n in named if anonymous[n] != named[n]], ['frame.tex'])
+        self.assertEqual(anonymous['frame.tex'], (self.manuscript/'frame-icalp.tex').read_bytes())
+        self.assertIn(b'Markus Baumann', named['frame.tex'])
 
     def test_author_named_outside_the_author_file_is_rejected_in_both_builds(self):
         (self.manuscript/'body.tex').write_text('Text by Markus Baumann.\n')
@@ -61,17 +61,18 @@ class SubmissionSafety(unittest.TestCase):
                 collect_source_files(self.root, variant=variant)
 
     def test_anonymous_author_file_cannot_name_the_author(self):
-        (self.manuscript/'author-anonymous.tex').write_text(r'\author{M. Baumann}' + '\n')
+        (self.manuscript/'frame-icalp.tex').write_text(r'\author{M. Baumann}' + '\n')
         with self.assertRaisesRegex(ValueError, 'Identity leak'):
             collect_source_files(self.root)
 
-    def test_page_comparison_allows_only_the_author_line(self):
-        named = ['Title Markus Baumann LMU Munich, Germany Abstract text', 'Body text']
-        anonymous = ['Title Anonymous author(s) Abstract text', 'Body text']
-        self.assertEqual(build_differences(anonymous, named), [])
-        self.assertEqual(build_differences(anonymous, [named[0], 'Body text, changed']), ['page 2: text differs'])
-        self.assertTrue(build_differences(anonymous, named + ['Extra page']))
-        self.assertTrue(build_differences(['Title Abstract text', 'Body text'], named))
+    def test_numbering_comparison_detects_any_difference(self):
+        label = r'\newlabel{thm:a}{{1.1}{2}{Theorem}{theorem.1.1}{}}' + '\n'
+        cite = r'\bibcite{KEY}{7}' + '\n'
+        self.assertEqual(build_differences(label + cite, label.replace('{2}', '{9}') + cite), [])
+        self.assertTrue(build_differences(label + cite, label.replace('1.1', '1.2') + cite))
+        self.assertTrue(build_differences(label + cite, label + cite.replace('{7}', '{8}')))
+        self.assertTrue(build_differences(label + cite, label))
+        self.assertTrue(build_differences('', ''))
 
     def test_source_comments_cannot_leak_author(self):
         (self.manuscript/'body.tex').write_text('Text.\n% Contact Markus Baumann\n')
@@ -91,8 +92,8 @@ class SubmissionSafety(unittest.TestCase):
         (self.manuscript/'author-version.pdf').write_bytes(b'private author PDF')
         (self.manuscript/'extra.png').write_bytes(b'private picture')
         files, _ = collect_source_files(self.root)
-        self.assertEqual({n for n in files if n.endswith('.pdf')}, set())
-        self.assertNotIn('author-anonymous.tex', files)
+        self.assertEqual({n for n in files if n.endswith('.pdf')}, {n for n in CLASS_ASSETS if n.endswith('.pdf')})
+        self.assertNotIn('frame-icalp.tex', files)
         self.assertNotIn('private-notes.tex', files)
         self.assertNotIn('extra.png', files)
         self.assertNotIn('template/UPSTREAM.json', files)

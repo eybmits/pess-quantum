@@ -1,17 +1,16 @@
-"""Statements and proofs of the paper against the archived tutorial version of 20 November 2026.
+"""Statements and proofs that the short paper keeps, against the 36-page version of 22 November 2026.
 
-The short version was produced from that version by scripts. This check repeats their comparison:
-every theorem-like statement and every proof of the archived version must occur in the current
-manuscript, identical after the declared replacements of checks/statement_replacements.json, each
-of which must match its source file exactly once. Blocks that the archived version does not have
-must be listed there as additions, and blocks that the paper no longer has as removals. It compares texts; it does not check any mathematics.
+The worst-case proofs were rewritten for the short paper and are not compared. The four main
+theorems and the whole proof for random inputs were kept: each block listed in
+checks/statement_replacements.json must be identical after the declared replacements, each of
+which must occur exactly once. It compares texts; it does not check any mathematics.
 """
 import json
 import re
 import sys
 from document_utils import ROOT
 
-OLD = ROOT / 'history/2026-11-20-tutorial-version/manuscript'
+OLD = ROOT / 'history/2026-11-22-36-page-version/manuscript'
 NEW = ROOT / 'manuscript'
 ENVS = r'(theorem|lemma|proposition|corollary|remark|conjecture)'
 RECORD = json.loads((ROOT / 'checks/statement_replacements.json').read_text())
@@ -34,34 +33,32 @@ def blocks(text):
     return found
 
 
+def collect(folder):
+    found = {}
+    for path in sorted(folder.glob('*.tex')):
+        part = blocks(path.read_text())
+        assert not set(part) & set(found), f'A label occurs twice: {path.name}'
+        found.update(part)
+    return found
+
+
 def main():
-    old, applied = {}, 0
-    for stem in RECORD['archived_files']:
-        text = (OLD / (stem + '.tex')).read_text()
-        for before, after in RECORD['replacements'].get(stem, []):
-            assert text.count(before) == 1, f'{stem}: replacement source must occur exactly once: {before[:60]}'
+    old, new, changed, applied = collect(OLD), collect(NEW), [], 0
+    for key in RECORD['identical']:
+        text = old[key]
+        for before, after in RECORD['replacements'].get(key, []):
+            assert text.count(before) == 1, f'{key}: replacement source must occur exactly once: {before[:60]}'
+            text = text.replace(before, after)
             applied += 1
-        found = blocks(text)
-        for before, after in RECORD['replacements'].get(stem, []):
-            before, after = ' '.join(before.split()), ' '.join(after.split())
-            assert any(before in value for value in found.values()), f'{stem}: replacement touches no statement or proof: {before[:60]}'
-            found = {key: ' '.join(value.replace(before, after).split()) for key, value in found.items()}
-        assert not set(found) & set(old), 'A label occurs in two archived files'
-        old.update(found)
-    new = {}
-    for path in sorted(NEW.glob('*.tex')):
-        found = blocks(path.read_text())
-        assert not set(found) & set(new), f'A label occurs twice in the manuscript: {sorted(set(found) & set(new))}'
-        new.update(found)
-    changed = sorted(key for key in old if key in new and old[key] != new[key])
-    missing = sorted(set(old) - set(new))
-    added = sorted(set(new) - set(old))
-    report = {'archived_blocks': len(old), 'identical_after_declared_replacements': len(old) - len(changed) - len(missing),
-              'changed': changed, 'missing': missing, 'added': added, 'declared_replacements': applied,
-              'scope': 'Text comparison by label with history/2026-11-20-tutorial-version; not a check of the mathematics.'}
-    print(json.dumps(report, indent=2))
-    if changed or missing != sorted(RECORD.get('removed', [])) or added != sorted(RECORD['added']):
-        sys.exit('Statements or proofs differ from the archived version beyond the declared replacements')
+        if text != new.get(key):
+            changed.append(key)
+    print(json.dumps({'compared_blocks': len(RECORD['identical']),
+                      'identical_after_declared_replacements': len(RECORD['identical']) - len(changed),
+                      'changed': changed, 'declared_replacements': applied,
+                      'not_compared': 'the rewritten worst-case statements and proofs',
+                      'scope': 'Text comparison by label with history/2026-11-22-36-page-version; not a check of the mathematics.'}, indent=2))
+    if changed:
+        sys.exit('A kept statement or proof differs from the 36-page version beyond the declared replacements')
 
 
 if __name__ == '__main__':

@@ -4,7 +4,7 @@
     dist/PESS_arXiv_sources.zip   the same files with the author named, for arXiv, with the
                                   supplement as ancillary files under anc/
 
-The two archives hold the same TeX files except author.tex. Run after build_paper.py and
+The two archives hold the same TeX files except the frame; the ICALP archive also holds the LIPIcs class. Run after build_paper.py and
 package_supplement.py. These are local candidates, not a submission or a posting; private
 repository material and preserved author PDFs stay out of both.
 """
@@ -19,7 +19,7 @@ import zipfile
 from pypdf import PdfReader
 from document_utils import (ROOT, SOURCE_KIND, AUTHOR_FILE, VARIANTS, PRESERVED_REFERENCE_PDFS,
                             current_sources, manuscript_asset, anonymity_findings, pdf_anonymity_findings,
-                            template_integrity, TEMPLATE_ASSETS, FIGURE_ASSETS, figure_dependencies,
+                            template_integrity, VARIANT_ASSETS, CLASS_ASSETS, FIGURE_ASSETS, figure_dependencies,
                             variant_sources, build_differences)
 
 SUPPLEMENT = 'dist/PESS_ICALP_supplement.zip'
@@ -64,11 +64,11 @@ def collect_source_files(root=ROOT, variant='icalp'):
     for name, asset in figures.items():
         files[name] = asset.read_bytes()
     verified = template_integrity(root)
-    for name in (*TEMPLATE_ASSETS, 'template/LICENSE.md'):
+    for name in (*VARIANT_ASSETS[variant], 'template/LICENSE.md'):
         if name in files:
             raise ValueError(f'Manuscript dependency shadows a template asset: {name}')
         files[name] = manuscript_asset(manuscript, name).read_bytes()
-    allowed = set(TEMPLATE_ASSETS) | {'template/LICENSE.md'} | FIGURE_ASSETS
+    allowed = set(VARIANT_ASSETS[variant]) | {'template/LICENSE.md'} | FIGURE_ASSETS
     if any(not name.endswith(('.tex', '.bib', '.bbl')) and name not in allowed for name in files):
         raise ValueError('Unexpected archive asset')
     return files, verified
@@ -122,7 +122,7 @@ def clean_extraction_build(output, variant):
         if variant == 'icalp' and pdf_anonymity_findings(reader):
             raise ValueError(f'{output.name} rebuilds to a PDF that reveals the author')
         return {'status': 'PASS', 'compiler': 'pdflatex, three runs, no BibTeX', 'pages': len(rebuilt),
-                'page_by_page_extracted_text_identical_to_build': True}, rebuilt
+                'page_by_page_extracted_text_identical_to_build': True}, (Path(work)/'main.aux').read_text(errors='replace')
 
 
 def main():
@@ -151,8 +151,9 @@ def main():
             'ancillary_files': {name: hashlib.sha256(data).hexdigest() for name, data in sorted(extra.items())},
             'clean_extraction_build': rebuild,
         }
-    differing = sorted(name for name in members['icalp'] if members['icalp'][name] != members['arxiv'].get(name))
-    if set(members['icalp']) != set(members['arxiv']) or differing != [AUTHOR_FILE]:
+    shared = set(members['icalp']) - set(CLASS_ASSETS)
+    differing = sorted(name for name in shared if members['icalp'][name] != members['arxiv'].get(name))
+    if shared != set(members['arxiv']) or differing != [AUTHOR_FILE]:
         raise ValueError(f'The two archives must differ in {AUTHOR_FILE} alone; they differ in {differing}')
     differences = build_differences(texts['icalp'], texts['arxiv'])
     if differences:
@@ -162,14 +163,14 @@ def main():
         'target_venue': 'ICALP 2027 Track A',
         'archives': archives,
         'only_differing_source_file': AUTHOR_FILE,
-        'rebuilt_archives_same_paper_except_author_line': True,
+        'rebuilt_archives_same_paper_except_frame': True,
         'verified_template_assets': verified,
         'bibliography_kind': 'BibTeX database, plainurl style and built main.bbl',
         'source_kind': SOURCE_KIND,
         'anonymous_identifier_scan_of_icalp_archive': 'PASS',
         'conference_submitted': False, 'posted_on_arxiv': False,
         'track_a_final_submission_compliance': 'PENDING_FINAL_CALL_VERIFICATION',
-        'scope': 'Active TeX files, bibliography, built main.bbl, plainurl.bst and its license; the arXiv archive also holds the supplement under anc/. No historical paper, author PDF, private repository records, logs or proof binaries.',
+        'scope': 'Active TeX files, bibliography, built main.bbl, plainurl.bst and the template license, for ICALP also the unchanged LIPIcs class with its three PDFs; the arXiv archive also holds the supplement under anc/. No historical paper, author PDF, private repository records, logs or proof binaries.',
     }
     (ROOT/'checks/source_package.json').write_text(json.dumps(report, indent=2)+'\n')
     summary = {variant: {k: v for k, v in record.items() if k not in ('files', 'ancillary_files')}

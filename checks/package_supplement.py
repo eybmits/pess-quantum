@@ -34,11 +34,12 @@ Install Python 3, a C compiler and the dependencies, then run:
 
 The default bounded profile writes to a fresh temporary directory. Use --output to choose
 another fresh directory; --full runs the expensive complete numerical schedule.
-Programs in supplied/code and what they check (see "Test programs and formalisation" in the
-paper). Statements are named, not numbered, because the versions of the paper number them
-differently. The programs keep the names of earlier versions: surplus is the F-value, deviation
-is A, the stability theorem is the theorem on the structural property, the rank strip is the
-lemma on sum and rank, the sparse and dense routes are the procedures for small and large F.
+Programs in supplied/code and what they check. They were written for a longer, earlier version of
+the paper and are included as supplied. Statements are named, not numbered. The theorem on
+stability (A <= (3 pi + 1) D), the bins and the groups are not part of the present paper, whose
+proofs use neither them nor the programs. The programs keep the names of earlier versions:
+surplus is the F-value, deviation is A, the rank strip is the bound on sum minus rank, the
+sparse and dense routes are the procedures for small and large F.
 
   structure_check.py       The two lemmas of the stability proof (one step; no dominant number),
                            the stability theorem and the exact form of its inequality on 23,866
@@ -72,12 +73,11 @@ and prints PASS:
 
     python3 random_inputs/moment_checks.py
 
-exponent_7_32/finite_checks.py accompanies the theorem with the exponent 7/32 and the elementary
-lemma A <= (2n+1)F. It checks that lemma on all sorted instances with at most five numbers, the
-lemma on the reduction for small A with many collisions on all instances with at most seven
-numbers to which it applies, the nine exponents in the proof of the theorem, the identities of
-the sampler with windows on small modular keys, and the table with representations at small
-scale. It needs numpy, runs for a few seconds and prints PASS:
+exponent_7_32/finite_checks.py accompanies the worst-case theorems. It checks the structural
+lemma without the promise, the reduction for small A with many collisions on all instances
+with at most seven numbers to which it applies, the exponents in the proofs, the identities of
+the sampler with windows for every window length on small modular keys, and the table at small
+scale, plain and with representations. It needs numpy and prints PASS:
 
     python3 exponent_7_32/finite_checks.py
 

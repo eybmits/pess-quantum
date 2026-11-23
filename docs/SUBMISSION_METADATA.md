@@ -19,7 +19,7 @@ Updated **10 November 2026**. This named worksheet is excluded from the anonymou
 | Student-award eligibility | Author to determine from the actual rules and status |
 | Funding / acknowledgments | Author to provide approved details; unknown does not mean absent |
 | Conflicts of interest | Author to declare privately under the final Track A rules |
-| AI methodologies | Substantive ChatGPT and Claude assistance as described by the supplied version, plus the adoption clarifications; the strengthening of the random-inputs result and the algorithm of Section 8 with a draft of the proof of Theorem 1.1 come from Claude Opus 5.5 (author's statements of 20 November); inspect Section 1.2 (`manuscript/intro.tex`), which since 20 November is the whole statement; the detailed appendix was removed at the author's request and is in commit `8ec35ed` |
+| AI methodologies | Substantive ChatGPT and Claude assistance as described by the supplied version, plus the adoption clarifications; the strengthening of the random-inputs result and the algorithm for Theorem 1.1 with a draft of the proof of Theorem 1.1 come from Claude Opus 5.5 (author's statements of 20 November); inspect Section 1.2 (`manuscript/intro.tex`), which since 20 November is the whole statement; the detailed appendix was removed at the author's request and is in commit `8ec35ed` |
 | Required declarations / consents | Author to inspect and decide in the final form; no consent recorded here |
 | DOI / proceedings volume / article number | Unassigned; do not populate the review draft with invented values |
 | Publication license | Not selected for the research; do not infer from the template's separate license |

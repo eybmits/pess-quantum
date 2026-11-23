@@ -1,12 +1,12 @@
 """Finite checks for the proof of the theorem with exponent 7/32 and for the elementary
 structural lemma. Statements are named, not numbered.
 
-  1. The nine exponents in the proof of the theorem, and the exponents for the modular problem.
+  1. The exponents in the proof of the theorem, and the exponents for the modular problem.
   2. The elementary lemma A <= (2n+1)F on every sorted instance with at most 5 numbers, and
      the lemma "Reduction for small A, with many collisions" on every sorted instance with at
      most 7 numbers to which it applies (N >= 16A); both also on random instances with up to
      14 numbers. For the second lemma: the recurrence for xi_i, delta > 0, Q - A <= q < Q,
-     W_l < 2q, F > Q^2/(400 N) for the modular key, and the lifting of collisions.
+     W_l < 2q, F > Q^2/(48 n N) for the modular key, and the lifting of collisions.
   3. The identities in the proof of the proposition "Modular keys" on random modular keys:
      the product formula, W_j * complement = X_t, the geometric-mean bound, the norm of the
      prepared state, the flag probability, and the inverse Fourier transform.
@@ -46,7 +46,6 @@ def exponents():
         ('small A, sampler', Fr(2816, 10**4) * alpha - Fr(12, 1000) * (2 * alpha - 1), '0.21860'),
         ('small A, two inputs', alpha * (1 - Fr(9, 10) * beta) / 2, '0.21622'),
         ('large A, samples', t, '0.21860'),
-        ('large A, many pairs', 1 - alpha + kappa / 20, '0.21854'),
         ('large A, partner', (1 + 3 * kappa / 20 - kappa - t) / 2, '0.21619'),
     ]
     for name, value, printed in rows:
@@ -81,6 +80,9 @@ def check_instance(a, stats):
     A = sum(abs(e) for e in eta)
     F = N - len(np.unique(subset_sums(a)))
     assert 1 <= A <= (2 * n + 1) * F and all(e < F for e in eta) and sum(eta) >= -F     # elementary lemma
+    for m in range(1, n + 1):                             # the same lemma for every prefix, without the promise
+        F_m = (1 << m) - len(np.unique(subset_sums(a[:m]))); e_m = sum(eta[:m])
+        assert sum(abs(x) for x in eta[:m]) <= 2 * m * (F_m + e_m) - e_m
     stats['elementary'] += 1
     if N < 16 * A:
         return
@@ -105,7 +107,7 @@ def check_instance(a, stats):
     residues = sums % q
     F_mod = Q - len(np.unique(residues))
     F_pre = Q - len(np.unique(sums))
-    assert F_mod >= max(F_pre, delta) and 400 * N * F_mod > Q * Q
+    assert F_mod >= max(F_pre, delta) and 48 * n * N * F_mod > Q * Q
     stats['min F N / Q^2'] = min(stats['min F N / Q^2'], F_mod * N / (Q * Q))
     # lifting: two prefix subsets with equal residues have equal sums or sums that differ by q
     order = np.argsort(residues, kind='stable')
@@ -179,16 +181,16 @@ def windows(trials=120):
         assert np.all(np.abs(X) <= 2 * F + 1e-6)
         energy = float((E * E).sum())
         assert energy >= F and float((E[f >= 2] ** 2).sum()) * 2 >= energy
-        for h in sorted({(l + 1) // 2, math.ceil(0.6 * l)}):
+        for h in range(l):                                 # every window length, h = 0 is the plain sampler
             K = 1 << h; nu = h / l
-            inside = [[(j + k) % l for k in range(h)] for j in range(l)]
+            inside = [np.array([(j + k) % l for k in range(h)], dtype=int) for j in range(l)]
             Wj = np.array([factors[idx].prod(axis=0) for idx in inside])            # l x q
             comp = np.array([factors[[i for i in range(l) if i not in idx]].prod(axis=0) for idx in inside])
             comp[:, 0] = (M - q) / K
             assert np.allclose(Wj * comp, X[None, :], atol=1e-6)
             smallest = np.abs(comp).min(axis=0)
             assert np.all(smallest <= np.abs(X) ** (1 - nu) + 1e-6)
-            injective = all(len(set(int(s) for s in subset_sums([w[i] for i in idx]) % q)) == K for idx in inside)
+            injective = all(len(set(int(s) for s in subset_sums([w[int(i)] for i in idx]) % q)) == K for idx in inside)
             norm = float((np.abs(Wj) ** 2).sum()) / (l * q * K)
             assert norm >= 1 - 1e-9 and (not injective or abs(norm - 1) < 1e-9)
             gamma = 1
@@ -200,6 +202,7 @@ def windows(trials=120):
                 flag = float((np.abs(X) ** 2).sum()) / (lam * lam * l * q * K)
                 assert abs(flag - energy / (l * K * lam * lam)) < 1e-9
                 assert flag >= (2 * gamma) ** (2 * nu - 1) / (64 * l * K) - 1e-12
+                assert flag >= 1 / (256 * l * M) - 1e-12
             back = (omega.conj().T @ X) / q
             assert np.allclose(back, E, atol=1e-6)
             checked += 1
@@ -214,7 +217,7 @@ def primes_between(lo, hi):
 def table(trials=300, labels=8):
     found = total = returned = 0
     ratio = []
-    for l, h, d in ((14, 10, 1), (16, 12, 1)):
+    for l, h, d in ((14, 10, 1), (16, 12, 1), (12, 6, 0)):
         K = 1 << h; M = 1 << l; R = math.comb(h, d)
         while True:
             w = [random.getrandbits(l + 6) | 1 for _ in range(l)]
@@ -232,7 +235,8 @@ def table(trials=300, labels=8):
                     z = head + [(tail >> k) & 1 for k in range(l - h)]
                     corrections.append((g(z), z))
         assert len(corrections) == R * (1 << (l - h + d))
-        P_all, U_all = primes_between(R, 2 * R), primes_between(-(-K // R), 2 * (-(-K // R)))
+        P_all = primes_between(R, 2 * R) if d else [1]     # d = 0: the plain table
+        U_all = primes_between(-(-K // R), 2 * (-(-K // R)))
         assert not set(P_all) & set(U_all)
         for _ in range(trials // 2):
             P, U = random.choice(P_all), random.choice(U_all); Qs = P * U
@@ -279,7 +283,7 @@ if __name__ == '__main__':
     print('exponents: %d rows, all at most 0.2186 < 7/32' % exponents())
     s = structure()
     print('structure: elementary lemma on %d instances; lemma with many collisions on %d instances (%d more have a PESS prefix), '
-          '%d collisions lifted; smallest F N / Q^2 = %.4f (claimed: more than 1/400)'
+          '%d collisions lifted; smallest F N / Q^2 = %.4f (claimed: more than 1/(48 n))'
           % (s['elementary'], s['many collisions'], s['pess prefix'], s['lifted pairs'], s['min F N / Q^2']))
     print('windows: identities verified for %d pairs of a modular key and a window length' % windows())
     c, r, k = table()

@@ -23,7 +23,7 @@ check:
 
 # One paper, two builds from the same files: build/PESS_ICALP.pdf (anonymous, for submission)
 # and build/PESS_arXiv.pdf (author named). The build fails if they differ in anything but the
-# author line.
+# frame: class and front matter.
 paper:
 	$(PYTHON) build_paper.py
 	$(PYTHON) checks/validate_documents.py

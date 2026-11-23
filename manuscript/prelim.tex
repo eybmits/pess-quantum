@@ -1,18 +1,32 @@
 \section{Preliminaries}\label{sec:prelim}
 
-Throughout, $N=2^n$. A subset is a vector $x\in\{0,1\}^n$, and its sum is $\sigma(x)=\sum_ia_ix_i$. The largest sum is $W=\sum_ia_i$, and the promise is $W<N-1$. Time is the number of elementary classical operations and quantum gates. In $\Ostar(\cdot)$, parameters such as the table size $S$ count as part of the input, written in binary. All numbers that occur have polynomially many bits.
+Throughout, $N=2^n$, a subset of the input is identified with its vector $x\in\{0,1\}^n$, and $\sigma(x)=\sum_ia_ix_i$ is its sum. Time is the number of elementary classical operations and quantum gates. In $\Ostar(\cdot)$, parameters such as $S$ count as part of the input, written in binary. All numbers that occur have polynomially many bits. We may assume that $n$ exceeds any given constant, as smaller instances are solved by listing all subsets.
 
-\subparagraph*{Quantum tools.}
-\emph{Amplitude amplification}~\cite{BHMT02} takes a quantum procedure without measurements that succeeds with probability $\alpha$ and sets a flag when it does. After $O(1/\sqrt\alpha)$ runs it returns the state conditioned on success. Grover search~\cite{Gro96} is the special case in which the procedure picks a candidate at random. We use both in the following form~\cite{BBHT98,BHMT02}, in which the \emph{cap} $L$ bounds the number of rounds. \Cref{app:capped} recalls the details and treats finite precision.
-
-\begin{lemma}[Search with a cap]\label{lem:cap}
-Let $\mathcal Q$ be a quantum circuit of size $c$ that maps $\ket0$ to $\sin\theta\,\ket{\psi_1}\ket1+\cos\theta\,\ket{\psi_0}\ket0$ with $\theta\in[0,\pi/2]$, where the last qubit is a flag. For every integer $L\ge1$ there is a procedure of cost $O(Lc)$ that either fails or returns the flag value $1$ together with the state $\ket{\psi_1}$. If $\sin\theta\ge1/L$ it succeeds with probability at least $1/5$.
-\end{lemma}
-
-In particular, among $K$ candidates of which at least $\tau\ge1$ satisfy an efficiently computable predicate, one that satisfies it is found with constant probability using $O(\sqrt{K/\tau})$ evaluations of the predicate, and a search that has no solution fails within the same number of evaluations. The \emph{quantum Fourier transform} over $\Z_q$ maps $\ket k$ to $q^{-1/2}\sum_{r\in\Z_q}e^{2\pi ikr/q}\ket r$, and it can be implemented to precision $\eps$ with a number of gates polynomial in $\log q$ and $\log(1/\eps)$~\cite{Kit95,CW00}.
+\subparagraph*{Keys.}
+For integers $\beta_1,\dots,\beta_\ell\ge0$ let $M=2^\ell$. Their \emph{integer key} is $g(x)=\sum_i\beta_ix_i$ on the \emph{inputs} $x\in\{0,1\}^\ell$, and a \emph{modular key} is $g(x)\bmod q$. For a key, $f_v$ is the number of inputs with key value $v$, the \emph{$F$-value} $F$ is $M$ minus the number of values that are attained, and a \emph{collision} is a pair of distinct inputs with the same value. The $F$-value of a set of inputs is its size minus the number of values attained on it. We also write $g(z)$ for $z\in\{-1,0,1\}^\ell$, and fix an integer $\lambda\ge\ell$, polynomial in the input length, with $2^\lambda>\sum_i\beta_i$.
 
 \subparagraph*{Memory.}
-A table $T$ of $S$ cells, each holding polynomially many bits, is built by a classical computation, whose time and space are counted. The algorithm may then apply the map $\ket j\ket z\mapsto\ket j\ket{z\oplus T[j]}$ at polynomial cost. This is QRACM. A table is fixed during each quantum search and may be rebuilt classically between searches. Apart from the tables our algorithms use polynomially many qubits. A table with polynomially many cells can be hard-wired into a circuit of polynomial size, so a table size of $S=1$ means that no QRACM is used. QRACM is an idealised model: an architecture for it was proposed in~\cite{GLM08}, and it is not known whether such memory can be built at scale.
+A table is built by a classical computation whose time and space are counted, and it may then be read in superposition at polynomial cost per read. This is QRACM, an idealised model~\cite{GLM08}. A table is fixed during each quantum search, and apart from the tables we use polynomially many qubits. A table with polynomially many cells can be hard-wired into a circuit, so it needs no QRACM.
 
-\subparagraph*{Time bounds and verification.}
-Every procedure runs for a number of steps fixed in advance and checks the pair it outputs by exact arithmetic. A procedure whose hypothesis fails may therefore output nothing, but it stays within its time bound and never outputs a wrong pair, so procedures with hypotheses that cannot be tested, such as those of \cref{prop:sparse,prop:dense}, can all be run.
+\begin{lemma}[Ranking and unranking~\cite{AHJKS22}]\label{lem:access}
+Let $g$ be an integer key, $p\ge1$ an integer, $r\in\Z_p$, $I$ a set of coordinates and $0\le d\le|I|$. Each of the two sets
+\begin{gather*}
+\{x\in\{0,1\}^\ell:g(x)\equiv r\},\\
+\{z\in\{-1,0,1\}^\ell:z_i\ge0\text{ for }i\notin I,\ z\text{ has $d$ non-zero entries on }I,\ g(z)\equiv r\},
+\end{gather*}
+with congruences modulo $p$, can be numbered $0,1,2,\dots$ such that, given $r$ and a number, both possibly in superposition, its size and its element with this number are computed by polynomially many operations and reads of one table for all $r$, with $\Ostar(p)$ cells, built in time $\Ostar(p)$.
+\end{lemma}
+
+\begin{proof}
+For every $\tau\le\ell+1$, residue modulo $p$ and, for the second set, number $e\le d$ of non-zero entries still to be placed on $I$, tabulate the number of valid choices of the entries $\tau,\dots,\ell$. Each count is a sum of at most three counts for $\tau+1$. The element with a given number is found by descending through these counts.
+\end{proof}
+
+\begin{lemma}[Search with a cap~\cite{BBHT98,BHMT02}]\label{lem:cap}
+Let $\mathcal Q$ be a quantum circuit of size $c$ that maps $\ket0$ to $\sin\theta\ket{\psi_1}\ket1+\cos\theta\ket{\psi_0}\ket0$, where the last qubit is a flag and $\theta\in[0,\pi/2]$. For every integer $L\ge1$, the \emph{cap}, there is a procedure of cost $O(Lc)$ that fails or returns the flag value $1$ with the state $\ket{\psi_1}$. If $\sin\theta\ge1/L$ it succeeds with probability at least $1/4$.
+\end{lemma}
+
+\begin{proof}
+Run $\mathcal Q$ and measure the flag. If it is $0$, start again, apply $j$ rounds of amplitude amplification for a uniformly random $j<L$, and measure. If $\sin^2\theta\ge3/4$ the first measurement suffices. Otherwise $\sin2\theta>\sin\theta\ge1/L$, and the average of $\sin^2((2j+1)\theta)$ over $j<L$ is at least $1/4$~\cite[Lemma~2]{BBHT98}.
+\end{proof}
+
+In particular, if at least $\tau\ge1$ of $L'$ candidates are marked by an efficient predicate, $O(\sqrt{L'/\tau})$ evaluations find one with constant probability. The quantum Fourier transform over $\Z_q$ and all rotations below have circuits of size polynomial in $\log q$ and $\log(1/\eps)$ for error $\eps$~\cite{Kit95,CW00}, and the amplitudes that we load are products of at most $\ell$ efficiently computable numbers. All procedures use at most exponentially many such operations, so polynomially many bits of precision change the probability of every event by less than $2^{-n}$. Every procedure runs within a time bound fixed in advance and checks its output exactly, so it can also be run when its hypothesis fails.

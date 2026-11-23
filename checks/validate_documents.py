@@ -7,7 +7,7 @@ from document_utils import (ROOT, TITLE, SOURCE_KIND, SUPPLIED_PDF_PAGES, SUPPLI
                             PRESERVED_REFERENCE_PDFS, SECTION_TITLES, APPENDIX_TITLES, CONTENT_ANCHORS,
                             EDITORIAL_MAX_PAGES, EDITORIAL_MAX_ABSTRACT_WORDS, FIGURE_ASSETS,
                             INLINE_FIGURE_SOURCES, VARIANTS, AUTHOR_FILE,
-                            abstract_word_count, build_differences, current_sources, figure_dependencies,
+                            abstract_word_count, build_differences, built_aux, current_sources, figure_dependencies,
                             main_section_positions, normalized, page_layout, pdf_anonymity_findings,
                             source_anonymity_findings)
 
@@ -16,8 +16,8 @@ pages = {variant: [page.extract_text() or '' for page in reader.pages] for varia
 words = abstract_word_count()
 assert 0 < words <= EDITORIAL_MAX_ABSTRACT_WORDS, ('abstract words, formulas counted as one', words)
 
-# The two builds are the same paper: same pages, same text, one author line apart.
-differences = build_differences(pages['icalp'], pages['arxiv'])
+# The two builds are the same paper: same sources but for the frame, same numbers throughout.
+differences = build_differences(built_aux('icalp'), built_aux('arxiv'))
 assert not differences, differences
 assert not pdf_anonymity_findings(readers['icalp']), pdf_anonymity_findings(readers['icalp'])
 assert 'author_name' in pdf_anonymity_findings(readers['arxiv']), 'The arXiv build must name the author'
@@ -44,7 +44,7 @@ for variant, reader in readers.items():
     assert any('Declaration on the use of AI tools' in normalized(t) for t in texts[1:4]), 'The AI declaration belongs on the first pages'
     assert 'QRACM' in text and 'Fourier' in text and 'polynomially many qubits' in text, 'Missing method or resource statement'
 
-layout = page_layout(pages['icalp'])
+layout = page_layout(pages['icalp'], built_aux('icalp'))
 assert all(layout['section_start_pages'].values()) and all(layout['appendix_start_pages'].values()), layout
 assert layout['references_start_page'], 'Reference list not found'
 assert layout['section_start_pages']['Preliminaries'] <= layout['pages_read_for_sure'][1], \
@@ -65,7 +65,7 @@ report = {
     'builds': {name: {'pdf': f'build/{name}.pdf', 'pages': len(readers[variant].pages),
                       'author': 'anonymous' if variant == 'icalp' else 'named'}
                for variant, name in VARIANTS.items()},
-    'same_paper': {'page_by_page_extracted_text_identical_except_author_line': True,
+    'same_paper': {'same_sources_except_frame': True, 'same_numbers_for_every_label_and_citation': True,
                    'only_differing_source_file': AUTHOR_FILE,
                    'anonymous_identifier_scan_of_icalp_sources_and_pdf': 'PASS'},
     'layout': layout,

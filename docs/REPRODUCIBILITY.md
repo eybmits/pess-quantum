@@ -12,13 +12,13 @@ make paper
 make package
 ```
 
-`make paper` runs `build_paper.py`, `checks/validate_documents.py` and `checks/preflight.py --release`. The build script copies the input tree of `manuscript/PESS_Complete_Paper.tex` into `build/icalp/` and `build/arxiv/`, puts `author-anonymous.tex` in the place of `author.tex` for the ICALP build, and compiles both with `latexmk`. It writes `build/PESS_ICALP.pdf` and `build/PESS_arXiv.pdf` and fails
+`make paper` runs `build_paper.py`, `checks/validate_documents.py` and `checks/preflight.py --release`. The build script copies the input tree of `manuscript/PESS_Complete_Paper.tex` into `build/icalp/` and `build/arxiv/`, puts `frame-icalp.tex` and the LIPIcs class in the place of `frame.tex` for the ICALP build, and compiles both with `latexmk`. It writes `build/PESS_ICALP.pdf` and `build/PESS_arXiv.pdf` and fails
 
 - on any LaTeX or BibTeX warning or overfull box;
 - if any file of the ICALP build, comments included, or the ICALP PDF (text, metadata, link targets) names the author, the affiliation, the repository or a local path;
-- if the two PDFs differ in page count, or if the extracted text of any page differs in anything but the author line on page 1.
+- if a label or a citation has a different number in the two builds (the classes break pages differently), or if a build exceeds 20 pages.
 
-`make package` writes three archives. `dist/PESS_ICALP_sources.zip` and `dist/PESS_arXiv_sources.zip` have entry point `main.tex` and hold the same files except `author.tex`; the arXiv archive also carries the supplement as ancillary files under `anc/` (`python3 checks/package_sources.py --no-ancillary` leaves them out). Each archive is extracted into an empty directory, compiled three times with `pdflatex` and no BibTeX, as arXiv does, and its text is compared page by page with the built PDF; [the record](../checks/source_package.json) lists files and hashes. `dist/PESS_ICALP_supplement.zip` includes the unchanged supplied files under `supplied/`, a checked replay wrapper, the check program for random inputs, a pinned NumPy dependency and anonymous instructions; private machine-path audit records are excluded.
+`make package` writes three archives. `dist/PESS_ICALP_sources.zip` and `dist/PESS_arXiv_sources.zip` have entry point `main.tex` and hold the same files except `frame.tex` and, for ICALP only, the LIPIcs class; the arXiv archive also carries the supplement as ancillary files under `anc/` (`python3 checks/package_sources.py --no-ancillary` leaves them out). Each archive is extracted into an empty directory, compiled three times with `pdflatex` and no BibTeX, as arXiv does, and its text is compared page by page with the built PDF; [the record](../checks/source_package.json) lists files and hashes. `dist/PESS_ICALP_supplement.zip` includes the unchanged supplied files under `supplied/`, a checked replay wrapper, the check program for random inputs, a pinned NumPy dependency and anonymous instructions; private machine-path audit records are excluded.
 
 Equal extracted text does not imply byte identity: PDFs carry build times. Inspect rendered pages, embedded fonts, links and metadata as well.
 

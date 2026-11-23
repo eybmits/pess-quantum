@@ -17,7 +17,8 @@ from document_utils import (ROOT, TITLE, SOURCE_KIND, SUPPLIED_PDF_SHA256, SUPPL
                             EDITORIAL_MAX_ABSTRACT_WORDS, APPENDIX_TITLES, FIGURE_ASSETS, CONTENT_ANCHORS,
                             INLINE_FIGURE_SOURCES, VARIANTS, AUTHOR_FILE, figure_dependencies,
                             pdf_anonymity_findings, source_anonymity_findings, build_differences,
-                            page_layout, main_section_positions, layout_findings, template_integrity)
+                            page_layout, main_section_positions, layout_findings, template_integrity,
+                            built_aux, variant_sources, uncomment)
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--pdf', type=Path, default=ROOT/'build'/(VARIANTS['icalp']+'.pdf'))
@@ -44,14 +45,14 @@ check('a4_paper', all(abs(float(p.mediabox.width)-595.276)<.1 and
                      abs(float(p.mediabox.height)-841.89)<.1 for p in reader.pages),
       'Every page must have native A4 dimensions.')
 sources = current_sources()
-layout_errors = layout_findings(sources)
+layout_errors = layout_findings({n: uncomment(d.decode()) for n, d in variant_sources('icalp').items()})
 check('format_of_the_call', not layout_errors,
-      layout_errors or 'article class, 11pt, A4, one column, one-inch margins, plainurl bibliography')
+      layout_errors or 'lipics-v2021 with the submission options, unchanged layout, A4, plainurl bibliography')
 try:
     verified_template = template_integrity()
-    check('upstream_bibliography_style', True, verified_template)
+    check('upstream_template_and_bibliography_style', True, verified_template)
 except (OSError, ValueError, KeyError) as error:
-    check('upstream_bibliography_style', False, str(error))
+    check('upstream_template_and_bibliography_style', False, str(error))
 check('dedicated_title_abstract_page', len(pages) > 1 and 'Abstract' in pages[0] and
       SECTION_TITLES[0] not in pages[0] and SECTION_TITLES[0] in pages[1],
       'The call asks for a title page with the title, no author information and an abstract; the text starts on page 2.')
@@ -62,12 +63,12 @@ check('anonymous_sources', not source_leaks,
       source_leaks or f'No file of the ICALP build names the author; the arXiv build differs in {AUTHOR_FILE} alone.')
 named_pdf = ROOT/'build'/(VARIANTS['arxiv']+'.pdf')
 if named_pdf.is_file():
-    differences = build_differences(texts, [p.extract_text() or '' for p in PdfReader(named_pdf).pages])
+    differences = build_differences(built_aux('icalp'), built_aux('arxiv'))
     check('same_paper_as_arxiv_build', not differences,
-          differences or 'Extracted text identical on every page except for the author line.')
+          differences or 'Same sources except the frame; every label and citation has the same number.')
 else:
     checks['same_paper_as_arxiv_build'] = {'passed': None, 'detail': 'No arXiv build next to this PDF.'}
-layout = page_layout(texts)
+layout = page_layout(texts, built_aux('icalp'))
 check('complete_paper_editorial_target', 2 < len(reader.pages) <= EDITORIAL_MAX_PAGES,
       {'pages': len(reader.pages), 'maximum_pages': EDITORIAL_MAX_PAGES,
        'target_is_editorial_not_a_track_a_rule': True})
