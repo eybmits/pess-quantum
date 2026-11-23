@@ -17,7 +17,7 @@ for name, expected in manifest['files'].items():
     data = path.read_bytes()
     assert sha(data) == expected, name
     files['supplied/'+name] = data
-for name in ('reproduce.py','requirements.txt','random_inputs/moment_checks.py','exponent_7_32/finite_checks.py'):
+for name in ('reproduce.py','requirements.txt','worst_case/finite_checks.py','random_inputs/moment_checks.py'):
     files[name] = (sup/name).read_bytes()
 files['supplied_manifest.json'] = (json.dumps({'files':manifest['files']},indent=2)+'\n').encode()
 files['README.md'] = b'''# Anonymous supplementary material
@@ -66,20 +66,22 @@ sparse and dense routes are the procedures for small and large F.
 
 All runs use fixed seeds and reported no failure.
 
-random_inputs/moment_checks.py accompanies the theorem on random inputs. It checks the counting
-inequalities in the proof of the moment bounds exhaustively, over all pairs of subspaces of Q^4
-spanned by 0/1 vectors, and compares the local estimate with exact probabilities. It needs numpy
-and prints PASS:
+worst_case/finite_checks.py accompanies the worst-case results. On small instances it checks the
+exponents of Theorems 6.4, 1.3(a) and 1.1 (for Theorem 6.4 with floors and ceilings for every n
+from 100 to 3000), the conditions and costs of the proof of Theorem 1.2 in exact integers,
+Lemmas 6.1, 6.2, 6.3 and A.1 with the lifting of every modular collision, Lemma 4.1 and the
+identities and constants of Propositions 4.2, 4.5 (two halves, t = 0 and odd l included) and
+7.1 (windows) on random modular keys, and Lemmas 4.4 and 5.1 at small scale for both kinds of
+table. It simulates no quantum procedure. It needs numpy and prints PASS:
+
+    python3 worst_case/finite_checks.py
+
+random_inputs/moment_checks.py accompanies the theorem on random inputs (Theorem 1.4, Section 8
+and Appendix B). It checks the counting inequalities in the proof of the moment bounds
+exhaustively, over all pairs of subspaces of Q^4 spanned by 0/1 vectors, and compares the local
+estimate with exact probabilities. It needs numpy and prints PASS:
 
     python3 random_inputs/moment_checks.py
-
-exponent_7_32/finite_checks.py accompanies the worst-case theorems. It checks the structural
-lemma without the promise, the reduction for small A with many collisions on all instances
-with at most seven numbers to which it applies, the exponents in the proofs, the identities of
-the sampler with windows for every window length on small modular keys, and the table at small
-scale, plain and with representations. It needs numpy and prints PASS:
-
-    python3 exponent_7_32/finite_checks.py
 
 To compile the unchanged core-only proof as well, supply Lean 4.24.0:
 
@@ -108,6 +110,6 @@ with zipfile.ZipFile(out) as z:
 report={'status':'PASS', 'archive':'dist/PESS_ICALP_supplement.zip',
         'archive_sha256':sha(out.read_bytes()), 'original_members_unchanged':19,
         'files':{name:sha(data) for name,data in sorted(files.items())},
-        'anonymous_text_scan':'PASS', 'scope':'Anonymous supplied files, the checked wrapper with its dependencies and the check programs for random inputs and for the exponent 7/32; excludes private audit records and machine paths. The arXiv source archive carries the same files under anc/.'}
+        'anonymous_text_scan':'PASS', 'scope':'Anonymous supplied files, the checked wrapper with its dependencies and the check programs for the worst-case results and for random inputs; excludes private audit records and machine paths. The arXiv source archive carries the same files under anc/.'}
 (ROOT/'checks/supplement_package.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps({k:v for k,v in report.items() if k!='files'},indent=2))

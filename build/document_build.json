@@ -1,7 +1,7 @@
 {
   "PESS_ICALP": {
     "pdf": "build/PESS_ICALP.pdf",
-    "pages": 19,
+    "pages": 27,
     "author": "anonymous",
     "latex_warnings": [],
     "layout_notices": [],
@@ -9,7 +9,7 @@
   },
   "PESS_arXiv": {
     "pdf": "build/PESS_arXiv.pdf",
-    "pages": 19,
+    "pages": 25,
     "author": "named",
     "latex_warnings": [],
     "layout_notices": [],

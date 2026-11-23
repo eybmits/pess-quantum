@@ -1,0 +1,180 @@
+{
+  "revision": "2026-11-23-exponent-11-50",
+  "date": "2026-11-23",
+  "baseline_commit": "f5d41be",
+  "scope": "Rebuilt after the author's plan: one main result, Theorem 1.1 with exponent 11/50; the modular Theorem 1.2; the refinement to 0.2186 in Appendix A. The trade-off and random inputs were moved to the archived 19-page version.",
+  "pdf_sha256": {
+    "PESS_ICALP.pdf": "76ba0d77f3f4018cf763bbacb0a91f7d8335d0d6ab1fbd78a4179ebf96adf397",
+    "PESS_arXiv.pdf": "3a3cb277c08a27e13a01c62caacbb1bd2b4250bf8284702f4b1a9462cd37af0e"
+  },
+  "pages": {
+    "PESS_ICALP.pdf": 18,
+    "PESS_arXiv.pdf": 17
+  },
+  "same_paper": {
+    "same_sources_except_frame": true,
+    "same_numbers_for_every_label_and_citation": true,
+    "only_differing_source_file": "frame.tex",
+    "anonymous_identifier_scan_of_icalp_sources_and_pdf": "PASS"
+  },
+  "layout": {
+    "pages": 18,
+    "title_page": 1,
+    "section_start_pages": {
+      "Introduction": 2,
+      "Overview": 4,
+      "Preliminaries": 5,
+      "Excess sampling and compressed reconstruction": 6,
+      "Many collisions with the same table": 10,
+      "From modular to integer sums": 12,
+      "Conclusion": 14
+    },
+    "references_start_page": 14,
+    "main_text_pages_without_title_page_and_bibliography": 13,
+    "appendix_start_pages": {},
+    "pages_read_for_sure": [
+      2,
+      11
+    ],
+    "sections_starting_on_pages_read_for_sure": [
+      "Introduction",
+      "Overview",
+      "Preliminaries",
+      "Excess sampling and compressed reconstruction",
+      "Many collisions with the same table"
+    ]
+  },
+  "main_results": 2,
+  "appendices": 1,
+  "abstract_words_formula_as_one": 208,
+  "title": "Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
+  "class": {
+    "PESS_ICALP.pdf": "lipics-v2021 (v2021.1.3), unmodified",
+    "PESS_arXiv.pdf": "article, 11pt"
+  },
+  "visual_review": {
+    "status": "PASS",
+    "date": "2026-11-23",
+    "scope": "All 18 pages of the ICALP build and all 17 of the arXiv build, inspected twice by an AI reader at 90 dpi with zoom where needed; the second inspection after the last layout change confirmed every fix. Changed pages after the final polish were checked again."
+  },
+  "latex_build": {
+    "status": "PASS",
+    "record": "build/document_build.json",
+    "warnings": [],
+    "layout_notices": []
+  },
+  "mechanical_preflight": {
+    "status": "PASS",
+    "record": "checks/submission_preflight.json",
+    "checks": 24
+  },
+  "source_packages": {
+    "record": "checks/source_package.json",
+    "icalp": {
+      "archive": "dist/PESS_ICALP_sources.zip",
+      "archive_sha256": "c63bd9f8ab7c46304e048c15b16d44cf67828f35f31fc24cfb0f185d5233d530",
+      "clean_extraction_build": {
+        "status": "PASS",
+        "compiler": "pdflatex, three runs, no BibTeX",
+        "pages": 18,
+        "page_by_page_extracted_text_identical_to_build": true
+      }
+    },
+    "arxiv": {
+      "archive": "dist/PESS_arXiv_sources.zip",
+      "archive_sha256": "2b9fd9015e05621df84100b149bd04a6efadcf3bbcaa32dd665b073932d7d942",
+      "clean_extraction_build": {
+        "status": "PASS",
+        "compiler": "pdflatex, three runs, no BibTeX",
+        "pages": 17,
+        "page_by_page_extracted_text_identical_to_build": true
+      }
+    },
+    "anonymous_identifier_scan_of_icalp_archive": "PASS"
+  },
+  "formalization": {
+    "current_component_record": "checks/supplement_validation.json",
+    "fresh_kernel_run": true,
+    "toolchain": "Lean 4.24.0",
+    "audited_endpoints": 10,
+    "current_component_source_sha256": "a20f530586a3cacf150563021aeeff8ce929b5c14beb3495ca59ab53d7bc5ae6",
+    "entire_paper_verified": false,
+    "historical_1166_supplied_files_unchanged": true,
+    "historical_lean_4_35_fresh_kernel_run": false,
+    "historical_lean_4_19_fresh_kernel_run": false
+  },
+  "supplement": {
+    "record": "checks/supplement_validation.json",
+    "profile": "bounded",
+    "full_numerical_schedule_rerun": false,
+    "archive_record": "checks/supplement_package.json",
+    "archive_sha256": "d44cdb8b023677932d35dbd170d46022f3cad82b26dc5ca0f21ccc62cf3c9973",
+    "check_program_for_this_paper": "worst_case/finite_checks.py",
+    "random_inputs_check_in_archive": false
+  },
+  "scientific_scope_review": {
+    "record": "audits/rebuild_11_50_2026-11-23.md",
+    "previous_records": [
+      "audits/twenty_pages_lipics_2026-11-22.md",
+      "audits/exponent_7_32_2026-11-20.md",
+      "audits/review_2026-11-15.md",
+      "audits/selected_version_2026-11-10.md"
+    ],
+    "ai_review": "six readers and two verifiers per finding (49 findings, none refuted, no false proof step); a confirmation pass with three readers (19 findings, no error in the proofs)",
+    "independent_human_review": false,
+    "scope": "AI-assisted proof checks with finite checks; no end-to-end certification. Sections 4 to 6 and Appendix A have not been read by a human expert."
+  },
+  "venue_policy": {
+    "record": "docs/ICALP_2027.md",
+    "call_reread": "2026-11-22",
+    "anonymous": true,
+    "title_page_with_title_and_abstract_only": true,
+    "class_recommended_by_call": "LIPIcs; the ICALP build uses it",
+    "type_size": "as set by the LIPIcs class",
+    "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
+    "editorial_targets": "At most 20 pages in total and 220 abstract words. ICALP 2027 sets no limit; Dagstuhl recommends 20 main-text pages.",
+    "ai_statement": "A section of its own before the references, since 2026-11-23 at the request of the author: tools and uses, what the Lean file proves and does not prove, what the test programs check, and the author's responsibility sentence.",
+    "ai_statement_open_points_for_the_author": [
+      "the sentence that the author reviewed the outputs has to be true at submission",
+      "in the anonymous build \"The author\" reveals a single author; the call asks that submissions not reveal the authors in any way",
+      "whether ChatGPT was used, as the statement says"
+    ]
+  },
+  "administrative_state": {
+    "conference_submitted": false,
+    "public_release_created": false,
+    "license_selected": false,
+    "doi_created": false,
+    "posted_on_arxiv": false
+  },
+  "repository_check_suite": {
+    "status": "PASS",
+    "command": "make check",
+    "scope": "Integrity, source packaging controls, recorded evidence, historical finite suites, the finite checks for random inputs (separate project) and the worst-case finite checks."
+  },
+  "archived_version": "history/2026-11-23-19-page-version/",
+  "theorem_numbers": {
+    "integer sums, exponent 11/50": "Theorem 1.1",
+    "modular sums, q^(11/40) and q^(1/2)": "Theorem 1.2",
+    "refinement, exponent 0.2186": "Remark 1.3, Theorem A.1",
+    "excess": "Lemma 4.1",
+    "simple sampler": "Proposition 4.2",
+    "testing a block": "Lemma 4.3",
+    "compressed table": "Lemma 4.4",
+    "two halves": "Proposition 4.5",
+    "residue targets": "Lemma 5.1",
+    "many collisions": "Proposition 5.2",
+    "structure": "Lemma 6.1",
+    "reduction for small A": "Lemma 6.2",
+    "reduction for large A": "Lemma 6.3",
+    "windows": "Proposition A.2",
+    "F-value of the modular key": "Lemma A.3"
+  },
+  "statements_and_proofs_kept_from_previous_version": "eight blocks, see checks/compare_statements.py",
+  "previous_version": "history/2026-11-23-19-page-version/",
+  "exposition_review": {
+    "record": "audits/rebuild_11_50_2026-11-23.md",
+    "independent_human_review": false,
+    "reading_guide_for_the_author": "docs/READING_GUIDE.md"
+  }
+}

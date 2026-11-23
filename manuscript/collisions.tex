@@ -1,0 +1,62 @@
+\section{Many collisions with the same table}\label{sec:collisions}
+
+When an integer key has many collisions, a residue class modulo a number of size about $K$ contains many of them among few inputs. This section extends the table of \cref{lem:table} so that it makes a residue class searchable, and uses it to find a collision in the class. Throughout, $g$ is an integer key with a block $I$ of $h$ coordinates, either $d=0$, or $h\ge40$ and $d=\floor{h/10}$, and $K$, $R$, $L_0$ and $B$ are as in \cref{sec:table}.
+
+\subsection{Residue targets}\label{sec:residue}
+
+\begin{lemma}[Residue targets]\label{lem:residue}
+Let the block be injective. The procedure of \cref{lem:table} can be extended, within time and cells $\Ostar(R+K/R)$ and with a new set $\mathcal A$ of addresses, again of size $\Ostar(L_0)$ fixed in advance, so that it also produces an integer $Q^\ast\in[K,8K]$, and a target may also be a residue modulo $Q^\ast$, with the following properties.
+\begin{enumerate}
+\item Given a target and an address, polynomially many operations and reads, possibly in superposition, return nothing or an input whose value under $g$ agrees with the target.
+\item For every input $x$, with probability at least $0.99$ some address returns $x$ for the target $g(x)$ and some address returns $x$ for the target $g(x)\bmod Q^\ast$.
+\item For a uniformly random target $r\in\Z_{Q^\ast}$ the expected number of addresses that return an input is $\Ostar(M/K)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Draw, independently of $P$, a uniformly random prime $P'$ from $[K',2K']$ with $K'=\max\{K,2\}$ if $d=0$, and from $[\ceil{K/R},2\ceil{K/R}]$ if $d>0$, a range disjoint from $[R,2R]$ by~\eqref{eq:Rsize}. Let $Q^\ast=PP'$. As in the proof of \cref{lem:table}, a non-zero integer below $2^\lambda$ in absolute value is divisible by $P'$ with probability at most $c_0\lambda R/K$. Let $c'=\ceil{8000c_0w\lambda}+1$. Store the pivots of every stored label also sorted by $g(u)\bmod Q^\ast$, and let an address be a triple $(i,k,\iota)$, where $(i,k)$ is as before and $\iota<c'$, so that $|\mathcal A|=J\ceil{8wL_0}c'=\Ostar(L_0)$. For an integer target require $\iota=0$ and proceed as before. A residue $r$ modulo $Q^\ast$ determines $\rho=r-j_i\bmod P$ and $z$ as before. Consider the stored pivots $u$ of label $i$ with $g(u)+g(z)\equiv r\pmod{Q^\ast}$. If there are at most $c'$ of them and more than $\iota$, take number $\iota$ and return $u+z$ if it is a 0/1 vector. In all other cases return nothing. This gives property~1.
+
+\emph{Property~2.} In the proof of \cref{lem:table}, fix $P$, the labels, the label $i$ and the representation $(u,z)$ of $x$. The expected number of other pivots $u'$ of label $i$ with $g(u')\equiv g(u)\pmod{Q^\ast}$ is at most $(8wK/R)(c_0\lambda R/K)$, as $P'$ must divide $g(u')-g(u)\ne0$. It is less than $c'-1$ except with probability $0.001$, and then suitable addresses return $x$ for both targets.
+
+\emph{Property~3.} Different addresses that return an input use different triples $(i,u,z)$ with $g(u)\equiv j_i\pmod P$ and $g(u+z)\equiv r\pmod{Q^\ast}$, where $(u,z)$ is a representation of $u+z$. There are $JMR$ candidate triples, each with probability $1/(PQ^\ast)$, and $JMR/(PQ^\ast)=\Ostar(M/K)$.
+\end{proof}
+
+\subsection{Searching a residue class}\label{sec:core}
+
+\begin{proposition}[Many collisions]\label{prop:core}
+There is a polynomial $\psi$ such that the following holds. Let $S\ge2^{d/2}$ and $\Delta$ be positive integers with
+\begin{equation}\label{eq:corecond}
+\psi(\lambda)SK\le2^{d/2}M,\qquad S\Delta\ge2^{d/2}M.
+\end{equation}
+A procedure with $\Ostar(S+B)$ cells and time
+\begin{equation}\label{eq:corecost}
+\Ostar\Big(S+B+\sqrt{2^{d/2}ML_0/(S\Delta)}\Big)
+\end{equation}
+returns a collision with constant probability whenever $F\ge\Delta$.
+\end{proposition}
+
+For the compressed table $B=\Ostar(2^{11h/20})$, as in \cref{sec:table}. The idea is the birthday paradox inside one residue class. If $F\ge\Delta$, a random class modulo $Q^\ast$ contains about $\Delta/K$ disjoint colliding pairs among about $M/K$ inputs. We draw inputs of the class, each by a short Grover search over the addresses that return an input for this residue, and store them; a further Grover search then looks for an input of the class that collides with a stored one.
+
+\begin{proof}
+Test the block with \cref{lem:blocktest}, assume that it is injective, and let $F\ge\Delta$. Let $C_2=\sum_vf_v(f_v-1)$, and fix $D_2=\sum_v\floor{f_v/2}\ge F/2$ disjoint colliding pairs for the analysis. We run procedures for two cases.
+
+\emph{Many pairs: $C_2K>D_2^2$.} Search over pairs of an input $x$ and an address of a table of \cref{lem:residue} for an address that returns an input other than $x$ for the target $g(x)$. With probability at least $0.98$ there are at least $C_2/2$ marked pairs, and $C_2>\Delta^2/(4K)$, so the cap $\ceil{\sqrt{8M|\mathcal A|K}/\Delta}=\Ostar(S)$ suffices, by~\eqref{eq:corecond}.
+
+\emph{Few pairs: $C_2K\le D_2^2$.} Build a table and draw $r\in\Z_{Q^\ast}$ uniformly. Let $Z$ count the fixed pairs whose two inputs are both returned by some address for the target $r$, and let $V$ be the number of addresses that return an input. By property~2, $\Ex Z\ge0.98D_2/(8K)$. Two pairs with the same value both have residue $r$ with probability at most $1/K$, and there are at most $C_2$ ordered pairs of such pairs. For two pairs with different values, $P'$, and $P$ if $d>0$, must divide the difference, so in the notation of the proofs of Lemmas~\ref{lem:table} and~\ref{lem:residue} this probability is at most $c_0^2\lambda^2/K^2$. Hence
+\[
+\Ex Z^2\le(c_0^2\lambda^2+1)D_2^2/K^2 .
+\]
+By the second-moment method, property~3 and Markov's inequality there are polynomials $\chi_1$ and $J_1$ such that with probability at least $1/\chi_1(\lambda)$
+\begin{equation}\label{eq:goodclass}
+Z\ge D_2/(20K)\qquad\text{and}\qquad V\le J_1M/K .
+\end{equation}
+Repeat what follows for $O(\chi_1)$ tables and residues, and assume~\eqref{eq:goodclass}.
+
+Pad the address set so that $10^4J_1L_0\le|\mathcal A|\le J_2L_0$ for a polynomial $J_2$. Let $G=\floor{2^{d/2}}$, $\psi=640J_2$ and $T=\ceil{\psi(\lambda)S/G}$. Do $T$ times: apply $G$ rounds of amplitude amplification to the addresses that return an input for the target $r$, measure, and store the input that is obtained. With $\vartheta=\arcsin\sqrt{V/|\mathcal A|}$ we have $(2G+1)\vartheta<1/20$, so each such address is the outcome with the same probability $p$, where $G^2/|\mathcal A|\le p\le23G^2/|\mathcal A|$. By~\eqref{eq:corecond}, $\psi(\lambda)SG\le L_0$, and so $Tp<1/2$. Call one input of each of the $Z$ pairs the first, fix an address for it, and let $Y$ be the number of these addresses among the outcomes. Then
+\[
+\Ex Y\ \ge\ \frac{ZTp}{2}\ \ge\ \frac{\psi(\lambda)S\Delta}{160J_2\,2^{d/2}M}\ \ge\ \frac{4S\Delta}{2^{d/2}M}\ \ge\ 4 .
+\]
+The events that given addresses are among the outcomes are negatively correlated, so $Y\ge\Ex Y/4$ with probability at least $1/2$. If two stored inputs collide, return them. Otherwise search the addresses for an input $y$ returned for the target $r$ that collides with another, stored input. At least $Y\ge S\Delta/(2^{d/2}M)$ addresses are marked, so the cap $\ceil{(2^{d/2}M|\mathcal A|/(S\Delta))^{1/2}}$ suffices, the last term of~\eqref{eq:corecost}. The samples cost $\Ostar(TG)=\Ostar(S)$.
+\end{proof}
+
+For $d=0$ this is the collision algorithm of Brassard, H\o yer and Tapp~\cite{BHT98} inside a residue class, as in~\cite{AHJKS22,JW24}. For $d>0$ the stored inputs are found by Grover search, as in~\cite{CNS17}.

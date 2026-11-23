@@ -2,6 +2,20 @@
 
 The active paper's bibliography and comparisons come from the newly supplied version. The title and technical scope now include modular sums, groups and vectors. Adoption and compilation do not constitute a fresh exhaustive novelty search. Version-specific source checks are identified below; earlier audits keep their original dates and scope.
 
+## Recheck of 23 November 2026 (rebuild around the exponent 11/50)
+
+The rewrite plan of 23 November asked for five new statements about the literature. Each was checked against the primary source by two independent AI readers, one reading the source and one acting as a skeptical referee. Two statements of the plan were wrong or overstated and were not adopted as written.
+
+On the same day eleven entries without DOI got their DOI from Crossref (Papadimitriou 1994; Sotiraki et al. 2018; Ban et al. 2019; Boyer et al. 1998; Brassard et al. 2002; Chailloux et al. 2017; Giovannetti et al. 2008; Cleve and Watrous 2000; Bernstein et al. 2013; Woeginger and Yu 1992; Bonnetain et al. 2020). A DOI was accepted only if title, first author and year of the Crossref record match the entry; the record for Cleve and Watrous has no year, and its DOI and event name give 2000. The book title of Brassard et al. was corrected to "Quantum Computation and Information".
+
+Later that day, after the merge, three more entries got their DOI from Crossref with the same rule: Grassi, Naya-Plasencia and Schrottenloher (ASIACRYPT 2018), Naya-Plasencia and Schrottenloher (EUROCRYPT 2020) and Wagner (CRYPTO 2002, whose last page is 304 per Crossref, not 303). Crossref records no LNCS volume numbers; the volumes in the bibliography are unchanged and were not rechecked.
+
+- Allcock et al., arXiv:2111.07059 v2 (Section 1.3) and ESA 2022: they say that, to their knowledge, theirs is the first quantum algorithm based on the representation technique with provable guarantees on worst-case inputs, following Mucha et al. The paper repeats this with "to their knowledge". Their PESS algorithms (Theorems 6.2 and 6.3 of the full version) use a dynamic program modulo `2^(n/2)` resp. `2^(2n/5)` and, quantumly, element distinctness; their memory model is random access to quantum memory. The plan's "first provable worst-case quantum version of the representation technique" was too strong.
+- Chukhin et al., arXiv:2608.07309 (Corollary 1.3, Theorem 4.2, Section 2.3): worst-case Subset Sum in quantum time `O*(2^(2n/7))` with QRAQM, improving `O*(2^(n/3))`; modular PESS in `O*(3^(2n/7))=O*(2^(0.453n))` by a reduction to 7-SUM. The paper says "worst-case" and "with QRAQM", since faster quantum algorithms exist for random instances.
+- Mucha, Nederlof, Pawlewicz and Węgrzycki, ESA 2019: they first used representations on worst-case inputs, for Equal Subset Sum, splitting on the size of a minimum solution; the subsets outside a minimum solution have distinct sums, as a collision among them would be a smaller solution. They do **not** branch on "a part is injective or there is a collision", as the plan said. The paper credits the observation and says that its block test uses it in that form.
+- Austrin, Kaski, Koivisto and Nederlof, STACS 2015, LIPIcs 30, 48–61, doi:10.4230/LIPIcs.STACS.2015.48: instances in which no sum is attained by more than `B` subsets are solved in time `O*(2^(0.3399n)B^4)` (Theorem 1), by an analysis of the Howgrave-Graham–Joux design. Added to the bibliography.
+- Lokshtanov and Nederlof, STOC 2010: neither this paper nor any other joint paper of theirs studies Equal Subset Sum. The plan's attribution was a mix-up; the paper keeps citing them for the generating function only and cites Woeginger–Yu (1992), Mucha et al. (2019) and Randolph–Węgrzycki (2026) for Equal Subset Sum without the promise.
+
 ## Recheck of 22 November 2026 (20-page version)
 
 - Chukhin et al., arXiv:2608.07309, HTML full text: Theorem 4.2 gives `O*(3^(2n/7))=O*(2^(0.453n))` for the modular problem by a reduction to k-SUM, in a model with coherent read-write QRAQM (their Section 2.3), and the paper states that nothing faster than `2^(n/3)` is known for PESS, also quantumly. This is what the introduction says.

@@ -23,11 +23,11 @@ The canonical repository is [eybmits/pess-quantum](https://github.com/eybmits/pe
 | `formalization/verified/` | Unchanged supplied Lean 4.35 artifact for an earlier manuscript |
 | `lean/` | Unchanged Lean 4.19 component proofs and recorded evidence |
 | `checks/`, `audits/` | Validation tools and scoped evidence |
-| `checks/compare_statements.py`, `checks/statement_replacements.json` | Compares the four theorems and the proof for random inputs with the 36-page version |
+| `checks/compare_statements.py`, `checks/statement_replacements.json` | Compares the eight statements and proofs that the paper keeps with the 19-page version |
 | `docs/ICALP_2027.md` | Current target and dated policy boundary |
 | `dist/`, `visual_review/` | Ignored generated archives and previews |
 
-The current title is **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. The paper covers binary PESS in the worst case, modular sums, random inputs and the scoped supplement. Earlier bounded-digit proofs and formalizations remain recoverable.
+The current title is **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**. The paper covers binary PESS in the worst case, modular sums and the scoped supplement; random inputs are in the 19-page version in `history/2026-11-23-19-page-version`. Earlier bounded-digit proofs and formalizations remain recoverable.
 
 The private repository identifies the author. The anonymous source ZIP contains only active paper dependencies, with `frame-icalp.tex` in the place of `frame.tex`; the supplement is a separate anonymous artifact. Neither should include private author worksheets, Git metadata, historical named PDFs or unrelated audit files.
 

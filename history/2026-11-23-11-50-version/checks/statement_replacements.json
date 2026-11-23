@@ -1,0 +1,121 @@
+{
+ "note": "What the paper of 23 November 2026 (exponent 11/50) keeps from history/2026-11-23-19-page-version. Read by checks/compare_statements.py.",
+ "identical": [
+  "lem:access",
+  "proof:lem:access",
+  "lem:cap",
+  "proof:lem:cap",
+  "lem:elementary",
+  "proof:lem:elementary",
+  "proof:lem:cores",
+  "proof:prop:core"
+ ],
+ "replacements": {
+  "proof:lem:access": [
+   [
+    " For every $\\tau\\le\\ell+1$, ",
+    " For every $k\\le\\ell+1$, "
+   ],
+   [
+    "he entries $\\tau,\\dots,\\ell$",
+    "he entries $k,\\dots,\\ell$"
+   ],
+   [
+    "counts for $\\tau+1$. The ele",
+    "counts for $k+1$. The ele"
+   ]
+  ],
+  "lem:elementary": [
+   [
+    " $\\eta_i$, $W_i$ and $e_i",
+    " $\\eta_i$, $s_i$ and $e_i"
+   ]
+  ],
+  "proof:lem:elementary": [
+   [
+    "f} Exactly $m=W_\\ell+1-(2^\\",
+    "f} Exactly $s_\\ell+1-(2^\\"
+   ],
+   [
+    "rs $0,\\dots,W_\\ell$ are n",
+    "rs $0,\\dots,s_\\ell$ are n"
+   ],
+   [
+    " $\\eta_i\\le m$. Now sum $",
+    " $\\eta_i\\le F'+e_\\ell$. Now sum $"
+   ]
+  ],
+  "proof:lem:cores": [
+   [
+    " off, so their union has, ",
+    " off, so the union has, "
+   ],
+   [
+    "Q$ subsets. \\end{proof}",
+    "Q$ subsets. In both cases $M'<32A$, so $A^2/(C^2N)>M'^2/(\\zeta N)$. \\end{proof}"
+   ]
+  ],
+  "proof:prop:core": [
+   [
+    "st the block, assume tha",
+    "st the block with \\cref{lem:blocktest}, assume tha"
+   ],
+   [
+    "vf_v(f_v-1)$ and fix $D_",
+    "vf_v(f_v-1)$, and fix $D_"
+   ],
+   [
+    "\\cref{lem:reptable} for an ad",
+    "\\cref{lem:residue} for an ad"
+   ],
+   [
+    "$ there are $C_2/2$ mark",
+    "$ there are at least $C_2/2$ mark"
+   ],
+   [
+    "eil{\\sqrt{8MLK}/\\Delta}=\\Ostar(S)$ suffices. \\emph{Few ",
+    "eil{\\sqrt{8M|\\mathcal A|K}/\\Delta}=\\Ostar(S)$ suffices, by~\\eqref{eq:corecond}. \\emph{Few "
+   ],
+   [
+    " values, $U$, and $P$ if $d>0$, must divide",
+    " values, $U$ and $P$ must divide"
+   ],
+   [
+    "of the proof of \\cref{lem:reptable} this probability is at most $c^2\\lambda^2/K^2$. Hence \\[ \\Ex Z^2\\le(c^2\\lambda^2+",
+    "of the proofs of Lemmas~\\ref{lem:table} and~\\ref{lem:residue} this probability is at most $c_0^2\\lambda^2/K^2$. Hence \\[ \\Ex Z^2\\le(c_0^2\\lambda^2+"
+   ],
+   [
+    "lynomials $\\psi_1$ and $J_",
+    "lynomials $\\chi_1$ and $J_"
+   ],
+   [
+    "t least $1/\\psi_1(\\lambda)",
+    "t least $1/\\chi_1(\\lambda)"
+   ],
+   [
+    "ows for $O(\\psi_1)$ tables",
+    "ows for $O(\\chi_1)$ tables"
+   ],
+   [
+    "he address space so that $10^4J_1L_0\\le L\\le J_2L_0$ ",
+    "he address set so that $10^4J_1L_0\\le|\\mathcal A|\\le J_2L_0$ "
+   ],
+   [
+    "csin\\sqrt{V/L}$ we have $",
+    "csin\\sqrt{V/|\\mathcal A|}$ we have $"
+   ],
+   [
+    " where $G^2/L\\le p\\le23G^2/L$. By~\\eqref",
+    " where $G^2/|\\mathcal A|\\le p\\le23G^2/|\\mathcal A|$. By~\\eqref"
+   ],
+   [
+    "a)SG\\le L_0$ and so $Tp<",
+    "a)SG\\le L_0$, and so $Tp<"
+   ],
+   [
+    " cap $\\ceil{\\sqrt{2^{d/2}ML/(S\\Delta)}}$ suffices",
+    " cap $\\ceil{(2^{d/2}M|\\mathcal A|/(S\\Delta))^{1/2}}$ suffices"
+   ]
+  ]
+ }
+}

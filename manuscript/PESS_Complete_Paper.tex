@@ -6,7 +6,7 @@
 % They differ in one file only, the frame (class and front matter): the arXiv build reads
 % frame.tex, and for the ICALP build the script puts frame-icalp.tex in its place.
 \input{frame}
-\title{Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum}
+\title{Sampling the Excess: Faster Quantum Algorithms\texorpdfstring{\\}{} for Pigeonhole Equal Subset Sum}
 \hypersetup{pdftitle={Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum}}
 \input{macros}
 
@@ -17,12 +17,16 @@
 \clearpage % title page: title, author and abstract only
 
 \input{intro}
-\input{techniques}
+\input{overview}
 \input{prelim}
-\input{procedures}
-\input{worstcase}
+\input{sampling}
+\input{collisions}
+\input{integer}
+\input{tradeoff}
 \input{random}
 \input{conclusion}
+\input{aistatement}
 \bibliography{refs}
+\input{appendix}
 
 \end{document}

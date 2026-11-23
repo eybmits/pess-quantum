@@ -19,7 +19,7 @@ check:
 	$(PYTHON) supplement/random_inputs/exact_audit.py
 	$(PYTHON) supplement/random_inputs/algorithm2_sim.py
 	$(PYTHON) supplement/random_inputs/moment_checks.py
-	$(PYTHON) supplement/exponent_7_32/finite_checks.py
+	$(PYTHON) supplement/worst_case/finite_checks.py
 
 # One paper, two builds from the same files: build/PESS_ICALP.pdf (anonymous, for submission)
 # and build/PESS_arXiv.pdf (author named). The build fails if they differ in anything but the

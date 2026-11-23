@@ -1,3 +1,11 @@
+# Merge of the two versions of 23 November 2026
+
+After a revision brief supplied by the author, the 11/50 version is the base and the 19-page version contributes the headline `7/32` (Theorem 1.1, proved in Appendix A; the `11/50` argument stays the main worked proof as Theorem 6.4), the trade-off `O*(2^(n/2)/S)` (Theorem 1.2, new Section 7 with ordinary tables and windows of every length) and random inputs (Theorem 1.4, Section 8 and Appendix B). The tables of Section 4 and the collision search of Section 5 now cover both the ordinary table (`d=0`) and the compressed one. 27 pages in LIPIcs, 20 of them main text. Both sources are archived (`history/2026-11-23-11-50-version`, `history/2026-11-23-19-page-version`); `checks/compare_statements.py` compares the 47 kept blocks with them, up to 42 declared replacements. See `audits/merge_2026-11-23.md`.
+
+# One main result, exponent 11/50 — 23 November 2026
+
+The author supplied a rewrite plan: one main result, one tool, one idea. Theorem 1.1 is now PESS in quantum time `O*(2^(11n/50))` with QRACM, Theorem 1.2 the modular problem in `O*(q^(11/40))` with QRACM and `O*(q^(1/2))` with polynomial memory; Remark 1.3 and Appendix A keep the refinement to `0.2186`. New proofs: the simple sampler, the sampler with two halves, and the parameters of Theorem 1.1. The trade-off and random inputs left the paper; the 19-page version that contains them is archived in `history/2026-11-23-19-page-version` (commit `f5d41be`). Six AI readers and two verifiers per finding found no false proof step and 49 points, all fixed or answered. See `audits/rebuild_11_50_2026-11-23.md`.
+
 # Twenty pages, LIPIcs template — 22 November 2026
 
 The ICALP build uses the official LIPIcs class and has 19 pages, everything included; the arXiv build has 19 in the article class. The four theorems are unchanged. The worst-case proofs were merged into one table, one sampler and one collision procedure with an elementary structural lemma. The structural constant 21, the black-box bound, the groups, the figures and the appendices moved to `history/2026-11-22-36-page-version`. See `audits/twenty_pages_lipics_2026-11-22.md`.

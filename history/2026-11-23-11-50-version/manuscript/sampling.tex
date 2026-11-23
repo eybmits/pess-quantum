@@ -1,0 +1,130 @@
+\section{Excess sampling and compressed reconstruction}\label{sec:sampling}
+
+This section proves \cref{thm:mod}. Except in \cref{sec:table}, we consider a modular key: integers $0\le\beta_1,\dots,\beta_\ell<q$ with $q<M=2^\ell$, and $g(x)=\sum_i\beta_ix_i\bmod q$ on the inputs $x\in\{0,1\}^\ell$. Let $\omega=e^{2\pi i/q}$.
+
+\subsection{The excess}\label{sec:excess}
+
+We look for a residue that is the value of two inputs. For $r\in\Z_q$ let $E_r=f_r-1$ be the \emph{excess} of $r$, and for $t\in\Z_q$ let $X_t=\sum_rE_r\omega^{tr}$.
+
+\begin{lemma}[Excess]\label{lem:excess}
+For a modular key with $q\le M$ the following hold.
+\begin{enumerate}
+\item $X_0=M-q$, and $X_t=\prod_{i=1}^\ell(1+\omega^{t\beta_i})$ for $t\ne0$.
+\item $\sum_t|X_t|^2=q\|E\|_2^2$.
+\item $\|E\|_1\le2F$ and $\|E\|_2^2\ge F$, and the residues $r$ with $f_r\ge2$ carry at least half of $\|E\|_2^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part~1, $\sum_rf_r\omega^{tr}=\sum_x\omega^{tg(x)}=\prod_i(1+\omega^{t\beta_i})$, and $\sum_r\omega^{tr}$ is $q$ for $t=0$ and $0$ otherwise. Part~2 is Parseval's identity. For part~3, $M-F$ residues are attained, so $F-(M-q)\le F$ are not, and these have $E_r=-1$. The others have $\sum_{f_r\ge1}(f_r-1)=F$. So $\|E\|_1\le2F$, and $\sum_{f_r\ge2}E_r^2\ge\sum_{f_r\ge2}E_r=F\ge\sum_{f_r=0}E_r^2$.
+\end{proof}
+
+\subsection{The simple sampler}\label{sec:simple}
+
+We sample $r$ with probability proportional to $E_r^2$. By \cref{lem:excess} the amplitudes $X_t$ can be computed, so a rotation can load them.
+
+\begin{proposition}[Simple sampler]\label{prop:simple}
+For every $\Gamma\in[1,2M]$, a procedure with polynomially many qubits, no QRACM and time $\Ostar(\sqrt\Gamma)$ returns a residue $v$. If $F\le\Gamma<2F$, then $f_v\ge2$ with probability at least $1/10$.
+\end{proposition}
+
+\begin{proof}
+Let $\Lambda=8\Gamma$. Prepare the uniform superposition over $t\in\Z_q$ and give a flag the amplitude $X_t/\Lambda$, clipped to absolute value $1/2$. If $F\le\Gamma<2F$, then $|X_t|\le\|E\|_1\le2\Gamma$ for all $t$ by \cref{lem:excess}, so nothing is clipped, and the flagged part $\sum_tX_t\ket t/(\Lambda\sqrt q)$ has squared norm $\|E\|_2^2/\Lambda^2>1/(128\Gamma)$, as $\|E\|_2^2\ge F>\Gamma/2$. So \cref{lem:cap} with the cap $\ceil{12\sqrt\Gamma}$ returns with probability at least $1/4$ the state $\sum_tX_t\ket t/\sqrt{q\|E\|_2^2}$. The inverse Fourier transform maps it to $\sum_rE_r\ket r/\|E\|_2$, and a measurement gives $r$ with probability $E_r^2/\|E\|_2^2$, so $f_r\ge2$ with probability at least $1/2$ by \cref{lem:excess}. With finite precision (\cref{sec:prelim}) the probability is at least $1/10$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:mod}(b)]
+Keep the first $\ell=\floor{\log_2q}+1\le n$ numbers and reduce them modulo $q$, so that $q<M=2^\ell\le2q$. Then $1\le M-q\le F\le M$, so some power of two $\Gamma\in[1,2M]$ satisfies $F\le\Gamma<2F$. For every power of two $\Gamma\in[1,2M]$, run \cref{prop:simple}, and for the residue $v$ that it returns, search with \cref{lem:cap} and the cap $\ceil{\sqrt M}$ over all inputs for one with value $v$, and then for another one. If $f_v\ge2$, each of the two searches succeeds with probability at least $1/4$. The time is $\Ostar(\sqrt M)=\Ostar(q^{1/2})$, no table is used, and constantly many repetitions give probability $2/3$.
+\end{proof}
+
+\subsection{The compressed table}\label{sec:table}
+
+To erase an input from its value, and to search the inputs with a given value, we need to recover an input from its value. The table of this section does this with fewer cells than a table of all $2^h$ subsets of the block, sorted by sum. It is stated for an integer key $g(x)=\sum_i\beta_ix_i$ with $\beta_i\ge0$ on $\{0,1\}^\ell$.
+
+Let $I$ be a set of $h\ge40$ coordinates, the \emph{block}, and let
+\[
+d=\floor{h/10},\qquad K=2^h,\qquad R=\binom hd,\qquad L_0=2^{\ell-h+d}.
+\]
+A \emph{pivot} is an input that is zero outside $I$. A \emph{representation} of an input $x$ is a pair $(u,z)$ of a pivot $u$ that differs from $x$ in exactly $d$ coordinates of $I$ and the \emph{correction} $z=x-u\in\{-1,0,1\}^\ell$. So every input has $R$ representations with distinct pivots, $g(x)=g(u)+g(z)$, and there are $RL_0$ corrections. This is the representation technique~\cite{HGJ10} with signed digits~\cite{BCJ11}. With the binary entropy function $H_2$, the number of representations satisfies
+\begin{equation}\label{eq:Rsize}
+\frac{2^{H_2(1/10)h}}{32(h+1)}\le R\le2^{H_2(1/10)h},\qquad H_2(1/10)=0.46899\ldots
+\end{equation}
+The block is \emph{injective} if the $K$ sums $\sum_{i\in I}\beta_iy_i$, $y\in\{0,1\}^I$, are distinct, taken modulo $q$ for a modular key. Then $g$ is injective on the pivots.
+
+\begin{lemma}[Testing a block]\label{lem:blocktest}
+If a block is not injective, then in time and cells $\Ostar(3^{h/3})$ a collision is found with probability at least $1/4$.
+\end{lemma}
+
+\begin{proof}
+Two equal sums correspond to a non-zero $\eps\in\{-1,0,1\}^I$ of value $0$. Split $I$ into $I_1$ of size $\ceil{h/3}$ and $I_2$. Sort the $3^{|I_1|}$ partial values, keep one vector for each, a non-zero one if possible, and finish if a non-zero vector has value $0$. Otherwise search the $3^{|I_2|}$ non-zero partial vectors for one whose value is the negative of a stored one, with \cref{lem:cap} and $O(3^{|I_2|/2})$ evaluations. The positive and the negative part of $\eps$ form the collision.
+\end{proof}
+
+\begin{lemma}[Compressed table]\label{lem:table}
+Let the block be injective. A randomised classical procedure with time and cells $\Ostar(R+K/R)$ produces a table with a set $\mathcal A$ of \emph{addresses}, of size $\Ostar(L_0)$ fixed in advance, with the following properties.
+\begin{enumerate}
+\item Given an integer \emph{target} $s$ and an address, polynomially many operations and reads, possibly in superposition, return nothing or an input $x$ with $g(x)=s$.
+\item For every input $x$, with probability at least $0.99$ some address returns $x$ for the target $g(x)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Prime.} Draw a uniformly random prime $P$ from $[R,2R]$. A non-zero integer below $2^\lambda$ in absolute value has at most $\lambda/\log_2y$ prime factors $\ge y\ge2$, and $[y,2y]$ contains $\Omega(y/\log y)$ primes. So for an absolute constant $c_0\ge1$ it is divisible by $P$ with probability at most $c_0\lambda/R$.
+
+\emph{Table.} Let $w=1+1000c_0\lambda$ and $J=\ceil{28w}$. Draw \emph{labels} $j_1,\dots,j_J\in\Z_P$ uniformly. Build the tables of \cref{lem:access} modulo $P$ for the pivots and for the sets $\mathcal Z_\rho$ of corrections $z$ with $g(z)\equiv\rho$. For every label with at most $8wK/R$ pivots $u$ with $g(u)\equiv j_i\pmod P$, store these pivots sorted by $g(u)$. An address is a pair $(i,k)$ with $i\le J$ and $k<\ceil{8wL_0}$. For a target $s$ let $\rho=s-j_i\bmod P$. If label $i$ is stored, $k<|\mathcal Z_\rho|\le8wL_0$, and $z$ is element number $k$ of $\mathcal Z_\rho$, look up the stored pivot $u$ of label $i$ with $g(u)=s-g(z)$, which is unique if it exists, and return $u+z$ if it is a 0/1 vector. In all other cases return nothing. This gives property~1, and the cost follows from \cref{lem:access} and $P\le2R$.
+
+\emph{Property~2.} Let $b_j$ be the number of representations $(u,z)$ of $x$ with $g(u)\equiv j\pmod P$. The expected number of ordered pairs of distinct pivots of representations of $x$ that agree modulo $P$ is at most $c_0\lambda R$, as their values are distinct. So with probability at least $0.999$ over $P$ we have $\sum_jb_j^2\le wR$, and then at least $R/w$ residues have $b_j>0$, by the Cauchy--Schwarz inequality. Thus a uniform label has $b_j>0$ with probability at least $1/(2w)$. It has more than $8wK/R$ pivots, or $|\mathcal Z_{g(x)-j}|>8wL_0$, with probability at most $1/(8w)$ each, by Markov's inequality. So some label has $b_j>0$ and neither excess, except with probability $(1-1/(4w))^J<0.001$. For such a label $i$ and a representation $(u,z)$ of $x$ with $g(u)\equiv j_i$, the address $(i,k)$, where $z$ is element number $k$ of $\mathcal Z_{g(x)-j_i}$, returns $x$ for the target $g(x)$.
+\end{proof}
+
+To recover an input with a given value, search the addresses with \cref{lem:cap}. With~\eqref{eq:Rsize} the costs are as follows, up to polynomial factors. Here $3^{h/3}\le2^{0.529h}$, $R\le2^{0.47h}$ and $K/R\le32(h+1)2^{0.532h}$ are all $\Ostar(2^{11h/20})$, and the second row is the case that the block consists of all $\ell=h$ coordinates, so that $L_0=2^d$. The exact constants are needed only in \cref{app:refine}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Operation & Cost\\
+\midrule
+Testing the block and building the table & $2^{11h/20}$\\
+Recovering an input of the block from its value & $2^{h/20}$\\
+Recovering an input of all $\ell$ coordinates from its value & $\sqrt{2^{\ell-9h/10}}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The sampler with two halves}\label{sec:halves}
+
+The simple sampler needs about $\sqrt F$ rounds. We now prepare half of the product directly and load only the other half by a rotation, which makes the number of rounds independent of $F$.
+
+\begin{proposition}[Two halves]\label{prop:halves}
+Let $\ell\ge80$. For every $\Gamma\in[1,2M]$, a procedure with time and cells $\Ostar(2^{11\ell/40})$ returns a collision or a residue $v$. If $F\le\Gamma<2F$, then with probability at least $1/10$ it returns a collision or a residue $v$ with $f_v\ge2$.
+\end{proposition}
+
+\begin{proof}
+Let $H_0=\{1,\dots,\floor{\ell/2}\}$ and $H_1=\{1,\dots,\ell\}\setminus H_0$ be the two \emph{halves}, with $h_j=|H_j|\ge40$, $K_j=2^{h_j}$ and $d_j=\floor{h_j/10}$. Let $g_j(y)=\sum_{i\in H_j}\beta_iy_i$ be the integer key of half $j$ on $y\in\{0,1\}^{H_j}$, and $W_j(t)=\prod_{i\in H_j}(1+\omega^{t\beta_i})$.
+
+\emph{Step 1: erasing.} Test both halves modulo $q$ with \cref{lem:blocktest}. A half that is not injective gives a collision with probability at least $1/4$, so assume from now on that both are injective modulo $q$. For each half build $\ell$ tables of \cref{lem:table} for $g_j$ with the block $H_j$, with independent randomness, so that each table has $\Ostar(2^{d_j})$ addresses. By property~2, a fixed $y\in\{0,1\}^{H_j}$ is missed by all of them with probability at most $0.01^\ell$. As $2\cdot2^{h_1}\cdot0.01^\ell<0.01$, a union bound shows that with probability at least $0.99$ every $y$ of either half is returned by one of them for the target $g_j(y)$. Given $v=g_j(y)\bmod q$, the integer $g_j(y)$ is one of $v+\mu q$, $0\le\mu<h_j$, and every input returned for these targets has residue $v$, so it equals $y$. So a search of cost $\Ostar(2^{d_j/2})$ finds $y$. Run both parts of the procedure of \cref{lem:cap} on separate registers without measurements, with the number of rounds in superposition, repeat this $O(\ell)$ times, copy the result and undo the searches. This gives a circuit of cost $\Ostar(2^{d_j/2})=\Ostar(2^{\ell/40})$ that does not change $v$ and maps $\ket v\ket0$ to within $2^{-3\ell}$ of $\ket v\ket y$ for every $v=g_j(y)\bmod q$.
+
+\emph{Step 2: the state.} Prepare $\sum_j\sqrt{K_j/(K_0+K_1)}\ket j$ and then, for each $j$, the uniform superposition over $y\in\{0,1\}^{H_j}$. Compute $v=g_j(y)\bmod q$, erase $y$ with the inverse of the circuit of Step~1, and apply the Fourier transform to $v$. The errors for different $(j,v)$ are orthogonal, so up to an error of norm $2^{1-3\ell}$ this gives
+\begin{equation}\label{eq:halvesstate}
+\sum_{j\in\{0,1\}}\,\sum_{t\in\Z_q}\frac{W_j(t)}{\sqrt{q(K_0+K_1)}}\ket j\ket t.
+\end{equation}
+
+\emph{Step 3: the sampler.} Let $W'_j(t)=W_{1-j}(t)$ for $t\ne0$ and $W'_j(0)=(M-q)/K_j$. As $W_j(0)=K_j$, \cref{lem:excess} gives $W_j(t)W'_j(t)=X_t$ for all $t$. Moreover
+\begin{equation}\label{eq:sqrtbound}
+\min_j|W'_j(t)|\le\sqrt{|X_t|},
+\end{equation}
+for $t\ne0$ as $|W'_0(t)W'_1(t)|=|X_t|$, and for $t=0$ as $M-q<M\le K_1^2$. Let $\Lambda=4\sqrt{2\Gamma}$, and compute an index $j(t)$ that minimises $|W'_j(t)|$ up to a factor $2$. Polynomial precision suffices, as each factor $1+\omega^{t\beta_i}$ is zero or at least $2/q$ in absolute value. In state~\eqref{eq:halvesstate}, if $j=j(t)$, give a flag the amplitude $W'_j(t)/\Lambda$, clipped to absolute value $1/2$, and reset $j$ where the flag is set. If $F\le\Gamma<2F$, then $|X_t|\le\|E\|_1\le2\Gamma$ by \cref{lem:excess}, so by~\eqref{eq:sqrtbound} nothing is clipped, and the flagged part is $\sum_tX_t\ket t/(\Lambda\sqrt{q(K_0+K_1)})$, of squared norm
+\[
+\frac{\|E\|_2^2}{\Lambda^2(K_0+K_1)}\ \ge\ \frac{F}{32\,\Gamma(K_0+K_1)}\ >\ \frac1{128\,K_1},
+\]
+as $\|E\|_2^2\ge F>\Gamma/2$ and $K_0\le K_1$. The error of Step~2 changes this part by at most $2^{-\ell}$ times half its norm. So \cref{lem:cap}, applied to the circuit as built with the cap $\ceil{16\sqrt{K_1}}$, returns with probability at least $1/4$ a state within $2^{-\ell}$ of $\sum_tX_t\ket t/\sqrt{q\|E\|_2^2}$. The inverse Fourier transform and a measurement give $r$ with probability $E_r^2/\|E\|_2^2$, up to this error. By \cref{lem:excess} and with finite precision, this is a residue $v$ with $f_v\ge2$ with probability at least $1/10$.
+
+\emph{Cost.} The tests and the tables take time and cells $\Ostar(2^{11h_1/20})=\Ostar(2^{11\ell/40})$, and the sampler takes time $\Ostar(\sqrt{K_1}\,2^{\ell/40})=\Ostar(2^{\ell/4+\ell/40})=\Ostar(2^{11\ell/40})$.
+\end{proof}
+
+\subsection{The algorithm for modular sums}\label{sec:proofmod}
+
+\begin{proof}[Proof of \cref{thm:mod}(a)]
+Keep the first $\ell=\floor{\log_2q}+1\le n$ numbers and reduce them modulo $q$, so that $q<M=2^\ell\le2q$. If $\ell<80$, list all inputs. Otherwise $1\le F\le M$, and for every power of two $\Gamma\in[1,2M]$ we run \cref{prop:halves}. If it returns a residue $v$, we test the block $H_0$ modulo $q$ with \cref{lem:blocktest} and build two tables of \cref{lem:table} for the integer key $g$ of all $\ell$ coordinates with the block $H_0$. We search with the first over pairs of a target $v+\mu q$, $0\le\mu<\ell$, and an address for an input with residue $v$, and with the second for another one. If $f_v\ge2$, both searches succeed with constant probability. For the $\Gamma$ with $F\le\Gamma<2F$ a collision is thus found with constant probability. With $h=\floor{\ell/2}$ the costs are, up to polynomial factors,
+\[
+\underbrace{2^{\ell/4}\cdot2^{\ell/40}}_{\text{sampling}}=2^{11\ell/40},\qquad
+\underbrace{\sqrt{2^{\ell-9h/10}}}_{\text{two inputs}}=\Ostar(2^{11\ell/40}),\qquad
+\underbrace{2^{11h/20}}_{\text{tables}}=\Ostar(2^{11\ell/40}).
+\]
+This is time and cells $\Ostar(2^{11\ell/40})=\Ostar(q^{11/40})$, and constantly many repetitions give probability $2/3$.
+\end{proof}

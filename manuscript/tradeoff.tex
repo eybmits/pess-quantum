@@ -1,0 +1,68 @@
+\section{Time--space trade-off}\label{sec:tradeoff}
+
+This section proves \cref{thm:tradeoff}. With $S$ cells the two halves of \cref{prop:halves} need too large a table, so we prepare smaller parts of the product: windows of $h\approx\log_2S$ coordinates, with ordinary tables. The same sampler with compressed tables and windows slightly longer than half of the coordinates is used in \cref{app:refine}.
+
+\subsection{Windows}\label{sec:windows}
+
+The two halves split $X_t$ into two factors, one prepared and one loaded. A window $I$ of $h$ coordinates prepares the factor $\prod_{i\in I}(1+\omega^{t\beta_i})$, and the rest is loaded. Every coordinate lies outside $\ell-h$ of the $\ell$ cyclic windows, so for every $t\ne0$ some window leaves a factor of absolute value at most $|X_t|^{1-h/\ell}$, by the geometric mean; for $t=0$ the proof loads $(M-q)/K$ instead. For $h=\ell/2$ this is the bound~\eqref{eq:sqrtbound} of the two halves.
+
+\begin{proposition}[Windows]\label{prop:window}
+Consider a modular key with $q\le M$ and $\ell\ge80$, let $0\le h<\ell$, let either $d=0$, or $h\ge40$ and $d=\floor{h/10}$, let $K$, $L_0$ and $B$ be as in \cref{sec:table}, and let $1\le\Phi\le M$. A procedure with $\Ostar(B)$ cells and time
+\begin{equation}\label{eq:windowcost}
+\Ostar\Big(B+2^{(h+d)/2}\max_{\Phi\le\Gamma\le2M}\Gamma^{1/2-h/\ell}+\sqrt{L_0}\Big)
+\end{equation}
+returns a collision with constant probability whenever $F\ge\Phi$.
+\end{proposition}
+
+\begin{proof}
+Reduce the weights modulo $q$ and let $\nu=h/\ell$. The \emph{windows} $I_1,\dots,I_\ell$ are the sets of $h$ cyclically consecutive coordinates, one for each starting point, and $g_I$ is the integer key of the weights in a window $I$. The proof follows those of \cref{prop:halves} and \cref{thm:mod}(a), with $\ell$ windows in place of the two halves, and with tables of the given kind.
+
+\emph{Step 1: erasing.} Test all windows modulo $q$ with \cref{lem:blocktest}, and assume that they are injective modulo $q$. For every window $I$ build $\ell$ tables of \cref{lem:table} for $g_I$ with the block $I$, with independent randomness. As in Step~1 of the proof of \cref{prop:halves}, this gives for every window a circuit of cost $\Ostar(2^{d/2})$ that maps $\ket v\ket0$ to within $2^{-3\ell}$ of $\ket v\ket x$ for every $v=g_I(x)\bmod q$; for $h=0$ the windows are empty and there is nothing to erase.
+
+\emph{Step 2: the state.} Prepare the uniform superposition over $(j,x)$ with $x\in\{0,1\}^{I_j}$, compute $v=g_{I_j}(x)\bmod q$, erase $x$ with the inverse of the circuit of Step~1, and apply the Fourier transform to $v$. Up to an error of norm $2^{1-3\ell}$ this gives
+\begin{equation}\label{eq:windowstate}
+\sum_{j,t}\frac{W_j(t)}{\sqrt{\ell qK}}\ket j\ket t,\qquad W_j(t)=\prod_{i\in I_j}\big(1+\omega^{t\beta_i}\big).
+\end{equation}
+For $t\ne0$ let $W'_j(t)=\prod_{i\notin I_j}(1+\omega^{t\beta_i})$, and let $W'_j(0)=(M-q)/K$. Then $W_j(t)W'_j(t)=X_t$ by \cref{lem:excess}. Every coordinate lies outside $\ell-h$ windows, so by the geometric mean
+\begin{equation}\label{eq:geomean}
+\min_j|W'_j(t)|\le|X_t|^{1-\nu}
+\end{equation}
+for $t\ne0$, and also for $t=0$ as $(M-q)^\nu\le K$.
+
+\emph{Step 3: the sampler.} Let $\Gamma\in[1,2M]$ be a guess for $F$ and $\Lambda=4(2\Gamma)^{1-\nu}$. Compute an index $j(t)$ that minimises $|W'_j(t)|$ up to a factor $2$. In state~\eqref{eq:windowstate}, if $j=j(t)$, give a flag the amplitude $W'_j(t)/\Lambda$, clipped to absolute value $1/2$, and reset $j$ where the flag is set. If $F\le\Gamma<2F$, then $|X_t|\le2\Gamma$, nothing is clipped, and the flagged part is $\sum_tX_t\ket t/(\Lambda\sqrt{\ell qK})$, of squared norm
+\[
+\frac{\|E\|_2^2}{\Lambda^2\ell K}\ \ge\ \frac{(2\Gamma)^{2\nu-1}}{64\,\ell K}\ \ge\ \frac1{256\,\ell M},
+\]
+as $\|E\|_2^2\ge F>\Gamma/2$, $1\le\Gamma\le2M$ and $K=M^\nu$. By the last bound, the error of Step~2 changes the flagged part by at most $2^{-\ell}$ times half its norm. So, as in Step~3 of the proof of \cref{prop:halves}, \cref{lem:cap} with the cap $\ceil{16\sqrt{\ell K}(2\Gamma)^{1/2-\nu}}$ gives a residue $v$ with $f_v\ge2$ with probability at least $1/10$, at cost $\Ostar(2^{(h+d)/2}\Gamma^{1/2-\nu})$.
+
+\emph{Step 4: two inputs with residue $v$.} As in the proof of \cref{thm:mod}(a), search with two tables of \cref{lem:table} for the integer key $\sum_i\beta_ix_i$ of the reduced weights, with the first window $I_1$ as block, over the targets $v+\mu q$, $0\le\mu<\ell$, at cost $\Ostar(\sqrt{L_0})$.
+
+Run Steps~3 and~4 for every power of two $\Gamma\in[\Phi,2M]$. One of them satisfies $F\le\Gamma<2F$ if $F\ge\Phi$.
+\end{proof}
+
+With $h=0$ the windows are empty, and Step~3 is the simple sampler of \cref{prop:simple}. With ordinary tables, windows of every length give a trade-off between cells and time.
+
+\begin{corollary}[Modular trade-off]\label{cor:modular}
+For a modular key with $q<M$ and an integer $1\le S\le M$, a collision is found with constant probability in time $\Ostar(S+\sqrt{M/S})$ with $\Ostar(S)$ cells.
+\end{corollary}
+
+\begin{proof}
+If $\ell<80$, list all inputs. Otherwise use \cref{prop:window} with $d=0$, $\Phi=1$ and $h=\min\{\floor{\log_2S},\ell-1\}$. Since $q<M$ we have $F\ge1$. Here $B=K\le S$, $\sqrt{L_0}=\sqrt{M/K}$, and $\sqrt K\max_\Gamma\Gamma^{1/2-h/\ell}\le\sqrt K+\sqrt{2M/K}$, which is $O(\sqrt S+\sqrt{M/S})$.
+\end{proof}
+
+\subsection{Proof of the trade-off}\label{sec:proofTradeoff}
+
+\Cref{cor:modular} depends on the number $M$ of inputs of a modular key, and $\sqrt{M/S}$ improves on $\sqrt M$ only by $\sqrt S$. For integer sums the reductions of \cref{sec:integer} give the better dependence $\sqrt N/S$: if $A$ is small, the modular key of \cref{lem:kernel} has fewer than $16A$ inputs, and if $A$ is large, the many collisions of \cref{lem:cores} pay for the samples of \cref{prop:core}. The threshold between the two cases is $A\approx N/S$.
+
+\begin{proof}[Proof of \cref{thm:tradeoff}]
+Let $C$ be as in \cref{lem:cores}, let $A^\ast=32C^2N/S$, and let $n$ be large.
+
+\emph{Small $A\le A^\ast$.} If $N<8A$, then $S<256C^2$, and \cref{thm:mod}(b) with $q=1+\sum_ia_i$ takes time $\Ostar(2^{n/2})=\Ostar(2^{n/2}/S)$ without QRACM. Otherwise apply \cref{cor:modular} with table size $\min\{S,M\}$ to the key $\sigma_\ell\bmod q$ of \cref{lem:kernel}, which has $M<16A^\ast$ inputs, and lift the collision. This takes time $\Ostar(S+\sqrt{M/S})=\Ostar(S+\sqrt N/S)=\Ostar(2^{n/2}/S)$, as $S\le2^{n/4}$.
+
+\emph{Large $A>A^\ast$.} Apply \cref{prop:core} with $d=0$ to the integer key of each list of \cref{lem:cores}, which has $M'$ inputs, with a block of $h=\floor{\log_2S}$ coordinates, $K=2^h$ and $\Delta=\ceil{A^2/(C^2N)}$, and lift the collision. By \cref{lem:cores} one list has $F$-value at least $\Delta$. As $M'\ge\min\{N,16A\}$ and $A>A^\ast\ge32C^2N^{3/4}$, each list has at least $h$ numbers and $\psi SK\le\psi S^2\le\psi\sqrt N<M'$. Moreover $S\Delta\ge SA^2/(C^2N)>32A>M'$. So the hypotheses of \cref{prop:core} hold. As $L_0=M'/K$, $M'<32A$ and $K>S/2$, the time is
+\[
+\Ostar\Big(S+K+\sqrt{\frac{M'L_0}{S\Delta}}\Big)=\Ostar\Big(S+\frac{M'}{\sqrt{KS\Delta}}\Big)=\Ostar(2^{n/2}/S).
+\]
+
+Both cases use $\Ostar(S)$ cells. For $S=1$ the tables have polynomially many cells, so no QRACM is needed. Every output is checked, and constantly many repetitions give probability $2/3$.
+\end{proof}

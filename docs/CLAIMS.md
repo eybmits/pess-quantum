@@ -6,25 +6,26 @@ For binary inputs, `N=2^n`, `W=∑aᵢ`, and PESS assumes positive integer weigh
 
 | Named statement | Guarantee and scope |
 | --- | --- |
-| Integer sums (Theorem 1.1) | Time and QRACM cells `O*(2^(7n/32))`, polynomially many qubits; success at least `2/3`; proved in Section 5, where the proof gives the exponent `0.2186` |
-| Time–space trade-off (Theorem 1.2) | Time `O*(√N/S)` with `O*(S)` QRACM cells for integer `1≤S≤N^(1/4)`; success at least `2/3`; `S=1` uses no QRACM |
-| Modular sums (Theorem 1.3) | Arbitrary integer weights, modulus `q<N`: time and cells `O*(2^(11n/40))`, also `O*(q^(11/40))`; Section 4 |
-| Table (Lemma 4.1) | For a key that is injective on a block of `h` coordinates, with `d=0`, or `h≥40` and `d=⌊h/10⌋`: `O*(R+K/R)` cells, `O*(2^(ℓ−h+d))` addresses; every fixed input is returned for its value with probability `0.99` |
-| Modular keys (Proposition 4.3) | A collision for `F≥Φ` in time `O*(B+2^((h+d)/2)·max Γ^(1/2−h/ℓ)+√L₀)` over `Φ≤Γ≤2M`, for every window length `0≤h<ℓ` and `ℓ≥80` |
-| Modular trade-off (Corollary 4.4) | Time `O*(S+√(M/S))` with `O*(S)` cells for every `F≥1` |
-| Many collisions (Proposition 4.5) | A collision for `F≥Δ` in time `O*(S+B+√(2^(d/2)ML₀/(SΔ)))` under the two stated conditions |
-| Structure (Lemma 5.1) | For sorted positive integers `∑|ηᵢ|≤2ℓ(F'+e_ℓ)−e_ℓ` without the promise; PESS gives `A≤(2n+1)F` |
-| Reduction for small `A` (Lemma 5.2) | A modular key with fewer than `16A` inputs whose collisions lift; its numbers form a PESS instance or its `F`-value exceeds `M²/(48nN)` |
-| Reduction for large `A` (Lemma 5.3) | At most `n` positive lists with fewer than `32A` subsets; one has `F`-value above `A²/(C²N)`, `C=2n+2` |
-| Random inputs | For `n` independent uniform numbers on `{1,…,U}` with `U=Θ(2^n)`: two distinct subsets with equal sum with probability `1−o(1)` over input and algorithm, in time and QRACM cells `O*(2^(n/5))` on every input; average-case only, no claim for a fixed input |
+| Integer sums (Theorem 1.1) | Time and QRACM cells `O*(2^(7n/32))`, polynomially many qubits, success at least `2/3`; the proof (Appendix A) gives `0.2186` |
+| Time–space trade-off (Theorem 1.2) | Time `O*(2^(n/2)/S)` with `O*(S)` QRACM cells for integer `1≤S≤2^(n/4)`; `S=1` uses no QRACM; Section 7 |
+| Modular sums (Theorem 1.3) | Arbitrary integers, modulus `1≤q<N`: (a) time and cells `O*(q^(11/40))` with QRACM; (b) time `O*(q^(1/2))` with polynomially many qubits and no QRACM; Section 4 |
+| Random inputs (Theorem 1.4) | `n` independent uniform numbers on `{1,…,U}`, `2^n/κ≤U≤κ2^n`: two distinct subsets with equal sum with probability `1−o(1)` over input and algorithm, time and cells `O*(2^(n/5))` on every input, never a wrong pair; Section 8 and Appendix B; average-case only |
+| The exponent 11/50 (Theorem 6.4) | Time and cells `O*(2^(11n/50))`; the simple proof, Sections 4–6 |
+| Excess (Lemma 4.1) | For a modular key with `q≤M`: `X₀=M−q`, the product formula for `t≠0`, Parseval, `‖E‖₁≤2F`, `‖E‖₂²≥F`, and residues attained twice carry half of `‖E‖₂²` |
+| Simple sampler (Proposition 4.2) | No QRACM, time `O*(√Γ)`; a residue attained twice with probability `1/10` if `F≤Γ<2F` |
+| Block test, tables (Lemmas 4.3, 4.4) | Ordinary table (`d=0`, any `h`) and compressed table (`h≥40`, `d=⌊h/10⌋`): a non-injective block gives a collision in `O*(B)`; `O*(R+K/R)` cells, `O*(2^(ℓ−h+d))` addresses, every fixed input returned for its value with probability `0.99` |
+| Two halves (Proposition 4.5) | Time and cells `O*(2^(11ℓ/40))` for `ℓ≥80`; a collision or a residue attained twice with probability `1/10` if `F≤Γ<2F` |
+| Residue targets, many collisions (Lemma 5.1, Proposition 5.2) | Both kinds of table; a collision for `F≥Δ` in time `O*(S+B+√(2^(d/2)ML₀/(SΔ)))` under the two stated conditions |
+| Structure (Lemma 6.1) | For sorted positive integers `∑|ηᵢ|≤2ℓ(F'+e_ℓ)−e_ℓ` without the promise; PESS gives `A≤(2n+1)F` |
+| Reductions (Lemmas 6.2, 6.3) | Small `A` (`N≥8A`): a modulus `q<2^ℓ<16A` whose modular collisions lift; large `A`: at most `n` lists with `M'<32A` subsets, one with `F`-value above `A^2/(C^2N)` |
+| Windows, modular trade-off (Proposition 7.1, Corollary 7.2) | Windows of every length with either table and a lower bound `Φ` for `F`; time `O*(S+√(M/S))` with `O*(S)` cells for a modular key with `q<M` |
+| Moments (Proposition 8.2), `F`-bound (Lemma A.1) | The second-moment bounds for random inputs (proof in Appendix B); in Lemma 6.2 with `e_ℓ≥0` the key has `F`-value above `Q^2/(48nN)` |
 
 ## Scope of the comparisons
 
-QRACM means coherent reads from classical records fixed during a search. Construction and storage are charged. Polynomial active workspace excludes the ideal QRACM access device. QRAQM additionally permits addressed quantum data. The paper compares stated upper bounds in those models; it does not prove a classical lower bound, a physical quantum advantage or optimality of any exponent. That `7/32` is below the exponent `1/4` conjectured by Bhati et al. for classical algorithms is a comparison with a conjecture, not a separation.
+QRACM means coherent reads from classical records fixed during a search. Construction and storage are charged. Polynomial active workspace excludes the ideal QRACM access device. QRAQM additionally permits addressed quantum data. The paper compares stated upper bounds in those models; it does not prove a classical lower bound, a physical quantum advantage or optimality of any exponent. That `7/32` (and `11/50`) is below the exponent `1/4` conjectured by Bhati et al. for classical algorithms is a comparison with a conjecture, not a separation; no known lower bound excludes a classical algorithm with this running time. The random-inputs theorem is an average-case statement for one product distribution; it says nothing about the worst case.
 
-The generic bin-query comparison does not show that hard oracle families occur as subset-sum bins. Optimizing the present cost expression explains the current exponent; stronger reductions or other algorithms may improve it. Random-instance simulations are heuristic evidence only. The random-inputs theorem is an average-case statement for one product distribution; it says nothing about the worst case, where the exponent stays `1/4`, and its proof has not been read by a human expert.
-
-The structural constant, the `3/2` conjecture, the black-box bound and the group application are in the [36-page version](../history/2026-11-22-36-page-version/README.md) and are not claims of the current paper.
+The generic bin-query comparison does not show that hard oracle families occur as subset-sum bins. Optimizing the present cost expression explains the current exponent; stronger reductions or other algorithms may improve it. The structural constant, the `3/2` conjecture, the black-box bound and the group application are in the [36-page version](../history/2026-11-22-36-page-version/README.md) and are not claims of the current paper.
 
 The former arbitrary binary-encoded bounded-digit theorem and adaptive `min{√A,F/√C₂}` expected-time statement are retained in history, not presented as current theorems. A polynomial-size separable-key remark is not equivalent to arbitrary large digit bounds. The Equal k-SUM application uses the cited bounded numeric range, so modular equality has a no-wrap interpretation; a mere bound on the number of distinct sums would not suffice.
 
@@ -36,4 +37,4 @@ The two historical Lean packages have separate versions, statements and manuscri
 
 ## Moved and removed results
 
-The random-inputs theorem (Theorem 1.4; numbered 1.6 until 20 November) was added on 19 November ([audit](../audits/random_inputs_high_success_2026-11-19.md)); the product distribution with `U=⌊(2^n−2)/n⌋` consists of PESS instances. The earlier `Ω(n^{-2})` version remains in the [draft note](../notes/random-inputs/README.md). The groups `|G|^(2/5)` and polynomial-space group bounds, equal vector sums, separable keys (including Pigeonhole Equal k-SUM), the small-total corollary and the detailed sharpness appendix are not claimed by the paper; their statements and proofs remain in the [archived version](../history/2026-11-17-before-short-version/README.md).
+On 23 November 2026 the paper was first rebuilt around one main result with exponent `11/50` ([archived](../history/2026-11-23-11-50-version/README.md)) and then, after a revision brief of the same day, merged with the [19-page version](../history/2026-11-23-19-page-version/README.md): the headline `7/32`, the trade-off and the random-inputs theorem came back, with the `11/50` argument as the main worked proof. The structural constant, the `3/2` conjecture, the black-box bound and the group application are in the [36-page version](../history/2026-11-22-36-page-version/README.md). Earlier results, including the groups `|G|^(2/5)`, equal vector sums and separable keys, remain in the [archived version](../history/2026-11-17-before-short-version/README.md); the earlier random-inputs proof with success `Ω(n^-2)` is a [draft note](../notes/random-inputs/README.md).

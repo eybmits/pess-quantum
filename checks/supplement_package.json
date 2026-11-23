@@ -1,11 +1,10 @@
 {
   "status": "PASS",
   "archive": "dist/PESS_ICALP_supplement.zip",
-  "archive_sha256": "300ef2ed63a3110a2eba0afc0977730e70ee166dfb0eb5c02a7bc135ddbfee05",
+  "archive_sha256": "86517f0cdea11ad62c2708db396f2f611d8d01fb9ea13b621b60c12a402a7b94",
   "original_members_unchanged": 19,
   "files": {
-    "README.md": "8af0d87a5559611f8b44cd999e2728ca9e5e4c577c06efc90d5a6e4dc60a1c5e",
-    "exponent_7_32/finite_checks.py": "f131cd788e87afb6794ab82e4b170be98f3f312dadd79a6915cc13b60cc7f52d",
+    "README.md": "e419f043ad9dd7a86b36cd070c1d154d9ad0c41db681076963a34e9ea3633eba",
     "random_inputs/moment_checks.py": "cadc474bfd5b95074f79e48f912cf7c9da92b96f7700561db56d6e0781497540",
     "reproduce.py": "db8425f55477bd9519e761f9eaf210ca4c7acacdd4865aa1768c3c03bc46fc5a",
     "requirements.txt": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7",
@@ -28,8 +27,9 @@
     "supplied/results/stability_search.txt": "2beaeeb9b35875b92b40cafd63e7a060726713ce3388bdc5fee57afaffb4f2d8",
     "supplied/results/structure_check.txt": "4e4cbc4860bb7934e6e46d9525292bdc1c608d58d23b9f3441afecb219989384",
     "supplied/run_all.sh": "384ba6cd76319fd0df6253bd95ec56abdf61082037ff78365cafa7c98a0c09a1",
-    "supplied_manifest.json": "9aae2be0ed9faa2debc57e9fb65f83668509f0e1e775ed2c485934ed164a5001"
+    "supplied_manifest.json": "9aae2be0ed9faa2debc57e9fb65f83668509f0e1e775ed2c485934ed164a5001",
+    "worst_case/finite_checks.py": "74cb8e04cc3066019fa88a705befbb5e5c010d3884fe4e7b65f786e579024d6d"
   },
   "anonymous_text_scan": "PASS",
-  "scope": "Anonymous supplied files, the checked wrapper with its dependencies and the check programs for random inputs and for the exponent 7/32; excludes private audit records and machine paths. The arXiv source archive carries the same files under anc/."
+  "scope": "Anonymous supplied files, the checked wrapper with its dependencies and the check programs for the worst-case results and for random inputs; excludes private audit records and machine paths. The arXiv source archive carries the same files under anc/."
 }

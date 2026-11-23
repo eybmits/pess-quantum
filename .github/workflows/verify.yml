@@ -56,7 +56,7 @@ jobs:
           python3 supplement/random_inputs/exact_audit.py
           python3 supplement/random_inputs/algorithm2_sim.py
           python3 supplement/random_inputs/moment_checks.py
-          python3 supplement/exponent_7_32/finite_checks.py
+          python3 supplement/worst_case/finite_checks.py
 
   paper:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_paper }}

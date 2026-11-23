@@ -1,56 +1,288 @@
 {
- "note": "What the short paper of 22 November 2026 keeps from history/2026-11-22-36-page-version. Read by checks/compare_statements.py.",
- "identical": [
-  "thm:fast",
-  "thm:main",
-  "thm:modular",
-  "thm:random",
-  "lem:rres",
-  "proof:lem:rres",
-  "prop:rmoments",
-  "proof:thm:random",
-  "lem:rlocal",
-  "proof:lem:rlocal",
-  "lem:rrank",
-  "proof:lem:rrank",
-  "proof:prop:rmoments"
- ],
- "replacements": {
-  "lem:rres": [
-   [
-    "Algorithm~2",
-    "Algorithm~1"
-   ]
-  ],
-  "proof:thm:random": [
-   [
-    "drawn by Algorithm~2",
-    "drawn by Algorithm~1"
+ "note": "What the merged paper of 23 November 2026 keeps from its two sources. Read by checks/compare_statements.py.",
+ "sources": {
+  "history/2026-11-23-11-50-version/manuscript": {
+   "labels": {
+    "thm:simple": "thm:main"
+   },
+   "identical": [
+    "lem:access",
+    "proof:lem:access",
+    "lem:cap",
+    "proof:lem:cap",
+    "lem:excess",
+    "proof:lem:excess",
+    "prop:simple",
+    "proof:prop:simple",
+    "proof:thm:mod(b)",
+    "lem:blocktest",
+    "proof:lem:blocktest",
+    "lem:table",
+    "proof:lem:table",
+    "prop:halves",
+    "proof:prop:halves",
+    "proof:thm:mod(a)",
+    "thm:mod",
+    "lem:residue",
+    "proof:lem:residue",
+    "prop:core",
+    "proof:prop:core",
+    "lem:elementary",
+    "proof:lem:elementary",
+    "lem:kernel",
+    "proof:lem:kernel",
+    "lem:cores",
+    "proof:lem:cores",
+    "thm:simple",
+    "proof:thm:simple",
+    "lem:Fbound",
+    "proof:lem:Fbound",
+    "prop:window",
+    "proof:prop:window"
    ],
-   [
-    "run Algorithm~2",
-    "run Algorithm~1"
-   ]
-  ],
-  "proof:lem:rlocal": [
-   [
-    "$f(s)=\\sin(\\pi\\rho s)/(\\rho\\sin(\\pi s))$, extended continuously.",
-    "$f(s)=\\sin(\\pi\\rho s)/(\\rho\\sin(\\pi s))$, with $f(0)=1$ and extended continuously."
+   "replacements": {
+    "lem:blocktest": [
+     [
+      "lls $\\Ostar(3^{h/3})$ a collisi",
+      "lls $\\Ostar(B)$ a collisi"
+     ]
+    ],
+    "proof:lem:blocktest": [
+     [
+      "egin{proof} Two equal sum",
+      "egin{proof} If $d=0$, sort the $K$ sums. Otherwise two equal sum"
+     ],
+     [
+      " $I$ into $I_1$ of size $\\ceil{h/3}$ and $I_2$. Sort the $3^{|I_1|}$ partial ",
+      " $I$ into $I'$ of size $\\ceil{h/3}$ and $I''=I\\setminus I'$. Sort the $3^{|I'|}$ partial "
+     ],
+     [
+      "h the $3^{|I_2|}$ non-zero",
+      "h the $3^{|I''|}$ non-zero"
+     ],
+     [
+      "and $O(3^{|I_2|/2})$ evalu",
+      "and $O(3^{|I''|/2})$ evalu"
+     ]
+    ],
+    "lem:table": [
+     [
+      "egin{lemma}[Compressed table]\\label{lem:",
+      "egin{lemma}[Tables]\\label{lem:"
+     ]
+    ],
+    "proof:lem:table": [
+     [
+      "mph{Prime.} Draw a unifor",
+      "mph{Prime.} If $d=0$ let $P=1$. Otherwise draw a unifor"
+     ],
+     [
+      "d $P\\le2R$. \\emph{Property~2.} Let $b_j$ be ",
+      "d $P\\le2R$. For $d=0$ every label is $0$ and stores all $K$ pivots, so the table is the ordinary one. \\emph{Property~2.} For $d=0$ it holds with probability $1$, as $x$ has one representation and $|\\mathcal Z_0|=L_0$. Let $d>0$, and let $b_j$ be "
+     ],
+     [
+      " has $b_j>0$ and neither excess, except wit",
+      " has $b_j>0$, at most $8wK/R$ pivots and $|\\mathcal Z_{g(x)-j}|\\le8wL_0$, except wit"
+     ]
+    ],
+    "proof:prop:halves": [
+     [
+      "m:blocktest}. A half tha",
+      "m:blocktest} for $d=d_j$. A half tha"
+     ],
+     [
+      "build $\\ell$ tables of \\",
+      "build $\\ell$ compressed tables of \\"
+     ]
+    ],
+    "proof:thm:mod(a)": [
+     [
+      ":blocktest} and build two tables of \\",
+      ":blocktest} for $d=\\floor{h/10}$, $h=|H_0|$, and build two compressed tables of \\"
+     ],
+     [
+      "nteger key $g$ of all $\\e",
+      "nteger key $\\sum_i\\beta_ix_i$ of all $\\e"
+     ]
+    ],
+    "proof:lem:residue": [
+     [
+      "ndom prime $U$ from $[\\ceil{K/R},2\\ceil{K/R}]$, a range d",
+      "ndom prime $P'$ from $[K',2K']$ with $K'=\\max\\{K,2\\}$ if $d=0$, and from $[\\ceil{K/R},2\\ceil{K/R}]$ if $d>0$, a range d"
+     ],
+     [
+      "ef{eq:Rsize}, and let $Q^\\ast=PU$. As in the",
+      "ef{eq:Rsize}. Let $Q^\\ast=PP'$. As in the"
+     ],
+     [
+      "visible by $U$ with proba",
+      "visible by $P'$ with proba"
+     ],
+     [
+      " R/K)$, as $U$ must divid",
+      " R/K)$, as $P'$ must divid"
+     ]
+    ],
+    "prop:core": [
+     [
+      "ing holds. Let $B=3^{h/3}+R+K/R$, and let $S\\ge2^{d",
+      "ing holds. Let $S\\ge2^{d"
+     ]
+    ],
+    "proof:prop:core": [
+     [
+      "nt values, $U$ and $P$ must divide",
+      "nt values, $P'$, and $P$ if $d>0$, must divide"
+     ]
+    ],
+    "lem:cores": [
+     [
+      "eater than $M'^2/(\\zeta ",
+      "eater than $A^2/(C^2N)$, and hence greater than $M'^2/(\\zeta "
+     ]
+    ],
+    "thm:simple": [
+     [
+      "in{theorem}[Integer sums]\\label{thm:main} PESS can b",
+      "in{theorem}[The exponent $11/50$]\\label{thm:simple} PESS can b"
+     ]
+    ],
+    "proof:thm:simple": [
+     [
+      "f \\cref{thm:main}] We may as",
+      "f \\cref{thm:simple}] We may as"
+     ],
+     [
+      "n/50})$, as $(11/20)\\cdot(2/5)=11/50$ and $1+3/50-2/5-11/50=22/50$. Every outpu",
+      "n/50})$, as \\[ \\frac{11}{20}\\cdot\\frac25=\\frac{11}{50}\\qquad\\text{and}\\qquad\\frac12\\Big(1+\\frac3{50}-\\frac25-\\frac{11}{50}\\Big)=\\frac{11}{50}. \\] Every outpu"
+     ]
+    ],
+    "prop:window": [
+     [
+      "ge80$, let $40\\le h<\\ell$, let $d$, $K$, $R$ and $L_0$ be as in \\cref{sec:table}, $B=3^{h/3}+R+K/R$, and $1\\le\\Phi\\l",
+      "ge80$, let $0\\le h<\\ell$, let either $d=0$, or $h\\ge40$ and $d=\\floor{h/10}$, let $K$, $L_0$ and $B$ be as in \\cref{sec:table}, and let $1\\le\\Phi\\l"
+     ]
+    ],
+    "proof:prop:window": [
+     [
+      "h{windows} $H_1,\\dots,H_\\ell$ are t",
+      "h{windows} $I_1,\\dots,I_\\ell$ are t"
+     ],
+     [
+      "int, and $g_H$ is the int",
+      "int, and $g_I$ is the int"
+     ],
+     [
+      "n a window $H$. The proof",
+      "n a window $I$. The proof"
+     ],
+     [
+      "e two halves. \\emph{Step",
+      "e two halves, and with tables of the given kind. \\emph{Step"
+     ],
+     [
+      "ery window $H$ build $\\el",
+      "ery window $I$ build $\\el"
+     ],
+     [
+      "ble} for $g_H$ with the block $H$. As in Step",
+      "ble} for $g_I$ with the block $I$, with independent randomness. As in Step"
+     ],
+     [
+      " every $v=g_H(x)\\bmod q$. \\emph{Step",
+      " every $v=g_I(x)\\bmod q$; for $h=0$ the windows are empty and there is nothing to erase. \\emph{Step"
+     ],
+     [
+      "\\in\\{0,1\\}^{H_j}$, compute $v=g_{H_j}(x)\\bmod ",
+      "\\in\\{0,1\\}^{I_j}$, compute $v=g_{I_j}(x)\\bmod "
+     ],
+     [
+      "\\prod_{i\\in H_j}\\big(1+\\o",
+      "\\prod_{i\\in I_j}\\big(1+\\o"
+     ],
+     [
+      "od_{i\\notin H_j}(1+\\omega",
+      "od_{i\\notin I_j}(1+\\omega"
+     ],
+     [
+      "s, with the block $H_1$, over the t",
+      "s, with the first window $I_1$ as block, over the t"
+     ]
+    ]
+   }
+  },
+  "history/2026-11-23-19-page-version/manuscript": {
+   "labels": {
+    "thm:tradeoff": "thm:main"
+   },
+   "identical": [
+    "thm:tradeoff",
+    "cor:modular",
+    "proof:cor:modular",
+    "thm:random",
+    "lem:rres",
+    "proof:lem:rres",
+    "prop:rmoments",
+    "proof:thm:random",
+    "rem:rsmall",
+    "lem:rlocal",
+    "proof:lem:rlocal",
+    "lem:rrank",
+    "proof:lem:rrank",
+    "proof:prop:rmoments"
    ],
-   [
-    "\\qquad\\text{and}\\qquad\\int_{\\tau\\le|s|\\le1/2}",
-    "\\quad\\text{and}\\quad\\int_{\\tau\\le|s|\\le1/2}"
-   ],
-   [
-    ",\\quad\\eps_n=O\\big(e^{-\\gamma(\\log n)^2/2}\\big). \\]",
-    ", \\] where $\\eps_n=O(e^{-\\gamma(\\log n)^2/2})$."
-   ]
-  ],
-  "proof:prop:rmoments": [
-   [
-    "By the Cauchy--Schwarz inequality and (2), the pairs",
-    "By the Cauchy--Schwarz inequality and part~2, the pairs"
-   ]
-  ]
+   "replacements": {
+    "thm:tradeoff": [
+     [
+      "]\\label{thm:main} For every ",
+      "]\\label{thm:tradeoff} For every "
+     ]
+    ],
+    "proof:cor:modular": [
+     [
+      "If $\\ell<80$ list all in",
+      "If $\\ell<80$, list all in"
+     ],
+     [
+      "$B=K\\le S$, and $\\sqrt K",
+      "$B=K\\le S$, $\\sqrt{L_0}=\\sqrt{M/K}$, and $\\sqrt K"
+     ],
+     [
+      "+\\sqrt{2M/K}=O(\\sqrt S+\\s",
+      "+\\sqrt{2M/K}$, which is $O(\\sqrt S+\\s"
+     ]
+    ],
+    "proof:thm:random": [
+     [
+      "let $Y=\\sum_jY_{z_j}$. By \\cref",
+      "let $Y=\\sum_\\iota Y_{z_\\iota}$. By \\cref"
+     ],
+     [
+      " Y^2\\le\\sum_j\\Ex Z_{z_j}^2+\\sum_{j\\ne j'}\\Ex\\big[Z_{z_j}Z_{z_{j'}}\\big]\\le ",
+      " Y^2\\le\\sum_\\iota\\Ex Z_{z_\\iota}^2+\\sum_{\\iota\\ne\\iota'}\\Ex\\big[Z_{z_\\iota}Z_{z_{\\iota'}}\\big]\\le "
+     ],
+     [
+      "r some $z=z_j$ the size t",
+      "r some $z=z_\\iota$ the size t"
+     ]
+    ],
+    "proof:lem:rlocal": [
+     [
+      "\\log f(s)=-\\frac{\\pi^2}6(\\rho^2-1)s^2+O(\\rho^4s^4",
+      "\\log f(s)=-\\pi^2(\\rho^2-1)s^2/6+O(\\rho^4s^4"
+     ]
+    ],
+    "proof:prop:rmoments": [
+     [
+      "large that $p_1,p_2>24$. \\emph{One",
+      "large that ${p_1,p_2>24}$. \\emph{One"
+     ],
+     [
+      "yperplane $\\pi_3-\\pi_4=s(\\pi_1-\\pi_2)$, which con",
+      "yperplane $\\{w\\in\\mathbb Q^4:w_3-w_4=s(w_1-w_2)\\}$, which con"
+     ]
+    ]
+   }
+  }
  }
 }

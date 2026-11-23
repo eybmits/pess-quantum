@@ -30,7 +30,7 @@ After installing `supplement/requirements.txt`, `make supplement` runs the bound
 
 The current Lean file uses **Lean 4.24.0 with the core library only**. Use the explicit matching executable when reproducing it. The [validation report](../checks/supplement_validation.json) identifies the executable, source hashes, observed outcome and tested scope. Compilation of this file concerns the statements it contains, not stability, the core lemma or the quantum algorithm.
 
-The random-instance tree program is exploratory. A simulation output is not an average-case theorem or an asymptotic complexity measurement; `random_inputs/moment_checks.py` checks finite facts used in the proof of Theorem 1.4 (random inputs) and nothing more.
+The random-instance tree program is exploratory. A simulation output is not an average-case theorem or an asymptotic complexity measurement; `random_inputs/moment_checks.py` checks finite facts used in the proof for random inputs, which is no longer part of the paper (it is Theorem 1.4 of the 19-page version), and nothing more. `worst_case/finite_checks.py` checks the finite facts and the exponent arithmetic of the present paper.
 
 ## Repository and historical checks
 

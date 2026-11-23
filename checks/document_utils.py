@@ -23,17 +23,20 @@ PRESERVED_REFERENCE_PDFS = {
     'reference/PESS_ICALP_submission.pdf': 'e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618',
     'reference/PESS_STOC_accessible.pdf': '4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558',
 }
-# The author asked on 22 November 2026 for at most 20 pages; Dagstuhl recommends 20 main-text
-# pages (without title page and bibliography). Both builds stay within 20 pages in total.
-EDITORIAL_MAX_PAGES = 20
-EDITORIAL_MAX_ABSTRACT_WORDS = 220
+# The author asked on 22 November 2026 for at most 20 pages "if possible". The revision prompt of
+# 23 November 2026 adds the trade-off and the random-input theorem with complete proofs, which do
+# not fit; the main text up to the references stays near 20 pages, and the appendices hold the
+# refinement and the random-input calculations. Both builds stay within 30 pages in total.
+EDITORIAL_MAX_PAGES = 30
+# The abstract states four results since the merge of 23 November 2026; 250 words in place of 220.
+EDITORIAL_MAX_ABSTRACT_WORDS = 250
 GUARANTEED_PAGES_AFTER_TITLE = 10
-SECTION_TITLES = ('Introduction', 'Our techniques', 'Preliminaries', 'A table and two procedures', 'Integer sums: proof of Theorems 1.1 and 1.2', 'Random inputs: proof of Theorem 1.4', 'Open problems')
-SECTION_LABELS = ('sec:intro', 'sec:techniques', 'sec:prelim', 'sec:procedures', 'sec:worst', 'sec:random', 'sec:discussion')
-APPENDIX_TITLES = ()
+SECTION_TITLES = ('Introduction', 'Overview', 'Preliminaries', 'Excess sampling and compressed reconstruction', 'Many collisions with the same table', 'From modular to integer sums', 'Time–space trade-off', 'Random inputs', 'Conclusion')
+SECTION_LABELS = ('sec:intro', 'sec:overview', 'sec:prelim', 'sec:sampling', 'sec:collisions', 'sec:integer', 'sec:tradeoff', 'sec:random', 'sec:conclusion')
+APPENDIX_TITLES = ('the exponent 0.2186', 'Random inputs: proof of the moment bounds')
 FIGURE_ASSETS = frozenset()
 INLINE_FIGURE_SOURCES = frozenset()
-CONTENT_ANCHORS = ('Our results', 'Open Question 3', 'Ingredient 1: sampling the excess', 'Ingredient 2: representations and windows', 'Declaration on the use of AI tools', 'Integer sums', 'Time–space trade-off', 'Modular sums', 'Random inputs', 'Table with representations', 'Modular keys', 'Many collisions', 'Reduction for small', 'Reduction for large', 'Moments', 'Local limit theorem')
+CONTENT_ANCHORS = ('Our results', 'Integer sums', 'Time–space trade', 'Modular sums', 'Random inputs', 'The excess.', 'Two halves.', 'A compressed table.', 'Memory', 'Simple sampler', 'Testing a block', 'Tables', 'Residue targets', 'Many collisions', 'Reduction for small', 'Reduction for large', 'Windows', 'Corollary', 'Moments', 'Local limit theorem', 'Declaration on the use of AI tools')
 # The bibliography style is the plainurl.bst of the LIPIcs author kit, unchanged.
 LIPICS_RELEASE = 'v2021.1.3'
 CLASS_ASSETS = ('lipics-v2021.cls', 'cc-by.pdf', 'orcid.pdf', 'lipics-logo-bw.pdf')

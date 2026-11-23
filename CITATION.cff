@@ -7,22 +7,23 @@ authors:
     given-names: Markus
 abstract: >-
   Manuscript (one paper with an anonymous build for ICALP and a named build for
-  arXiv) and reproducible research artifacts for Pigeonhole Equal Subset Sum. The main algorithm has time and QRACM size O*(2^(7n/32)); a second one has
-  time O*(sqrt(N)/S) with O*(S) QRACM records for 1 <= S <= N^(1/4), with a
-  polynomial-space square-root endpoint without QRACM. The paper combines
-  Fourier excess sampling with windows, representations and carry reductions,
-  treats modular sums, and gives time O*(2^(n/5)) with
-  success probability 1-o(1) on random inputs.
-  The current Lean 4.24 supplement formalizes specified rank, carry and
-  kernel-lifting arguments only; finite diagnostics and exploratory random
-  experiments have their stated bounded scope. Two older Lean packages remain
-  separate historical artifacts. No end-to-end quantum resource certification,
-  conference submission or public release is claimed.
+  arXiv) and reproducible research artifacts for Pigeonhole Equal Subset Sum. The
+  main algorithm has quantum time and QRACM size O*(2^(7n/32)); a simpler version
+  with exponent 11/50 is the main worked proof. With S table cells the time is
+  O*(2^(n/2)/S), without QRACM for S=1. Modular sums take O*(q^(11/40)) with QRACM
+  and O*(q^(1/2)) without; random inputs take O*(2^(n/5)) with success probability
+  1-o(1). The paper combines Fourier sampling of the collision excess with ordinary
+  and compressed tables and two carry reductions. The current Lean 4.24 supplement
+  formalizes specified rank, carry and lifting arguments only; finite checks have
+  their stated bounded scope. Two older Lean packages remain separate historical
+  artifacts. No end-to-end quantum resource certification, conference submission
+  or public release is claimed.
 keywords:
   - quantum algorithms
   - Pigeonhole Equal Subset Sum
   - Fourier sampling
   - collision excess
+  - representation technique
   - time-space tradeoffs
   - QRACM
   - Lean

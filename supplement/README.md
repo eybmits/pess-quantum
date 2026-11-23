@@ -2,27 +2,32 @@
 
 The [supplied package](supplied/README.md) belongs to **Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum**, adopted on 10 November 2026. All **19 supplied files** are preserved byte-for-byte under `supplied/`; the ZIP's 23 entries include four directories. The [manifest](supplied_manifest.json) identifies their original bytes. The original test outputs remain in `supplied/results/`.
 
+## Worst-case results
+
+One program, rewritten on 23 November 2026, accompanies Theorems 1.1, 1.2, 1.3 and 6.4. It is part of the anonymous supplement and of `make check`.
+
+```sh
+python3 supplement/worst_case/finite_checks.py
+```
+
+It checks, on small instances and in exact arithmetic where possible:
+
+- the exponents: for Theorem 6.4 every cost line and both conditions of Proposition 5.2 with the floors and ceilings of the proof, for every `n` from 100 to 3000; the three costs `11/40` of Theorem 1.3(a); the exponent table of Appendix A (Theorem 1.1); the conditions and costs of the proof of Theorem 1.2 in exact integers;
+- Lemma 6.1 on all sorted instances with at most five numbers and all their prefixes; Lemma 6.2, Lemma A.1 and Lemma 6.3 on all sorted instances with at most seven numbers close to `1,2,4,…` and on random ones with up to 14;
+- Lemma 4.1 and the identities and constants of Propositions 4.2, 4.5 (two halves, with `t=0` and odd `ℓ`) and 7.1 (windows of every length) on random modular keys with `q<M≤2q`;
+- Lemmas 4.4 and 5.1 at small scale, for the compressed and the ordinary table.
+
+It simulates no quantum procedure and tests no asymptotic statement.
+
 ## Random inputs
 
-Three programs accompany the theorem on random inputs (Theorem 1.4, Section 6 of the paper). `moment_checks.py` is part of the anonymous supplement. The other two were added on 17 November 2026 for the earlier proof, which is now the draft note [notes/random-inputs](../notes/random-inputs/README.md); they stay in the repository and are not part of the anonymous supplement. None of the three is part of the supplied files, and they need only Python 3:
+Three programs accompany the random-inputs theorem (Theorem 1.4, Section 8 and Appendix B). `moment_checks.py` is part of the anonymous supplement; the other two were written for the earlier proof of the [draft note](../notes/random-inputs/README.md) and stay in the repository only. All three run in `make check`.
 
 ```sh
-python3 supplement/random_inputs/exact_audit.py   # finite facts behind the second moment and the balanced-pair count, exact arithmetic
-python3 supplement/random_inputs/moment_checks.py  # random-inputs theorem (Theorem 1.4): counting inequalities exhaustively, local estimate numerically
-python3 supplement/random_inputs/algorithm2_sim.py  # the algorithm of the note run classically on random inputs with 20 and 30 numbers
+python3 supplement/random_inputs/moment_checks.py  # counting inequalities of Appendix B exhaustively, local estimate numerically
+python3 supplement/random_inputs/exact_audit.py
+python3 supplement/random_inputs/algorithm2_sim.py
 ```
-
-The exact audit recounts the 117 Boolean-spanned subspaces of Q^4, checks the key inequality of the second-moment proof on all 13,066 relevant subspace pairs, the two six-pattern hyperplanes and the balanced-pair counts for `k=2`. The simulation replaces quantum search by exhaustive search and illustrates the algorithm; it does not measure the asymptotic success bound. `make check` and the hosted workflow run all three.
-
-## The exponent 7/32
-
-One program, added on 20 November 2026, accompanies Theorem 1.1 (the exponent `7/32`) and the other worst-case proofs, Sections 4 and 5 of the paper. It is part of the anonymous supplement and of `make check`.
-
-```sh
-python3 supplement/exponent_7_32/finite_checks.py
-```
-
-It checks the exponents in the proof of the theorem, all of which are at most `0.2186`, and the exponents for the modular problem; the structural lemma (Lemma 5.1) on all sorted instances with at most five numbers and their prefixes; the lemma on the reduction for small `A` with many collisions on all instances with at most seven numbers to which it applies and on random ones, including the lifting of every collision; the identities of the sampler with windows on small modular keys; and the table with representations at small scale. It simulates no quantum procedure and tests no asymptotic statement.
 
 ## Checked replay
 

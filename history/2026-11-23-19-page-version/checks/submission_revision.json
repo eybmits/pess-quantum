@@ -1,0 +1,197 @@
+{
+ "revision": "2026-11-22-twenty-pages-lipics",
+ "date": "2026-11-22",
+ "baseline_commit": "5b6ede9",
+ "scope": "At most 20 pages; the ICALP build in LIPIcs. The four theorems are unchanged; the worst-case proofs were rewritten.",
+ "pdf_sha256": {
+  "PESS_ICALP.pdf": "59d4730828a0531170fa7c20f48bd66381506091dc4409057f40be0b9af67d83",
+  "PESS_arXiv.pdf": "28566993e2450a99bc8aca6d013c05294874058f899ecb1764d4591fad9c3f03"
+ },
+ "pages": {
+  "PESS_ICALP.pdf": 19,
+  "PESS_arXiv.pdf": 19
+ },
+ "same_paper": {
+  "same_sources_except_frame": true,
+  "same_numbers_for_every_label_and_citation": true,
+  "only_differing_source_file": "frame.tex",
+  "anonymous_identifier_scan_of_icalp_sources_and_pdf": "PASS"
+ },
+ "layout": {
+  "pages": 19,
+  "title_page": 1,
+  "section_start_pages": {
+   "Introduction": 2,
+   "Our techniques": 3,
+   "Preliminaries": 5,
+   "A table and two procedures": 6,
+   "Integer sums: proof of Theorems 1.1 and 1.2": 10,
+   "Random inputs: proof of Theorem 1.4": 12,
+   "Open problems": 18
+  },
+  "references_start_page": 18,
+  "main_text_pages_without_title_page_and_bibliography": 17,
+  "appendix_start_pages": {},
+  "pages_read_for_sure": [
+   2,
+   11
+  ],
+  "sections_starting_on_pages_read_for_sure": [
+   "Introduction",
+   "Our techniques",
+   "Preliminaries",
+   "A table and two procedures",
+   "Integer sums: proof of Theorems 1.1 and 1.2"
+  ]
+ },
+ "main_results": 4,
+ "abstract_words_formula_as_one": 219,
+ "title": "Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
+ "class": {
+  "PESS_ICALP.pdf": "lipics-v2021 (v2021.1.3), unmodified",
+  "PESS_arXiv.pdf": "article, 11pt"
+ },
+ "visual_review": {
+  "status": "PASS",
+  "date": "2026-11-22",
+  "pages_inspected": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "scope": "All 19 pages of the ICALP build and all 19 of the arXiv build, after the last change."
+ },
+ "latex_build": {
+  "status": "PASS",
+  "record": "build/document_build.json",
+  "warnings": [],
+  "layout_notices": []
+ },
+ "mechanical_preflight": {
+  "status": "PASS",
+  "record": "checks/submission_preflight.json",
+  "checks": 24
+ },
+ "source_packages": {
+  "record": "checks/source_package.json",
+  "icalp": {
+   "archive": "dist/PESS_ICALP_sources.zip",
+   "archive_sha256": "f7c8c9cded507277421491c704cdec5db0ff841861968be502c77942bb4c8805",
+   "clean_extraction_build": {
+    "status": "PASS",
+    "compiler": "pdflatex, three runs, no BibTeX",
+    "pages": 19,
+    "page_by_page_extracted_text_identical_to_build": true
+   }
+  },
+  "arxiv": {
+   "archive": "dist/PESS_arXiv_sources.zip",
+   "archive_sha256": "bf0efa71cc9df8775b64ec7cbfe4ba3181e56c913cd4df1f8856f9fc98204b4a",
+   "clean_extraction_build": {
+    "status": "PASS",
+    "compiler": "pdflatex, three runs, no BibTeX",
+    "pages": 19,
+    "page_by_page_extracted_text_identical_to_build": true
+   }
+  },
+  "anonymous_identifier_scan_of_icalp_archive": "PASS"
+ },
+ "formalization": {
+  "current_component_record": "checks/supplement_validation.json",
+  "fresh_kernel_run": true,
+  "toolchain": "Lean 4.24.0",
+  "audited_endpoints": 10,
+  "current_component_source_sha256": "a20f530586a3cacf150563021aeeff8ce929b5c14beb3495ca59ab53d7bc5ae6",
+  "entire_paper_verified": false,
+  "historical_1166_supplied_files_unchanged": true,
+  "historical_lean_4_35_fresh_kernel_run": false,
+  "historical_lean_4_19_fresh_kernel_run": false
+ },
+ "supplement": {
+  "record": "checks/supplement_validation.json",
+  "profile": "bounded",
+  "full_numerical_schedule_rerun": false,
+  "archive_record": "checks/supplement_package.json",
+  "fresh_extraction_bounded_replay": "PASS",
+  "archive_sha256": "300ef2ed63a3110a2eba0afc0977730e70ee166dfb0eb5c02a7bc135ddbfee05",
+  "contains_random_inputs_check": "random_inputs/moment_checks.py"
+ },
+ "scientific_scope_review": {
+  "record": "audits/twenty_pages_lipics_2026-11-22.md",
+  "previous_records": [
+   "audits/random_inputs_high_success_2026-11-19.md",
+   "audits/body_revision_2026-11-17.md",
+   "audits/random_inputs_2026-11-17.md",
+   "audits/review_2026-11-15.md",
+   "audits/selected_version_2026-11-10.md"
+  ],
+  "independent_human_review": false,
+  "scope": "AI-assisted proof checks with finite checks; no end-to-end certification. The rewritten Sections 4 and 5 and Section 6 have not been read by a human expert."
+ },
+ "venue_policy": {
+  "record": "docs/ICALP_2027.md",
+  "call_reread": "2026-11-22",
+  "anonymous": true,
+  "title_page_with_title_and_abstract_only": true,
+  "class_recommended_by_call": "LIPIcs; the ICALP build uses it",
+  "type_size": "as set by the LIPIcs class",
+  "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
+  "editorial_targets": "At most 20 pages in total and 220 abstract words. ICALP 2027 sets no limit; Dagstuhl recommends 20 main-text pages.",
+  "ai_statement": "Section 1.2, two sentences, since 2026-11-20 at the request of the author; the detailed appendix of commit 8ec35ed was removed. The call asks for specific uses described in detail; the statement names the uses.",
+  "ai_statement_open_points_for_the_author": [
+   "whether ChatGPT was used for the first version, as earlier versions of the paper say",
+   "the sentence that the author reviewed the outputs has to be true at submission"
+  ]
+ },
+ "administrative_state": {
+  "conference_submitted": false,
+  "public_release_created": false,
+  "license_selected": false,
+  "doi_created": false,
+  "posted_on_arxiv": false
+ },
+ "repository_check_suite": {
+  "status": "PASS",
+  "command": "make check",
+  "scope": "Integrity, source packaging controls, recorded new/historical evidence, historical finite suites and the finite checks for random inputs.",
+  "anonymous_source_controls": 16,
+  "current_supplement_evidence": "PASS",
+  "historical_lean_consistency": "PASS",
+  "historical_finite_suites": "PASS"
+ },
+ "archived_version": "history/2026-11-22-36-page-version/",
+ "theorem_numbers": {
+  "integer sums, exponent 7/32": "1.1",
+  "time-space trade-off": "1.2",
+  "modular sums, exponent 11/40": "1.3",
+  "random inputs": "1.4",
+  "table": "Lemma 4.1",
+  "modular keys": "Proposition 4.3",
+  "modular trade-off": "Corollary 4.4",
+  "many collisions": "Proposition 4.5",
+  "structure": "Lemma 5.1"
+ },
+ "statements_and_proofs_identical_to_previous_version": "the four theorems and the proof for random inputs, see checks/compare_statements.py",
+ "previous_version": "history/2026-11-22-36-page-version/",
+ "exposition_review": {
+  "record": "audits/twenty_pages_lipics_2026-11-22.md",
+  "independent_human_review": false,
+  "reading_guide_for_the_author": "docs/READING_GUIDE.md"
+ }
+}

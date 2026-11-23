@@ -20,6 +20,14 @@ During adoption, bounded reproduction included 23,866 all-list structural cases,
 
 The tests check finite classical identities and inequalities. They do not simulate a quantum implementation, prove universal stability or the `3/2` conjecture, establish asymptotic resource bounds, or turn the suggested random-instance `2^(n/5)` behavior into a theorem. Time-limited search evaluation counts are hardware-dependent.
 
+## The merged paper (23 November 2026)
+
+The paper now proves Theorems 1.1 (`7/32`, Appendix A), 1.2 (trade-off, Section 7), 1.3 (modular, Section 4), 1.4 (random inputs, Section 8 and Appendix B) and 6.4 (`11/50`, Sections 4–6). The proofs come from the two versions of 23 November; the extension of the tables to `d=0`, the windows of every length and the proof of Theorem 1.2 were adapted in the merge. None has a formal proof and no human has read them. AI readers and verifiers checked the merged text ([record](../audits/merge_2026-11-23.md)). [finite_checks.py](../supplement/worst_case/finite_checks.py) and [moment_checks.py](../supplement/random_inputs/moment_checks.py) check finite facts and the exponent arithmetic.
+
+## The rebuild around the exponent 11/50 (23 November 2026)
+
+The paper now proves Theorem 1.1 with exponent `11/50`, Theorem 1.2 and, in Appendix A, the refinement to `0.2186`. The sampler with two halves, the simple sampler and the parameters of Theorem 1.1 are new; the other proofs were adapted from the 19-page version. They have no formal proof and no human has read them. Six AI readers and two AI verifiers per finding checked them, and a confirmation pass checked the fixes ([record](../audits/rebuild_11_50_2026-11-23.md)). [finite_checks.py](../supplement/worst_case/finite_checks.py) checks the exponents and the finite facts on small instances.
+
 ## The 20-page version (22 November 2026)
 
 The worst-case proofs (Sections 4 and 5) were rewritten. They have no formal proof and no human has read them. [Record of their checks](../audits/twenty_pages_lipics_2026-11-22.md). The next section describes the proofs of the 36-page version.

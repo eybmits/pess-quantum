@@ -3,20 +3,22 @@
   "errors": [],
   "scope": "Mechanical checks of the anonymous submission PDF only; not scientific clearance, final ICALP Track A rules compliance, submission or acceptance.",
   "pdf": "build/PESS_ICALP.pdf",
-  "pdf_sha256": "59d4730828a0531170fa7c20f48bd66381506091dc4409057f40be0b9af67d83",
-  "pages": 19,
+  "pdf_sha256": "8703bfd2569bb9331cfbf1229225ed90a7a780ee238863b88fcd8697f1f252ba",
+  "pages": 27,
   "title_page": 1,
   "section_start_pages": {
     "Introduction": 2,
-    "Our techniques": 3,
-    "Preliminaries": 5,
-    "A table and two procedures": 6,
-    "Integer sums: proof of Theorems 1.1 and 1.2": 10,
-    "Random inputs: proof of Theorem 1.4": 12,
-    "Open problems": 18
+    "Overview": 4,
+    "Preliminaries": 6,
+    "Excess sampling and compressed reconstruction": 7,
+    "Many collisions with the same table": 11,
+    "From modular to integer sums": 13,
+    "Time\u2013space trade-off": 16,
+    "Random inputs": 17,
+    "Conclusion": 20
   },
-  "references_start_page": 18,
-  "main_text_pages_without_title_page_and_bibliography": 17,
+  "references_start_page": 21,
+  "main_text_pages_without_title_page_and_bibliography": 20,
   "appendix_start_pages": {},
   "pages_read_for_sure": [
     2,
@@ -24,10 +26,10 @@
   ],
   "sections_starting_on_pages_read_for_sure": [
     "Introduction",
-    "Our techniques",
+    "Overview",
     "Preliminaries",
-    "A table and two procedures",
-    "Integer sums: proof of Theorems 1.1 and 1.2"
+    "Excess sampling and compressed reconstruction",
+    "Many collisions with the same table"
   ],
   "target_venue": "ICALP 2027 Track A",
   "source_kind": "One paper with two builds from the same files: anonymous in the LIPIcs class for ICALP 2027 Track A, named in the article class for arXiv.",
@@ -74,27 +76,29 @@
     "complete_paper_editorial_target": {
       "passed": true,
       "detail": {
-        "pages": 19,
-        "maximum_pages": 20,
+        "pages": 27,
+        "maximum_pages": 30,
         "target_is_editorial_not_a_track_a_rule": true
       }
     },
     "sections_and_appendices_located": {
       "passed": true,
       "detail": {
-        "pages": 19,
+        "pages": 27,
         "title_page": 1,
         "section_start_pages": {
           "Introduction": 2,
-          "Our techniques": 3,
-          "Preliminaries": 5,
-          "A table and two procedures": 6,
-          "Integer sums: proof of Theorems 1.1 and 1.2": 10,
-          "Random inputs: proof of Theorem 1.4": 12,
-          "Open problems": 18
+          "Overview": 4,
+          "Preliminaries": 6,
+          "Excess sampling and compressed reconstruction": 7,
+          "Many collisions with the same table": 11,
+          "From modular to integer sums": 13,
+          "Time\u2013space trade-off": 16,
+          "Random inputs": 17,
+          "Conclusion": 20
         },
-        "references_start_page": 18,
-        "main_text_pages_without_title_page_and_bibliography": 17,
+        "references_start_page": 21,
+        "main_text_pages_without_title_page_and_bibliography": 20,
         "appendix_start_pages": {},
         "pages_read_for_sure": [
           2,
@@ -102,18 +106,21 @@
         ],
         "sections_starting_on_pages_read_for_sure": [
           "Introduction",
-          "Our techniques",
+          "Overview",
           "Preliminaries",
-          "A table and two procedures",
-          "Integer sums: proof of Theorems 1.1 and 1.2"
+          "Excess sampling and compressed reconstruction",
+          "Many collisions with the same table"
         ]
       }
     },
     "appendices_present": {
       "passed": true,
       "detail": {
-        "appendix_titles": [],
-        "expected_count": 0
+        "appendix_titles": [
+          "the exponent 0.2186",
+          "Random inputs: proof of the moment bounds"
+        ],
+        "expected_count": 2
       }
     },
     "title_metadata": {
@@ -132,33 +139,40 @@
       "passed": true,
       "detail": {
         "Introduction": true,
-        "Our techniques": true,
+        "Overview": true,
         "Preliminaries": true,
-        "A table and two procedures": true,
-        "Integer sums: proof of Theorems 1.1 and 1.2": true,
-        "Random inputs: proof of Theorem 1.4": true,
-        "Open problems": true
+        "Excess sampling and compressed reconstruction": true,
+        "Many collisions with the same table": true,
+        "From modular to integer sums": true,
+        "Time\u2013space trade-off": true,
+        "Random inputs": true,
+        "Conclusion": true
       }
     },
     "theorem_and_proof_anchors": {
       "passed": true,
       "detail": {
         "Our results": true,
-        "Open Question 3": true,
-        "Ingredient 1: sampling the excess": true,
-        "Ingredient 2: representations and windows": true,
-        "Declaration on the use of AI tools": true,
         "Integer sums": true,
-        "Time\u2013space trade-off": true,
+        "Time\u2013space trade": true,
         "Modular sums": true,
         "Random inputs": true,
-        "Table with representations": true,
-        "Modular keys": true,
+        "The excess.": true,
+        "Two halves.": true,
+        "A compressed table.": true,
+        "Memory": true,
+        "Simple sampler": true,
+        "Testing a block": true,
+        "Tables": true,
+        "Residue targets": true,
         "Many collisions": true,
         "Reduction for small": true,
         "Reduction for large": true,
+        "Windows": true,
+        "Corollary": true,
         "Moments": true,
-        "Local limit theorem": true
+        "Local limit theorem": true,
+        "Declaration on the use of AI tools": true
       }
     },
     "allowlisted_anonymous_figures": {
@@ -174,15 +188,15 @@
       "passed": true,
       "detail": "The PDF names QRACM, the Fourier transform and the qubit count."
     },
-    "ai_declaration_on_first_pages": {
+    "ai_declaration_before_references": {
       "passed": true,
-      "detail": "The declaration on the use of AI tools stands on pages 2 to 4."
+      "detail": "The declaration on the use of AI tools is a section of its own before the references."
     },
     "abstract_editorial_target": {
       "passed": true,
       "detail": {
-        "words_with_each_formula_counted_as_one": 219,
-        "maximum_words": 220,
+        "words_with_each_formula_counted_as_one": 241,
+        "maximum_words": 250,
         "target_is_editorial_not_a_conference_rule": true
       }
     },
@@ -214,7 +228,7 @@
     },
     "fonts_embedded": {
       "passed": true,
-      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nGRTFCO+LMSans10-Bold                 Type 1            Custom           yes yes yes     64  0\nHKNAUO+LMSans8-Regular               Type 1            Custom           yes yes yes     65  0\nCZZPNM+LMRoman12-Bold                Type 1            Custom           yes yes yes     66  0\nVVZIPJ+LMRoman9-Regular              Type 1            Custom           yes yes yes     67  0\nFNJCCM+LMMathItalic9-Regular         Type 1            Custom           yes yes yes     68  0\nVVZIPJ+LMRoman9-Regular              Type 1            Custom           yes yes yes     69  0\nAIPCWD+LMMathItalic6-Regular         Type 1            Custom           yes yes yes     70  0\nLFZAFJ+LMMathSymbols9-Regular        Type 1            Custom           yes yes yes     71  0\nYJNAQM+LMMathSymbols6-Regular        Type 1            Custom           yes yes yes     72  0\nPCCTZL+LMRoman6-Regular              Type 1            Custom           yes yes yes     73  0\nLYNPDA+LMRoman9-Italic               Type 1            Custom           yes yes yes     74  0\nFIDAWB+LMRoman10-Regular             Type 1            Custom           yes yes yes    107  0\nZTLRCW+LMMathItalic10-Regular        Type 1            Custom           yes yes yes    108  0\nYVDOHF+LMRoman7-Regular              Type 1            Custom           yes yes yes    109  0\nOGIMBH+LMMathItalic7-Regular         Type 1            Custom           yes yes yes    110  0\nCTOZQY+LMRoman10-Italic              Type 1            Custom           yes yes yes    111  0\nSMNHPO+LMMathExtension10-Regular     Type 1            Custom           yes yes yes    112  0\nFIDAWB+LMRoman10-Regular             Type 1            Custom           yes yes yes    113  0\nFJTFPJ+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes    114  0\nMDSLNI+LMSans10-Regular              Type 1            Custom           yes yes yes    115  0\nOPBTAU+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes    116  0\nNUGMPJ+MSAM10                        Type 1            Builtin          yes yes yes    118  0\nMDSLNI+LMSans10-Regular              Type 1            Custom           yes yes yes    119  0\nFSAXWI+LMMathItalic5-Regular         Type 1            Custom           yes yes yes    199  0\nMFNFNQ+MSBM10                        Type 1            Builtin          yes yes yes    236  0\nROABHK+LMRoman5-Regular              Type 1            Custom           yes yes yes    257  0\nIAHIEO+LMMathSymbols5-Regular        Type 1            Custom           yes yes yes    262  0\nMCIOUG+LMRoman10-Bold                Type 1            Custom           yes yes yes    362  0\nZYZDUC+LMMono9-Regular               Type 1            Custom           yes yes yes    431  0"
+      "detail": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nUYZYBP+LMSans10-Bold                 Type 1            Custom           yes yes yes    116  0\nHKNAUO+LMSans8-Regular               Type 1            Custom           yes yes yes    117  0\nCZZPNM+LMRoman12-Bold                Type 1            Custom           yes yes yes    118  0\nVVZIPJ+LMRoman9-Regular              Type 1            Custom           yes yes yes    119  0\nKZQEJI+LMMathItalic9-Regular         Type 1            Custom           yes yes yes    120  0\nVVZIPJ+LMRoman9-Regular              Type 1            Custom           yes yes yes    121  0\nAIPCWD+LMMathItalic6-Regular         Type 1            Custom           yes yes yes    122  0\nPSMFPI+LMMathSymbols9-Regular        Type 1            Custom           yes yes yes    123  0\nSNBJHO+LMMathSymbols6-Regular        Type 1            Custom           yes yes yes    124  0\nLYFOQG+LMRoman6-Regular              Type 1            Custom           yes yes yes    125  0\nFIDAWB+LMRoman10-Regular             Type 1            Custom           yes yes yes    162  0\nQVRECC+LMMathItalic10-Regular        Type 1            Custom           yes yes yes    163  0\nNMYFHV+LMRoman7-Regular              Type 1            Custom           yes yes yes    164  0\nVXCRZU+LMMathItalic7-Regular         Type 1            Custom           yes yes yes    165  0\nAAJLSF+LMRoman10-Italic              Type 1            Custom           yes yes yes    166  0\nUGESBP+LMMathExtension10-Regular     Type 1            Custom           yes yes yes    167  0\nFIDAWB+LMRoman10-Regular             Type 1            Custom           yes yes yes    168  0\nZLGIMD+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes    169  0\nJGPLXH+LMSans10-Regular              Type 1            Custom           yes yes yes    170  0\nDHLDFQ+LMMathSymbols7-Regular        Type 1            Custom           yes yes yes    171  0\nNUGMPJ+MSAM10                        Type 1            Builtin          yes yes yes    173  0\nJGPLXH+LMSans10-Regular              Type 1            Custom           yes yes yes    174  0\nVEOMMW+LMMathItalic5-Regular         Type 1            Custom           yes yes yes    269  0\nMFNFNQ+MSBM10                        Type 1            Builtin          yes yes yes    363  0\nROABHK+LMRoman5-Regular              Type 1            Custom           yes yes yes    399  0\nIAHIEO+LMMathSymbols5-Regular        Type 1            Custom           yes yes yes    400  0\nCBYSUC+MSBM7                         Type 1            Builtin          yes yes yes    417  0\nNMYFHV+LMRoman7-Regular              Type 1            Custom           yes yes yes    435  0\nOABFGR+LMMathItalic10-Bold           Type 1            Custom           yes yes yes    480  0\nBNHGFU+LMRoman10-Bold                Type 1            Custom           yes yes yes    567  0\nARNVYB+LMRoman9-Italic               Type 1            Custom           yes yes yes    638  0\nFBTNXH+LMMono9-Regular               Type 1            Custom           yes yes yes    639  0"
     }
   }
 }

@@ -8,8 +8,9 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\setlength{\belowcaptionskip}{6pt} % space between a caption above a table and the table
 \usepackage{xcolor}
-\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,bookmarksnumbered]{hyperref}
 \usepackage[capitalise,noabbrev,nameinlink]{cleveref}
 \newcommand{\crefrangeconjunction}{--}
 
@@ -24,13 +25,8 @@
 \sharedtheorem{lemma}{Lemma}
 \sharedtheorem{proposition}{Proposition}
 \sharedtheorem{corollary}{Corollary}
-\sharedtheorem{conjecture}{Conjecture}
 \theoremstyle{definition}
 \sharedtheorem{remark}{Remark}
-% Open questions quoted from the literature have their own counter.
-\theoremstyle{plain}
-\newtheorem{question}{Open Question}
-\crefname{question}{Open Question}{Open Questions}
 
 % Run-in paragraph headings without indentation, and compact lists: the space between two
 % items is 2pt (article default: 8pt). The space around a list is unchanged.

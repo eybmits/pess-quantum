@@ -1,0 +1,127 @@
+{
+  "builds": {
+    "PESS_ICALP": {
+      "pdf": "build/PESS_ICALP.pdf",
+      "pages": 19,
+      "author": "anonymous"
+    },
+    "PESS_arXiv": {
+      "pdf": "build/PESS_arXiv.pdf",
+      "pages": 19,
+      "author": "named"
+    }
+  },
+  "same_paper": {
+    "same_sources_except_frame": true,
+    "same_numbers_for_every_label_and_citation": true,
+    "only_differing_source_file": "frame.tex",
+    "anonymous_identifier_scan_of_icalp_sources_and_pdf": "PASS"
+  },
+  "layout": {
+    "pages": 19,
+    "title_page": 1,
+    "section_start_pages": {
+      "Introduction": 2,
+      "Our techniques": 3,
+      "Preliminaries": 5,
+      "A table and two procedures": 6,
+      "Integer sums: proof of Theorems 1.1 and 1.2": 10,
+      "Random inputs: proof of Theorem 1.4": 12,
+      "Open problems": 18
+    },
+    "references_start_page": 18,
+    "main_text_pages_without_title_page_and_bibliography": 17,
+    "appendix_start_pages": {},
+    "pages_read_for_sure": [
+      2,
+      11
+    ],
+    "sections_starting_on_pages_read_for_sure": [
+      "Introduction",
+      "Our techniques",
+      "Preliminaries",
+      "A table and two procedures",
+      "Integer sums: proof of Theorems 1.1 and 1.2"
+    ]
+  },
+  "unresolved_references": false,
+  "blank_pages": false,
+  "paper_size": "A4",
+  "editorial_max_pages": 20,
+  "sections": 7,
+  "appendices": 0,
+  "track_a_final_submission_compliance": "PENDING_FINAL_CALL_VERIFICATION",
+  "allowlisted_figure_assets": [],
+  "inline_figure_sources": [],
+  "source_kind": "One paper with two builds from the same files: anonymous in the LIPIcs class for ICALP 2027 Track A, named in the article class for arXiv.",
+  "abstract_words_formula_as_one": 219,
+  "manuscript_labels": [
+    "app:random",
+    "cor:modular",
+    "eq:Rsize",
+    "eq:corecond",
+    "eq:corecost",
+    "eq:geomean",
+    "eq:goodclass",
+    "eq:lift",
+    "eq:norms",
+    "eq:ov-X",
+    "eq:rcount",
+    "eq:rfam",
+    "eq:rfilters",
+    "eq:rhigh",
+    "eq:rlocal",
+    "eq:rprob",
+    "eq:windowcost",
+    "eq:windowstate",
+    "eq:xrec",
+    "lem:access",
+    "lem:cap",
+    "lem:cores",
+    "lem:elementary",
+    "lem:kernel",
+    "lem:relation",
+    "lem:reptable",
+    "lem:rlocal",
+    "lem:rrank",
+    "lem:rres",
+    "prop:core",
+    "prop:rmoments",
+    "prop:window",
+    "q:average",
+    "q:modular",
+    "q:third",
+    "rem:rsmall",
+    "sec:aideclaration",
+    "sec:core",
+    "sec:discussion",
+    "sec:intro",
+    "sec:prelim",
+    "sec:procedures",
+    "sec:ranalysis",
+    "sec:random",
+    "sec:results",
+    "sec:techniques",
+    "sec:window",
+    "sec:worst",
+    "tab:results",
+    "thm:fast",
+    "thm:main",
+    "thm:modular",
+    "thm:random"
+  ],
+  "supplied_pdf": {
+    "path": "reference/2026-11-10/PESS_supplied.pdf",
+    "sha256": "c09623681a8e8202cb1bfd2f8c6a9b331cca4cca99c7a5dd89c02a89e48e49b5",
+    "pages": 30,
+    "original_bytes_preserved": true
+  },
+  "preserved_reference_pdfs": {
+    "reference/2026-11-10/PESS_supplied.pdf": "c09623681a8e8202cb1bfd2f8c6a9b331cca4cca99c7a5dd89c02a89e48e49b5",
+    "reference/PESS_ICALP_English_Full_Paper.pdf": "f373afaca07b25bfaaf01c7cd8ed6e2d6c41e83b59b2aa16affd88a322425fc5",
+    "reference/PESS_STOC_Expanded.pdf": "743cd471ae2977865766cffe03724dfaf403638dcfbbb585cc454cd15ee3d901",
+    "reference/PESS_ICALP_submission.pdf": "e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618",
+    "reference/PESS_STOC_accessible.pdf": "4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558"
+  },
+  "scope": "Mechanical artifact checks; not proof verification or novelty review."
+}

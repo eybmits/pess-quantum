@@ -2,6 +2,10 @@
 
 Updated 10 November 2026 for the newly supplied paper and supplement. [Current validation](../checks/submission_revision.json) records artifact checks; [venue preparation](ICALP_2027.md) records the policy boundary. A local build or private push is not a conference submission.
 
+**Status, 23 November 2026 (merge).** After the author's revision brief the 11/50 version and the 19-page version were merged: four theorems with complete proofs, 27 pages in LIPIcs, 20 of them main text without title page and references ([record](../audits/merge_2026-11-23.md)). The 20-page target of 22 November is exceeded because the brief asks for the trade-off and random inputs with complete proofs. The human reading concerns Sections 4 to 8 and both appendices ([guide](READING_GUIDE.md)). **Open for the author:** read the proofs; decide on "The author" versus "The author(s)" in the anonymous build; decide whether 26 pages are acceptable.
+
+**Status, 23 November 2026.** Rebuilt after the author's plan: one main result, `O*(2^(11n/50))`, the modular theorem, and the refinement to `0.2186` in Appendix A; the 19-page version is archived ([record](../audits/rebuild_11_50_2026-11-23.md)). The AI declaration is a section of its own before the references. The human reading concerns Sections 4 to 6 and Appendix A ([guide](READING_GUIDE.md)). **Open for the author:** read the proofs; decide whether the ICALP build should say "The author(s)" instead of "The author" in the AI declaration, as the call asks that submissions not reveal the authors in any way.
+
 **Status, 22 November 2026.** At most 20 pages and the official template, as the author asked: 19 pages in LIPIcs ([record](../audits/twenty_pages_lipics_2026-11-22.md)). The worst-case proofs were rewritten, so the human reading now concerns Sections 4, 5 and 6 ([guide](READING_GUIDE.md)). Page and section numbers in older entries refer to earlier versions.
 
 **Status, 21 November 2026.** The author asked to make the paper ready for submission. Done: the one citation that was unverified, the exponent `1/5` for eight lists, was read in both cited papers and is correct ([citation audit](CITATION_AUDIT.md)); a [reading guide](READING_GUIDE.md) for Sections 8 and 9.3 was written. The paper did not change. **What only the author can do:** read Sections 8 and 9.3 or have them read; confirm ChatGPT in the AI statement; fill in the submission form; submit when Track A opens. The address `…/track-a/` of the conference site still returned "not found" on 21 November, so the posted call is still the one headed "for Track B".
@@ -30,12 +34,11 @@ Updated 10 November 2026 for the newly supplied paper and supplement. [Current v
 
 ## Scientific freeze
 
-- [ ] Review the Fourier sampler, correct-guess conditional distribution, finite precision and capped wrong-guess behavior.
-- [ ] Review dense-route pair counting, joint bin moments, access/unranking and all cap preconditions.
-- [ ] Review the proof of the structural property (Section 7), the lemmas on sum and rank and on carry weights, the three cases of the reduction for small `A` and the reduction for large `A` (Section 6).
-- [ ] Review modular and group scope, including boundary budgets.
-- [ ] Review the random-inputs proof: local estimate, counting of pairs of pairs, truncation to light buckets.
-- [ ] Review black-box lower-bound assumptions and primary-source theorem references; keep them distinct from PESS lower bounds.
+- [ ] Review the excess, the simple sampler and the sampler with two halves (Section 4): finite precision, the coherent erasure, the bound for `t=0`, the caps.
+- [ ] Review the block test, the compressed table and its residue targets (Lemmas 4.3, 4.4, 5.1), access/unranking, and the collision search in a residue class (Proposition 5.2).
+- [ ] Review the structural lemma, the reductions for small and large `A` and the parameters of Theorem 1.1 (Section 6).
+- [ ] Review Appendix A: windows, the `F`-bound and the exponent table.
+- [ ] Review primary-source references; keep comparisons with conjectured bounds distinct from lower bounds.
 - [ ] Review QRACM construction/storage and active-workspace accounting, plus the no-QRACM endpoint.
 - [ ] Keep the sharpness conjecture and random-instance simulations distinct from proved theorems.
 - [ ] Confirm the new Lean file's exact scope and fresh toolchain outcome; keep the two older packages version-specific.
