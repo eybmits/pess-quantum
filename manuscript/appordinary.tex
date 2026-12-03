@@ -1,0 +1,45 @@
+\section{Proofs for Section~3: classical tables}\label{app:ordinary}
+
+We prove \cref{thm:modular}, \eqref{eq:structure}, \cref{lem:kernel,lem:cores}, \cref{thm:integer} and \cref{cor:classical}.
+
+\begin{proof}[Proof of \cref{thm:modular}]
+Keep the first $\ell=\floor{\log_2q}+1\le n$ numbers, reduced modulo $q$, so that $q<M\le2q$ and $F\ge1$. Let $p=p^\ast$ and $\beta=1/(3-2p)$, and let the block consist of the first $h=\floor{2\beta\ell}$ coordinates, with $K=2^h$ and the radius $d=\floor{ph}$. We run two procedures within their time bounds, one for $F\le K$ and one for $F\ge K$.
+
+If $F\le K$, we sample and scan. An input with residue $v$ has one of the integer sums $v+\mu q$, $0\le\mu<\ell$, as its sum is below $\ell q$. For every power of two $\Gamma\le2K$ run \cref{thm:sampler}, and for the returned residue $v$ build a table of \cref{lem:tables} for the integer key, evaluate every address for every target $v+\mu q$, $0\le\mu<\ell$, and return two distinct inputs that are found. For the right $\Gamma$ we have $f_v\ge2$ with probability at least $1/10$. Then, by part~(2) for each of two fixed inputs with value $v$, a collision is returned or both inputs are found, except with probability $2/\lambda$. The cost is $\Ostar(\sqrt K)=\Ostar(2^{\beta\ell})$ for the sampler and the table, and $\Ostar(2^dM/K)=\Ostar(2^{\ell-(1-p)h})=\Ostar(2^{\beta\ell})$ for the scan, as $1-2\beta(1-p)=\beta$.
+
+If $F\ge K$, we draw. The draws find equal integer sums, while sums that agree modulo $q$ may differ by a multiple of $q$. So append the numbers $2^iq$ with $2^i\le\ell$, and consider the integer key $\hat g$ of all these numbers, which has at most $2\ell M$ inputs. An input $x$ with integer sum $v+\mu q$, $0\le v<q$, $0\le\mu<\ell$, together with the appended numbers that sum to $(\ell-\mu)q$, has the value $v+\ell q$; so the surplus of $\hat g$ is at least $F$. If two distinct inputs $(x,y)$ and $(x',y')$ of $\hat g$ have the same value, then $x$ and $x'$ agree modulo $q$, and $x\ne x'$, as distinct sets of appended numbers have distinct sums. So \cref{prop:many}, applied to $\hat g$ with $\Delta=K$, finds a collision modulo $q$ in time $\Ostar(\sqrt K+K^p\ell M/K)=\Ostar(2^{\beta\ell})$.
+
+So the time and the memory are $\Ostar(2^{\beta\ell})=\Ostar(q^\beta)$, and $\beta<0.36$.
+\end{proof}
+
+For PESS we first prove what \cref{sec:ordinary} states about the distance $A$ of an instance $a_1\le\dots\le a_n$ with surplus $F$, where $N=2^n$. Let $\eta_i=a_i-2^{i-1}$, so that $A=\sum_i|\eta_i|$, and let $s_i=a_1+\dots+a_i$ and $e_i=\sum_{k\le i}\eta_k=s_i-(2^i-1)$; then $e_n<0$ by the promise, so $A\ge1$.
+
+We begin with~\eqref{eq:structure}. The sums are among the $2^n+e_n$ integers $0,\dots,s_n$, and $N-F$ of these are sums, so exactly $F+e_n$ are not. As the list is sorted, a subset with sum below $a_i$ contains only numbers before $a_i$, so at most $2^{i-1}$ of the integers $0,\dots,a_i-1$ are sums, and $\eta_i\le F+e_n$. Summing $|\eta_i|=2\max\{\eta_i,0\}-\eta_i$ gives $A\le2n(F+e_n)-e_n<2nF$, as $e_n<0$.
+
+Both lemmas rest on one lift, in which a later number $a_j$ takes the place of all numbers between it and the first $\ell$, as in~\cite[Lemmas~9 and~10]{JWZ25}. Fix $\ell\le n$. For $j>\ell$ let $m_j=\sum_{\ell<i<j}a_i$ and $c_j=a_j-m_j$, the \emph{carry weight}. For a subset $x$ of the first $\ell$ numbers, with sum $\sigma_\ell(x)$, let $\varphi_j^0(x)$ consist of $x$ and all $a_i$ with $\ell<i<j$, and let $\varphi_j^1(x)$ consist of $x$ and $a_j$. These two subsets have the sums
+\begin{equation}\label{eq:lift}
+m_j+\sigma_\ell(x)\quad\text{and}\quad m_j+\sigma_\ell(x)+c_j,\qquad\text{where}\quad c_j-2^\ell=\eta_j-\sum_{\ell<i<j}\eta_i .
+\end{equation}
+So $|c_j-2^\ell|\le A$, and a collision of the list $(a_1,\dots,a_\ell,c_j)$ lifts to a collision of the instance: a subset $x$ of $a_1,\dots,a_\ell$ lifts to $\varphi_j^0(x)$, and $x$ with $c_j$ to $\varphi_j^1(x)$. The lift adds $m_j$ to every sum and is injective: it keeps $x$ on the first $\ell$ numbers, and only $\varphi_j^1(x)$ contains $a_j$.
+
+\begin{proof}[Proof of \cref{lem:kernel}]
+As $2^\ell<16A\le2N$, we have $\ell\le n$. If $e_\ell<0$, take $q=s_\ell+1<2^\ell$. All values of $\sigma_\ell$ lie in $[0,s_\ell]$, so a collision modulo $q$ is a collision of $a_1,\dots,a_\ell$ and of the instance. Now let $e_\ell\ge0$, so $\ell<n$, as $e_n<0$. Let $c_j$ be the smallest carry weight and $q=c_j$. If $q\ge2^\ell$, then $a_i\ge2^\ell+m_i$ for all $i>\ell$, hence $a_i\ge2^{i-1}$ for all $i>\ell$ by induction, and $s_n\ge s_\ell+2^n-2^\ell=2^n-1+e_\ell\ge2^n-1$, against the promise. So $q<2^\ell$. Moreover $q\ge2^\ell-A$ and $s_\ell\le2^\ell-1+A<2q$, as $2^\ell\ge8A$. So two values of $\sigma_\ell$ that agree modulo $q$ are equal or differ by $q=c_j$. In the first case the two subsets are a collision of the instance, and in the second they are a collision of $(a_1,\dots,a_\ell,c_j)$, which we lift.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:cores}]
+If $N<16A$, the instance itself will do: then $M'=N$, and $F>A/(2n)>N/\zeta$ by~\eqref{eq:structure}. Otherwise let $\ell$ be as in \cref{lem:kernel}, so that $\ell<n$, and let the \emph{index} of a subset $x$ be the binary number $\sum_i2^{i-1}x_i$. Its sum differs from its index by $\sum_i\eta_ix_i$, a number in an interval of length $A$, so two subsets with the same sum have indices at most $A$ apart. Divide the indices into $N/2^\ell$ \emph{segments} of $2^\ell$ consecutive indices. As $2^\ell>A$, subsets in non-adjacent segments have different sums, so $F=\sum_\nu F_\nu+\sum_\nu F'_\nu$, where $F_\nu$ is the surplus of segment $\nu$ and $F'_\nu$ the number of sums common to segments $\nu$ and $\nu+1$, and every term occurs in the surplus $F_\nu+F_{\nu+1}+F'_\nu$ of the union of some pair of adjacent segments. There are fewer than $N/2^\ell$ pairs, so one of these unions has surplus greater than $F2^\ell/N$. From a segment to the next, some bit $j>\ell$ switches on and the bits between $\ell$ and $j$ switch off, so the union has, up to a common shift, the sums of $(a_1,\dots,a_\ell,c_j)$, by~\eqref{eq:lift}. Return these $n-\ell$ lists, each with $M'=2^{\ell+1}$ subsets; their numbers are positive, as $c_j\ge2^\ell-A>0$. Then $16A\le M'<32A$ and $F2^\ell/N>AM'/(4nN)>M'^2/(\zeta N)$, again by~\eqref{eq:structure}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:integer}]
+Let $p=p^\ast$, $\alpha=1/(4(1-p))$ and $\beta=1/(3-2p)$, so that $\alpha(2-2p)=1/2$ and $(1/2+\alpha)\beta=\alpha$. Let $K=2^h$, $h=\floor{2\alpha n}$; as $2\alpha<1$, $N\ge\zeta K$ for large $n$.
+
+If $A\le4n\sqrt{NK}$, then $N\ge8A$, and \cref{lem:kernel} gives $\ell$ and $q<16A$. The algorithm of \cref{thm:modular}, applied to $a_1,\dots,a_\ell$ and $q$, finds a collision modulo $q$, in time and memory $\Ostar(q^\beta)=\Ostar(N^{(1/2+\alpha)\beta})=\Ostar(N^\alpha)$ by its proof, and \cref{lem:kernel} lifts the collision.
+
+If $A>4n\sqrt{NK}$, apply \cref{prop:many} to the integer key of each list of \cref{lem:cores}, with this $K$ and $\Delta=\ceil{M'^2/(\zeta N)}$, and lift the collision. One list has surplus at least $\Delta$, and $K\le\min\{M',\Delta\}$, as $M'\ge\min\{N,16A\}\ge64n\sqrt{NK}$. The tables cost $\Ostar(\sqrt K)=\Ostar(N^\alpha)$, as $H_2(p)=1/2$. The draws cost $\Ostar(K^p\sqrt{N/K})=\Ostar(N^\alpha)$, as $M'/\sqrt\Delta\le\sqrt{\zeta N}$ and $2p\alpha+1/2-\alpha=\alpha$. This case uses no quantum computation.
+
+So the time and the memory are $\Ostar(N^\alpha)$, and $\alpha<0.281$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:classical}]
+In the proof of \cref{thm:integer} we have $4n\sqrt{NK}\le4n\,2^{(1/2+\alpha)n}<4n\,2^{0.781n}$. So these instances fall under its second case, which is classical.
+\end{proof}

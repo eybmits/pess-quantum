@@ -1,6 +1,0 @@
-PESS/NativeCoreResources.lean:61:53: warning: Unused tactic linter: `norm_num` does nothing.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-PESS/NativeCoreResources.lean:69:6: warning: Unused tactic linter: `norm_num` does nothing.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`

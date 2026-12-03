@@ -1,0 +1,21 @@
+\section{Recovery from tables read in superposition}\label{sec:qracm}
+
+If the tables of \cref{sec:ordinary} may be read in superposition, the recovery becomes a quantum search: a Grover search over the candidates of a scan finds an input with a given sum in about the square root of their number. More importantly, the sampler itself can use a table.
+
+The sampler of \cref{sec:excess} is slow for a large surplus because it loads the whole product: every amplitude is divided by the normalisation $\Lambda\approx F$, and this costs $\sqrt F$ rounds. With a table, half of the product need not be loaded. Split the $\ell$ numbers into two halves, and let $W_0(t)$ and $W_1(t)$ be the products of the factors $1+\omega^{ta_i}$ over the two halves, so that $X_t=W_0(t)W_1(t)$ for $t\ne0$. By the proof of \cref{lem:cancel}, $W_j$ is the Fourier transform of the counts of the sums of half $j$ alone, and if these sums are distinct, a state with these amplitudes can be \emph{prepared} without any loss, in three steps:
+\begin{enumerate}
+\item take the uniform superposition over the two halves $j\in\{0,1\}$ and the subsets $y$ of half $j$, and compute the sum $v$ of $y$ modulo $q$, which gives a state proportional to $\sum_{j,y}\ket j\ket y\ket v$;
+\item clear the register of $y$ by recovering $y$ from $j$ and $v$, which leaves $\sum_{j,y}\ket j\ket v$;
+\item apply the Fourier transform to $v$, which gives a state proportional to $\sum_{j,t}W_j(t)\ket j\ket t$.
+\end{enumerate}
+The second step is where the table is needed: a register can be cleared only by computing its content from the other registers, here a subset of a half from its sum. Then the other factor, $W_{1-j}(t)$, is loaded, but only where it is the smaller of the two; the rest of the state is given up. As the two factors multiply to $X_t$, the smaller one is at most $\sqrt{|X_t|}\le\sqrt{2F}$ in absolute value, and $t=0$ is similar. So the normalisation $\sqrt F$ suffices in place of $F$. The flag is then set with probability about $\|E\|_2^2/(F\,2^{\ell/2})\ge2^{-\ell/2}$, where $2^{\ell/2}$ is the number of subsets of a half, and about $2^{\ell/4}$ rounds suffice, whatever the surplus is.
+
+\begin{theorem}[Sampler with a prepared factor]\label{thm:prepared}
+Let $a_1,\dots,a_\ell$, $q<M=2^\ell$ and the surplus $F$ be as in \cref{sec:excess}, and split the $\ell$ numbers into two halves of $\floor{\ell/2}$ and $\ceil{\ell/2}$ numbers. Suppose that the subsets of each half have distinct sums modulo $q$, and that a quantum circuit of size $S$ without measurements maps $\ket j\ket v\ket0$ to within $2^{-3\ell}$ of $\ket j\ket v\ket y$, with its work qubits returned to zero, whenever $v$ is the sum modulo $q$ of the subset $y$ of half $j$. Then, given $\Gamma\in[1,2M]$, a quantum procedure of time $\Ostar(2^{\ell/4}S)$ returns a residue $v$, and if $F\le\Gamma<2F$, then $v$ is attained at least twice with probability at least $1/10$.
+\end{theorem}
+
+In our algorithms the circuit is a Grover search in a compressed table for each half: with the radius $d$ it has about $2^d$ candidates and size about $2^{d/2}$. If two subsets of a half have the same sum, they are a collision, which a search finds beforehand. We let the radius be a tenth of the block, which keeps the exponents simple, and for sums modulo $q$ the block is one half. The tables, the sampler and the search for two inputs with the sampled value then cost at most $M^{11/40}$ each. For PESS we proceed as in \cref{sec:ordinary}, with the threshold $A=N^{4/5}$. Below it the modular instance costs about $A^{11/40}\le N^{11/50}$. Above it the draws become quantum: each is a short Grover search, and a last Grover search finds an input that collides with a stored one, as in the algorithm of Brassard, H{\o}yer and Tapp~\cite{BHT98} (\cref{prop:manyq}); this also costs about $N^{11/50}$.
+
+\begin{theorem}\label{thm:qracm}
+With polynomially many qubits and as many cells of QRACM as the running time, (a)~two distinct subsets whose sums agree modulo $q<2^n$ can be found with probability at least $2/3$ in quantum time $\Ostar(q^{11/40})$, and (b)~PESS can be solved with probability at least $2/3$ in quantum time $\Ostar(2^{11n/50})$.
+\end{theorem}

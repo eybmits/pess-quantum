@@ -1,4 +1,0 @@
-density rho = 2^(5u)/R = 4.0,  |X4| = 1 L,  primes in [1.0 L, 2.0 L)
-  u      L      |Y4|  mean|U|/L  mean|V|/L  mean|DU|/L  mean #marked  P[marked>=1]  Grover iters/L  all verified
-  3      8        32       0.52       0.65        0.38          0.17          0.17            0.71          True
-  4     16       128       0.72       0.91        0.39          1.67          0.50            0.46          True

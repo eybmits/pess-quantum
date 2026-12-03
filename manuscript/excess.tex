@@ -1,0 +1,56 @@
+\section{Sampling the excess}\label{sec:excess}
+
+We develop the method for sums of subsets modulo a number $q$ and generalise it at the end of the section. Let $a_1,\dots,a_\ell$ be integers, later some of the $n$ numbers of an instance, and let $q<2^\ell$. The $M=2^\ell$ subsets are the \emph{inputs} $x\in\{0,1\}^\ell$. The \emph{value} of $x$ is $g(x)=\sum_ia_ix_i\bmod q$, one of the \emph{residues} $0,\dots,q-1$, and a \emph{collision} is a pair of distinct inputs with the same value; one exists, as $M>q$. This covers the modular variant and PESS itself: with $q=1+\sum_ia_i$ no sum wraps around, so sums that agree modulo $q$ are equal. Let $f_v$ be the number of inputs with value $v$.
+
+A \emph{register} of qubits that can hold a number $t$ can also hold a \emph{superposition} $\sum_t\alpha_t\ket t$ of all such numbers $t$, with complex \emph{amplitudes} $\alpha_t$; measuring it gives $t$ with probability $|\alpha_t|^2$. For instance, a quantum computer can hold all $M$ inputs with equal amplitudes and compute their values. Measuring the value then gives $v$ with probability $f_v/M$: when collisions are rare, almost always a value attained once. We want one attained twice.
+
+To remove the values attained once, we subtract one from every count: the \emph{excess} of $v$ is $E_v=f_v-1$. It is $0$ on a value attained once, positive on a value attained at least twice, and $-1$ on a residue that is not attained. In \cref{fig:idea}, with $q=7$, the excess is $(0,0,0,1,0,0,0)$; for the numbers $1,1,1$ the counts are $(1,3,3,1,0,0,0)$ and the excess is $(0,2,2,0,-1,-1,-1)$. The \emph{surplus} $F$~\cite{JW24,JWZ25} is the number $M$ of inputs minus the number of values attained, here $1$ and $4$. It counts the inputs beyond the first for each value, so the positive entries of the excess add up to $F$; and as there are at least as many inputs as residues, at most $F$ residues are not attained. Hence, with $\|E\|_1=\sum_v|E_v|$ and $\|E\|_2^2=\sum_vE_v^2$,
+\begin{equation}\label{eq:norms}
+\|E\|_1\le2F\qquad\text{and}\qquad\sum_{f_v\ge2}E_v^2\ \ge\sum_{f_v\ge2}E_v=F\ \ge\sum_{f_v=0}E_v^2 ,
+\end{equation}
+so the negative entries cannot outweigh the others: $\|E\|_2^2\ge F$, and at least half of $\|E\|_2^2$ comes from values attained at least twice. So if we can draw $v$ with probability proportional to $E_v^2$, we obtain such a value with probability at least $1/2$.
+
+The excess has $q$ entries, defined through all $M$ subsets, and we cannot afford to compute it. Its Fourier transform, however, is simple. Let $\omega=e^{2\pi i/q}$, and let $X_t=\sum_vE_v\,\omega^{tv}$ for $t=0,\dots,q-1$ be the Fourier transform of the excess.
+
+\begin{lemma}[Cancellation]\label{lem:cancel}
+We have $X_0=M-q$ and, for $t\ne0$,
+\begin{equation}\label{eq:product}
+X_t=\prod_{i=1}^\ell\big(1+\omega^{ta_i}\big).
+\end{equation}
+Moreover $|X_t|\le2F$ for every $t$, and $\sum_t|X_t|^2=q\,\|E\|_2^2$.
+\end{lemma}
+
+\begin{proof}
+Expanding the product chooses for each $i$ the term $1$, which leaves out $a_i$, or the term $\omega^{ta_i}$, which includes it; so the product is $\sum_x\omega^{tg(x)}=\sum_vf_v\,\omega^{tv}$, the Fourier transform of the counts. Subtracting one from every count subtracts $\sum_v\omega^{tv}$, which is $q$ for $t=0$ and $0$ otherwise. This gives both formulas, as the product is $M$ for $t=0$. Every $\omega^{tv}$ has absolute value $1$, so $|X_t|\le\|E\|_1\le2F$ by~\eqref{eq:norms}, and the last equation is Parseval's identity.
+\end{proof}
+
+Each $X_t$ takes $\ell$ multiplications. The product has $\ell$ factors of absolute value up to $2$, yet for $t\ne0$ it is at most twice the surplus: with few collisions the factors almost cancel. In \cref{fig:idea}, $(1+\omega^t)(1+\omega^{2t})(1+\omega^{3t})=\omega^{3t}$ for $t\ne0$, the transform of the indicator of $3$.
+
+The sampler prepares a state with amplitudes proportional to the excess and measures it, in three standard steps (normalising factors are omitted):
+\[\sum_t\ket t\ \xrightarrow{\text{load, amplify}}\ \sum_tX_t\ket t\ \xrightarrow{\text{Fourier}}\ \sum_vE_v\ket v\ \xrightarrow{\text{measure}}\ v\text{ with probability }E_v^2/\|E\|_2^2 .\]
+\begin{enumerate}
+\item \emph{Loading.} Start with equal amplitudes for all $t$. Compute $X_t$ into a second register, and set a further qubit, the \emph{flag}, to $1$ with amplitude $X_t/\Lambda$, where the \emph{normalisation} $\Lambda$ is at least as large as every $|X_t|$. Then clear the second register by running the computation of $X_t$ backwards, which is called \emph{uncomputing}~\cite{ORR13}; data left behind would spoil step~3. Where the flag is $1$, the amplitude of $t$ is now proportional to $X_t$, and by \cref{lem:cancel} the flag is $1$ with probability $\sum_t|X_t|^2/(q\Lambda^2)=\|E\|_2^2/\Lambda^2$.
+\item \emph{Amplitude amplification}~\cite{BBHT98,BHMT02} (\cref{lem:cap}). If a procedure sets a flag with probability $1/T$, then about $\sqrt T$ \emph{rounds}, each running the procedure and its inverse, set the flag with constant probability and keep the state where the flag is set. Grover's search~\cite{Gro96} is the case of a procedure that picks one of $T$ items at random and flags it if marked.
+\item \emph{Fourier sampling.} The inverse quantum Fourier transform over $\Z_q$~\cite{Kit95} maps $\sum_tX_t\ket t$ to a multiple of $\sum_vE_v\ket v$ in polynomial time. Measuring gives $v$ with probability $E_v^2/\|E\|_2^2$.
+\end{enumerate}
+Only step~2 takes long. As $|X_t|\le2F$, the normalisation $\Lambda\approx F$ will do; then the flag is $1$ with probability about $1/F$ or more, as $\|E\|_2^2\ge F$, and about $\sqrt F$ rounds suffice. For the unknown $F$ we try a guess $\Gamma$, for all powers of two.
+
+Nothing so far is special to subsets or to the integers modulo $q$. Let $L_1,\dots,L_m$ be lists of elements of a finite abelian group $G=\Z_{q_1}\times\dots\times\Z_{q_k}$. An input picks one element from each list, and its value is their sum; we call such a function \emph{additive}. Sums of subsets modulo $q$ are the case $G=\Z_q$ with the lists $(0,a_i)$. Counts, excess and surplus are defined as before, and~\eqref{eq:norms} holds whenever the number $M$ of inputs is at least $|G|$. The Fourier transform of the excess is again a product with one factor per list, and \cref{lem:cancel} and the three steps carry over. The lists are part of the input, so $\Ostar$ hides factors polynomial in their total length.
+
+\begin{theorem}[Excess sampler]\label{thm:sampler}
+Let $g$ be an additive function into $G$ with $M\ge|G|$ inputs and surplus $F$. Given $\Gamma\in[1,2M]$, a quantum procedure with polynomially many qubits, no other memory and time $\Ostar(\sqrt\Gamma)$ returns some $v\in G$. If $F\le\Gamma<2F$, then $v$ is attained at least twice with probability at least $1/10$.
+\end{theorem}
+
+The proof in \cref{app:excess} fixes the constants and the precision. With a single collision, $F=1$, the sampler takes polynomial time. This case needs no quantum computer: for sums modulo $q$ the excess is then the indicator of one value $v$, as $q<M$, and $X_1=\omega^v$ reveals it. The sampler extends this to every surplus $F$, at the cost of a factor $\sqrt F$.
+
+\begin{corollary}\label{cor:general}
+A collision of an additive function into $G$ with more than $|G|$ inputs can be found with probability at least $2/3$ in quantum time $\Ostar(|G|^{1/2})$ with polynomially many qubits and no other memory.
+\end{corollary}
+
+\begin{proof}
+Keep the shortest initial segment of the lists that has more than $|G|$ inputs, and fix one element of every other list, which adds the same element to every value. At most $|G|\max_i|L_i|$ inputs remain, and their surplus is at least $1$. For every power of two $\Gamma$ up to twice their number, run the sampler and search these inputs twice for one with the returned value, by Grover's search (\cref{lem:cap} with the cap $\ceil{(|G|\max_i|L_i|)^{1/2}}$), the second time excluding the first input found. For the $\Gamma$ in $[F,2F)$, where $F$ is their surplus, the value is attained at least twice with probability at least $1/10$, and then each search succeeds with probability at least $1/4$; repetition gives $2/3$. The time is $\Ostar(\sqrt{|G|\max_i|L_i|})=\Ostar(|G|^{1/2})$.
+\end{proof}
+
+For sums of subsets modulo $q<2^n$ this is time $\Ostar(q^{1/2})$ in polynomial space, and for PESS, with $q=1+\sum_ia_i$, time $\Ostar(2^{n/2})$. Among vectors $a_1,\dots,a_m\in\Z_q^k$ with $2^m>q^k$, two subsets with the same sum are found in time $\Ostar(q^{k/2})$; for $q$ a power of two this problem is studied in~\cite{CDSW26}, whose classical algorithm is faster if $m$ is much larger than $k\log_2q$.
+
+The method has limits. It needs Fourier coefficients that are easy to compute. It returns a value and not the inputs, and whether this value is attained twice is seen only when the inputs are recovered. And its running time grows with the surplus. The following sections recover the inputs, replace the sampler by random draws when the surplus is large, and give a second sampler whose running time does not depend on the surplus (\cref{thm:prepared}).

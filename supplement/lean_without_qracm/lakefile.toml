@@ -1,0 +1,6 @@
+name = "pessProof"
+version = "0.1.0"
+defaultTargets = ["PESSProof"]
+
+[[lean_lib]]
+name = "PESSProof"

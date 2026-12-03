@@ -8,11 +8,18 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{enumerate}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
 \setlength{\belowcaptionskip}{6pt} % space between a caption above a table and the table
 \usepackage{xcolor}
 \usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,bookmarksnumbered]{hyperref}
 \usepackage[capitalise,noabbrev,nameinlink]{cleveref}
 \newcommand{\crefrangeconjunction}{--}
+% The Lean development for the results without QRACM is not among the ancillary files (frame-icalp.tex differs).
+\newcommand{\leanwhere}{there is}
+% Who reviewed the outputs of the AI tools (frame-icalp.tex says "The author").
+\newcommand{\responsible}{Markus Baumann}
 
 % Theorem-like environments share one counter per section. Each gets an alias of that
 % counter, so that cleveref names a lemma "Lemma" and not "Theorem".

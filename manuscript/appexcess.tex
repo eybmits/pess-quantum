@@ -1,0 +1,9 @@
+\section{Proofs for Section~2: the excess sampler}\label{app:excess}
+
+It remains to prove \cref{thm:sampler}; \cref{lem:cancel,cor:general} are proved in \cref{sec:excess}.
+
+\begin{proof}[Proof of \cref{thm:sampler}]
+First let $g$ be the sums of subsets modulo $q$. Load with the normalisation $\Lambda=8\Gamma$, and replace a loaded amplitude of absolute value above $1/2$ by one of absolute value $1/2$, so that the procedure is defined for every $\Gamma$. If $F\le\Gamma<2F$, then $|X_t|\le2\Gamma$ by \cref{lem:cancel}, nothing is replaced, and the flag is set with probability $\|E\|_2^2/\Lambda^2>1/(128\Gamma)$, as $\|E\|_2^2\ge F>\Gamma/2$. So \cref{lem:cap} with the cap $\ceil{12\sqrt\Gamma}$ returns with probability at least $1/4$ the state $\sum_tX_t\ket t/\sqrt{q\|E\|_2^2}$, and Fourier sampling then gives a residue $v$ that is attained at least twice with probability at least $1/2$, by~\eqref{eq:norms}. This is probability at least $1/8$ in all, and at least $1/10$ with finite precision: the flagged part has norm at least $(128\Gamma)^{-1/2}$, so an error $\delta$ in every loaded amplitude changes the returned state by $O(\delta\sqrt\Gamma)$.
+
+In general let $G=\Z_{q_1}\times\dots\times\Z_{q_k}$. The powers of $\omega$ are replaced by the functions $\chi_t(v)=\prod_je^{2\pi it_jv_j/q_j}$ for $t\in G$, the characters of $G$, and the Fourier transform $X_t=\sum_vE_v\chi_t(v)$ of the excess is $X_t=\prod_{i=1}^m\sum_{c\in L_i}\chi_t(c)$ for $t\ne0$ and $X_0=M-|G|$: as $\chi_t(c+c')=\chi_t(c)\chi_t(c')$, expanding the product gives $\sum_x\chi_t(g(x))$, and $\sum_v\chi_t(v)$ is $|G|$ for $t=0$ and $0$ otherwise. As before, $|X_t|\le\|E\|_1\le2F$ and $\sum_t|X_t|^2=|G|\,\|E\|_2^2$. The Fourier transform over $G$ is the product of the transforms over the groups $\Z_{q_j}$, so the three steps and the argument above apply word for word, with $|G|$ in place of $q$.
+\end{proof}

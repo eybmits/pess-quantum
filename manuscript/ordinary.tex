@@ -1,0 +1,67 @@
+\section{Recovery from classical tables}\label{sec:ordinary}
+
+The algorithm of \cref{sec:excess} has two costs of order $\sqrt M$: the sampler needs about $\sqrt F$ rounds, and $F$ can be as large as $M$; and recovering two inputs with a sampled value takes a search over all $M$ inputs. A table that recovers a subset from its sum lowers both. Here the tables are classical, so only the sampler is quantum. We first treat sums modulo $q$, as in \cref{sec:excess}, with just enough numbers that $q<M\le2q$, and then reduce PESS to them.
+
+Choose some of the $\ell$ numbers, the \emph{block}, and store the sums of its $K$ subsets in a sorted table. If two of them are equal, we have a collision. Otherwise the table recovers an input from its value and its part outside the block by one lookup, so a \emph{scan} of the $M/K$ parts outside the block finds every input with a given value~\cite{HS74}.
+
+Such a table trades its size $K$ against the two costs. If collisions are few, $F\le K$, the sampler takes time $\sqrt F\le\sqrt K$, and a scan recovers two inputs with the sampled value in time $M/K$. If collisions are many, $F\ge K$, we do not sample; as $F$ is unknown, both cases are run. The table also lets us \emph{draw} random inputs whose values lie in one residue class modulo a random number of size about $K$, by completing random parts outside the block. This class contains about $M/K$ inputs and on average at least $F/K$ colliding pairs, so by the birthday paradox about $(M/K)/\sqrt{F/K}=M/\sqrt{KF}\le M/K$ draws contain a collision. With $K=\sqrt M$ no cost exceeds $\sqrt M$: the table costs as much as the search it saves.
+
+The representation technique~\cite{HGJ10,BCJ11} makes the table smaller at the price of a longer scan. Fix a \emph{radius} $d$. Instead of the part of an input inside the block, the table may hold any subset of the block that differs from this part in exactly $d$ numbers; changing these $d$ numbers back recovers the input. For instance, with a block of four numbers, subsets written as bit strings and $d=1$, the part $1011$ can be stored as $0011$, $1111$, $1001$ or $1010$. So each part can be stored in $R$ ways, one for each choice of $d$ numbers of the block, and one of them is enough: we store only the subsets of the block whose sums lie in a few residue classes modulo a random prime of size about $R$, about $K/R$ subsets in all; if the $R$ ways have different sums, about one of them is stored. In return the scan must guess which $d$ numbers were changed, and how: $R$ choices of the numbers and $2^d$ of the changes. The residue classes leave about one in $R$ of these guesses, and a second table, of about $R$ counts~\cite{AHJKS22}, lists exactly these. So the first table shrinks by the factor $R$, and the scan grows by the factor $2^d$ only. If two of the $R$ ways have equal sums, they are a collision, which is found beforehand.
+
+Let the radius be a fraction $p$ of the size of the block. Then $R\approx K^{H_2(p)}$, where $H_2(p)=-p\log_2p-(1-p)\log_2(1-p)$ is the binary entropy, and $2^d\approx K^p$. So the two tables have about $K/R+R$ entries, about $K^{1-H_2(p)}$ if $H_2(p)\le1/2$, while scans and draws grow by the factor $K^p$. We take the largest such $p<1/2$, the number $p^\ast\approx0.11$ with $H_2(p^\ast)=1/2$. Then the tables and the sampler cost $\sqrt K$, the scan and the draws cost $K^{p^\ast}M/K$, and
+\[\sqrt K=K^{p^\ast}M/K\quad\text{for}\quad K=M^{2/(3-2p^\ast)},\qquad\text{so every cost is}\quad M^{1/(3-2p^\ast)}<M^{0.36},\]
+in place of $M^{1/2}$ with uncompressed tables. \Cref{app:tools} states the tables (\cref{lem:tables}) and the draws (\cref{prop:many}) exactly, and \cref{app:ordinary} contains the proof.
+
+\begin{theorem}\label{thm:modular}
+Two distinct subsets whose sums agree modulo $q<2^n$ can be found with probability at least $2/3$ in quantum time $\Ostar(q^{0.36})$ with as many words of ordinary memory and polynomially many qubits.
+\end{theorem}
+
+For PESS we could apply \cref{thm:modular} with $q=1+\sum_ia_i$, but $q$ can be almost $2^n$. PESS instances allow a much smaller modulus or have many collisions (\cref{fig:flow}). Now $a_1\le\dots\le a_n$ is a PESS instance with $N=2^n$ subsets, values are sums, and $F$ is the surplus.
+
+The numbers $1,2,4,\dots,2^{n-1}$ have no collision, since every integer below $2^n$ has one binary representation; their sum $2^n-1$ is one too large for the promise. Let $A=\sum_{i=1}^n|a_i-2^{i-1}|$ be the \emph{distance} of the instance from these numbers. Instances with few collisions are close to them, a variant of a structural property in~\cite[Section~3.1]{JW24}:
+\begin{equation}\label{eq:structure}
+A<2nF .
+\end{equation}
+
+If $A$ is small, the first few numbers form an instance of the modular problem whose collisions lift to the instance. For example, for $(1,2,4,7)$ the first three numbers and $q=7$ will do: the subsets $\{1,2,4\}$ and $\emptyset$ agree modulo $7$, and as their sums differ by exactly the next number, $\{1,2,4\}$ and $\{7\}$ are a collision of the instance. In general $q$ is one more than the sum of the first few numbers if these satisfy the promise themselves, and otherwise a later number minus the sum of all numbers between it and the first few; in~\cite[Lemmas~9 and~10]{JWZ25} this difference is appended as a further number, and here it serves as the modulus.
+
+\begin{lemma}\label{lem:kernel}
+If $N\ge8A$ and $\ell$ is the integer with $8A\le2^\ell<16A$, then $\ell\le n$, and in polynomial time one can compute $q<2^\ell$ and a map from collisions of $a_1,\dots,a_\ell$ modulo $q$ to collisions of the instance.
+\end{lemma}
+
+If $A$ is large, there are many collisions by~\eqref{eq:structure}, and short lists of numbers contain them. Read a subset as a binary number, its \emph{index}. Its sum differs from its index by a number in an interval of length $A$, so two subsets with the same sum have indices at most $A$ apart. Hence some stretch of about $A$ consecutive indices contains its share of the collisions, and the subsets in such a stretch have, up to a common shift, the sums of a short list of numbers.
+
+\begin{lemma}[after~\cite{JWZ25}]\label{lem:cores}
+Let $\zeta=(64n)^2$. In polynomial time one can compute at most $n$ lists of positive integers, with maps from their collisions to collisions of the instance, each with the same number $M'$ of subsets, where $\min\{N,16A\}\le M'<32A$, such that one of them has surplus greater than $M'^2/(\zeta N)$.
+\end{lemma}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=stealth, every node/.style={draw, rounded corners=2pt, align=center, font=\small, inner sep=3pt}]
+\node[text width=8.2cm] (pess) at (0,0) {PESS instance with distance $A$ from $1,2,4,\dots,2^{n-1}$};
+\node[text width=5.6cm] (small) at (-3.3,-1.25) {small $A$: one modular instance\\ with $q<16A$ (\cref{lem:kernel})};
+\node[text width=5.6cm] (large) at (3.3,-1.25) {large $A$: short lists\\ with many collisions (\cref{lem:cores})};
+\node[text width=5.6cm, fill=black!10] (few) at (-3.3,-2.65) {few collisions: the excess sampler,\\ then a table scan};
+\node[text width=5.6cm] (many) at (3.3,-2.65) {many collisions: birthday draws\\ from tables (\cref{prop:many})};
+\draw[->] (pess) -- (small);
+\draw[->] (pess) -- (large);
+\draw[->] (small) -- (few);
+\draw[->] (small) -- (many);
+\draw[->] (large) -- (many);
+\end{tikzpicture}
+\caption{The algorithm of \cref{thm:integer}. Only the excess sampler (shaded) is quantum; the tables, the scans and the draws are classical.}\label{fig:flow}
+\end{figure}
+
+Both lemmas and~\eqref{eq:structure} are proved in \cref{app:ordinary}. For small $A$ we solve the modular instance of \cref{lem:kernel} by \cref{thm:modular}, at cost about $A^{0.36}$. For large $A$ we draw, by \cref{prop:many}, from the lists of \cref{lem:cores}; they have about $A$ subsets, and one of them has surplus at least about $A^2/N$. By the count above the draws cost about $K^{p^\ast}A/\sqrt{K\cdot A^2/N}=K^{p^\ast}\sqrt{N/K}$, whatever $A$ is, as long as the surplus is at least $K$, that is, $A\ge\sqrt{NK}$. So we take
+\[K=N^{1/(2-2p^\ast)}\quad\text{and the threshold}\quad A=\sqrt{NK},\quad\text{so every cost is}\quad\sqrt K<N^{0.281}:\]
+tables and draws balance, and the modular instance costs the same at the threshold. With uncompressed tables the same balance, at $K=N^{1/3}$ and $A=N^{2/3}$, gives back $2^{n/3}$~\cite{JWZ25}.
+
+\begin{theorem}\label{thm:integer}
+PESS can be solved with probability at least $2/3$ in quantum time $\Ostar(2^{0.281n})$ with as many words of ordinary memory and polynomially many qubits.
+\end{theorem}
+
+\begin{corollary}\label{cor:classical}
+PESS instances with $A>4n\,2^{0.781n}$ are solved by a classical algorithm with probability at least $2/3$ in time and memory $\Ostar(2^{0.281n})$.
+\end{corollary}
+
+Only small $A$ uses the sampler, and the threshold $\sqrt{NK}$ is below $2^{n/2}\cdot2^{0.281n}$. As $A\ge2^n-1-\sum_ia_i$, the corollary covers every instance whose numbers sum to at most $2^n-5n\,2^{0.781n}$: the quantum computer is needed only close to $1,2,4,\dots,2^{n-1}$.

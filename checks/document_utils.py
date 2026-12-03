@@ -23,20 +23,50 @@ PRESERVED_REFERENCE_PDFS = {
     'reference/PESS_ICALP_submission.pdf': 'e852d9c9dd4bea071ca6f26b66c182e825398a55c59f1d1faacb08c7ab63d618',
     'reference/PESS_STOC_accessible.pdf': '4ae422a5276a479cd1f26098e5f9fa34f3ce2d5acb6564dd6fe1c8520668c558',
 }
-# The author asked on 22 November 2026 for at most 20 pages "if possible". The revision prompt of
-# 23 November 2026 adds the trade-off and the random-input theorem with complete proofs, which do
-# not fit; the main text up to the references stays near 20 pages, and the appendices hold the
-# refinement and the random-input calculations. Both builds stay within 30 pages in total.
-EDITORIAL_MAX_PAGES = 30
-# The abstract states four results since the merge of 23 November 2026; 250 words in place of 220.
-EDITORIAL_MAX_ABSTRACT_WORDS = 250
+# The author's brief of 24 November 2026 for the complete rewrite set a strict maximum of 20 pages
+# for everything: title page, main text, references, appendices and declarations. On 30 November 2026
+# the author allowed 21 pages for the restructuring that puts the main result first, and later on
+# the same day 23 pages for the rewrite in two levels (informal lemmas in the text, exact ones in
+# the appendices).
+EDITORIAL_MAX_PAGES = 23
+# On 30 November 2026 the author asked for an abstract of at most 180 words that gives the big picture
+# and can be read without background knowledge (250 words before, for four results stated with their bounds).
+EDITORIAL_MAX_ABSTRACT_WORDS = 180
 GUARANTEED_PAGES_AFTER_TITLE = 10
-SECTION_TITLES = ('Introduction', 'Overview', 'Preliminaries', 'Excess sampling and compressed reconstruction', 'Many collisions with the same table', 'From modular to integer sums', 'Time–space trade-off', 'Random inputs', 'Conclusion')
-SECTION_LABELS = ('sec:intro', 'sec:overview', 'sec:prelim', 'sec:sampling', 'sec:collisions', 'sec:integer', 'sec:tradeoff', 'sec:random', 'sec:conclusion')
-APPENDIX_TITLES = ('the exponent 0.2186', 'Random inputs: proof of the moment bounds')
+# Since the rewrite of 24 November 2026: one technique (excess sampling) and its consequences without
+# QRACM (the main result), with short quantum runs, with QRACM and in polynomial space; proofs in
+# Appendices A-G. Since 30 November 2026 the sections follow this order, the main result first.
+# Since the round of the same day for the reading flow (no run-in headings, seven numbered statements
+# in the text) the open questions are a section of their own. A further round of the same day, after an
+# outside critique of the presentation, merged the auxiliary statements: Section 3 has no subsections and
+# proves its reductions, and there are three appendices (tools; proofs for Section 3; proofs for
+# Sections 4 to 6) with five numbered statements in place of seven appendices with eleven.
+# On 3 December 2026 the author asked for a rewrite that leads with the technique: Section 2 states the
+# sampler for every finite abelian group (Cancellation Lemma, Theorem 2.2, Corollary 2.3), and Sections 3
+# to 6 are named after the way in which inputs are recovered from a sampled value.
+SECTION_TITLES = ('Introduction', 'Sampling the excess', 'Recovery from classical tables', 'Short quantum runs',
+                  'Recovery from tables read in superposition', 'Recovery in polynomial space', 'Open questions')
+SECTION_LABELS = ('sec:intro', 'sec:excess', 'sec:ordinary', 'sec:restricted', 'sec:qracm', 'sec:space', 'sec:open')
+# Since the final pass of 3 December 2026 the appendices are uniform: Appendix A holds the tools that several
+# proofs use, and Appendices B to F prove the statements of Sections 2 to 6, one appendix for each section.
+APPENDIX_TITLES = ('Tools: search, tables and draws', 'Proofs for Section 2: the excess sampler',
+                   'Proofs for Section 3: classical tables', 'Proofs for Section 4: short quantum runs',
+                   'Proofs for Section 5: tables read in superposition', 'Proofs for Section 6: polynomial space')
 FIGURE_ASSETS = frozenset()
-INLINE_FIGURE_SOURCES = frozenset()
-CONTENT_ANCHORS = ('Our results', 'Integer sums', 'Time–space trade', 'Modular sums', 'Random inputs', 'The excess.', 'Two halves.', 'A compressed table.', 'Memory', 'Simple sampler', 'Testing a block', 'Tables', 'Residue targets', 'Many collisions', 'Reduction for small', 'Reduction for large', 'Windows', 'Corollary', 'Moments', 'Local limit theorem', 'Declaration on the use of AI tools')
+# Figure 1 (the example 1, 2, 3 and its excess) is drawn in intro.tex, Figure 2 (the algorithm of Theorem 3.4) in ordinary.tex.
+INLINE_FIGURE_SOURCES = frozenset({'intro.tex', 'ordinary.tex'})
+# Only the three statements of the method carry a name in brackets (Cancellation, Excess sampler, Sampler
+# with a prepared factor); the other anchors are the numbers of the statements and of the proofs that
+# stand apart from them.
+CONTENT_ANCHORS = ('Lemma 2.1', 'Cancellation', 'Theorem 2.2', 'Excess sampler', 'Corollary 2.3',
+                   'Theorem 3.1', 'Lemma 3.2', 'Lemma 3.3', 'Theorem 3.4', 'Corollary 3.5', 'Theorem 4.1',
+                   'Theorem 5.1', 'Sampler with a prepared factor', 'Theorem 5.2', 'Theorem 6.1',
+                   'Open questions', 'Formalisation', 'Acknowledgments',
+                   'Lemma A.1', 'Lemma A.2', 'Proposition A.3', 'Proof of Theorem 2.2', 'Proof of Theorem 3.1', 'Proof of Lemma 3.2',
+                   'Proof of Lemma 3.3', 'Proof of Theorem 3.4', 'Proof of Corollary 3.5',
+                   'Proof of Theorem 4.1', 'Proof of Theorem 5.1',
+                   'Proof of Theorem 5.2(a)', 'Proposition E.1', 'Proof of Theorem 5.2(b)',
+                   'Lemma F.1', 'Proof of Theorem 6.1')
 # The bibliography style is the plainurl.bst of the LIPIcs author kit, unchanged.
 LIPICS_RELEASE = 'v2021.1.3'
 CLASS_ASSETS = ('lipics-v2021.cls', 'cc-by.pdf', 'orcid.pdf', 'lipics-logo-bw.pdf')
@@ -241,7 +271,7 @@ def page_layout(texts, aux):
     last_read = 1 + GUARANTEED_PAGES_AFTER_TITLE
     return {'pages': len(texts), 'title_page': 1, 'section_start_pages': sections,
             'references_start_page': references,
-            'main_text_pages_without_title_page_and_bibliography': references - 1 if references else None,
+            'main_text_pages_without_title_page_and_bibliography': references - 2 if references else None,
             'appendix_start_pages': {},
             'pages_read_for_sure': [2, last_read],
             'sections_starting_on_pages_read_for_sure': [t for t, page in sections.items() if page and page <= last_read]}

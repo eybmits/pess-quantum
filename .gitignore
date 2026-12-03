@@ -1,32 +1,22 @@
-# Build products; retain the reviewed PDFs and build report.
+# Build: nur die PDFs behalten
 build/*
 !build/*.pdf
-!build/document_build.json
-visual_review/
 __pycache__/
 *.pyc
 .venv/
 
-# Lean dependencies and generated verification outputs.
+# Lean
 **/.lake/
 *.olean
 *.ilean
-lean/audit-output.txt
-lean/smoke-output.txt
-lean/reject-output.txt
 
-# Editor and operating-system files.
+# System
 .DS_Store
 *.swp
-*.swo
 *~
 
-# Credentials must never be part of the research artifact.
+# Zugangsdaten nie einchecken
 .env
 .env.*
-!.env.example
 *.pem
 *.key
-
-# Local release archives.
-dist/

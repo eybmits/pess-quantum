@@ -1,0 +1,14 @@
+# Ganzzahliges PESS mit QRACM bei Exponent 7/32
+
+Zwei Teilbereiche des QRACM-Beweises verfügen über eigene Lean-Sätze. Dabei ist $A$ die Abweichung der sortierten Gewichte von den Zweierpotenzen und $2^n$ die ursprüngliche Anzahl der Teilmengen.
+
+| Eingabebereich | Formal geprüfte Aussage |
+|---|---|
+| $8A\le 2^n$, $A^{500}\le 2^{401n}$, negativer Spannfehler des gewählten Präfixes | Für positive ganzzahlige Gewichte mit dem PESS-Versprechen prüft Lean die ursprüngliche Sortierung mit Indexpermutation, die berechnete Abweichung, die Auswahl der ersten dyadischen Schwelle, den Spannfehlertest und den Aufruf des ganzzahligen Zeit-Speicher-Verfahrens auf genau diesem Präfix. Die zwei ausgegebenen Teilmengen beziehen sich auf die ursprünglichen Indizes. Der Lauf erzielt Erfolg mindestens $2/3$, Arbeit und klassische Speicherzellen jeweils $O^*(2^{7n/32})$ sowie polynomiell viele aktive Qubits. Das sortierte Array bleibt während des Aufrufs belegt. [Ausführung](Historical/IntegerQRACMSelectedPrefix.lean) · [Präfixschranke](Historical/IntegerQRACMPrefix.lean) |
+| $8A\le 2^n$, $A^{32}\le 2^{21n}$, beliebiger Spannfehler | Die Strukturreduktion liefert einen konkreten Schlüssel mit $q<2^\ell<16A$. Für den modularen Aufruf beweist Lean gültige Kollisionen nach Rückführung auf Originalindizes, Erfolg mindestens $2/3$, Arbeit und klassische Speicherzellen jeweils $O^*(2^{7n/32})$. Der Beweis verwendet die verifizierte modulare Kubikwurzelschranke. Der Ressourcensatz zählt den modularen Aufruf mit seiner eigenen Vorverarbeitung. [Modularer Schlüssel](Historical/IntegerQRACMSmallModulus.lean) |
+
+## Offene Fälle
+
+Für positiven oder verschwindenden Spannfehler und größere Schlüssel im Bereich $A\le 2^{401n/500}$ verwendet Anhang A des Manuskripts überlappende Fenster der Länge $\lfloor 0.512\ell\rfloor$. Der dort benötigte Zeitgewinn hängt von der unteren Defizitschranke und der negativen Potenz des Defizit-Guess ab. Es fehlt ein gemeinsames Ausführungszertifikat für Konstruktion und kohärente Abfrage der komprimierten Tabellen, die Fensterwahl mit abgeschnittener Rotation, die beiden Zeugensuchen und die Fehlerrechnung. [Verifizierte Fourier-Bausteine](Historical/WindowHalves.lean) · [Verifizierter numerischer Selektor](Historical/WindowSelectorAngles.lean)
+
+Bei $A>2^{401n/500}$ erzeugt die Strukturreduktion Kandidaten für die dichte Suche. Die Proposition *Many collisions* benötigt eine gezählte QRACM-Ausführung, die gemessene Stichproben speichert und kohärent nach einem Partner sucht. Die abstrakte Grover-Schranke setzt eine Abdeckungseigenschaft der Nachschlagetabelle voraus. Ihre Instanziierung für die konstruierten Tabellen, die Kosten der Partnersuche und der Gesamterfolg auf demselben Lauf sind offen. Die acht Exponenten der Parameterrechnung sind bereits geprüft. [Markierte Paare](Analysis/CompressedSearch.lean) · [Parameterrechnung](Analysis/Rates.lean)

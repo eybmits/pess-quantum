@@ -1,42 +1,19 @@
 # Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum
 
-**[ICALP version](build/PESS_ICALP.pdf)** (anonymous, for submission) · **[arXiv version](build/PESS_arXiv.pdf)** (the same paper with the author's name) · [Editable LaTeX](manuscript/PESS_Complete_Paper.tex) · [Current supplement](supplement/README.md) · [ICALP preparation](docs/ICALP_2027.md)
+## Inhalt
 
-Private research repository of Markus Baumann, LMU Munich. It holds **one paper** with two builds from the same files: anonymously in the official LIPIcs template for **ICALP 2027, Track A** (27 pages, 20 of them main text without title page and references), and with the author's name in the `article` class for arXiv (25 pages). The only source file that differs is the frame (class and front matter); `make paper` fails if a label or citation has another number in the two builds or if either exceeds 30 pages ([record](audits/merge_2026-11-23.md)).
+| Ordner | Was |
+|---|---|
+| `build/` | PDFs: `PESS_ICALP.pdf` (anonym, LIPIcs, 23 Seiten) und `PESS_arXiv.pdf` (22 Seiten) |
+| `manuscript/` | LaTeX-Quellen beider Fassungen |
+| `supplement/worst_case/` | Endliche Prüfungen (`finite_checks.py`) |
+| `supplement/lean_without_qracm/` | Lean-4.35-Beweise ohne QRACM (Exponenten 9/32 und 9/25), siehe README dort |
+| `supplement/lean_lemmas_3_2_3_3/` | Lean-Datei zu den Lemmata 3.2 und 3.3 |
 
-The paper descends from the version supplied on 10 November 2026, whose PDF and source bundle are preserved in [reference/2026-11-10](reference/2026-11-10/). The LIPIcs version of 17 November, with three results and a ten-page main text, is [archived](history/2026-11-20-lipics-version/README.md), as are the [40-page version](history/2026-11-17-before-short-version/README.md) and the [26-page paper](history/2026-11-10-before-new-version/) before it. [Current validation](checks/submission_revision.json) records pagination and hashes.
-
-## Results and model
-
-The paper has four results. For PESS with `N=2^n` subsets of positive integers with sum below `N−1`, **Theorem 1.1** gives quantum time and a classical table read in superposition (QRACM) of size **`O*(2^(7n/32))`**; the proof gives `0.2186`. Its core is a simpler algorithm with exponent `11/50` (Theorem 6.4), presented in full in Sections 4–6; Appendix A sharpens its parameters. Both exponents are below `1/4`, the exponent that Bhati et al. (FOCS 2026) conjecture to be attainable classically in the worst case; this is a comparison with a conjecture, and no lower bound separates quantum from classical algorithms. **Theorem 1.2** is the trade-off: time `O*(2^(n/2)/S)` with `O*(S)` cells for `1≤S≤2^(n/4)`, without QRACM for `S=1`. **Theorem 1.3** solves the modular problem in `O*(q^(11/40))` with QRACM and in `O*(q^(1/2))` without. **Theorem 1.4**, separate from the rest, solves random inputs (uniform up to `Θ(2^n)`) in time and table size `O*(2^(n/5))` with success probability `1−o(1)`.
-
-QRACM provides coherent access to tables built classically and fixed during each search. Table construction and storage are charged. Polynomial active quantum workspace is separate from the ideal QRACM access device; no result that uses a table is a polynomial-total-memory or hardware-cost claim.
-
-The new ingredient is the excess sampler: at every non-zero frequency the excess `f−1` has a Fourier transform that is a product over the input numbers, so a quantum computer can sample sums attained twice. The sampler with two halves prepares half of the product directly and erases the half through a compressed table of representations; the same table makes a residue class searchable when there are many collisions. Ordinary tables and windows of `log₂S` coordinates give the trade-off. Two reductions by `A=∑|aᵢ−2^(i−1)|` connect modular and integer sums. See [claims and assumptions](docs/CLAIMS.md).
-
-The paper has a title page, nine sections, a declaration on the use of AI tools, the references and two appendices. In the ICALP build: introduction (page 2), overview (4), preliminaries (6), excess sampling and compressed reconstruction with the proof of Theorem 1.3 (7), many collisions (11), from modular to integer sums with Theorem 6.4 (13), time–space trade-off (16), random inputs (17), conclusion, AI declaration and references (20), Appendix A, the proof of Theorem 1.1 (22), Appendix B, the moment bounds for random inputs (24). The pages read for sure, 2–11, contain the introduction, the overview, the preliminaries and Section 4. [Reading guide](docs/READING_GUIDE.md).
-
-The paper merges two versions of 23 November, both archived: the [11/50 version](history/2026-11-23-11-50-version/README.md), its base, and the [19-page version](history/2026-11-23-19-page-version/README.md), from which the trade-off and random inputs come. The [36-page version](history/2026-11-22-36-page-version/README.md) holds what was cut before. Earlier versions are archived under `history/`; the earlier random-inputs proof with success `Ω(n^{-2})` is a [draft note](notes/random-inputs/README.md).
-
-## Reproduction
+## Benutzen
 
 ```sh
-python3 -m pip install -r requirements.txt
-make paper       # build both PDFs, compare their numbering, validate and preflight
-make package     # anonymous ICALP sources and supplement, and the arXiv source archive
-make check       # integrity, recorded evidence and scoped regression checks
+pip install -r requirements.txt
+make paper   # beide PDFs nach build/
+make check   # endliche Prüfungen
 ```
-
-`make paper` writes `build/PESS_ICALP.pdf` and `build/PESS_arXiv.pdf`. Both compile copies of `manuscript/`; for the ICALP build `frame-icalp.tex` takes the place of `frame.tex`, the only file that names the author. The build stops on any LaTeX warning, on any identifying text in the ICALP sources or PDF, and if a label or citation has another number in the two builds. `make package` writes `dist/PESS_ICALP_sources.zip` and `dist/PESS_ICALP_supplement.zip` (anonymous) and `dist/PESS_arXiv_sources.zip` (author named, supplement as ancillary files under `anc/`); each source archive is extracted, compiled with `pdflatex` alone and compared with the built PDF.
-
-PDF work requires `latexmk`, a TeX distribution and Poppler. The source archives contain the active sources, the built bibliography and the unchanged `plainurl.bst`; the ICALP archive also has the unchanged LIPIcs class. [Reproduction instructions](docs/REPRODUCIBILITY.md) distinguish layout validation from mathematical evidence.
-
-The [supplement guide](supplement/README.md) describes safe bounded reproduction, the optional full experiments, and the separate Lean 4.24 check. Original supplied programs and outputs remain unchanged under [supplement/supplied](supplement/supplied/). Fresh validation is recorded separately in [supplement_validation.json](checks/supplement_validation.json).
-
-## Evidence and provenance
-
-The current supplement formalizes the lemma on sum and rank, the carry identities and injectivity, and the lifting arguments of the reductions for small and large `A`, in the form of an earlier version. It does **not** formalize the structural property, the choice of the modulus, the counting in the reduction for large `A` or the quantum algorithms. Theorems 1.1 to 1.4 rest on the written proofs of Sections 4 to 8 and Appendices A and B, which were checked by AI tools and by finite computations ([record](audits/merge_2026-11-23.md)); they have no formal proof, and no human expert has read them. The programs and the Lean file of the supplied package keep the names of earlier versions of the paper: *surplus* for the `F`-value, *deviation* for `A`, *stability* for the structural property of the 36-page version, *rank strip* for the lemma on sum and rank, *kernel* for the modular instance of the reduction for small `A`, *cores* for the lists of the reduction for large `A`, and *sparse* and *dense route* for the procedures for small and large `F`. Numerical experiments check finite identities and inequalities. [Verification scope](docs/VERIFICATION.md) gives the exact boundaries.
-
-The two earlier Lean packages remain unchanged, version-specific historical evidence: the [Lean 4.35 artifact](formalization/README.md) and the [Lean 4.19 components](lean/CURRENT_STATUS.md). Their older manuscript bindings do not certify this version. The 22,020-case diagnostic from October and earlier regression suites likewise retain their original scope.
-
-The private repository identifies the author. The anonymous PDF, source archive and supplement are separate review artifacts. A private push does not submit or publicly release the paper. Consult [GitHub Actions](https://github.com/eybmits/pess-quantum/actions) for the actual commit, [venue preparation](docs/ICALP_2027.md) for policy status, the [15 November review](audits/review_2026-11-15.md) for the latest corrections and remaining minor points, and [revision notes](REVISION_NOTES.md) for preserved history. No public reuse license has been selected for the research; vendored assets retain their own licenses.

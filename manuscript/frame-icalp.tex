@@ -2,7 +2,13 @@
 \documentclass[a4paper,UKenglish,cleveref,autoref,anonymous,numberwithinsect]{lipics-v2021}
 \hideLIPIcs
 \usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
 \renewcommand{\crefrangeconjunction}{--}
+% Where the Lean development for the results without QRACM is: in the supplement of the submission (frame.tex differs).
+\newcommand{\leanwhere}{the supplementary material contains}
+% Who reviewed the outputs of the AI tools (frame.tex names the author).
+\newcommand{\responsible}{The author}
 \bibliographystyle{plainurl}
 \titlerunning{Sampling the Excess}
 \author{Anonymous author(s)}{Anonymous affiliation}{}{}{}
@@ -11,5 +17,5 @@
 \ccsdesc[500]{Theory of computation~Quantum computation theory}
 \ccsdesc[500]{Theory of computation~Design and analysis of algorithms}
 \keywords{Pigeonhole Equal Subset Sum, quantum algorithms, Fourier sampling, representation technique, total search problems}
-\supplement{Test programs and a Lean~4 formalisation of the lifting arguments of Section~6, written for an earlier version, are submitted in anonymised form. No proof depends on them.}
+\supplement{Test programs and two Lean~4 developments, one for the lifting arguments of Lemmas~3.2 and~3.3, written for an earlier version, and one for the results without QRACM (Section~3), are submitted in anonymised form. No proof depends on them.}
 \hypersetup{pdfauthor={Anonymous author(s)}}

@@ -1,7 +1,0 @@
-\begin{abstract}
-In the Pigeonhole Equal Subset Sum problem we are given $n$ positive integers with sum less than $2^n-1$ and must find two distinct subsets with the same sum, which exist by the pigeonhole principle. The best known worst-case bound in terms of $n$, classical or quantum, is $\Ostar(2^{n/3})$ (Jin, Williams and Zhang, ESA 2025).
-
-We give a quantum algorithm with running time $\Ostar(2^{11n/50})=\Ostar(2^{0.22n})$ that reads a classical table of the same size in superposition (QRACM). Its exponent is below $1/4$, the exponent that Bhati et al.\ (FOCS 2026) conjecture to be attainable by a classical algorithm in the worst case. Our main tool is the excess of a sum, the number of subsets attaining it minus one. Sums attained only once have excess zero, and at every non-zero frequency the Fourier transform of the excess is a product over the input numbers. This yields a quantum sampler for sums attained at least twice.
-
-The same approach finds two subsets whose sums agree modulo any $q<2^n$ in time $\Ostar(q^{11/40})$, improving the quantum bound $\Ostar(2^{0.453n})$ of Chukhin et al.\ (2026), and in time $\Ostar(q^{1/2})$ with polynomial memory. For the integer problem the latter gives $\Ostar(2^{n/2})$ in polynomial space, where the best known classical bound is $\Ostar(2^{2n/3})$.
-\end{abstract}

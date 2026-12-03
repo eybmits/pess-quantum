@@ -1,6 +1,0 @@
-PESS/QuantumNumericBoxSchedule.lean:27:0: warning: automatically included section variable(s) unused in theorem `PESS.QuantumNumericBoxSchedule.boxKey_equiv`:
-  [NeZero q]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [NeZero q] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

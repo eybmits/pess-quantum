@@ -1,8 +1,0 @@
-\section{Scope, assumptions, and reproducibility}\label{sec:scope}
-The central difficulty is not the numerical balancing in \eqref{eq:small-balancing}--\eqref{eq:large-balancing}, but the bridges established by the proofs: constructive stability $A<34F$, a collision-preserving modular kernel of size $O(A)$, and small cores retaining excess $\Omega(A^2/N)$. The dense-excess procedure uses only fixed, coherently readable classical tables. In contrast, some quantum-walk algorithms employ a coherently writable quantum dictionary.
-
-\paragraph*{Arithmetic and precision.}
-Every exact rank, residue, comparison, prime, and dynamic-programming operation uses integers with polynomially many bits. The QFT, complex Fourier arithmetic, and controlled flag rotations are approximated. The precision of each attempt is selected from its known running-time cap, not from the unknown $F$. The standard hybrid estimate then bounds implementation error by a small constant. Every returned pair is verified by direct integer or modular arithmetic; a failed attempt can reduce the success probability but cannot create an invalid output.
-
-\paragraph*{What is and is not claimed.}
-The algorithmic and structural statements underlying our main bounds are accompanied by proofs. We rely, as standard background, on quantum amplitude amplification, Grover search, approximate QFT, and elementary prime bounds, cited rather than reproved. This manuscript does not claim an independent gate-level formal verification. Whether the worst-case $\Os(N^{1/4})$ time bound can be obtained with only polynomial total space remains open.
