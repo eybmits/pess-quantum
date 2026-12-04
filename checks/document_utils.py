@@ -44,6 +44,9 @@ GUARANTEED_PAGES_AFTER_TITLE = 10
 # On 3 December 2026 the author asked for a rewrite that leads with the technique: Section 2 states the
 # sampler for every finite abelian group (Cancellation Lemma, Theorem 2.2, Corollary 2.3), and Sections 3
 # to 6 are named after the way in which inputs are recovered from a sampled value.
+# On 4 December 2026, after an outside review, Section 3 states the table lemma and the draw proposition
+# (Lemma 3.1 and Proposition 3.2, before Lemma A.2 and Proposition A.3) and writes its cost balance as
+# equations, and Sections 4 and 6 are cut to one paragraph and their theorem each.
 SECTION_TITLES = ('Introduction', 'Sampling the excess', 'Recovery from classical tables', 'Short quantum runs',
                   'Recovery from tables read in superposition', 'Recovery in polynomial space', 'Open questions')
 SECTION_LABELS = ('sec:intro', 'sec:excess', 'sec:ordinary', 'sec:restricted', 'sec:qracm', 'sec:space', 'sec:open')
@@ -53,17 +56,18 @@ APPENDIX_TITLES = ('Tools: search, tables and draws', 'Proofs for Section 2: the
                    'Proofs for Section 3: classical tables', 'Proofs for Section 4: short quantum runs',
                    'Proofs for Section 5: tables read in superposition', 'Proofs for Section 6: polynomial space')
 FIGURE_ASSETS = frozenset()
-# Figure 1 (the example 1, 2, 3 and its excess) is drawn in intro.tex, Figure 2 (the algorithm of Theorem 3.4) in ordinary.tex.
+# Figure 1 (the example 1, 2, 3 and its excess) is drawn in intro.tex, Figure 2 (the algorithm of Theorem 3.6) in ordinary.tex.
 INLINE_FIGURE_SOURCES = frozenset({'intro.tex', 'ordinary.tex'})
 # Only the three statements of the method carry a name in brackets (Cancellation, Excess sampler, Sampler
 # with a prepared factor); the other anchors are the numbers of the statements and of the proofs that
 # stand apart from them.
 CONTENT_ANCHORS = ('Lemma 2.1', 'Cancellation', 'Theorem 2.2', 'Excess sampler', 'Corollary 2.3',
-                   'Theorem 3.1', 'Lemma 3.2', 'Lemma 3.3', 'Theorem 3.4', 'Corollary 3.5', 'Theorem 4.1',
+                   'Lemma 3.1', 'Proposition 3.2', 'Theorem 3.3', 'Lemma 3.4', 'Lemma 3.5', 'Theorem 3.6',
+                   'Corollary 3.7', 'Theorem 4.1',
                    'Theorem 5.1', 'Sampler with a prepared factor', 'Theorem 5.2', 'Theorem 6.1',
                    'Open questions', 'Formalisation', 'Acknowledgments',
-                   'Lemma A.1', 'Lemma A.2', 'Proposition A.3', 'Proof of Theorem 2.2', 'Proof of Theorem 3.1', 'Proof of Lemma 3.2',
-                   'Proof of Lemma 3.3', 'Proof of Theorem 3.4', 'Proof of Corollary 3.5',
+                   'Lemma A.1', 'Proof of Lemma 3.1', 'Proof of Proposition 3.2', 'Proof of Theorem 2.2', 'Proof of Theorem 3.3',
+                   'Proof of Lemma 3.4', 'Proof of Lemma 3.5', 'Proof of Theorem 3.6', 'Proof of Corollary 3.7',
                    'Proof of Theorem 4.1', 'Proof of Theorem 5.1',
                    'Proof of Theorem 5.2(a)', 'Proposition E.1', 'Proof of Theorem 5.2(b)',
                    'Lemma F.1', 'Proof of Theorem 6.1')

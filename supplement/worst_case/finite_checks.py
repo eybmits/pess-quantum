@@ -12,12 +12,12 @@ beta = 1/(3 - 2p*) and alpha = 1/(4(1 - p*)).
      exponents 0.2738 and 0.2190. Theorem 5.1: the error bounds and the cap of its proof for
      7 <= l <= 3000, and the lower bound 2/q for a non-zero factor.
   2. Exponents without QRACM, in exact rational arithmetic on an interval that contains p*
-     (bisection; H_2 is evaluated in floating point with an explicit margin). Theorem 3.1:
-     beta < 0.36 and the identities of its proof. Theorem 3.4: alpha < 0.281 and the
+     (bisection; H_2 is evaluated in floating point with an explicit margin). Theorem 3.3:
+     beta < 0.36 and the identities of its proof. Theorem 3.6: alpha < 0.281 and the
      identities of its proof, among them (1/2 + alpha) beta = alpha. Both with the floors of
-     the proofs for every l and n in a range. Corollary 3.5: 1/2 + alpha < 0.781, also with
+     the proofs for every l and n in a range. Corollary 3.7: 1/2 + alpha < 0.781, also with
      the floor of the proof, and the sentence after it: a sum of at most 2^n - 5n 2^(0.781n)
-     puts an instance above the threshold, for every n. Lemma A.2: for the test for short relations the
+     puts an instance above the threshold, for every n. Lemma 3.1: for the test for short relations the
      hypergeometric bound 1/(2d+1) and the cost exponents H_2(2p)/2 + p <= 1 - H_2(p), at most
      0.4902 at p*; for the radius d = floor(ph), R <= K^(H_2(p)) and
      K/R <= (2/p)(h+1) K^(1 - H_2(p)), for p = p*, 1/10 and 1/250 and 2/p <= h <= 2000; and
@@ -31,20 +31,20 @@ beta = 1/(3 - 2p*) and alpha = 1/(4(1 - p*)).
      returns the input among inputs with the target sum, never the excluded input, and the
      number of addresses is within the bound of the lemma.
   4. Structure. Display (3) of Section 3, A < 2nF, on every sorted instance with at most 5
-     numbers; Lemma 3.2 (q < 2^l, 2^l - A <= q, s_l < 2q, the lifting of every modular
-     collision) and Lemma 3.3 (the union of two adjacent segments has the sums of
+     numbers; Lemma 3.4 (q < 2^l, 2^l - A <= q, s_l < 2q, the lifting of every modular
+     collision) and Lemma 3.5 (the union of two adjacent segments has the sums of
      (a_1..a_l, c_j), and one union has surplus above M'^2/(zeta N) with zeta = (64n)^2) on
      every sorted instance with at most 7 numbers close to 1, 2, 4, ... and on random instances
      with up to 14.
   5. Samplers on random modular keys with q < M <= 2q, odd and even l: display (1) and
      Lemma 2.1 of Section 2, the constants of Theorem 2.2, the real amplitudes and the bound
      on the flag probability in the proof of Theorem 4.1, the appended numbers 2^i q of the
-     proof of Theorem 3.1, and the two halves of the proof of Theorem 5.1: the prepared state,
+     proof of Theorem 3.3, and the two halves of the proof of Theorem 5.1: the prepared state,
      the missing factor, t = 0 included, and the constants. Section 2 in general, on random
      additive functions into products of up to three cyclic groups: the product formula,
      X_0 = M - |G|, Parseval's identity, display (1), the constants of Theorem 2.2, and the
      initial segment of the lists in the proof of Corollary 2.3.
-  6. Lemma A.2 at small scale. The test for short relations on small blocks with a planted
+  6. Lemma 3.1 at small scale. The test for short relations on small blocks with a planted
      short relation and without one. The table, without caps, for the compressed table (d = 1,
      and d = 2 with R^2 > K/h), the ordinary table (d = 0) and a block that is not injective
      but has no short relation: a collision is returned or every address returns nothing or an
@@ -178,7 +178,7 @@ def exponents_ordinary_memory():
     # beta and alpha increase with p
     assert Fr(359715, 10**6) < beta(lo) < beta(hi) < Fr(359725, 10**6) < Fr(36, 100)     # 0.35972 < 0.36
     assert Fr(280905, 10**6) < alpha(lo) < alpha(hi) < Fr(280915, 10**6) < Fr(281, 1000)  # 0.28091 < 0.281
-    # the identities of the proofs of Theorems 3.1 and 3.4 are identities of rational
+    # the identities of the proofs of Theorems 3.3 and 3.6 are identities of rational
     # functions of p; they are checked exactly at more points than their degrees
     for p in (lo, hi, Fr(1, 9), Fr(1, 10), Fr(1, 250), Fr(1, 3), Fr(2, 5)):
         b, a = beta(p), alpha(p)
@@ -188,7 +188,7 @@ def exponents_ordinary_memory():
         assert (Fr(1, 2) + a) * b == a and a / b == Fr(1, 2) + a   # the threshold N^(1/2 + alpha) = sqrt(N K)
         assert 2 * p * a + Fr(1, 2) - a == a
     assert 2 * beta(hi) < 1 and Fr(1, 2) + alpha(hi) < 1     # h_0 <= l; N >= 8A for small A
-    # Lemma A.2, the test for short relations: the cost exponent H_2(2p)/2 + p increases with p <= 1/4
+    # Lemma 3.1, the test for short relations: the cost exponent H_2(2p)/2 + p increases with p <= 1/4
     assert h2_bounds(2 * hi)[1] / 2 + hi <= Fr(4902, 10**4)
     for h in range(4, 121):                                  # a relation of support j <= 2d <= h/2, I' of size floor(h/2)
         size = h // 2; total = math.comb(h, size)
@@ -216,14 +216,14 @@ def exponents_ordinary_memory():
             if name == 'p*':
                 assert 4 * d <= h
                 assert math.log2(math.comb((h + 1) // 2, d)) + d <= 0.4902 * h + math.log2(h + 1)   # cost of the test for short relations
-    # Theorem 3.1 with the floors of its proof: h_0 = floor(2 beta l), d = floor(p* h_0), K = 2^(h_0)
+    # Theorem 3.3 with the floors of its proof: h_0 = floor(2 beta l), d = floor(p* h_0), K = 2^(h_0)
     for l in range(10, 3001):
         h0 = same_floor(2 * beta(lo) * l, 2 * beta(hi) * l); d0 = radii[h0]
         assert 3 <= h0 <= l and 4 * d0 <= h0
         assert Fr(h0, 2) <= beta(hi) * l                                       # sampler, test and table: sqrt(K)
         assert l - h0 + d0 <= beta(lo) * l + 1                                 # scan of the addresses
         assert hi * h0 + l - h0 <= beta(lo) * l + 1                            # draws: K^p M / K
-    # Theorem 3.4 with the floors of its proof: K = 2^(h_0), h_0 = floor(2 alpha n), threshold 4n sqrt(N K)
+    # Theorem 3.6 with the floors of its proof: K = 2^(h_0), h_0 = floor(2 alpha n), threshold 4n sqrt(N K)
     first_n = None
     for n in range(3000, 9, -1):
         h0 = same_floor(2 * alpha(lo) * n, 2 * alpha(hi) * n)
@@ -238,7 +238,7 @@ def exponents_ordinary_memory():
         # small A: q < 16A <= 64n sqrt(N K), and (64n sqrt(N K))^beta <= (64n)^beta N^alpha
         assert float(beta(hi)) * (n + h0) / 2 <= float(alpha(hi)) * n + 1e-9
     assert first_n is not None and first_n <= 100
-    # Corollary 3.5: the threshold 4n sqrt(N K) of Theorem 3.4 is at most 4n 2^((1/2 + alpha) n) < 4n 2^(0.781 n);
+    # Corollary 3.7: the threshold 4n sqrt(N K) of Theorem 3.6 is at most 4n 2^((1/2 + alpha) n) < 4n 2^(0.781 n);
     # and as A >= 2^n - 1 - (the sum of the numbers), a sum of at most 2^n - 5n 2^(0.781 n) gives
     # A >= 5n 2^(0.781 n) - 1 > 4n 2^(0.781 n), as n 2^(0.781 n) > 1 for every n >= 1
     assert Fr(1, 2) + alpha(hi) < Fr(781, 1000)
@@ -287,7 +287,7 @@ def exponents_ordinary_memory():
             if J * J * a >= 1:                                                 # sin(theta) >= 1/J
                 assert average >= 0.25 * (1 - 1e-9), (a, J)
             cases += 1
-    # Lemma A.2, the constants of its proof: lambda >= 8, c_0 >= 1, xi = 1 + 4 c_0 lambda^2
+    # Lemma 3.1, the constants of its proof: lambda >= 8, c_0 >= 1, xi = 1 + 4 c_0 lambda^2
     for lam_ in (8, 9, 16, 100, 10**4):
         assert math.exp(-lam_) <= 1 / (4 * lam_) and Fr(4, lam_) <= Fr(1, 2)
         assert 2 * math.exp(-lam_) + 2 / (4 * lam_) <= 1 / lam_                # the four exceptions of part (2)
@@ -449,17 +449,17 @@ def check_instance(a, stats):
     assert 1 <= A <= 2 * n * (F + e_n) - e_n < 2 * n * F and e_n < 0
     stats['display (3)'] += 1
     if N < 8 * A:
-        assert N < 16 * A and F * zeta > N                                    # Lemma 3.3: the instance itself, M' = N
+        assert N < 16 * A and F * zeta > N                                    # Lemma 3.5: the instance itself, M' = N
         return
     l = next(k for k in range(1, n + 1) if 8 * A <= (1 << k) < 16 * A)
     Q = 1 << l
     e = list(itertools.accumulate(eta))
     pre = subset_sums(a[:l])
-    if e[l - 1] < 0:                                                          # Lemma 3.2, first case
+    if e[l - 1] < 0:                                                          # Lemma 3.4, first case
         q = sum(a[:l]) + 1
         assert q < Q and int(pre.max()) < q
-        stats['Lemma 3.2, prefix'] += 1
-    else:                                                                     # Lemma 3.2, second case
+        stats['Lemma 3.4, prefix'] += 1
+    else:                                                                     # Lemma 3.4, second case
         assert l < n
         carry = {j: a[j] - sum(a[l:j]) for j in range(l, n)}                  # 0-based j is position j+1 of the paper
         j = min(carry, key=carry.get); q = carry[j]
@@ -469,7 +469,7 @@ def check_instance(a, stats):
         assert all(a[i] >= 1 << i for i in range(l, first_small))
         assert all(abs(c - Q) <= A for c in carry.values())
         assert Q - A <= q < Q and sum(a[:l]) <= Q - 1 + A < 2 * q
-        stats['Lemma 3.2, carry'] += 1
+        stats['Lemma 3.4, carry'] += 1
         order = np.argsort(pre % q, kind='stable')
         res = pre % q
         for r1, r2 in zip(order, order[1:]):
@@ -481,7 +481,7 @@ def check_instance(a, stats):
             if diff == q:                                                     # lift: phi^1 of lo against phi^0 of hi
                 assert int(pre[lo]) + a[j] == int(pre[hi]) + sum(a[l:j])
                 stats['lifted'] += 1
-    # Lemma 3.3
+    # Lemma 3.5
     if l == n:
         assert N < 16 * A and F * zeta > N                                    # the instance itself, M' = N
         return
@@ -501,11 +501,11 @@ def check_instance(a, stats):
         lifted = subset_sums(list(a[:l]) + [a[j] - sum(a[l:j])])
         shift = int(union.min()) - int(lifted.min())
         assert sorted((union - shift).tolist()) == sorted(lifted.tolist())   # the sums of (a_1..a_l, c_j), shifted
-    stats['Lemma 3.3'] += 1
+    stats['Lemma 3.5'] += 1
 
 
 def structure(max_n=7, random_trials=4000):
-    stats = {'display (3)': 0, 'Lemma 3.2, prefix': 0, 'Lemma 3.2, carry': 0, 'lifted': 0, 'Lemma 3.3': 0}
+    stats = {'display (3)': 0, 'Lemma 3.4, prefix': 0, 'Lemma 3.4, carry': 0, 'lifted': 0, 'Lemma 3.5': 0}
 
     def rec(prefix, n, budget):                         # all sorted lists close to the powers of two
         i = len(prefix)
@@ -536,7 +536,7 @@ def structure(max_n=7, random_trials=4000):
         a = sorted(max(1, (1 << i) + random.randint(-scale, scale) * (1 if i < n - 1 else 0) - (scale if i == n - 1 else 0)) for i in range(n))
         if sum(a) < (1 << n) - 1:
             check_instance(a, stats)
-    assert stats['Lemma 3.2, carry'] > 1000 and stats['lifted'] > 1000 and stats['Lemma 3.3'] > 1000
+    assert stats['Lemma 3.4, carry'] > 1000 and stats['lifted'] > 1000 and stats['Lemma 3.5'] > 1000
     return stats
 
 
@@ -546,7 +546,7 @@ def samplers(trials=200):
     for trial in range(trials):
         l = 6 + trial % 8                                 # l = 6..13, odd and even
         M = 1 << l
-        q = random.randint(M // 2 + 1, M - 1)             # q < M <= 2q, as at the end of Section 2 and in the proof of Theorem 3.1
+        q = random.randint(M // 2 + 1, M - 1)             # q < M <= 2q, as at the end of Section 2 and in the proof of Theorem 3.3
         if trial % 3 == 0:
             w = [((1 << i) + random.randint(0, 2)) % q for i in range(l)]
         else:
@@ -605,7 +605,7 @@ def samplers(trials=200):
         assert np.all(2 * least <= lam2 / 2 + 1e-6)             # nothing is clipped, with the factor 2 of j(t)
         flag2 = mass / (lam2 ** 2 * (Kj[0] + Kj[1]))
         assert flag2 >= 1 / (128 * K) - 1e-12 and 1 / math.ceil(12 * math.sqrt(K)) <= math.sqrt(flag2) + 1e-12
-        # proof of Theorem 3.1: the integer key with the appended numbers 2^i q, 2^i <= l
+        # proof of Theorem 3.3: the integer key with the appended numbers 2^i q, 2^i <= l
         s = l.bit_length()                                                         # ceil(log2(l + 1))
         assert 1 << (s - 1) < l + 1 <= 1 << s and int(integer_sums.max()) < l * q
         hat = subset_sums(w + [q << i for i in range(s)])
@@ -680,7 +680,7 @@ def primes_between(lo, hi):
 
 
 def short_relations(trials=400):
-    """The first step of Lemma A.2 on small blocks. With one planted short relation the test finds it at least
+    """The first step of Lemma 3.1 on small blocks. With one planted short relation the test finds it at least
     as often as 1/(2d+1) says; every relation that it reports is a short relation; without a short relation
     it reports nothing."""
     def vectors(coords, d):
@@ -840,7 +840,7 @@ def examples():
     assert ways == {'0011', '1111', '1001', '1010'} and len(ways) == math.comb(4, 1)
     a = [1, 2, 4, 7]                                        # Section 3: the first three numbers and q = 7
     assert sum(a) < 2 ** 4 - 1 and sum(abs(x - 2 ** i) for i, x in enumerate(a)) == 1
-    assert 8 * 1 <= 2 ** 3 < 16 * 1                         # l = 3 in Lemma 3.2
+    assert 8 * 1 <= 2 ** 3 < 16 * 1                         # l = 3 in Lemma 3.4
     assert (1 + 2 + 4) % 7 == 0 % 7 and (1 + 2 + 4) - 0 == a[3]
     assert f_value(subset_sums(a)) == 1                     # {1, 2, 4} and {7} are the only collision
     return 4
@@ -852,10 +852,10 @@ if __name__ == '__main__':
           'l = 7..3000' % exponents_qracm())
     e = exponents_ordinary_memory()
     print('exponents without QRACM: p* in (%.12f, %.12f), beta < %.6f < 0.36, alpha < %.6f < 0.281; identities of '
-          'Theorems 3.1 and 3.4, also with floors (Theorem 3.4 for every n from %d to 3000); the test for short relations '
-          'and the radius floor(ph) of Lemma A.2, and the constants of its proof'
+          'Theorems 3.3 and 3.6, also with floors (Theorem 3.6 for every n from %d to 3000); the test for short relations '
+          'and the radius floor(ph) of Lemma 3.1, and the constants of its proof'
           % (float(e['p'][0]), float(e['p'][1]), float(e['beta']), float(e['alpha']), e['first_n']))
-    print('classical case: Corollary 3.5, 1/2 + alpha < 0.781, also with the floor of the proof for n = 10..3000; a sum '
+    print('classical case: Corollary 3.7, 1/2 + alpha < 0.781, also with the floor of the proof for n = 10..3000; a sum '
           'of at most 2^n - 5n 2^(0.781n) puts an instance above the threshold for n = 1..3000')
     print('short runs: Theorem 4.1 on %d values of p in (0, p*]; p = 1/250 gives tau <= %.6f <= 0.33 and '
           'gamma <= %.6f <= 1/75; Lemma A.1 in %d cases' % (e['grid'], float(e['tau_250']), float(e['lam_250']), e['short']))
@@ -865,19 +865,19 @@ if __name__ == '__main__':
     print('polynomial space: addresses and decoder of Lemma F.1 on %d small keys, %d inputs: every input decoded '
           'from its address, at most B + 1 candidate chunks, addresses within the bound' % (g['keys'], g['inputs']))
     s = structure()
-    print('structure: display (3) on %d instances; Lemma 3.2 on %d instances with a PESS prefix and %d with a carry modulus, '
-          '%d modular collisions lifted; Lemma 3.3 on %d instances'
-          % (s['display (3)'], s['Lemma 3.2, prefix'], s['Lemma 3.2, carry'], s['lifted'], s['Lemma 3.3']))
+    print('structure: display (3) on %d instances; Lemma 3.4 on %d instances with a PESS prefix and %d with a carry modulus, '
+          '%d modular collisions lifted; Lemma 3.5 on %d instances'
+          % (s['display (3)'], s['Lemma 3.4, prefix'], s['Lemma 3.4, carry'], s['lifted'], s['Lemma 3.5']))
     print('samplers: display (1), Lemma 2.1, Theorem 2.2, the amplitudes of Theorem 4.1, the appended numbers of '
-          'Theorem 3.1 and the two halves of Theorem 5.1 on %d modular keys (the sums of both halves distinct '
+          'Theorem 3.3 and the two halves of Theorem 5.1 on %d modular keys (the sums of both halves distinct '
           'modulo q on %d of them)' % samplers())
     print('samplers in general: the product formula, Parseval and display (1) on %d additive functions into products of '
           'cyclic groups; the constants of Theorem 2.2 on %d of them, the initial segment of Corollary 2.3 on %d'
           % general_sampler())
-    print('short relations (Lemma A.2, first step): a planted short relation is found in at least %.0f%% of the runs of '
+    print('short relations (Lemma 3.1, first step): a planted short relation is found in at least %.0f%% of the runs of '
           'the test, every reported relation is one, and none is reported without one' % (100 * short_relations()))
     c, r, k, col = table()
-    print('table (Lemma A.2): %d returned inputs, all with the target value; a fixed input is found in %.1f%% of the trials '
+    print('table (Lemma 3.1): %d returned inputs, all with the target value; a fixed input is found in %.1f%% of the trials '
           'with 8 labels; addresses for a random residue / expected number = %.3f; a collision returned in %d trials'
           % (k, 100 * c, r, col))
     print('examples: Figure 1 and the numbers 1, 1, 1 of Section 2, the four ways to store 1011 and the instance '
