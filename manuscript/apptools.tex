@@ -44,6 +44,8 @@ Let $0\le p\le p^\ast$ and $d=\floor{ph}$. A randomised classical procedure with
 
 A collision is as good as a table: if the procedure returns a collision with probability at least $1/2$, we are done. Otherwise it returns a table with probability at least $1/2$, and by part~(2) a returned table then misses a fixed input, for one of its two targets, with probability at most $2/\lambda$; the bounds of parts~(3) and~(4) at most double. We assume this below.
 
+\emph{Typed tables.} The construction also works with types. Split the block at random into a few groups, and prescribe in each the fractions of zeros and of ones that the pivot changes, and for signed words the symbol law. Let $a$, $r$ and $z_0$ be the group-weighted entropies per block coordinate of the pivot, of the pivot given the input, and of the correction; up to factors $2^{o(h)}$ there are $2^{ah}$ pivots, $2^{rh}$ representations of a typical input and $2^{z_0h}$ corrections. With labels modulo a prime of size $2^{Rh}$, $R<r$, the proof gives parts~(1) to~(4) at cost $2^{\max\{R,a-R\}h+o(h)}$, with $2^{(z_0-R)h+o(h)}$ addresses per assignment outside the block, if the pivots of a typical input have distinct sums.
+
 \begin{proposition}\label{prop:many}
 Let an integer key have $M$ inputs and surplus at least $\Delta$, and let $0\le p\le p^\ast$ and $K=2^h\le\min\{M,\Delta\}$. Then a collision is found with probability at least $2/3$ in classical time and memory $\Ostar\big(K^{1-H_2(p)}+K^pM/\sqrt{K\Delta}\big)$, for the tables and for the draws.
 \end{proposition}

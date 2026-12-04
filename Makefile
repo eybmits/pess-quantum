@@ -6,6 +6,7 @@ PYTHON ?= python3
 paper:
 	$(PYTHON) build_paper.py
 
-# Endliche Prüfungen (etwa zwei Minuten).
+# Rechenzertifikate der Anhänge C und E und endliche Prüfungen (etwa eine Minute).
 check:
+	cd supplement/certificates && $(PYTHON) verify.py
 	$(PYTHON) -I supplement/worst_case/finite_checks.py

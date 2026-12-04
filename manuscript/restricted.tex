@@ -1,6 +1,6 @@
 \section{Short quantum runs}\label{sec:restricted}
 
-In the algorithm of \cref{thm:integer} only the excess sampler is quantum (\cref{fig:flow}). But it is one long quantum computation: about $\sqrt F$ rounds on a modular instance of surplus $F$, up to $2^{0.281n}$ steps, during which the quantum state must stay intact, before anything is measured. How short can the quantum computations be, if the total time is to stay below $2^{n/3}$?
+In the algorithm of \cref{thm:integer} only the excess sampler is quantum (\cref{fig:flow}). But it is one long quantum computation: about $\sqrt F$ rounds on a modular instance of surplus $F$, up to $2^{10n/37}$ steps, during which the quantum state must stay intact, before anything is measured. How short can the quantum computations be, if the total time is to stay below $2^{n/3}$?
 
 Amplitude amplification can be cut into short runs, at a price. The sampler sets its flag with probability about $1/F$, and $j$ rounds raise this probability to about $j^2/F$. So runs of at most $J$ rounds, each measured at its end and repeated until one succeeds, need about $F/J^2$ runs and $F/J$ rounds in all, instead of $\sqrt F$~\cite{BBHT98}.
 
@@ -11,4 +11,4 @@ For every $\eta>0$ there is an $\eps>0$ such that PESS can be solved with probab
 \[\tau=\frac{1-H}{3-2H-2p}\qquad\text{and}\qquad\gamma=\frac H{3-2H-2p}.\]
 \end{theorem}
 
-For instance $p=1/250$ gives total time $\Ostar(2^{0.33n})$ with runs of $\Ostar(2^{n/75})$ gates, and $p=p^\ast$ gives back $\Ostar(2^{0.281n})$. The theorem bounds the length of each quantum computation, not the total work: the classical memory is exponential, and unless $p=p^\ast$ so is the number of runs. For runs of polynomial length, $p\to0$, the bound tends to $2^{n/3}$.
+For instance $p=1/250$ gives total time $\Ostar(2^{0.33n})$ with runs of $\Ostar(2^{n/75})$ gates, and $p=p^\ast$ gives back the elementary variant, $\Ostar(2^{0.281n})$. The theorem bounds the length of each quantum computation, not the total work: the classical memory is exponential, and unless $p=p^\ast$ so is the number of runs. For runs of polynomial length, $p\to0$, the bound tends to $2^{n/3}$.

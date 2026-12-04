@@ -1,8 +1,8 @@
 \section{Proofs for Section~3: classical tables}\label{app:ordinary}
 
-We prove \cref{thm:modular}, \eqref{eq:structure}, \cref{lem:kernel,lem:cores}, \cref{thm:integer} and \cref{cor:classical}.
+We prove the elementary variant, \eqref{eq:structure} and \cref{lem:kernel,lem:cores}, then the three searches (\cref{lem:four,lem:short,lem:dense}) and \cref{thm:modular,thm:integer,cor:classical}.
 
-\begin{proof}[Proof of \cref{thm:modular}]
+\begin{proof}[Proof of the elementary bound $q^{0.36}$]
 Keep the first $\ell=\floor{\log_2q}+1\le n$ numbers, reduced modulo $q$, so that $q<M\le2q$ and $F\ge1$. Let $p=p^\ast$ and $\beta=1/(3-2p)$, and let the block consist of the first $h=\floor{2\beta\ell}$ coordinates, with $K=2^h$ and the radius $d=\floor{ph}$. We run two procedures within their time bounds, one for $F\le K$ and one for $F\ge K$.
 
 If $F\le K$, we sample and scan. An input with residue $v$ has one of the integer sums $v+\mu q$, $0\le\mu<\ell$, as its sum is below $\ell q$. For every power of two $\Gamma\le2K$ run \cref{thm:sampler}, and for the returned residue $v$ build a table of \cref{lem:tables} for the integer key, evaluate every address for every target $v+\mu q$, $0\le\mu<\ell$, and return two distinct inputs that are found. For the right $\Gamma$ we have $f_v\ge2$ with probability at least $1/10$. Then, by part~(2) for each of two fixed inputs with value $v$, a collision is returned or both inputs are found, except with probability $2/\lambda$. The cost is $\Ostar(\sqrt K)=\Ostar(2^{\beta\ell})$ for the sampler and the table, and $\Ostar(2^dM/K)=\Ostar(2^{\ell-(1-p)h})=\Ostar(2^{\beta\ell})$ for the scan, as $1-2\beta(1-p)=\beta$.
@@ -30,16 +30,48 @@ As $2^\ell<16A\le2N$, we have $\ell\le n$. If $e_\ell<0$, take $q=s_\ell+1<2^\el
 If $N<16A$, the instance itself will do: then $M'=N$, and $F>A/(2n)>N/\zeta$ by~\eqref{eq:structure}. Otherwise let $\ell$ be as in \cref{lem:kernel}, so that $\ell<n$, and let the \emph{index} of a subset $x$ be the binary number $\sum_i2^{i-1}x_i$. Its sum differs from its index by $\sum_i\eta_ix_i$, a number in an interval of length $A$, so two subsets with the same sum have indices at most $A$ apart. Divide the indices into $N/2^\ell$ \emph{segments} of $2^\ell$ consecutive indices. As $2^\ell>A$, subsets in non-adjacent segments have different sums, so $F=\sum_\nu F_\nu+\sum_\nu F'_\nu$, where $F_\nu$ is the surplus of segment $\nu$ and $F'_\nu$ the number of sums common to segments $\nu$ and $\nu+1$, and every term occurs in the surplus $F_\nu+F_{\nu+1}+F'_\nu$ of the union of some pair of adjacent segments. There are fewer than $N/2^\ell$ pairs, so one of these unions has surplus greater than $F2^\ell/N$. From a segment to the next, some bit $j>\ell$ switches on and the bits between $\ell$ and $j$ switch off, so the union has, up to a common shift, the sums of $(a_1,\dots,a_\ell,c_j)$, by~\eqref{eq:lift}. Return these $n-\ell$ lists, each with $M'=2^{\ell+1}$ subsets; their numbers are positive, as $c_j\ge2^\ell-A>0$. Then $16A\le M'<32A$ and $F2^\ell/N>AM'/(4nN)>M'^2/(\zeta N)$, again by~\eqref{eq:structure}.
 \end{proof}
 
-\begin{proof}[Proof of \cref{thm:integer}]
+\begin{proof}[Proof of the elementary bound $2^{0.281n}$]
 Let $p=p^\ast$, $\alpha=1/(4(1-p))$ and $\beta=1/(3-2p)$, so that $\alpha(2-2p)=1/2$ and $(1/2+\alpha)\beta=\alpha$. Let $K=2^h$, $h=\floor{2\alpha n}$; as $2\alpha<1$, $N\ge\zeta K$ for large $n$.
 
-If $A\le4n\sqrt{NK}$, then $N\ge8A$, and \cref{lem:kernel} gives $\ell$ and $q<16A$. The algorithm of \cref{thm:modular}, applied to $a_1,\dots,a_\ell$ and $q$, finds a collision modulo $q$, in time and memory $\Ostar(q^\beta)=\Ostar(N^{(1/2+\alpha)\beta})=\Ostar(N^\alpha)$ by its proof, and \cref{lem:kernel} lifts the collision.
+If $A\le4n\sqrt{NK}$, then $N\ge8A$, and \cref{lem:kernel} gives $\ell$ and $q<16A$. The elementary algorithm modulo $q$, applied to $a_1,\dots,a_\ell$ and $q$, finds a collision modulo $q$, in time and memory $\Ostar(q^\beta)=\Ostar(N^{(1/2+\alpha)\beta})=\Ostar(N^\alpha)$ by its proof, and \cref{lem:kernel} lifts the collision.
 
-If $A>4n\sqrt{NK}$, apply \cref{prop:many} to the integer key of each list of \cref{lem:cores}, with this $K$ and $\Delta=\ceil{M'^2/(\zeta N)}$, and lift the collision. One list has surplus at least $\Delta$, and $K\le\min\{M',\Delta\}$, as $M'\ge\min\{N,16A\}\ge64n\sqrt{NK}$. The tables cost $\Ostar(\sqrt K)=\Ostar(N^\alpha)$, as $H_2(p)=1/2$. The draws cost $\Ostar(K^p\sqrt{N/K})=\Ostar(N^\alpha)$, as $M'/\sqrt\Delta\le\sqrt{\zeta N}$ and $2p\alpha+1/2-\alpha=\alpha$. This case uses no quantum computation.
+If $A>4n\sqrt{NK}$, apply \cref{prop:many} to the integer key of each list of \cref{lem:cores}, with this $K$ and $\Delta=\ceil{M'^2/(\zeta N)}$, and lift the collision. One list has surplus at least $\Delta$, and $K\le\min\{M',\Delta\}$, as $M'\ge\min\{N,16A\}\ge64n\sqrt{NK}$. The tables cost $\Ostar(\sqrt K)=\Ostar(N^\alpha)$, as $H_2(p)=1/2$. The draws cost $\Ostar(K^p\sqrt{N/K})=\Ostar(N^\alpha)$, as $M'/\sqrt\Delta\le\sqrt{\zeta N}$ and $2p\alpha+1/2-\alpha=\alpha$. This case uses no quantum computation, and it contains every instance with $A>4n\,2^{0.781n}$, as $4n\sqrt{NK}<4n\,2^{0.781n}$.
 
 So the time and the memory are $\Ostar(N^\alpha)$, and $\alpha<0.281$.
 \end{proof}
 
-\begin{proof}[Proof of \cref{cor:classical}]
-In the proof of \cref{thm:integer} we have $4n\sqrt{NK}\le4n\,2^{(1/2+\alpha)n}<4n\,2^{0.781n}$. So these instances fall under its second case, which is classical.
+Now the three searches. In them a key has $m$ coordinates, and a \emph{relation} is a non-zero $\eps\in\{-1,0,1\}^m$ with $\sum_ia_i\eps_i=0$; its positive and negative parts are a collision.
+
+\begin{lemma}[Four-list search]\label{lem:four}
+For an integer key and a target, a classical procedure with time and memory $\Ostar(2^{(2H_2(1/8)-3/4)m})$ returns a collision, or any fixed input with the target value with probability at least $1/2$.
+\end{lemma}
+
+\begin{proof}
+This is the algorithm of~\cite{HGJ10} with random primes. If $F\ge2^m/(100(m+1)^3)$, \cref{prop:many} with $p=0$ and $K=2^{\floor{m/3}}$ finds a collision in time $\Ostar(2^{m/3})$. Otherwise a restriction to $k$ coordinates has surplus at most $2^{k-m}F$, so half of every middle layer has distinct sums. After random complements the fixed input $x$ has weight $\floor{m/2}$ with probability $\Omega(1/m)$; it splits in $2^{m/2}/\mathrm{poly}(m)$ ways into two masks of weight $m/4$, and each mask in $2^{m/4}/\mathrm{poly}(m)$ ways into two parts, with distinct sums of the first summand. For independent random primes $P_1,P_2$ of size about $2^{m/4}$, list the parts by joining halves on a random split, the masks with prescribed values of the first part modulo $P_1$ and of the mask modulo $P_1P_2$, and join the masks by exact sum. As $S$ distinct sums have at most $S+\mathrm{poly}(m)S^2/R$ ordered pairs congruent modulo a random prime of size $R$, the labels hit a splitting of $x$ with probability $1/\mathrm{poly}(m)$. With $u=H_2(1/8)$ the lists have expected sizes $2^{um/2}$, $2^{(u-1/4)m}$ and $2^{(2u-3/4)m}$; cap them, and repeat.
+\end{proof}
+
+\begin{lemma}[Short relations]\label{lem:short}
+If a key has a relation with at most $0.175m$ non-zero entries, a classical procedure finds a collision with probability at least $1/2$ in time and memory $\Ostar(2^{0.2663m})$.
+\end{lemma}
+
+\begin{proof}
+Let a shortest relation have $sm$ non-zero entries; try every $s$. For $s\le1/12$ a join on the halves of a random split costs rate $(H_2(1/12)+1/12)/2<1/4$. Otherwise balance the two parts of the relation by random complements and add to both the same filler of $k=\floor{b(1-s)m}$ other coordinates: this gives $2^{pm}$ pairs of inputs of weight $wm$ with equal sums, $p=(1-s)H_2(b)$, $w=s/2+b(1-s)$. If half the fillers have distinct sums, these pairs replace the splittings of $x$ in the proof of \cref{lem:four}, at rate $\max\{u/2,u-w,2u-w-p\}$, $u=H_2(w/2)$; classes of parts with equal sums are bounded, as their members differ in at least $sm$ coordinates by minimality, but on average in at most $wm/2+O(1)<sm$. Otherwise $N/4$ disjoint pairs of fillers have equal sums, and two lists of $\ceil{4\binom mk/\sqrt N}$ random inputs of weight $k$ contain one, at rate $H_2((1-s)b)-p/2$. The program \texttt{short\_bounds.py} of the supplement chooses $b$ on nine intervals of $s\in[1/12,0.175]$ and bounds all rates by $0.2663$.
+\end{proof}
+
+\begin{lemma}[Dense search]\label{lem:dense}
+Let $t=20/57$ and $d=40/57$. For a key on $m=h+\ell$ coordinates, $0\le\ell\le(1-d)h+O(1)$, with surplus $F\ge2^{dh+2\ell}/\mathrm{poly}(m)$ for a fixed polynomial, a classical procedure finds a collision with probability at least $1/2$ in time and memory $\Ostar(2^{th})$.
+\end{lemma}
+
+\begin{proof}
+Run \cref{lem:short} first, as $0.2663(2-d)<t$; so relations have more than $0.175m$ non-zero entries. Fix $F/2$ disjoint pairs with equal values, whose relations have a common length $w$. On an active block of $h$ coordinates whose masks mostly have unique values (otherwise recurse into a shorter block), a useful pair is an input $u$ and $v=u+\eps$, for a relation $\eps$, with entries of $v$ in $\{-1,0,1,2\}$ on a working block. Weight the useful pairs in $(0,1]$, with total $W$ and largest weight $D_1$, and $D_2\le2^\ell$, at one word of either side, and cover the words by typed tables (\cref{app:tools}) with $L_1$ and $L_2$ addresses. Modulo a random number of size $K$ with $K2^\ell D_1\le W\mathrm{poly}(m)$, the second moment gives a residue with covered weight $W'\ge W/(K\mathrm{poly}(m))$, and a polynomial multiple of $\max\{\sqrt{L_1L_2/W'},L_1D_1/W',L_2D_2/W'\}$ random addresses per side contain a collision.
+
+To bound $D_1$, let $T=(1-d)h-\ell$. For small $w$ the shortest relations, at least $2^{w-T}/\mathrm{poly}(m)$, fix faces of the cube; intersecting faces differ by a shorter relation, so the sum $f$ of their indicators, of mean $\mu\approx2^{-T}$, has $\Ex f^2\le\mathrm{poly}(m)\mu2^{\max\{0,\ceil{w/2-T}+2\}}$, and noise on the active bits with the hypercontractive inequality, or the entropy inequality of Wyner and Ziv~\cite{WZ73}, bounds the degrees. For large $w$ the starts of the pairs, of density $\mu_u$ on a tail, flipped with correlation $\lambda$, have mean squared noisy degree at most $\mu_u^{1+\theta}$, $\theta=(1-\lambda^2)/(1+\lambda^2)$. Pivots of one word have distinct values by sparsity, and on an augmented block as $b$ equal pivots have mean distance at least $0.165m(1-1/b)$, while the chart keeps it below $0.165$ of the block. The rates are entropies in a finite chart. For $\ell/h$ in $[0,0.095]$, $(0.095,0.17]$ and $(0.17,1-d]$ the faces reach the support fractions $0.534$, $0.508$, $0.415$, the matchings start at $0.532$, $0.506$, $0.405$, and all rates are below $0.350875<t$, which \texttt{high.py}, \texttt{low\_cert.py} and \texttt{join.py} of the supplement check on closed intervals.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:modular}]
+Keep $m=\floor{\log_2q}+1$ numbers, reduced modulo $q$. If $F\le2^{dm}$, for every power of two $\Gamma\le2^{dm+1}$ run \cref{thm:sampler}, in time $\Ostar(2^{tm})$, and \cref{lem:four} for the targets $v+\mu q$, $\mu<m$, of the returned residue $v$, twice for each of two fixed inputs with value $v$, as $2H_2(1/8)-3/4<t$. If $F>2^{dm}$, append the numbers $2^iq$ as in the elementary proof and apply \cref{lem:dense} with $\ell=0$, in time $\Ostar(2^{tm})=\Ostar(q^{20/57})$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:integer,cor:classical}]
+Let $h=\floor{n/(2-d)}$. If $A\le2^{57n/74}$, \cref{lem:kernel} gives $q<16A$, and \cref{thm:modular} costs $\Ostar(A^{20/57})=\Ostar(2^{10n/37})$. Otherwise every list of \cref{lem:cores} has $M'=2^m\ge\min\{N,16A\}$ subsets, so $h\le m\le n$, and one has surplus at least $2^{2m-n}/\zeta=2^{dh+2\ell}/\mathrm{poly}(n)$, $\ell=m-h\le(1-d)h+O(1)$. \Cref{lem:dense} on each list costs $\Ostar(2^{th})=\Ostar(2^{10n/37})$, classically.
 \end{proof}
