@@ -115,7 +115,7 @@ def anonymity_findings(content):
     """
     content = content.replace(r'\_', '_').replace(r'\%', '%')
     patterns = {
-        'author_name': r'\b(?:Markus|Baumann)\b',
+        'author_name': r'\b(?:Markus|Baumann|Jonas|Stein|Poppel|W\S{0,4}lckert|Hager|Linnhoff|Popien)\b',
         'affiliation': r'\bLMU\b|Ludwig[\s~{}\\-]*Maximilians|ifi\.lmu\.de',
         'account_or_private_repository': r'eybmits|pess-quantum',
         'email_address': r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}',
