@@ -1,25 +1,27 @@
-# Modulares PESS in Zeit O*(q^(9/25)) ohne QRACM
+# Sums modulo q in time O*(q^(9/25)) without QRACM (Theorem 3.3)
 
-Für jede Liste von `n` vorzeichenbehafteten Eingabewörtern und jedes `1 ≤ q < 2ⁿ` liefert derselbe Hybridalgorithmus mit Wahrscheinlichkeit mindestens `2/3` zwei verschiedene Teilmengen der ursprünglichen Indizes mit gleicher Summe modulo `q`. Ein falsches Paar hat Wahrscheinlichkeit null. Für `m = ⌊log₂ q⌋ + 1` ist die Arbeit auf jedem Ausführungsverlauf höchstens `P(m) · q^(9/25)` für ein explizites Polynom `P`. Die Anzahl aktiver Qubits ist polynomial in `m`. Jeder Verlauf hat null kohärente Tabellenzugriffe. Der Satz schließt `q=1`, Zweierpotenzen, wiederholte Eingabewerte und erfolglose Versuche ein. [Öffentlicher Lean-Satz](ModularWorstCase.lean)
+For every list of `n` signed input words and every `1 ≤ q < 2ⁿ`, one hybrid algorithm returns, with probability at least `2/3`, two distinct subsets of the original indices with the same sum modulo `q`. A wrong pair has probability zero. For `m = ⌊log₂ q⌋ + 1` the work on every execution history is at most `P(m) · q^(9/25)` for an explicit polynomial `P`. The number of active qubits is polynomial in `m`. Every execution history has zero coherent table reads. The theorem includes `q=1`, powers of two, repeated input values and unsuccessful attempts. [Lean theorem](ModularWorstCase.lean)
 
-## Wie der Exponent entsteht
+This is the bound of Theorem 3.3 of the paper, as `9/25 = 0.36`. The Lean sources call the surplus the deficit.
 
-1. Der Algorithmus liest die ersten `m` Gewichte, reduziert sie modulo `q` und behält ihre Originalindizes. Die beiden ausgegebenen Masken werden wieder in Mengen dieser Indizes umgerechnet. Eingabereduktion, Aufteilung der Liste und Ausgabe sind abgerechnet. [Gezählte Vor- und Nachbereitung](Historical/ModularPrefixWork.lean)
-2. Als Größenparameter der bereits formalisierten Suchverfahren dient `v = 32 · ⌈m/25⌉`. Der gemeinsame Exponentialfaktor der beiden Zweige ist `2^k` mit `k = ⌊9v/32⌋ = 9 · ⌈m/25⌉`. Die Wahl liefert zugleich `2^(2m) ≤ 2^v · 2^(2k)`, die für die dichte Suche benötigte Voraussetzung. Für jedes positive `q` gilt `2^k ≤ 512 · q^(9/25)`. [Parameter- und Rundungsbeweis](Historical/ModularWorkBudget.lean)
-3. Zuerst laufen der Kurzrelationstest und die Suche mit Excess-Sampling. Ein gemessener Rest wird über gewöhnliche RAM-Adressen dekodiert. Nach einem Fehlschlag folgt die dichte Suche auf der um Vielfache von `q` ergänzten Liste. Der Algorithmus braucht das tatsächliche Defizit nicht zu kennen. Der Beweis benutzt es, um für mindestens einen der beiden Zweige den Erfolg nachzuweisen. [Kleines Defizit](Historical/ModularLowWork.lean) · [Großes Defizit](Historical/ModularDenseWork.lean) · [Ergänzung und Rückführung](Historical/ModularDenseWorkIO.lean)
+## How the exponent arises
 
-Diese Ausführung erreicht den Exponenten der Forschungsnotiz mit der neu gerundeten Parameterwahl und den abgerechneten Unterprogrammen des ganzzahligen Beweises. Der ältere modulare Lauf mit festem Blockanteil `0,7195` hat einen eigenen Korrektheitsbeweis.
+1. The algorithm reads the first `m` weights, reduces them modulo `q` and keeps their original indices. The two output masks are translated back into sets of these indices. Input reduction, splitting of the list and output are accounted for. [Counted pre- and post-processing](Historical/ModularPrefixWork.lean)
+2. The size parameter of the formalised search procedures is `v = 32 · ⌈m/25⌉`. The common exponential factor of the two branches is `2^k` with `k = ⌊9v/32⌋ = 9 · ⌈m/25⌉`. This choice also gives `2^(2m) ≤ 2^v · 2^(2k)`, the condition that the dense search needs. For every positive `q`, `2^k ≤ 512 · q^(9/25)`. [Parameters and rounding](Historical/ModularWorkBudget.lean)
+3. First the short-relation test and the search with excess sampling run. A measured residue is decoded through ordinary RAM addresses. After a failure, the dense search runs on the list extended by multiples of `q`. The algorithm does not need to know the actual surplus. The proof uses it to show success for at least one of the two branches. [Small surplus](Historical/ModularLowWork.lean) · [Large surplus](Historical/ModularDenseWork.lean) · [Extension and return](Historical/ModularDenseWorkIO.lean)
 
-## Rechenmodell
+This run reaches the exponent `9/25` with the newly rounded parameters and the counted subroutines of the integer proof. The older modular run with the fixed block fraction `0.7195` has its own proof of correctness.
 
-Die Aussage zählt gewöhnliche RAM-Wortoperationen und die im Hybridmodell spezifizierten nativen Quantengatter. Das Modell erlaubt exakte Rotationen und den Rest eines vorzeichenbehafteten Eingabeworts als skalare Operation. Die Schranke für aktive Qubits lässt gewöhnlichen exponentiellen RAM zu. Die Ausgabe verwendet Indizes im ursprünglichen Array.
+## Model of computation
 
-## Reproduzieren
+The theorem counts ordinary RAM word operations and the native quantum gates specified in the hybrid model. The model admits exact rotations, and the remainder of a signed input word as a scalar operation. The bound on active qubits allows ordinary exponential RAM. The output uses indices in the original array.
 
-Voraussetzungen sind Python 3, Lean 4.35.0 auf dem Suchpfad und ein gebauter mathlib-Checkout mit Commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. Im Beweisverzeichnis startet folgender Befehl die Prüfung.
+## Reproducing
+
+You need Python 3, Lean 4.35.0 on the search path and a built mathlib checkout at commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. In the proof folder, this command starts the verification.
 
 ```sh
-python3 verify.py --modular --mathlib /pfad/zu/mathlib4 --replay --report lokaler-prueflauf.json
+python3 verify.py --modular --mathlib /path/to/mathlib4 --replay --report local-run.json
 ```
 
-Der Prüfer baut die lokalen Abhängigkeiten aus Quellen. Der Axiomaudit lässt ausschließlich `propext`, `Classical.choice` und `Quot.sound` zu. Anschließend wiederholt LeanChecker die Kernelprüfung für die ausgewählten Projektmodule. Das Protokoll identifiziert die geprüften Dateien durch SHA-256. [Axiomaudit](AuditModularWorstCase.lean) · [Prüfprotokoll](MODULAR_9_25_VERIFICATION.json)
+The verifier builds the local dependencies from sources. The axiom audit admits only `propext`, `Classical.choice` and `Quot.sound`. Then LeanChecker repeats the kernel check for the selected project modules. The report identifies the checked files by SHA-256. In the completed verification run, 717 local modules were compiled from source. The axiom audit checked 10 named theorems, and the kernel replay ran over 159 project modules. [Axiom audit](AuditModularWorstCase.lean) · [Report](MODULAR_9_25_VERIFICATION.json)

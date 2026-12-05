@@ -1,40 +1,41 @@
-# Lean-Beweise für Pigeonhole Equal Subset Sum
+# Lean proofs for Pigeonhole Equal Subset Sum without QRACM
 
-Der ganzzahlige Worst-Case-Hauptsatz ohne QRACM hat ein eigenes Lean-Zertifikat für den Exponenten `9/32`. Es behandelt die Originaleingabe, den Erfolg und den Ressourcenverbrauch des hybriden Algorithmus. [Zertifikat und reproduzierbarer Prüflauf](INTEGER_9_32.md)
+This Lean 4 development accompanies Section 3 of the paper. It contains two certificates that run from the original input to the output, with success probability and resources.
 
-Für modulares PESS ohne QRACM gilt der end-to-end geprüfte Exponent `9/25`. Der Satz erfasst ursprüngliche signierte Eingabewörter, die Erfolgswahrscheinlichkeit und die Kosten jedes Verlaufs. [Modulares Zertifikat und reproduzierbarer Prüflauf](MODULAR_9_25.md)
+- **PESS, exponent `9/32`.** For every instance, one hybrid algorithm returns two distinct subsets with the same sum with probability at least `2/3`. On every execution history its counted work is at most `p(n) · 2^(9n/32)`, it uses polynomially many active qubits, and it reads no table in superposition. This is the algorithm of Theorem 3.6 with a slightly weaker exponent: `9/32 = 0.28125`, where Theorem 3.6 has `0.2809…`. [Certificate and verification run](INTEGER_9_32.md)
+- **Sums modulo `q`, exponent `9/25`.** For signed input words and every `1 ≤ q < 2ⁿ`, the same holds with work `P(m) · q^(9/25)`, where `m = ⌊log₂ q⌋ + 1`. This is the bound of Theorem 3.3. [Certificate and verification run](MODULAR_9_25.md)
 
-Die früheren Endpunkte des Manuskripts stehen in [MainResults.lean](Historical/MainResults.lean), [NoReadOriginal.lean](Historical/NoReadOriginal.lean) und [WindowOriginal.lean](Historical/WindowOriginal.lean). Der [Prüfstand](PRUEFSTAND.md) ordnet sie den vier Sätzen der 29-seitigen Manuskriptfassung und den neueren QRACM-freien Forschungsnotizen zu.
+[STATUS.md](STATUS.md) maps every statement of the paper to the development, lists the checked components of further bounds and names the open steps. The earlier endpoints are in [MainResults.lean](Historical/MainResults.lean), [NoReadOriginal.lean](Historical/NoReadOriginal.lean) and [WindowOriginal.lean](Historical/WindowOriginal.lean).
 
-Auch für die frühere QRACM-freie Parameterwahl prüft Lean die Erfolgswahrscheinlichkeit des kombinierten Verfahrens für alle zulässigen Eingaben. Sowohl modular als auch ganzzahlig liefert es mit Wahrscheinlichkeit mindestens `2/3` ein korrektes Paar verschiedener Originalteilmengen. Für den schärferen ganzzahligen Exponenten `0,280908` bleibt die vollständige Ressourcenrechnung offen. [Endpunkte für Originaleingaben](Historical/ModularOriginalRun.lean) · [Kleiner und großer Defizitzweig](Historical/ModularBranchResult.lean) Der Zufallsteil enthält die uniformen lokalen Grenzwertsätze für eine und zwei Gleichungen. [Eindimensionale Aussage](Analysis/RandomLineRates.lean) · [Zweidimensionale Aussage](Analysis/RandomCentralRates.lean)
+For the earlier choice of parameters without QRACM, Lean also checks the success probability of the combined procedure for all admissible inputs. Modulo `q` and for integer sums, it returns a correct pair of distinct original subsets with probability at least `2/3`. For the sharper integer exponent `0.280908` the complete resource accounting is open. [Endpoints for original inputs](Historical/ModularOriginalRun.lean) · [Branches for small and large surplus](Historical/ModularBranchResult.lean) The part on random inputs contains uniform local limit theorems for one and two equations. [One dimension](Analysis/RandomLineRates.lean) · [Two dimensions](Analysis/RandomCentralRates.lean)
 
-## Vollständige Prüfung wiederholen
+## Repeating the full verification
 
-Benötigt werden Lean **4.35.0**, die zugehörige Lake-Version, Python 3 und mathlib im Commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. Ein vorhandener Checkout dieser Version mit gebauten Bibliotheken genügt. Von der Wurzel dieses entpackten Pakets aus funktioniert der folgende Aufruf.
+You need Lean **4.35.0** with its Lake, Python 3 and mathlib at commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. An existing checkout of this version with built libraries is enough. From the root of this folder, run
 
 ```sh
-python3 verify.py --mathlib /pfad/zu/mathlib4 --replay --report lokaler-prueflauf.json
+python3 verify.py --mathlib /path/to/mathlib4 --replay --report local-run.json
 ```
 
-Für einen neuen mathlib-Checkout können die festgeschriebenen Bibliotheken mit folgenden Befehlen vorbereitet werden. Das Paket enthält die verwendeten lokalen PESS- und QuantumAlg-Quellen in `upstream/`. Zum Prüfen wird kein Zugriff auf das private Paper-Repository benötigt.
+A fresh mathlib checkout can be prepared with the following commands. The local PESS and QuantumAlg sources that the development uses are included in `upstream/`. No other repository is needed.
 
 ```sh
 git clone https://github.com/leanprover-community/mathlib4.git mathlib4
 git -C mathlib4 checkout 56a005855ea17e0b0958f73ec801ae140b0a1679
 (cd mathlib4 && lake exe cache get)
-python3 verify.py --mathlib ./mathlib4 --replay --report lokaler-prueflauf.json
+python3 verify.py --mathlib ./mathlib4 --replay --report local-run.json
 ```
 
-Der Prüfer kompiliert alle lokalen Abhängigkeiten des Sammelmoduls [FullResults.lean](FullResults.lean) in ein neues temporäres Verzeichnis. Er prüft die Lean-Version und den mathlib-Commit, vergleicht die Quelldigests und führt die Axiomenprüfung aus. Mit `--replay` wiederholt die mit Lean ausgelieferte Kernelroutine die Deklarationen der lokalen Beweismodule. Die erlaubten Standardaxiome sind `propext`, `Classical.choice` und `Quot.sound`. Das mitgelieferte [Prüfprotokoll](VERIFICATION.json) enthält die transitiven Axiome der benannten Endpunkte und SHA-256-Digests der geprüften lokalen Quellen. Mit `--jobs 2` lässt sich der parallele Speicherbedarf des Prüfers reduzieren.
+The verifier compiles all local dependencies of the collecting module [FullResults.lean](FullResults.lean) in a new temporary directory. It checks the Lean version and the mathlib commit, compares the source digests and runs the axiom audit. With `--replay`, the kernel routine shipped with Lean replays the declarations of the local proof modules. The allowed axioms are the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The included [report](VERIFICATION.json) lists the transitive axioms of the named endpoints and the SHA-256 digests of the checked local sources. With `--jobs 2` the verifier needs less memory. The options `--headline` and `--modular` check the two certificates above, and `--branches` the partial results listed in [STATUS.md](STATUS.md).
 
-## Kombinatorik ohne mathlib prüfen
+## Checking the combinatorics without mathlib
 
 ```sh
 python3 verify.py
 ```
 
-Alternativ sind `lake build` und anschließend `lake env lean AuditCore.lean` möglich. Dieser kleinere Lauf umfasst unter anderem den deterministischen Kurzrelationstest, die Hamming-Abdeckung, den zentrierten Decoder, die dyadischen Blöcke und den Referenzlöser. Für die Hauptsätze zum Quantenalgorithmus ist der vollständige Lauf erforderlich.
+Alternatively, run `lake build` and then `lake env lean AuditCore.lean`. This smaller run covers, among other things, the deterministic short-relation test, the Hamming coverage, the centred decoder, the dyadic blocks and the reference solver. The main theorems about the quantum algorithm need the full run.
 
-## Herkunft
+## Origin
 
-Die neue Spezialisierung und die QRACM-freie modulare Ausführung verwenden Teile des Lean-Artefakts vom 25. Oktober 2026. Dessen eigene [Statusdatei](upstream/STATUS.json) bezeichnet das damalige Manuskript. Das hier geprüfte arXiv-PDF hat SHA-256 `9375799df52e1daf5a99247f33bddb17cdc9981abe52cadce305ce9613e6813e`. Die neuen Dateien sind eine separate Beweisbeilage. Die Lizenzhinweise der übernommenen QuantumAlg-Quellen liegen in [upstream/vendor_licenses](upstream/vendor_licenses).
+The development reuses parts of a Lean artifact of 25 October 2026, whose sources are included in `upstream/`. Its own [status file](upstream/STATUS.json) refers to an earlier version of the manuscript. Despite its name, the folder `Historical/` holds many modules of the two certificates as well as the earlier endpoints. The licence notices of the included QuantumAlg sources are in [upstream/vendor_licenses](upstream/vendor_licenses).
