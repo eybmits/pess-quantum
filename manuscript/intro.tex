@@ -8,35 +8,36 @@ Consider a small example. Take the numbers $1,2,3$ and map each of their eight s
 
 \begin{figure}[b]
 \centering
-\begin{tikzpicture}[font=\small,>=stealth,yscale=0.85]
-% left: counts and excess over the values 0..6; right: absolute values of their Fourier transforms
-\node[anchor=west] at (-0.1,2.05) {values $0,\dots,6$};
-\node[anchor=west] at (7.4,2.05) {Fourier transform, absolute values};
-\node[anchor=east] at (-0.3,1.2) {counts};
-\node[anchor=east] at (-0.3,0.2) {excess};
-\draw (-0.1,1) -- (4.3,1);
-\draw (-0.1,0) -- (4.3,0);
+\begin{tikzpicture}[font=\small,>=stealth]
+% Left: counts and excess of the sums of subsets of 1,2,3 modulo 7. Right: absolute values of their Fourier transforms.
+% One unit of height is 0.24cm in both panels; the bar of height 8 is cut. The shaded band marks the coefficient t=0.
+\def\xr{6.3}
+\fill[black!7] (\xr+0.02,-0.04) rectangle (\xr+0.53,1.74);
+\node at (1.925,1.97) {values $v$};
+\node at (\xr+1.925,1.97) {Fourier transform, absolute values};
+\node[anchor=east] at (-0.2,1.17) {counts};
+\node[anchor=east] at (-0.2,0.12) {excess};
+\foreach \x in {0,\xr} \foreach \y in {0,1.05} \draw[black!55] (\x-0.08,\y) -- (\x+3.93,\y);
 \foreach \v/\c in {0/1,1/1,2/1,3/2,4/1,5/1,6/1}
-  \fill[black!35] (0.6*\v+0.12,1) rectangle (0.6*\v+0.48,1+0.35*\c);
-\fill[black] (1.92,0) rectangle (2.28,0.35);
-\foreach \v in {0,...,6} \node[below=1pt] at (0.6*\v+0.3,0) {\footnotesize$\v$};
-\draw[->] (5.0,1.15) -- (5.0,0.3) node[midway,right=1pt] {$-1$};
-\draw (7.5,1) -- (11.9,1);
-\draw (7.5,0) -- (11.9,0);
-\fill[black!35] (7.72,1) rectangle (8.08,1+0.8);
-\node[right=1pt] at (8.08,1.6) {\footnotesize$8$};
-\foreach \t in {1,...,6}
-  \fill[black!35] (7.6+0.6*\t+0.12,1) rectangle (7.6+0.6*\t+0.48,1+0.1);
-\foreach \t in {0,...,6}
-  \fill[black] (7.6+0.6*\t+0.12,0) rectangle (7.6+0.6*\t+0.48,0.1);
-\foreach \t in {0,...,6} \node[below=1pt] at (7.6+0.6*\t+0.3,0) {\footnotesize$\t$};
+  \fill[black!35] (0.55*\v+0.105,1.05) rectangle +(0.34,0.24*\c);
+\fill[black] (0.55*3+0.105,0) rectangle +(0.34,0.24);
+\fill[black!35] (\xr+0.105,1.05) rectangle +(0.34,0.62);
+\draw[white,line width=0.9pt] (\xr+0.07,1.3) -- (\xr+0.48,1.37) (\xr+0.07,1.38) -- (\xr+0.48,1.45);
+\node[anchor=west,font=\footnotesize] at (\xr+0.46,1.55) {$8$};
+\foreach \t in {1,...,6} \fill[black!35] (\xr+0.55*\t+0.105,1.05) rectangle +(0.34,0.24);
+\foreach \t in {0,...,6} \fill[black] (\xr+0.55*\t+0.105,0) rectangle +(0.34,0.24);
+\foreach \v in {0,...,6} {
+  \node[below=1pt,font=\footnotesize] at (0.55*\v+0.275,0) {$\v$};
+  \node[below=1pt,font=\footnotesize] at (\xr+0.55*\v+0.275,0) {$\v$};
+}
+\draw[->] (5.1,1.22) -- (5.1,0.26) node[midway,right=1pt] {$-1$};
 \end{tikzpicture}
-\caption{The numbers $1,2,3$ and the sums of their subsets modulo $7$. Subtracting one from every count leaves only the value attained twice. In the Fourier transform, a product of three factors, it changes a single coefficient, from $8$ to $1$; all others have absolute value $1$.}\label{fig:idea}
+\caption{The numbers $1,2,3$ and the sums of their subsets modulo $7$. Subtracting one from every count leaves only the value attained twice. In the Fourier transform, a product of three factors, only the coefficient at $t=0$ (shaded) changes, from $8$ to $1$. All others have absolute value $1$.}\label{fig:idea}
 \end{figure}
 
 The excess has one entry for every possible value and depends on all inputs; we cannot afford to write it down. But suppose that the value of an input is a sum of independent parts, as the sum of a subset is: every number is in the subset or not. Then the Fourier transform of the counts is a product with one factor for each part, and subtracting one from every count changes a single Fourier coefficient. So every Fourier coefficient of the excess is easy to compute.
 
-A quantum computer can use this. We prepare a state whose amplitudes are proportional to the Fourier coefficients of the excess and apply the inverse quantum Fourier transform; the amplitudes are then proportional to the excess, and a measurement returns a value with probability proportional to its squared excess. We call this \emph{excess sampling}. It never evaluates the function and needs only polynomially many qubits and no other memory. Preparing the state takes about $\sqrt F$ steps, where the \emph{surplus} $F$ is the number of inputs minus the number of values attained, which is small when collisions are few. With a single collision, $F=1$, and the value attained twice is found in polynomial time. The excess has at most $2F$ non-zero entries, and for integer sums classical sparse recovery finds a value attained twice in time about $F$; the sampler gains a square root over this (\cref{sec:excess}). All this holds for every function into a finite abelian group that is a sum of independent parts and has at least as many inputs as the group has elements (\cref{thm:sampler}).
+A quantum computer can use this. We prepare a state whose amplitudes are proportional to the Fourier coefficients of the excess and apply the inverse quantum Fourier transform. The amplitudes are then proportional to the excess, and a measurement returns a value with probability proportional to its squared excess. We call this \emph{excess sampling}. It never evaluates the function and needs only polynomially many qubits and no other memory. Preparing the state takes about $\sqrt F$ steps, where the \emph{surplus} $F$ is the number of inputs minus the number of values attained, which is small when collisions are few. With a single collision, $F=1$, and the value attained twice is found in polynomial time. The excess has at most $2F$ non-zero entries, and for integer sums classical sparse recovery finds a value attained twice in time about $F$, and the sampler gains a square root over this (\cref{sec:excess}). All this holds for every function into a finite abelian group that is a sum of independent parts and has at least as many inputs as the group has elements (\cref{thm:sampler}).
 
 The sampler returns a value, not the two inputs. So all our algorithms follow one scheme. If collisions are few, sample a value that is attained twice, then \emph{recover} two inputs with this value. If collisions are many, sampling is slow but not needed: random inputs soon collide, as in the birthday paradox. The algorithms differ in how inputs are recovered and in the memory this takes. The simplest recovery is a quantum search over all inputs~\cite{Gro96}, which takes about $\sqrt M$ steps for $M$ inputs, on few qubits. For every such function with more inputs than its group $G$ has elements, sampling and this search find a collision in time about $\sqrt{|G|}$ (\cref{cor:general}), where the best known algorithms that only evaluate the function take time about $|G|$ with little memory.
 

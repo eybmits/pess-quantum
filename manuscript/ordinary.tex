@@ -53,26 +53,28 @@ Let $\zeta=(64n)^2$. In polynomial time one can compute at most $n$ lists of pos
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[>=stealth, every node/.style={draw, rounded corners=2pt, align=center, font=\small, inner sep=3pt}]
-\node[text width=8.2cm] (pess) at (0,0) {PESS instance with distance $A$ from $1,2,4,\dots,2^{n-1}$};
-\node[text width=5.6cm] (small) at (-3.3,-1.25) {small $A$: one modular instance\\ with $q<16A$ (\cref{lem:kernel})};
-\node[text width=5.6cm] (large) at (3.3,-1.25) {large $A$: short lists\\ with many collisions (\cref{lem:cores})};
-\node[text width=5.6cm, fill=black!10] (few) at (-3.3,-2.65) {few collisions: the excess sampler,\\ then a table scan};
-\node[text width=5.6cm] (many) at (3.3,-2.65) {many collisions: birthday draws\\ from tables (\cref{prop:many})};
-\draw[->] (pess) -- (small);
-\draw[->] (pess) -- (large);
-\draw[->] (small) -- (few);
-\draw[->] (small) -- (many);
-\draw[->] (large) -- (many);
+\begin{tikzpicture}[>=stealth, font=\small,
+  box/.style={draw=black!60, rounded corners=3pt, fill=black!3, align=center, inner sep=3pt, text width=5.4cm},
+  arrow/.style={->, black!75}]
+\node[box, text width=8.6cm] (pess) at (0,0) {PESS instance at distance $A$ from $1,2,4,\dots,2^{n-1}$};
+\node[box] (small) at (-3.35,-1.22) {\textbf{\boldmath small $A$:} one modular instance\\ with $q<16A$ (\cref{lem:kernel})};
+\node[box] (large) at (3.35,-1.22) {\textbf{\boldmath large $A$:} short lists\\ with many collisions (\cref{lem:cores})};
+\node[box, fill=black!15, draw=black!85] (few) at (-3.35,-2.58) {\textbf{few collisions:} the excess sampler,\\ then a table scan};
+\node[box] (many) at (3.35,-2.58) {\textbf{many collisions:} birthday draws\\ from tables (\cref{prop:many})};
+\draw[arrow] (pess.south -| small.north) -- (small.north);
+\draw[arrow] (pess.south -| large.north) -- (large.north);
+\draw[arrow] (small) -- (few);
+\draw[arrow] (small) -- (many);
+\draw[arrow] (large) -- (many);
 \end{tikzpicture}
-\caption{The algorithm of \cref{thm:integer}. Only the excess sampler (shaded) is quantum; the tables, the scans and the draws are classical.}\label{fig:flow}
+\caption{The algorithm of \cref{thm:integer} branches on $A$. As the surplus is unknown, it runs both procedures on the modular instance. Only the excess sampler (shaded) is quantum.}\label{fig:flow}
 \end{figure}
 
-The costs balance as before. Let $p=p^\ast$, and let $K$ be the size of the blocks, chosen below. If $A\le4n\sqrt{NK}$, \cref{lem:kernel} gives a modular instance with $q<16A$, which \cref{thm:modular} solves. Otherwise the lists of \cref{lem:cores} have $M'\ge\min\{N,16A\}$ subsets, so one of them has surplus at least $\Delta=\ceil{M'^2/(\zeta N)}\ge K$, and \cref{prop:many} draws from each of them; as $M'/\sqrt\Delta\le\sqrt{\zeta N}$, the draws cost $\Ostar(K^{p^\ast}\sqrt{N/K})$. So the two cases take time
+The costs balance as before. Let $p=p^\ast$, and write $t=\sqrt K$ for the cost of the tables, with the size $K$ of the blocks chosen below. If $A\le4n\sqrt{NK}$, \cref{lem:kernel} gives a modular instance with $q<16A$, which \cref{thm:modular} solves. Otherwise the lists of \cref{lem:cores} have $M'\ge\min\{N,16A\}$ subsets, so one of them has surplus at least $\Delta=\ceil{M'^2/(\zeta N)}\ge K$, and \cref{prop:many} draws from each of them. As $M'/\sqrt\Delta\le\sqrt{\zeta N}$, the draws cost $\Ostar(K^{p^\ast}\sqrt{N/K})=\Ostar(\sqrt N/t^{1-2p^\ast})$, and this equals $t$ for
 \[
-\Ostar\big(q^{1/(3-2p^\ast)}\big)=\Ostar\big((NK)^{1/(6-4p^\ast)}\big)\qquad\text{and}\qquad\Ostar\big(\sqrt K+K^{p^\ast}\sqrt{N/K}\big),
+\sqrt N=t^{2-2p^\ast},\qquad\text{that is,}\qquad t=N^{1/(4-4p^\ast)}.
 \]
-and for $K=N^{1/(2-2p^\ast)}$ both are $\Ostar(\sqrt K)=\Ostar(N^{1/(4-4p^\ast)})$, where $1/(4-4p^\ast)=0.2809\ldots$. With uncompressed tables the same balance, at $K=N^{1/3}$ and the threshold $A=N^{2/3}$, gives back $2^{n/3}$~\cite{JWZ25}. \Cref{app:tools} proves \cref{lem:tables,prop:many}, and \cref{app:ordinary} the other statements of this section.
+The same choice pays for the modular instance: $q<16A\le64n\sqrt N\,t$, so $q=\Ostar(t^{3-2p^\ast})$, and \cref{thm:modular} solves it in time $\Ostar(q^{1/(3-2p^\ast)})=\Ostar(t)$. So both branches take time $\Ostar(t)=\Ostar(N^{1/(4-4p^\ast)})$, where $1/(4-4p^\ast)=0.2809\ldots$. With uncompressed tables the same balance, at $K=N^{1/3}$ and the threshold $A=N^{2/3}$, gives back $2^{n/3}$~\cite{JWZ25}. \Cref{app:tools} proves \cref{lem:tables,prop:many}, and \cref{app:ordinary} the other statements of this section.
 
 \begin{theorem}\label{thm:integer}
 PESS can be solved with probability at least $2/3$ in quantum time $\Ostar(2^{0.281n})$ with as many words of ordinary memory and polynomially many qubits.

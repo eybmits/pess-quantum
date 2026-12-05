@@ -21,7 +21,9 @@ beta = 1/(3 - 2p*) and alpha = 1/(4(1 - p*)).
      hypergeometric bound 1/(2d+1) and the cost exponents H_2(2p)/2 + p <= 1 - H_2(p), at most
      0.4902 at p*; for the radius d = floor(ph), R <= K^(H_2(p)) and
      K/R <= (2/p)(h+1) K^(1 - H_2(p)), for p = p*, 1/10 and 1/250 and 2/p <= h <= 2000; and
-     the inequalities between the constants of its proof. Theorem 4.1: for a grid of p in
+     the inequalities between the constants of its proof. Proposition 3.2: the birthday
+     bound of its proof, s(s-1) >= 4m' and s <= 4 sqrt(m') for s = ceil(2 sqrt(m')) + 1 and
+     m' up to 200000, and the constant (1 - e^-2)/2 - 1/10 > 1/4. Theorem 4.1: for a grid of p in
      (0, p*] the identities and inequalities for tau and gamma, and the values at p = 1/250.
      Lemma A.1 on a grid of angles theta <= pi/2 and caps.
   3. Appendix F. The parameters L, b, B, D: for 144 <= l <= 5000 and for l = 2^e, 8 <= e <= 400,
@@ -31,8 +33,10 @@ beta = 1/(3 - 2p*) and alpha = 1/(4(1 - p*)).
      returns the input among inputs with the target sum, never the excluded input, and the
      number of addresses is within the bound of the lemma.
   4. Structure. Display (3) of Section 3, A < 2nF, on every sorted instance with at most 5
-     numbers; Lemma 3.4 (q < 2^l, 2^l - A <= q, s_l < 2q, the lifting of every modular
-     collision) and Lemma 3.5 (the union of two adjacent segments has the sums of
+     numbers; Lemma 3.4 (the identity of display (4), the first negative eta_j with j > l,
+     q < 2^l, 2^l - A <= q, s_l < 2q, the lifting of every modular collision) and Lemma 3.5
+     (the F links of its proof lie in unions of adjacent segments, each union holds at most as
+     many links as its surplus, the union of two adjacent segments has the sums of
      (a_1..a_l, c_j), and one union has surplus above M'^2/(zeta N) with zeta = (64n)^2) on
      every sorted instance with at most 7 numbers close to 1, 2, 4, ... and on random instances
      with up to 14.
@@ -40,8 +44,8 @@ beta = 1/(3 - 2p*) and alpha = 1/(4(1 - p*)).
      Lemma 2.1 of Section 2, the constants of Theorem 2.2, the real amplitudes and the bound
      on the flag probability in the proof of Theorem 4.1, the appended numbers 2^i q of the
      proof of Theorem 3.3, and the two halves of the proof of Theorem 5.1: the prepared state,
-     the missing factor, t = 0 included, and the constants. Section 2 in general, on random
-     additive functions into products of up to three cyclic groups: the product formula,
+     the factors c_t and the missing factor, t = 0 included, and the constants. Section 2 in
+     general, on random additive functions into products of up to three cyclic groups: the product formula,
      X_0 = M - |G|, Parseval's identity, display (1), the constants of Theorem 2.2, and the
      initial segment of the lists in the proof of Corollary 2.3.
   6. Lemma 3.1 at small scale. The test for short relations on small blocks with a planted
@@ -216,6 +220,13 @@ def exponents_ordinary_memory():
             if name == 'p*':
                 assert 4 * d <= h
                 assert math.log2(math.comb((h + 1) // 2, d)) + d <= 0.4902 * h + math.log2(h + 1)   # cost of the test for short relations
+    # Proposition 3.2, the birthday bound: s = ceil(2 sqrt(m')) + 1 hits give s(s-1) >= 4m', so a repeated value with
+    # probability at least 1 - e^(-2), and s <= 4 sqrt(m'); with Markov's inequality (1 - e^(-2))/2 - 1/10 > 1/4
+    assert (1 - math.exp(-2)) / 2 - Fr(1, 10) > Fr(1, 4) + Fr(1, 20)
+    for m in range(1, 200001):
+        s = math.isqrt(4 * m - 1) + 2                        # ceil(sqrt(4m)) + 1
+        assert (s - 2) ** 2 < 4 * m <= (s - 1) ** 2         # s - 1 = ceil(2 sqrt(m))
+        assert s * (s - 1) >= 4 * m and s * s <= 16 * m
     # Theorem 3.3 with the floors of its proof: h_0 = floor(2 beta l), d = floor(p* h_0), K = 2^(h_0)
     for l in range(10, 3001):
         h0 = same_floor(2 * beta(lo) * l, 2 * beta(hi) * l); d0 = radii[h0]
@@ -260,7 +271,7 @@ def exponents_ordinary_memory():
             assert z == 1 / (3 - 2 * H - 2 * p) and 0 < z < 1 and tau < Fr(1, 3) and lam <= tau
             assert z * (1 - H) == tau and z * H == lam                         # tables K^(1-H); runs of J = K^H rounds
             assert z * p + (1 - z) / 2 == tau == Fr(1, 2) - z * (Fr(1, 2) - p) # scans and draws K^p sqrt(N/K)
-            assert z - lam == tau and z / 2 <= tau                             # all gates: K/J_max and sqrt(K)
+            assert z - lam == tau                                              # all gates: J + K/J, with lam <= tau
             assert Fr(1, 3) - tau == (H - 2 * p) / (3 * (3 - 2 * H - 2 * p))
         lam_upper = upper / (3 - 2 * upper - 2 * p)
         assert previous < lam_upper                                            # gamma decreases as p decreases
@@ -460,14 +471,12 @@ def check_instance(a, stats):
         assert q < Q and int(pre.max()) < q
         stats['Lemma 3.4, prefix'] += 1
     else:                                                                     # Lemma 3.4, second case
-        assert l < n
+        assert l < n and sum(eta[l:]) < 0                                     # as e_n < 0 <= e_l
         carry = {j: a[j] - sum(a[l:j]) for j in range(l, n)}                  # 0-based j is position j+1 of the paper
-        j = min(carry, key=carry.get); q = carry[j]
-        assert q < Q                                                          # the claim of the proof
-        # its argument: if every carry weight were at least Q, then a_i >= 2^(i-1) for all i > l
-        first_small = min(i for i in range(l, n) if carry[i] < Q)
-        assert all(a[i] >= 1 << i for i in range(l, first_small))
+        assert all(c - Q == eta[i] - sum(eta[l:i]) for i, c in carry.items())  # display (4)
         assert all(abs(c - Q) <= A for c in carry.values())
+        j = next(i for i in range(l, n) if eta[i] < 0); q = carry[j]         # the first negative eta_j with j > l
+        assert all(eta[i] >= 0 for i in range(l, j)) and q < Q                # the claim of the proof
         assert Q - A <= q < Q and sum(a[:l]) <= Q - 1 + A < 2 * q
         stats['Lemma 3.4, carry'] += 1
         order = np.argsort(pre % q, kind='stable')
@@ -490,6 +499,16 @@ def check_instance(a, stats):
     seg = sums.reshape(N // Q, Q)
     unions = np.sort(np.concatenate([seg[:-1], seg[1:]], axis=1), axis=1)
     fvals = 2 * Q - 1 - (np.diff(unions, axis=1) != 0).sum(axis=1)       # surplus of each union of adjacent segments
+    # the links of the proof: the subsets with the same sum, ordered by index, each linked to the next
+    order = np.argsort(sums, kind='stable')
+    same = sums[order[1:]] == sums[order[:-1]]
+    first, second = order[:-1][same], order[1:][same]
+    assert len(first) == F and np.all(second - first <= A) and A < Q      # F links, each within A indices
+    s1, s2 = first // Q, second // Q                                     # their segments
+    assert np.all(s2 - s1 <= 1)                                          # each link lies in a union of adjacent segments
+    inner = np.bincount(s1[s1 == s2], minlength=N // Q)
+    cross = np.bincount(s1[s1 != s2], minlength=N // Q)[:-1]
+    assert np.all(inner[:-1] + cross + inner[1:] <= fvals)              # a union holds at most as many links as its surplus
     best = int(fvals.max())
     assert best * N > F * Q                                              # one union has surplus above F Q / N
     assert 4 * n * F * Q > A * Mp and A * zeta > 4 * n * Mp              # F Q/N > A M'/(4nN) > M'^2/(zeta N)
@@ -596,11 +615,13 @@ def samplers(trials=200):
         if injective:                                           # the sums of each half are distinct modulo q: the prepared state has norm 1
             assert abs(sum(float((np.abs(Wj) ** 2).sum()) for Wj in W) - q * (Kj[0] + Kj[1])) < 1e-6 * q * M
             halves += 1
-        Wp = [W[1].copy(), W[0].copy()]                         # the missing factor W'_j
-        Wp[0][0] = (M - q) / Kj[0]; Wp[1][0] = (M - q) / Kj[1]
+        c = np.ones(q); c[0] = (M - q) / M                      # X_t = c_t W_0(t) W_1(t), t = 0 included
+        assert np.allclose(c * W[0] * W[1], X, atol=1e-6) and 0 < c[0] < 1
+        Wp = [c * W[1], c * W[0]]                               # the missing factor W'_j = c_t W_(1-j)
         assert np.allclose(W[0] * Wp[0], X, atol=1e-6) and np.allclose(W[1] * Wp[1], X, atol=1e-6)
+        assert np.allclose(np.abs(Wp[0] * Wp[1]), c * np.abs(X), atol=1e-6)
         least = np.minimum(np.abs(Wp[0]), np.abs(Wp[1]))
-        assert np.all(least <= np.sqrt(np.abs(X)) + 1e-6) and M - q < K * K     # t = 0 included
+        assert np.all(least <= np.sqrt(np.abs(X)) + 1e-6)
         lam2 = 4 * math.sqrt(2 * gamma)
         assert np.all(2 * least <= lam2 / 2 + 1e-6)             # nothing is clipped, with the factor 2 of j(t)
         flag2 = mass / (lam2 ** 2 * (Kj[0] + Kj[1]))
@@ -853,7 +874,7 @@ if __name__ == '__main__':
     e = exponents_ordinary_memory()
     print('exponents without QRACM: p* in (%.12f, %.12f), beta < %.6f < 0.36, alpha < %.6f < 0.281; identities of '
           'Theorems 3.3 and 3.6, also with floors (Theorem 3.6 for every n from %d to 3000); the test for short relations '
-          'and the radius floor(ph) of Lemma 3.1, and the constants of its proof'
+          'and the radius floor(ph) of Lemma 3.1, and the constants of its proof; the birthday bound of Proposition 3.2'
           % (float(e['p'][0]), float(e['p'][1]), float(e['beta']), float(e['alpha']), e['first_n']))
     print('classical case: Corollary 3.7, 1/2 + alpha < 0.781, also with the floor of the proof for n = 10..3000; a sum '
           'of at most 2^n - 5n 2^(0.781n) puts an instance above the threshold for n = 1..3000')
