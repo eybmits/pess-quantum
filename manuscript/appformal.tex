@@ -1,0 +1,21 @@
+\section{Formal verification in Lean}\label{app:formal}
+
+\emph{Execution guarantees.} The theorem \texttt{end\_to\_end} in \texttt{ModularWorstCase.lean} takes $n$ signed weights and $1\le q<2^n$. It finds two distinct original subsets with equal residues with probability at least $2/3$, using at most $\mathrm{poly}(\lfloor\log_2q\rfloor+1)\,q^{9/25}$ operations on every execution. In \texttt{IntegerWorstCase.lean} the same theorem name covers nonnegative weights with $1+\sum_i a_i<2^n$. It finds an equal-sum pair with the same guarantee in $\mathrm{poly}(n)\,2^{9n/32}$ operations. Both proofs exclude invalid outputs, bound the active qubits by a polynomial and use zero coherent table reads. They count word operations on reference implementations and native quantum gates in a state-vector computation.
+
+\emph{Parameter arithmetic.} In \texttt{Analysis/RationalPessRates.lean} the radius is $p=11/100$ and the block has $h=\floor{2809n/5000}$ coordinates. The table rate is at most $0.280948$, and the sampling and draw rates are $0.2809$ and $0.280898$. Rounding adds at most $0.39$ to the draw exponent. All three rates are below $0.281$. The execution proof uses its own parameters and gives $9/32=0.28125$.
+
+\emph{Verification records.} This PDF embeds the proof sources, verifier and three audit reports in \texttt{pess-lean.zip}. All three use Lean~4.35.0 with mathlib commit\par\noindent\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Check & Local modules built & Theorems audited & Modules replayed \\
+\midrule
+Modular execution & 717 & 10 & 159 \\
+Integer execution & 724 & 73 & 166 \\
+Parameter arithmetic & 2 & 5 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The audits allow only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The recorded SHA-256 digests match the embedded sources. To repeat the modular check, extract the archive and run
+\par\noindent\hspace*{1em}\texttt{python3 verify.py -{}-mathlib PATH -{}-modular -{}-replay}
+\par\noindent with \texttt{PATH} pointing to the built mathlib checkout. For the other checks replace \texttt{-{}-modular} with \texttt{-{}-headline} or \texttt{-{}-rational-rates}.

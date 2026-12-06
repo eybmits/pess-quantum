@@ -1,51 +1,86 @@
 \section{Proofs for Section~3: classical tables}\label{app:ordinary}
 
-We prove \cref{thm:modular}, \eqref{eq:structure}, \cref{lem:kernel,lem:cores}, \cref{thm:integer} and \cref{cor:classical}. \Cref{thm:modular,thm:restricted,thm:qracm}(a) share one way to recover two inputs with the same residue modulo $q$.
+\input{apptable}
+
+The following recovery lemma is used in \cref{sec:ordinary,sec:restricted,sec:qracm}.
 
 \begin{lemma}\label{lem:recovery}
 Let $a_1,\dots,a_\ell\in[0,q)$ with $q<M=2^\ell$, let $0\le p\le p^\ast$, and let $K=2^h$ for a block of $h\le\ell$ coordinates. Classical procedures in time and memory $\Ostar(K^{1-H_2(p)}+K^pM/K)$ return a collision modulo $q$ (a)~with probability at least $1-2/\lambda$, given a residue attained at least twice, and (b)~with probability at least $2/3$, if the surplus modulo $q$ is $F\ge K$.
 \end{lemma}
 
 \begin{proof}
-An input $x$ has an integer sum $g(x)<\ell q$, so $g(x)=v+\mu q$ with its residue $v$ and its \emph{quotient} $0\le\mu<\ell$, and inputs with one residue may have different quotients. Part~(a) tries every quotient, and part~(b) appends numbers that give such inputs one integer sum.
+Write each integer sum $g(x)=v+\mu q$ with residue $v$ and quotient $0\le\mu<\ell$, since $g(x)<\ell q$.
 
-\emph{(a) Two inputs with residue $v$.} Build a table of \cref{lem:tables} for the integer key and evaluate every address for the $\ell$ targets $v+\mu q$. Every input found has residue $v$, by part~(1), and for two fixed inputs with residue $v$ a collision is returned or both are found and returned, except with probability $2/\lambda$, by part~(2). The scan costs $\ell|\mathcal A|=\Ostar(2^dM/K)$.
+\emph{(a) Two inputs with residue $v$.} Condition on $v$, fix two inputs attaining it and build a fresh table independently. By part~(2) of \cref{lem:tables} and a union bound, either the table returns a collision or both witnesses are covered, except with probability $2/\lambda$. Scan every address for each target $v+\mu q$. Part~(1) ensures that each returned input has residue $v$. The scan costs $\Ostar(\ell|\mathcal D|)=\Ostar(2^dM/K)$.
 
-\emph{(b) One sum for each residue.} Append the $s=\floor{\log_2\ell}+1$ numbers $2^iq$ with $2^i\le\ell$, and let $\hat g$ be the integer key of all $\ell+s$ numbers, on the $2^sM\le2\ell M$ inputs $(x,y)$ with $y\in\{0,1\}^s$, so that $\hat g(x,y)=g(x)+q\sum_i2^iy_i$. The \emph{completion} maps an input $x$ with quotient $\mu$ to $(x,y)$, where $y$ is the binary representation of $\ell-\mu\in[1,\ell]$. It maps all inputs with residue $v$ to the one sum $v+\ell q$, and it is injective, as it keeps $x$, so $\hat g$ has surplus at least $F$. Conversely, if $(x,y)\ne(x',y')$ have the same sum under $\hat g$, then $g(x)\equiv g(x')\pmod q$, and $x\ne x'$, as $x=x'$ would give $\sum_i2^iy_i=\sum_i2^iy'_i$ and so $y=y'$. So a collision of $\hat g$ is a collision modulo $q$, and \cref{prop:many}, applied to $\hat g$ with $\Delta=K\le\min\{M,F\}$, finds one in time $\Ostar(K^{1-H_2(p)}+K^p\cdot2\ell M/K)$. Both costs are $\Ostar(K^{1-H_2(p)}+K^pM/K)$, as $2^d\le K^p$.
+\emph{(b) One sum for each residue.} Append $2^iq$ for $0\le i<s=\floor{\log_2\ell}+1$. The extended key $\hat g(x,y)=g(x)+q\sum_i2^iy_i$ has $2^sM\le2\ell M$ inputs. Complete each $x$ with quotient $\mu$ by taking $y$ to be the binary representation of $\ell-\mu$. This keeps $x$ and sends all inputs of residue $v$ to sum $v+\ell q$, so $\hat g$ has surplus at least $F$. Conversely, a collision of $\hat g$ gives equal residues for $x,x'$. The originals are distinct because for fixed $x$, binary uniqueness determines $y$ from $\hat g(x,y)$. Apply \cref{prop:many} with $\Delta=K\le\min\{M,F\}$. Since $2^s\le2\ell$ and $2^d\le K^p$, both parts cost $\Ostar(K^{1-H_2(p)}+K^pM/K)$.
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:modular}]
-Keep the first $\ell=\floor{\log_2q}+1\le n$ numbers, reduced modulo $q$, so that $q<M\le2q$ and $F\ge M-q\ge1$. Let $p=p^\ast$, $\beta=1/(3-2p)$, $h=\floor{2\beta\ell}$ and $K=2^h$, with the block of the first $h$ coordinates. As $F$ is unknown, run both of the following procedures. For $F<K$, for every power of two $\Gamma\le2K$, run \cref{thm:sampler} and then \cref{lem:recovery}(a) on the residue it returns. For the $\Gamma$ with $F\le\Gamma<2F$ the residue is attained at least twice with probability at least $1/10$, and then a collision is returned with probability at least $1-2/\lambda\ge3/4$, so $15$ runs succeed with probability at least $1-(37/40)^{15}\ge2/3$. For $F\ge K$, run \cref{lem:recovery}(b). The sampler costs $\Ostar(\sqrt K)$, and \cref{lem:recovery} costs $\Ostar(\sqrt K+K^pM/K)$, as $H_2(p)=1/2$. Here $\sqrt K\le2^{\beta\ell}$ and $K^pM/K=2^{\ell-(1-p)h}=O(2^{\beta\ell})$, as $1-2\beta(1-p)=\beta$. So the time and the memory are $\Ostar(2^{\beta\ell})=\Ostar(q^\beta)$, and $\beta<0.36$.
+Keep the first $\ell=\floor{\log_2q}+1\le n$ weights modulo $q$, so $q<M\le2q$ and $F\ge1$. Set $p=p^\ast$, $\beta=1/(3-2p)$ and $K=2^h$ with $h=\floor{2\widehat\beta\ell}$ for a positive rational lower approximation $\widehat\beta$ within $1/\ell$. Use the first $h$ coordinates as the block. With budget $K$, \cref{lem:guesses} combines \cref{thm:sampler} and fresh classical recovery by \cref{lem:recovery}(a) when $F<K$. Also run \cref{lem:recovery}(b) for $F\ge K$. The total time and memory are $\Ostar(\sqrt K+K^pM/K)$, since $H_2(p)=1/2$ and the radius can use a lower approximation to $p$ within $1/\ell$. Both terms are $O(2^{\beta\ell})$ by $1-2\beta(1-p)=\beta$. Hence the bound is $\Ostar(q^\beta)$, with $\beta<0.36$.
 \end{proof}
 
-For PESS we first prove what \cref{sec:ordinary} states about the distance $A$ of an instance $a_1\le\dots\le a_n$ with surplus $F$. Let $\eta_i=a_i-2^{i-1}$, so that $A=\sum_i|\eta_i|$, and let $s_i=a_1+\dots+a_i$ and $e_i=\sum_{k\le i}\eta_k=s_i-(2^i-1)$. By the promise $e_n<0$, so $A\ge1$.
+For sorted PESS weights write $\delta_i=a_i-2^{i-1}$, $s_i=\sum_{k\le i}a_k$, $e_i=s_i-(2^i-1)=\sum_{k\le i}\delta_k$ and $N=2^n$. Thus $A=\sum_i|\delta_i|$, and the promise gives $e_n<0$ and $A\ge1$.
 
-We begin with~\eqref{eq:structure}. The sums are among the $2^n+e_n$ integers $0,\dots,s_n$, and $N-F$ of these are sums, so exactly $F+e_n$ are not. As the list is sorted, a subset with sum below $a_i$ contains only numbers before $a_i$, so at most $2^{i-1}$ of the integers $0,\dots,a_i-1$ are sums, and $\eta_i\le F+e_n$. Summing $|\eta_i|=2\max\{\eta_i,0\}-\eta_i$ gives $A\le2n(F+e_n)-e_n<2nF$, as $e_n<0$.
+\begin{lemma}[Distance and surplus]\label{lem:distance-surplus}
+If the integer key has surplus $F$, then $A<2nF$, as in~\eqref{eq:structure}.
+\end{lemma}
 
-Both reductions rest on one lift, in which a later number $a_j$ takes the place of all numbers between it and the first $\ell$, as in~\cite[Lemmas~9 and~10]{JWZ25}. Let $\sigma(y)$ be the sum of a subset $y$, fix $\ell<j\le n$, let $m_j=\sum_{\ell<i<j}a_i$, and let $c_j=a_j-m_j$, the \emph{carry weight}. A subset of the list $(a_1,\dots,a_\ell,c_j)$ is a pair $(x,b)$ of a subset $x$ of the first $\ell$ numbers and a bit $b$ that says whether $c_j$ is used. It lifts to the subset $\varphi_j^b(x)$ of the instance that consists of $x$ and, for $b=0$, all $a_i$ with $\ell<i<j$, or, for $b=1$, the number $a_j$. Both families get the shift $m_j$:
+\begin{proof}
+Of the $N+e_n$ integers in $[0,s_n]$, exactly $F+e_n$ are unattained. Subsets with sum below $a_i$ use only earlier weights, so at most $2^{i-1}$ of the first $a_i$ values are attained. Thus $\delta_i\le F+e_n$. Summing $|\delta_i|=2\max\{\delta_i,0\}-\delta_i$ gives $A\le2n(F+e_n)-e_n<2nF$.
+\end{proof}
+
+\begin{lemma}[Carry lift, after~\cite{JWZ25}]\label{lem:carry-lift}
+For $\ell<j\le n$ set $m_j=\sum_{\ell<i<j}a_i$ and $c_j=a_j-m_j$. A subset of $(a_1,\dots,a_\ell,c_j)$ consists of a prefix subset $x$ and a bit $b$ selecting $c_j$. There is an injective lift $\varphi_j^b(x)$ to a subset of the original instance with
 \begin{equation}\label{eq:lift}
-\sigma(\varphi_j^b(x))=m_j+\sigma(x)+b\,c_j,\qquad\text{where}\quad c_j-2^\ell=\eta_j-\sum_{\ell<i<j}\eta_i,\quad\text{so}\quad|c_j-2^\ell|\le A .
+\sigma(\varphi_j^b(x))=m_j+\sigma(x)+b\,c_j,\qquad |c_j-2^\ell|\le A,
 \end{equation}
-The lift is injective, as it keeps $x$, and $b=1$ exactly when $a_j$ occurs, so collisions lift.
+where $\sigma$ is the sum of a subset.
+\end{lemma}
+
+\begin{proof}
+Adjoin all weights strictly between the prefix and $a_j$ when $b=0$, or just $a_j$ when $b=1$. The lift keeps $x$ and encodes $b$ by the presence of $a_j$. The contribution from outside the prefix is $m_j+b\,c_j$. Finally $c_j-2^\ell=\delta_j-\sum_{\ell<i<j}\delta_i$, giving the bound by the definition of $A$.
+\end{proof}
 
 \begin{proof}[Proof of \cref{lem:kernel}]
-As $2^\ell<16A\le2N$, we have $\ell\le n$. We choose $q$ so that all sums $\sigma(x)$ of subsets $x$ of the first $\ell$ numbers lie in $[0,2q)$, so that two of them agreeing modulo $q$ are equal or differ by exactly $q$. If $e_\ell<0$, take $q=s_\ell+1<2^\ell$. Then these sums lie in $[0,q)$, so a collision modulo $q$ is one of $a_1,\dots,a_\ell$ and of the instance. Now let $e_\ell\ge0$. As $e_n<0$, some $\eta_j$ with $j>\ell$ is negative. Let $q=c_j$ for the first. Then $q<2^\ell$ by~\eqref{eq:lift}, as $\eta_i\ge0$ for $\ell<i<j$, and $q\ge2^\ell-A$, so that $s_\ell\le2^\ell-1+A<2(2^\ell-A)\le2q$, as $2^\ell\ge8A$. So sums $\sigma(x)$, $\sigma(x')$ agreeing modulo $q$ are equal, a collision of the instance, or differ by $q=c_j$, say $\sigma(x)=\sigma(x')+c_j$. Then $(x,0)$, $(x',1)$ collide in the list $(a_1,\dots,a_\ell,c_j)$, which lifts.
+Since $2^\ell<16A\le2N$, we have $\ell\le n$. If $e_\ell<0$, take $q=s_\ell+1<2^\ell$. No prefix sum wraps, so modular collisions already have equal sums. Otherwise $e_n<0$ implies there is a first $j>\ell$ with $\delta_j<0$. Put $q=c_j<2^\ell$, since $c_j-2^\ell=\delta_j-\sum_{\ell<i<j}\delta_i$ and all intervening $\delta_i$ are nonnegative. By~\eqref{eq:lift}, $q\ge2^\ell-A$, and $s_\ell\le2^\ell-1+A<2q$ because $2^\ell\ge8A$. Colliding residues therefore give equal sums or, after exchanging the two inputs if needed, $\sigma(x)=\sigma(x')+c_j$. In the latter case $(x,0)$ and $(x',1)$ collide on the extended prefix and lift by~\eqref{eq:lift}.
 \end{proof}
 
 \begin{proof}[Proof of \cref{lem:cores}]
-If $N<16A$, the instance itself will do: then $M'=N$, and $F>A/(2n)>N/\zeta$ by~\eqref{eq:structure}. Otherwise let $\ell$ be as in \cref{lem:kernel}, so that $\ell<n$. Read a subset $x$ as the binary number $\sum_i2^{i-1}x_i$, its \emph{index}. Its sum differs from its index by $\sum_i\eta_ix_i$, a number in an interval of length $A$, so two subsets with the same sum have indices at most $A$ apart.
+If $N<16A$, take the original instance with $M'=N$ and $F>A/(2n)>N/(64n)^2$ by \cref{lem:distance-surplus}. Otherwise use $\ell<n$ from \cref{lem:kernel}. The difference between the sum of $x$ and its binary index is $\sum_i\delta_ix_i$, in a common interval of length $A$. Equal sums thus have indices at most $A$ apart.
 
-\emph{Edges.} Join each subset to the next subset with the same sum, in the order of indices. These \emph{successor edges} form one path through the subsets of every sum, so there are $F$ of them. Cut the indices into $N/2^\ell$ \emph{segments} of $2^\ell$ consecutive indices, and call the union of two adjacent segments a \emph{window}. As $2^\ell>A$, each edge lies in a window. Inside a window the edges of each sum form paths, so a window holds at most as many edges as its surplus, and as there are fewer than $N/2^\ell$ windows, one of them has surplus greater than $F2^\ell/N$.
+\emph{Edges.} Join consecutive subsets of each sum in index order. There are $F$ such edges. Cut the indices into segments of length $2^\ell>A$ and take every pair of adjacent segments as a window. Each edge lies in a window, and the paths within a window have at most as many edges as its surplus. There are fewer than $N/2^\ell$ windows, so one has surplus greater than $F2^\ell/N$.
 
-\emph{Windows.} From a segment to the next, the bits above $\ell$ of the index increase by one. This single carry switches some bit $j>\ell$ on and the bits $\ell+1,\dots,j-1$ off, and leaves the higher bits alone. So a window consists of the subsets $\varphi_j^0(x)\cup H$ and $\varphi_j^1(x)\cup H$, for the subsets $x$ of the first $\ell$ numbers and a fixed set $H$ of numbers after $a_j$, and by~\eqref{eq:lift} its sums are, up to the common shift $m_j+\sigma(H)$, those of the list $(a_1,\dots,a_\ell,c_j)$. So the carry position $j$ determines the list, which has the window's surplus. Return the $n-\ell$ lists $(a_1,\dots,a_\ell,c_j)$, $\ell<j\le n$, each with $M'=2^{\ell+1}$ subsets. Their numbers are positive, as $c_j\ge2^\ell-A>0$. Then $16A\le M'<32A$ and $F2^\ell/N>AM'/(4nN)>M'^2/(\zeta N)$, by~\eqref{eq:structure}.
+\emph{Windows.} Across a segment boundary the upper bits increment by one. The carry sets a bit $j>\ell$, clears bits $\ell+1,\dots,j-1$ and keeps the higher bits fixed. A window therefore consists of $\varphi_j^b(x)\cup H$ for all $(x,b)$ and a fixed set $H$ after $a_j$. By~\eqref{eq:lift} its sums are those of $(a_1,\dots,a_\ell,c_j)$ shifted by $m_j+\sigma(H)$. Return one list per carry position, with $c_j\ge2^\ell-A>0$ and $16A\le M'=2^{\ell+1}<32A$. One list has surplus above $F2^\ell/N>AM'/(4nN)>M'^2/((64n)^2N)$ by \cref{lem:distance-surplus}. In both cases $\min\{N,16A\}\le M'<32A$.
+\end{proof}
+
+\begin{lemma}[Distance split]\label{lem:distance-split}
+Let $B\ge1$ with $8B\le N$. If $A\le B$, one can compute a modular prefix with $q<M=2^\ell<16A\le16B$. If $A>B$, one can compute at most $n$ short lists with $\min\{N,16A\}\le M'<32A$ subsets each, one with surplus at least $\ceil{M'^2/((64n)^2N)}$. Each construction takes polynomial time once the branch is chosen, and each collision lifts in polynomial time.
+\end{lemma}
+
+\begin{proof}
+Apply \cref{lem:kernel} for $A\le B$ and \cref{lem:cores} for $A>B$. The strict surplus bound in \cref{lem:cores} implies the stated integer bound.
+\end{proof}
+
+\begin{lemma}[Ordinary-memory schedule]\label{lem:ordinary-schedule}
+Fix a rational $p\in(0,p^\ast)$, or take $p=p^\ast$. Put $H=H_2(p)$, $b=1/(3-2H-2p)$ and $\tau=b(1-H)$. With a dyadic block budget $K=\Theta(N^b)$, PESS can be solved with probability at least $2/3$ in $\Ostar(N^\tau)$ classical time and memory apart from the cost of a sampler. The sampler is called on one modular prefix with $M$ inputs, for $O(n)$ guesses $\Gamma\le K'=\min\{K,M\}$, and must return a shared residue with constant probability when $F\le\Gamma<2F$. The calls and their random choices can be fixed in advance.
+\end{lemma}
+
+\begin{proof}
+Take $K=2^h$ with $h=\floor{\widehat b n}$ for a positive rational lower approximation $\widehat b$ to $b$ within $1/n$. On any block of $h'\le h$ coordinates use $d=\floor{\widehat p h'}$ for a lower rational approximation $\widehat p$ to $p$ within $1/n$. Thus $2^d\le (2^{h'})^p$, and the entropy exponents change by $O(1/n)$ because $H_2'$ is bounded near the fixed $p>0$. The dyadic rounding changes costs by constant factors. Since $H+p<1$ we have $b<1$. Enumerate all subsets for the finitely many $n$ with $N<(64n)^2K$.
+
+Otherwise use \cref{lem:distance-split} with $B=4n\sqrt{NK}$, comparing $A^2$ to $16n^2NK$. In the modular branch, reduce the prefix weights modulo $q$ and use a block of $\min\{h,\ell\}$ coordinates, with $K'=\min\{K,M\}$ subsets. For $1\le F<K'$, apply \cref{lem:guesses} with budget $K'$ and fresh recovery by \cref{lem:recovery}(a). Also try \cref{lem:recovery}(b) when $K'<M$, to cover $F\ge K'$. When $K'=M$, we have $F<K'$. Either recovery takes time and memory $\Ostar((K')^{1-H}+(K')^pM/K')$. If $M\ge K$, the second term is $\Ostar(K^p\sqrt{N/K})$, since $M<16B$. If $M<K$, it is $M^p\le K^{1-H}$.
+
+In the large-distance branch, run \cref{prop:many} on each short list with block size $K$ and $\Delta=\ceil{M'^2/((64n)^2N)}$. Since $M'\ge\min\{N,16A\}\ge64n\sqrt{NK}$, we have $K\le\min\{M',\Delta\}$. One list meets the surplus bound, and every collision lifts. Here $M'/\sqrt\Delta\le64n\sqrt N$, so the draws cost $\Ostar(K^p\sqrt{N/K})$.
+
+The identity $b(1-H)=1/2-b(1/2-p)$ makes both classical costs in \cref{tab:costs} of order $N^\tau$ up to polynomial factors.
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:integer}]
-Let $p=p^\ast$, $\alpha=1/(4(1-p))$ and $\beta=1/(3-2p)$, so that $\alpha(2-2p)=1/2$ and $(1/2+\alpha)\beta=\alpha$. Let $K=2^h$, $h=\floor{2\alpha n}$. As $2\alpha<1$, $N\ge\zeta K$ for large $n$. The algorithm computes $A$ and branches. If $A\le4n\sqrt{NK}$, then $N\ge8A$, and \cref{lem:kernel} gives $\ell$ and $q<16A$. \Cref{thm:modular}, applied to $a_1,\dots,a_\ell$ and $q$, finds a collision modulo $q$ in time and memory $\Ostar(q^\beta)=\Ostar(N^{(1/2+\alpha)\beta})=\Ostar(N^\alpha)$, which \cref{lem:kernel} lifts.
-
-If $A>4n\sqrt{NK}$, apply \cref{prop:many} to the integer key of each list of \cref{lem:cores}, with this $K$ and $\Delta=\ceil{M'^2/(\zeta N)}$, and lift the collision. One list has surplus at least $\Delta$, and $K\le\min\{M',\Delta\}$, as $M'\ge\min\{N,16A\}\ge64n\sqrt{NK}$. The tables cost $\Ostar(\sqrt K)$ and the draws $\Ostar(K^p\sqrt{N/K})$, both $\Ostar(N^\alpha)$, as $H_2(p)=1/2$, $M'/\sqrt\Delta\le\sqrt{\zeta N}$ and $2p\alpha+1/2-\alpha=\alpha$. This branch is classical. So time and memory are $\Ostar(N^\alpha)$, and $\alpha<0.281$.
+Use \cref{lem:ordinary-schedule} with $p=p^\ast$ and \cref{thm:sampler}. As $H=1/2$, the sampler uses polynomially many qubits and time $\Ostar(\sqrt K)=\Ostar(N^\tau)$, and $\tau=1/(4(1-p^\ast))<0.281$ since $p^\ast<0.1101$.
 \end{proof}
 
 \begin{proof}[Proof of \cref{cor:classical}]
-In the proof of \cref{thm:integer} we have $4n\sqrt{NK}\le4n\,2^{(1/2+\alpha)n}<4n\,2^{0.781n}$. So these instances fall under its second branch, which is classical.
+By \cref{lem:ordinary-schedule}, $K\le N^{2\tau}$ at $p=p^\ast$. The distance threshold is therefore at most $4n\,2^{(1/2+\tau)n}<4n\,2^{0.781n}$. Above it all operations are classical.
+Since $A\ge 2^n-1-\sum_i a_i$, this includes all instances whose numbers sum to at most $2^n-5n\,2^{0.781n}$.
 \end{proof}

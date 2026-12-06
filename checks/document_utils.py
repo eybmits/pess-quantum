@@ -51,13 +51,13 @@ GUARANTEED_PAGES_AFTER_TITLE = 10
 # (Lemma 3.1 and Proposition 3.2, before Lemma A.2 and Proposition A.3) and writes its cost balance as
 # equations, and Sections 4 and 6 are cut to one paragraph and their theorem each.
 SECTION_TITLES = ('Introduction', 'Sampling the excess', 'Recovery from classical tables', 'Short quantum runs',
-                  'Recovery from tables read in superposition', 'Recovery in polynomial space', 'Open questions')
+                  'Recovery from tables read in superposition', 'Recovery in polynomial space', 'Conclusion and open questions')
 SECTION_LABELS = ('sec:intro', 'sec:excess', 'sec:ordinary', 'sec:restricted', 'sec:qracm', 'sec:space', 'sec:open')
-# Since the final pass of 3 December 2026 the appendices are uniform: Appendix A holds the tools that several
-# proofs use, and Appendices B to F prove the statements of Sections 2 to 6, one appendix for each section.
-APPENDIX_TITLES = ('Tools: search, tables and draws', 'Proofs for Section 2: the excess sampler',
+# Appendix A gives the shared tools, B–F prove the bounds, and G documents the Lean verification.
+APPENDIX_TITLES = ('Conventions and shared search bounds', 'Proofs for Section 2: the excess sampler',
                    'Proofs for Section 3: classical tables', 'Proofs for Section 4: short quantum runs',
-                   'Proofs for Section 5: tables read in superposition', 'Proofs for Section 6: polynomial space')
+                   'Proofs for Section 5: tables read in superposition',
+                   'Proofs for Section 6: polynomial space', 'Formal verification in Lean')
 FIGURE_ASSETS = frozenset()
 # Figure 1 (the example 1, 2, 3 and its excess) is drawn in intro.tex, Figure 2 (the algorithm of Theorem 3.6) in ordinary.tex.
 INLINE_FIGURE_SOURCES = frozenset({'intro.tex', 'ordinary.tex'})
@@ -68,12 +68,12 @@ CONTENT_ANCHORS = ('Lemma 2.1', 'Cancellation', 'Theorem 2.2', 'Excess sampler',
                    'Lemma 3.1', 'Proposition 3.2', 'Theorem 3.3', 'Lemma 3.4', 'Lemma 3.5', 'Theorem 3.6',
                    'Corollary 3.7', 'Theorem 4.1',
                    'Theorem 5.1', 'Sampler with a prepared factor', 'Theorem 5.2', 'Theorem 6.1',
-                   'Open questions', 'Formalisation', 'Acknowledgments',
+                   'Conclusion and open questions', 'Acknowledgments',
                    'Lemma A.1', 'Proof of Lemma 3.1', 'Proof of Proposition 3.2', 'Proof of Theorem 2.2', 'Proof of Theorem 3.3',
                    'Proof of Lemma 3.4', 'Proof of Lemma 3.5', 'Proof of Theorem 3.6', 'Proof of Corollary 3.7',
                    'Proof of Theorem 4.1', 'Proof of Theorem 5.1',
-                   'Proof of Theorem 5.2(a)', 'Proposition E.1', 'Proof of Theorem 5.2(b)',
-                   'Lemma F.1', 'Proof of Theorem 6.1')
+                   'Proof of Theorem 5.2(a)', 'Proposition E.1', 'Proof of Theorem 5.2(b)', 'Short addresses', 'Proof of Theorem 6.1',
+                   'Formal verification in Lean')
 # The bibliography style is the plainurl.bst of the LIPIcs author kit, unchanged.
 LIPICS_RELEASE = 'v2021.1.3'
 CLASS_ASSETS = ('lipics-v2021.cls', 'cc-by.pdf', 'orcid.pdf', 'lipics-logo-bw.pdf')

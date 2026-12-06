@@ -1,0 +1,18 @@
+{
+  "target": "Analysis.RationalPessRates",
+  "lean": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "local_modules_compiled_from_source": 2,
+  "axiom_audits": [
+    "PESSRates.rational_pess_entropy_bounds: [propext, Classical.choice, Quot.sound]\nPESSRates.rational_pess_radius_eligible: [propext, Classical.choice, Quot.sound]\nPESSRates.rational_pess_rates: [propext, Classical.choice, Quot.sound]\nPESSRates.rational_pess_block_rounding: [propext, Classical.choice, Quot.sound]\nPESSRates.rational_pess_rounded_rates: [propext, Classical.choice, Quot.sound]\n"
+  ],
+  "kernel_replay": [
+    "replaying Analysis.Rates\nreplaying Analysis.RationalPessRates\n"
+  ],
+  "sha256": {
+    "Analysis/Rates.lean": "9e2f1d360b224d132a5dde3b1954f84c87afe41cd2ad162592fc96acf79f9b96",
+    "Analysis/RationalPessRates.lean": "4357853ac1815c49983d1eaeb5510eb660e53bbeb96d2103462be21d07221ad4",
+    "AuditRationalPessRates.lean": "0de80751c0f2d15c7044760fa8239b6c8607333952d7d926ea1d078e4db019b0",
+    "KernelReplay.lean": "a30ab0b526abef35263c14ad1e9fedd725c47a9d5426649aeaa513cb45a3cc08"
+  }
+}

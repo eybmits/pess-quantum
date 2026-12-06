@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Running times up to polynomial factors. The modular prefix has $M=2^\ell$ subsets and the original PESS instance has $N=2^n$. Block sizes are dyadic.}\label{tab:costs}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Theorem & Block size $K$ & Sampler & Tables & Recovery or draws & Total \\
+\midrule
+\ref{thm:modular} & $M^{2\beta}$ & $\sqrt K$ & $\sqrt K$ & $K^p M/K$ & $M^\beta$ \\
+\ref{thm:integer} & $N^{2\alpha}$ & $\sqrt K$ & $\sqrt K$ & $K^p\sqrt{N/K}$ & $N^\alpha$ \\
+\ref{thm:restricted} & $N^{\tau+\gamma}$ & $J+K/J$ & $K^{1-H}$ & $K^p\sqrt{N/K}$ & $N^\tau$ \\
+\ref{thm:qracm}(a) & $M^{1/2}$ & $M^{1/4}K^{1/20}$ & $K^{11/20}$ & $K^{1/20}\sqrt{M/K}$ & $M^{11/40}$ \\
+\ref{thm:qracm}(b) & $N^{2/5}$ & $N^{11/50}$ & $K^{11/20}$ & $K^{1/20}N^{1/5}$ & $N^{11/50}$ \\
+\ref{thm:space} & $2^b$ & $\sqrt{F_0}$ & --- & $M2^{-b/2}/\sqrt{F_0}$ & $\sqrt M\,2^{-b/4}$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\small
+\emph{Ordinary memory.} In the first two rows $p=p^\ast$, $\beta=1/(3-2p)$ and $\alpha=1/(4-4p)$. For short runs $H=H_2(p)$, $J=\Theta(K^H)$ and $\tau,\gamma$ are defined in \cref{app:restricted}. A prefix block has size at most $M$.\\
+\emph{QRACM and polynomial space.} In \cref{thm:qracm}(b) part~(a) supplies the small-distance sampler. The block shown is for large distance. In the last row $b=\Theta(\sqrt{\ell\log\ell})$ and $F_0=\Theta(M2^{-b/2})$. The address search for a known residue is cheaper than the displayed direct search.
+\end{minipage}
+\end{table}

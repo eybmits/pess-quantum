@@ -10,7 +10,7 @@ paper:
 check:
 	$(PYTHON) -I supplement/worst_case/finite_checks.py
 
-# Anonymes Zusatzmaterial für ICALP nach build/PESS_ICALP_supplement.zip.
+# In beide PDFs eingebettete Lean-Quellen nach build/pess-lean.zip.
 supplement:
 	$(PYTHON) build_supplement.py
 

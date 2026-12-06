@@ -1,6 +1,8 @@
-# Build: nur die PDFs behalten
+# Veröffentlichungsfassungen und arXiv-Einreichungsdateien
 build/*
 !build/*.pdf
+!build/PESS_arXiv_source.tar.gz
+!build/PESS_arXiv_metadata.txt
 __pycache__/
 *.pyc
 .venv/

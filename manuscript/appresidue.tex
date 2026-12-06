@@ -1,0 +1,11 @@
+\begin{lemma}[Uniform residue]\label{lem:uniform-residue}
+Fix $m\ge K\ge1$ labelled items with integer values $v_i$. A random trial chooses a modulus $K\le Q\le8K$ and an eligible set in which each item lies with probability at least $1/2$. Suppose distinct values agree modulo $Q$ with probability at most $L/K$, where $L\ge0$. Let $B$ count the ordered pairs of distinct items with the same value, and suppose $BK\le m^2$. Given the trial, draw $r$ uniformly modulo $Q$. With probability $\Omega(1/(1+L))$, at least $m/(32K)$ eligible items have residue $r$.
+\end{lemma}
+
+\begin{proof}
+Let $Z$ count eligible items of residue $r$. Each eligible item hits $r$ with conditional probability $1/Q\ge1/(8K)$, so $\Ex Z\ge m/(16K)$. Ignoring eligibility for the upper bound, each diagonal or same-value pair contributes at most $1/K$ to $\Ex Z^2$. An unequal-value pair contributes at most $L/K^2$, since the two values must agree modulo $Q$ and then hit $r$. Thus
+\[
+\Ex Z^2\le (m+B)/K+Lm^2/K^2\le(2+L)m^2/K^2.
+\]
+Paley--Zygmund gives $\Pr[Z\ge\Ex Z/2]\ge(\Ex Z)^2/(4\Ex Z^2)$, proving the bound.
+\end{proof}

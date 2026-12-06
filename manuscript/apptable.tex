@@ -1,0 +1,61 @@
+\noindent\hypertarget{table-specification}{}\textbf{\Cref{lem:tables} (full statement).}
+Let $g$ be the integer key of $\ell$ nonnegative weights on $M=2^\ell$ inputs. Choose a block $I$ of $h$ coordinates with $K=2^h$, and set $d=\floor{ph}$ for $0\le p\le p^\ast$. A randomised classical procedure takes $\Ostar(K^{1-H_2(p)})$ time and memory and either finds a collision or constructs a table with modulus $K\le Q\le8K$ and a fixed set $\mathcal D$ of $\Ostar(2^dM/K)$ addresses. The guarantees are as follows.
+\begin{enumerate}[(1)]
+\item For an integer target or a residue modulo $Q$, each address takes polynomial time and returns a matching input or nothing.
+\item For each fixed input $x$, with probability at least $1-1/\lambda$ the construction finds a collision or $x$ occurs in both scans, for $g(x)$ and for $g(x)\bmod Q$.
+\item For a uniform residue target the expected number of successful addresses is $\Ostar(M/K)$.
+\item Distinct integers in $[0,2^\lambda)$ agree modulo $Q$ with probability $\Ostar(1/K)$.
+\end{enumerate}
+
+\begin{proof}[Proof of \cref{lem:tables}]
+A \emph{pivot} $u$ is zero outside $I$. A \emph{correction} $z\in\{-1,0,1\}^\ell$ has exactly $d$ nonzero entries on $I$ and is nonnegative outside it. Each input $x$ has $R=\binom hd$ representations $x=u+z$, one for each choice of the $d$ changed coordinates. There are $2^dMR/K$ corrections. For a fixed pivot only $MR/K$ give a valid input, since the sign at each changed coordinate is forced. Also $2^d\le K^p$ and both $R$ and $K/R$ are $\Ostar(K^{1-H_2(p)})$. Indeed, $R\le K^{H_2(p)}\le K^{1-H_2(p)}$, while $R\ge2^{hH_2(d/h)}/(h+1)$ for $h\ge1$ and rounding $ph$ down changes $hH_2(p)$ by $O(1)$ for fixed $p$. For $h=0$ we have $R=K=1$.
+
+\emph{Check short relations.} A nonzero signed vector $s$ on $I$ with at most $2d$ nonzero entries and $g(s)=0$ yields a collision by taking its positive and negative supports. For $d=0$ no such relation exists. Otherwise arrange $I$ in a cycle and try each window of $w=\floor{h/2}$ consecutive coordinates. For the window, list signed vectors of support at most $d$ by value and return a nonzero vector of value zero if present. For each nonzero signed vector of support at most $d$ on the complement, look up its negative value in the list. A match gives a short relation.
+
+If a relation has support $t\le2d$, its overlap with a window changes by at most one as the window advances. Its average overlap is $tw/h$, within $1/2$ of $\floor{t/2}$, so some window has overlap exactly $\floor{t/2}$. Both pieces have support at most $d$ and the test finds a relation. The total cost in time and memory is
+\[
+\Ostar\!\left(\binom{\ceil{h/2}}d2^d\right)
+=\Ostar\!\left(2^{h(H_2(2p)/2+p)}\right)
+=\Ostar(K^{1-H_2(p)}),
+\]
+since $H_2(2p)/2+p+H_2(p)\le0.9902$ for $p\le p^\ast$. In the rest of the proof there is no short relation.
+
+\emph{Build the table.} Take the absolute constant $C\ge1$ from the hash bounds below and put $\xi=1+4C\lambda^2$.
+\begin{enumerate}
+\item Set $P=1$ if $d=0$. Otherwise draw a uniform prime $P\in[R,2R]$. Independently draw a uniform prime $P'\in[R',2R']$ with $R'=\max\{2,\ceil{K/R}\}$ and set $Q=PP'$.
+\item Draw $4\xi\lambda$ independent uniform labels $j_i\in\Z_P$.
+\item Use suffix counts to list the pivots of label $i$ (those with $g(u)\equiv j_i\pmod P$) if there are at most $8\xi K/R$. Otherwise skip the label.
+\item Sort each stored list by $g(u)$ and by $g(u)\bmod Q$. Return a collision if two distinct pivots in a list have equal integer sums.
+\end{enumerate}
+
+\emph{Counts and ranks.} Let $\mathcal Z_j$ be the corrections of residue $j$ modulo $P$. The suffix dynamic program~\cite{AHJKS22} counts completions by position, remaining residue and remaining support on $I$. Each state sums at most three successor counts. Following the counts gives class sizes and corrections of a given rank in polynomial time, using $\Ostar(P)$ cells. The pivot counts and ranks use the same procedure with the pivot choices in place of the correction choices. With at most $8\xi K/R$ stored pivots per label, the total cost is $\Ostar(P+\lambda\xi^2K/R)=\Ostar(K^{1-H_2(p)})$.
+
+\emph{Hash bounds.} We have $K\le RR'\le Q\le4RR'\le8K$. A nonzero difference of absolute value below $2^\lambda$ has at most $\lambda/\log_2 y$ prime factors of size at least $y$, and $[y,2y]$ contains $\Omega(y/\log y)$ primes for $y\ge2$. For an absolute constant $C\ge1$, the probabilities that this difference is divisible by $P$, $P'$ or $Q$ are at most $C\lambda/R$, $C\lambda R/K$ and $C^2\lambda^2/K$, respectively. The bound for $Q$ uses independence and proves (4). For $P=1$ the first bound holds since $R=1$.
+
+\emph{Decode an address.} An address $(i,c,\iota)$ names a label, a correction rank $c<\ceil{8\xi2^dM/K}$ and a pivot rank $\iota<8\xi^2$. Thus $|\mathcal D|=\Ostar(2^dM/K)$. For target $v$, select correction number $c$ from $\mathcal Z_{v-j_i}$ only if label $i$ is stored, the rank exists and the class has at most $8\xi2^dM/K$ entries. The residue $v-j_i$ modulo $P$ is defined for both types of target since $P\mid Q$.
+
+For an integer target, require $\iota=0$ and look up the unique pivot with value $v-g(z)$ in label $i$. For a residue target, look up the pivots with $g(u)\equiv v-g(z)\pmod Q$ in that label. Take pivot number $\iota$ only if the rank exists and the matching list has at most $8\xi^2$ entries. Return $u+z$ if it is Boolean, and return nothing if any check fails. The lookups take polynomial time and enforce the target, proving (1).
+
+\emph{Cover a fixed input.} Fix $x$ and count its representations by pivot residue, with counts $R_j$. Different pivots for $x$ differ in at most $2d$ coordinates, so their integer sums are distinct. The expected number of ordered pairs of distinct pivots agreeing modulo $P$ is at most $C\lambda R$. Except with probability $1/(4\lambda)$, it is at most $4C\lambda^2R$ by Markov's inequality. Then $\sum_jR_j^2\le\xi R$, and Cauchy--Schwarz gives at least $R/\xi$ nonempty classes.
+
+For such a $P$, a uniform label contains a representation with probability at least $1/(2\xi)$. The pivot cap fails with probability at most $1/(8\xi)$ since the mean pivot class size is $K/P\le K/R$. The correction cap at $g(x)-j_i$ also fails with probability at most $1/(8\xi)$, since the mean correction class size is $2^dMR/(KP)\le2^dM/K$. The chance no label passes all three tests is at most $(1-1/(4\xi))^{4\xi\lambda}\le e^{-\lambda}$.
+
+Choose the first label meeting all three conditions and fix a representation $(u,z)$ of $x$ there using only $P$ and the labels. If the construction has not already returned a collision, the rank of $z$ with $\iota=0$ recovers $x$ for its integer target. For the modular target, another pivot matches only if $P'$ divides its nonzero difference from $g(u)$. The expected number of such pivots is at most $(8\xi K/R)(C\lambda R/K)=8\xi C\lambda$. Except with probability $1/(4\lambda)$ there are at most $32\xi C\lambda^2=8\xi(\xi-1)$ of them. Including $u$, the decoder's matching-pivot cap holds and one rank $\iota$ recovers $x$. The exceptions total at most $1/(4\lambda)+e^{-\lambda}+1/(4\lambda)\le1/\lambda$, proving (2).
+
+\emph{Count successful addresses.} Each success corresponds to its label, pivot and correction, a triple that fixes the unique residue target of the address. Distinct successful addresses for the same target give distinct triples. With at most $4\xi\lambda$ labels, $8\xi K/R$ pivots per label and $MR/K$ valid corrections per pivot, there are at most $32\xi^2\lambda M$ such triples over all targets. Division by $Q\ge K$ proves (3).
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:many}]
+For each $h'\le h$, build a table with a block of the first $h'$ coordinates, with $K'=2^{h'}$. Draw a uniform target $r$ modulo its $Q$, and try $T=\ceil{\mathrm{poly}(\lambda)K^pM/\sqrt{K\Delta}}$ independent uniform addresses. Sort the returned inputs by integer sum and return a distinct pair of equal sum. Table construction costs $\Ostar(K^{1-H_2(p)})$ and the draws and sorting take $\Ostar(T)$ time and memory. Following \cref{app:tools}, either construction gives a collision with constant probability or we condition on getting a table. It suffices to show inverse-polynomial success for one trial.
+
+\emph{Pick a multiplicity tier.} Group values of multiplicity at least two by $2^k\le f_v<2^{k+1}$. There are at most $\ell$ tiers and $\sum_{v:f_v\ge2}(f_v-1)\ge\Delta$, so some tier of $m$ values has $m2^k\ge\Delta/(2\ell)$. Consider $h'=\min\{h,\floor{\log_2m}\}$, so $K'\le m$. Designate $2^k$ inputs of each tier value. The value is eligible if more than half of its designated inputs occur in the scan for its residue. Conditional on getting a table, the miss probability per input is at most $2/\lambda$, so Markov's inequality gives eligibility probability at least $1-4/\lambda\ge1/2$. Apply \cref{lem:uniform-residue} to these distinct values with block size $K'$ and the conditional bound from (4). With probability $1/\mathrm{poly}(\lambda)$, the drawn residue contains $m'\ge m/(32K')$ eligible values.
+
+\emph{Birthday draws.} Fix such a table and residue. For each eligible value, mark one address for each of $\kappa=2^{k-1}+1$ distinct designated inputs. The $m'\kappa$ addresses are distinct, and a draw hits them with probability $\rho=m'\kappa/|\mathcal D|$. Each hit is uniform over the eligible values and then over the $\kappa$ addresses for its value. Among the first $s=\Theta(\sqrt{m'})$ hits a value repeats with constant probability. At the first repeat the two addresses differ with probability $1-1/\kappa\ge1/2$, giving a collision. The expected number of draws to get $s$ hits is $s/\rho$. Choose $T'=\Theta(s/\rho)$ with a large enough constant so that by Markov's inequality, the chance of too few hits is less than half the collision probability among $s$ hits. This gives constant success.
+
+\emph{Draw budget.} Because $|\mathcal D|=\Ostar(K^pM/K')$ and $m'\ge m/(32K')$,
+\[
+T'=O\bigl(|\mathcal D|/(\kappa\sqrt{m'})\bigr)
+   =\Ostar\bigl(K^pM/(2^k\sqrt{mK'})\bigr).
+\]
+For $K'=K$ this is $\Ostar(K^pM/\sqrt{K\Delta})$, since $4^km\ge2^km\ge\Delta/(2\ell)$. For $K'<K$ we have $K'>m/2$, giving $\Ostar(K^pM/\Delta)$, which fits the same budget because $K\le\Delta$. A suitable polynomial in $T$ accommodates both cases. Repeating the trials gives the stated success probability.
+\end{proof}
