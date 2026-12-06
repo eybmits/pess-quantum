@@ -1,6 +1,6 @@
 """Finite checks for the paper "Sampling the Excess: Faster Quantum Algorithms for Pigeonhole
-Equal Subset Sum". Statements are named and numbered as in the paper (23 pages, 3 December
-2026, three appendices); F is the surplus, p* the root of H_2(p) = 1/2 below 1/2,
+Equal Subset Sum". Statements are named and numbered as in the paper (ICALP version of
+6 December 2026, Appendices A to F); F is the surplus, p* the root of H_2(p) = 1/2 below 1/2,
 beta = 1/(3 - 2p*) and alpha = 1/(4(1 - p*)).
 
   1. Exponents with QRACM. Theorem 5.2(a): the three costs 11/40, the bounds 3^20 < 2^33 and
@@ -17,8 +17,10 @@ beta = 1/(3 - 2p*) and alpha = 1/(4(1 - p*)).
      identities of its proof, among them (1/2 + alpha) beta = alpha. Both with the floors of
      the proofs for every l and n in a range. Corollary 3.7: 1/2 + alpha < 0.781, also with
      the floor of the proof, and the sentence after it: a sum of at most 2^n - 5n 2^(0.781n)
-     puts an instance above the threshold, for every n. Lemma 3.1: for the test for short relations the
-     hypergeometric bound 1/(2d+1) and the cost exponents H_2(2p)/2 + p <= 1 - H_2(p), at most
+     puts an instance above the threshold, for every n. Lemma 3.1: for the search for short
+     relations, that some cyclic window of floor(h/2) of the h coordinates holds exactly
+     floor(t/2) of any t <= h of them (exhaustively for h <= 16, and the bound on the average
+     number for h <= 2000), and the cost exponents H_2(2p)/2 + p <= 1 - H_2(p), at most
      0.4902 at p*; for the radius d = floor(ph), R <= K^(H_2(p)) and
      K/R <= (2/p)(h+1) K^(1 - H_2(p)), for p = p*, 1/10 and 1/250 and 2/p <= h <= 2000; and
      the inequalities between the constants of its proof. Proposition 3.2: the birthday
@@ -42,14 +44,16 @@ beta = 1/(3 - 2p*) and alpha = 1/(4(1 - p*)).
      with up to 14.
   5. Samplers on random modular keys with q < M <= 2q, odd and even l: display (1) and
      Lemma 2.1 of Section 2, the constants of Theorem 2.2, the real amplitudes and the bound
-     on the flag probability in the proof of Theorem 4.1, the appended numbers 2^i q of the
-     proof of Theorem 3.3, and the two halves of the proof of Theorem 5.1: the prepared state,
-     the factors c_t and the missing factor, t = 0 included, and the constants. Section 2 in
+     on the flag probability in the proof of Theorem 4.1, the appended numbers 2^i q and the
+     completion of Lemma C.1(b), and the two halves of the proof of Theorem 5.1: the prepared
+     state, the factors c_t, the key inequality c_t min_j |W_j(t)| <= sqrt(|X_t|), the loaded
+     factor of the smaller half for every admissible j(t), vanishing factors and t = 0
+     included, and the constants. Section 2 in
      general, on random additive functions into products of up to three cyclic groups: the product formula,
      X_0 = M - |G|, Parseval's identity, display (1), the constants of Theorem 2.2, and the
      initial segment of the lists in the proof of Corollary 2.3.
-  6. Lemma 3.1 at small scale. The test for short relations on small blocks with a planted
-     short relation and without one. The table, without caps, for the compressed table (d = 1,
+  6. Lemma 3.1 at small scale. The search for short relations over the cyclic windows on
+     small blocks, with a planted short relation and without one (checked exhaustively). The table, without caps, for the compressed table (d = 1,
      and d = 2 with R^2 > K/h), the ordinary table (d = 0) and a block that is not injective
      but has no short relation: a collision is returned or every address returns nothing or an
      input with the target value; how often a fixed input is found; the expected number of
@@ -192,17 +196,30 @@ def exponents_ordinary_memory():
         assert (Fr(1, 2) + a) * b == a and a / b == Fr(1, 2) + a   # the threshold N^(1/2 + alpha) = sqrt(N K)
         assert 2 * p * a + Fr(1, 2) - a == a
     assert 2 * beta(hi) < 1 and Fr(1, 2) + alpha(hi) < 1     # h_0 <= l; N >= 8A for small A
-    # Lemma 3.1, the test for short relations: the cost exponent H_2(2p)/2 + p increases with p <= 1/4
+    # Lemma 3.1, the search for short relations: the cost exponent H_2(2p)/2 + p increases with p <= 1/4
     assert h2_bounds(2 * hi)[1] / 2 + hi <= Fr(4902, 10**4)
-    for h in range(4, 121):                                  # a relation of support j <= 2d <= h/2, I' of size floor(h/2)
-        size = h // 2; total = math.comb(h, size)
-        for j in range(1, h // 2 + 1):
-            weights = [math.comb(j, i) * math.comb(h - j, size - i) for i in range(j + 1)]
-            assert sum(weights) == total
-            best = max(weights)
-            assert best in (weights[j // 2], weights[(j + 1) // 2])            # the mode
-            found = weights[j // 2] + (weights[(j + 1) // 2] if j % 2 else 0)
-            assert found * (j + 1) >= total                                    # at least 1/(j+1) >= 1/(2d+1)
+    # the windows W_s, s < h, of w = floor(h/2) cyclically consecutive coordinates: for every set of t <= h
+    # coordinates some window holds exactly floor(t/2) of them, exhaustively for h <= 16
+    for h in range(1, 17):
+        w = h // 2
+        sets = np.arange(1 << h, dtype=np.int64)
+        sizes = np.zeros(1 << h, dtype=np.int64)
+        for i in range(h):
+            sizes += (sets >> i) & 1
+        hit = np.zeros(1 << h, dtype=bool)
+        for s in range(h):
+            window = sum(1 << ((s + i) % h) for i in range(w))
+            inside = np.zeros(1 << h, dtype=np.int64)
+            for i in range(h):
+                if window >> i & 1:
+                    inside += (sets >> i) & 1
+            hit |= inside == sizes // 2
+        assert hit.all(), h
+    # the argument of the proof: every coordinate lies in w windows, so the average number inside is tw/h,
+    # within 1/2 of floor(t/2), and the numbers change by at most 1 from one window to the next
+    for h in range(1, 2001):
+        t = np.arange(h + 1, dtype=np.int64); w = h // 2
+        assert np.all(h * (2 * (t // 2) - 1) <= 2 * t * w) and np.all(2 * t * w <= h * (2 * (t // 2) + 1))
     # Appendix A: the radius d = floor(ph); R <= K^(H_2(p)) and K/R <= (2/p)(h+1) K^(1 - H_2(p)) for h >= 2/p
     radii = {}
     for name, p_lo, p_hi in (('p*', lo, hi), ('1/10', Fr(1, 10), Fr(1, 10)), ('1/250', Fr(1, 250), Fr(1, 250))):
@@ -219,7 +236,7 @@ def exponents_ordinary_memory():
                 assert h - log_r <= (1 - float(entropy_lo)) * h + math.log2((h + 1) * 2 / float(p_lo)) + 1e-9
             if name == 'p*':
                 assert 4 * d <= h
-                assert math.log2(math.comb((h + 1) // 2, d)) + d <= 0.4902 * h + math.log2(h + 1)   # cost of the test for short relations
+                assert math.log2(math.comb((h + 1) // 2, d)) + d <= 0.4902 * h + math.log2(h + 1)   # one window of the search for short relations
     # Proposition 3.2, the birthday bound: s = ceil(2 sqrt(m')) + 1 hits give s(s-1) >= 4m', so a repeated value with
     # probability at least 1 - e^(-2), and s <= 4 sqrt(m'); with Markov's inequality (1 - e^(-2))/2 - 1/10 > 1/4
     assert (1 - math.exp(-2)) / 2 - Fr(1, 10) > Fr(1, 4) + Fr(1, 20)
@@ -265,7 +282,7 @@ def exponents_ordinary_memory():
     for p in grid:
         lower, upper = h2_bounds(p)
         assert 2 * p < lower and upper <= Fr(1, 2)                             # 2p < H_2(p) <= 1/2
-        assert h2_bounds(2 * p)[1] / 2 + p <= 1 - upper                        # the test for short relations against the table
+        assert h2_bounds(2 * p)[1] / 2 + p <= 1 - upper                        # the search for short relations against the table
         for H in (lower, upper):                                               # tau and gamma are monotone in H
             tau = (1 - H) / (3 - 2 * H - 2 * p); lam = H / (3 - 2 * H - 2 * p); z = tau + lam
             assert z == 1 / (3 - 2 * H - 2 * p) and 0 < z < 1 and tau < Fr(1, 3) and lam <= tau
@@ -617,20 +634,35 @@ def samplers(trials=200):
             halves += 1
         c = np.ones(q); c[0] = (M - q) / M                      # X_t = c_t W_0(t) W_1(t), t = 0 included
         assert np.allclose(c * W[0] * W[1], X, atol=1e-6) and 0 < c[0] < 1
-        Wp = [c * W[1], c * W[0]]                               # the missing factor W'_j = c_t W_(1-j)
-        assert np.allclose(W[0] * Wp[0], X, atol=1e-6) and np.allclose(W[1] * Wp[1], X, atol=1e-6)
-        assert np.allclose(np.abs(Wp[0] * Wp[1]), c * np.abs(X), atol=1e-6)
-        least = np.minimum(np.abs(Wp[0]), np.abs(Wp[1]))
-        assert np.all(least <= np.sqrt(np.abs(X)) + 1e-6)
-        lam2 = 4 * math.sqrt(2 * gamma)
-        assert np.all(2 * least <= lam2 / 2 + 1e-6)             # nothing is clipped, with the factor 2 of j(t)
+        absW = np.abs(np.array(W))                              # |W_0(t)| and |W_1(t)|
+        smaller = absW.min(axis=0)
+        # the key inequality c_t min_j |W_j(t)| <= sqrt(c_t |X_t|) <= sqrt(|X_t|), t = 0 included
+        assert np.all(c * smaller <= np.sqrt(c * np.abs(X)) + 1e-6) and np.all(c <= 1)
+        # a factor 1 + omega^m vanishes exactly when 2m = q modulo 2q; then X_t = 0, and the index j(t) = 1 - i
+        # for a vanishing factor of half i makes the loaded factor c_t W_i(t) zero
+        vanishing = 2 * (np.outer(np.array(w, dtype=np.int64), t) % q) == q      # l x q, decided exactly
+        assert np.all(np.abs(factors)[~vanishing] >= 2 / q - 1e-9)               # the other factors are at least 2/q
+        for i in (0, 1):
+            zero = vanishing[H[i]].any(axis=0)
+            assert np.all(np.abs(X[zero]) < 1e-6) and np.all(absW[i][zero] < 1e-6)
+        # every admissible index, |W_(1-j)(t)| <= 2 min_j |W_j(t)|, gives a loaded factor c_t |W_(1-j)(t)| <= 2 sqrt(|X_t|)
+        for j in (0, 1):
+            admissible = absW[1 - j] <= 2 * smaller + 1e-9
+            loaded = c * absW[1 - j]
+            assert np.all(loaded[admissible] <= 2 * np.sqrt(np.abs(X[admissible])) + 1e-6)
+        lam2 = 4 * math.sqrt(2 * gamma)                         # Lambda = 4 sqrt(2 Gamma)
+        assert np.all(2 * np.sqrt(np.abs(X)) <= lam2 / 2 + 1e-6)    # |X_t| <= 2 Gamma: nothing is clipped
         flag2 = mass / (lam2 ** 2 * (Kj[0] + Kj[1]))
         assert flag2 >= 1 / (128 * K) - 1e-12 and 1 / math.ceil(12 * math.sqrt(K)) <= math.sqrt(flag2) + 1e-12
-        # proof of Theorem 3.3: the integer key with the appended numbers 2^i q, 2^i <= l
-        s = l.bit_length()                                                         # ceil(log2(l + 1))
-        assert 1 << (s - 1) < l + 1 <= 1 << s and int(integer_sums.max()) < l * q
-        hat = subset_sums(w + [q << i for i in range(s)])
-        assert len(hat) == (1 << s) * M <= 2 * (l + 1) * M
+        # Lemma C.1(b): the integer key with the s = floor(log2 l) + 1 appended numbers 2^i q, 2^i <= l
+        s = l.bit_length()                                                         # floor(log2 l) + 1
+        assert 1 << (s - 1) <= l < 1 << s and int(integer_sums.max()) < l * q
+        hat = subset_sums(w + [q << i for i in range(s)])                         # position x + M y
+        assert len(hat) == (1 << s) * M <= 2 * l * M
+        mu = integer_sums // q                                                     # the quotients, 0 <= mu < l
+        assert np.all((0 <= mu) & (mu < l))
+        completion = np.arange(M) + M * (l - mu)                                   # y = l - mu in [1, l]
+        assert np.array_equal(hat[completion], integer_sums % q + l * q)           # one sum v + l q per residue v
         assert len(hat) - len(np.unique(hat)) >= F                                 # the surplus does not decrease
         x_part = np.arange(len(hat)) % M
         assert np.array_equal(hat % q, integer_sums[x_part] % q)                   # equal values project to equal residues
@@ -700,53 +732,66 @@ def primes_between(lo, hi):
     return [p for p in range(max(lo, 2), hi + 1) if all(p % d for d in range(2, int(p ** 0.5) + 1))]
 
 
-def short_relations(trials=400):
-    """The first step of Lemma 3.1 on small blocks. With one planted short relation the test finds it at least
-    as often as 1/(2d+1) says; every relation that it reports is a short relation; without a short relation
-    it reports nothing."""
+def short_relations(planted_runs=30, compared_runs=8):
+    """The first step of Lemma 3.1 on small blocks: the deterministic sweep over the h cyclic windows W_s of
+    floor(h/2) coordinates. Every vector it reports is a short relation, it reports one whenever a planted short
+    relation exists, and on random small weights it reports one exactly when an exhaustive search finds one."""
     def vectors(coords, d):
         for size in range(d + 1):
             for pos in itertools.combinations(coords, size):
                 for signs in itertools.product((-1, 1), repeat=size):
                     yield dict(zip(pos, signs))
 
-    def test(weights, h, d):
-        coords = list(range(h)); random.shuffle(coords)
-        first, second = coords[:h // 2], coords[h // 2:]               # I' of size floor(h/2), and I''
-        listed = {}
-        for vec in vectors(first, d):
-            value = sum(s * weights[i] for i, s in vec.items())
-            if vec and value == 0:
-                return vec                                              # a non-zero vector with value 0
-            if value not in listed or (not listed[value] and vec):
-                listed[value] = vec                                     # one vector per value, a non-zero one if possible
-        for vec in vectors(second, d):
-            other = listed.get(-sum(s * weights[i] for i, s in vec.items()))
-            if other is not None and (vec or other):
-                return {**other, **vec}
+    def value(weights, vec):
+        return sum(s * weights[i] for i, s in vec.items())
+
+    def sweep(weights, h, d):
+        for s in range(h):
+            inside = [(s + i) % h for i in range(h // 2)]                  # the window W_s
+            outside = [i for i in range(h) if i not in inside]
+            listed = {}
+            for vec in vectors(inside, d):
+                v = value(weights, vec)
+                if vec and v == 0:
+                    return vec                                              # a listed non-zero vector of value 0
+                if v not in listed or (not listed[v] and vec):
+                    listed[v] = vec                                         # one vector per value, a non-zero one if possible
+            for vec in vectors(outside, d):
+                if vec and -value(weights, vec) in listed:                  # a non-zero vector outside the window
+                    return {**listed[-value(weights, vec)], **vec}
         return None
 
-    rates = []
-    for h, d, support in ((10, 2, 4), (10, 2, 3), (12, 2, 2), (9, 1, 2), (12, 3, 6), (12, 3, 5), (11, 2, 4)):
-        while True:                                                     # 30-bit weights with a relation of this support
-            w = [random.getrandbits(30) | 1 for _ in range(h)]
-            pos = random.sample(range(h), support)
-            signs = [1] * ((support + 1) // 2) + [-1] * (support // 2)
-            rest = sum(s * w[i] for s, i in zip(signs[:-1], pos[:-1]))
-            if rest > 0:
-                w[pos[-1]] = rest                                       # the last sign is -1
-                break
-        hits = 0
-        for _ in range(trials):
-            relation = test(w, h, d)
+    def exists(weights, h, d):                                              # exhaustive search for a short relation
+        return any(vec and value(weights, vec) == 0 for vec in vectors(range(h), 2 * d))
+
+    planted = compared = found = 0
+    for h, d, support in ((10, 2, 4), (10, 2, 3), (12, 2, 2), (9, 1, 2), (12, 3, 6), (12, 3, 5), (11, 2, 4),
+                          (8, 2, 4), (7, 1, 1)):
+        for _ in range(planted_runs):
+            while True:                                                     # 30-bit weights with a relation of this support
+                w = [random.getrandbits(30) | 1 for _ in range(h)]
+                pos = random.sample(range(h), support)
+                if support == 1:
+                    w[pos[0]] = 0                                           # a zero weight is a short relation
+                    break
+                signs = [1] * ((support + 1) // 2) + [-1] * (support // 2)
+                rest = sum(s * w[i] for s, i in zip(signs[:-1], pos[:-1]))
+                if rest > 0:
+                    w[pos[-1]] = rest                                       # the last sign is -1
+                    break
+            relation = sweep(w, h, d)
+            assert relation is not None and 1 <= len(relation) <= 2 * d and value(w, relation) == 0, (h, d, support)
+            planted += 1
+        for _ in range(compared_runs):                                      # small weights: relations by chance or none
+            w = [random.randint(1, 1 << random.choice((4, 6, 8, 10, 12, 16))) for _ in range(h)]
+            relation = sweep(w, h, d)
+            assert (relation is not None) == exists(w, h, d), (h, d, w)
             if relation is not None:
-                assert 1 <= len(relation) <= 2 * d and sum(s * w[i] for i, s in relation.items()) == 0
-                hits += 1
-        assert hits * (2 * d + 1) >= trials, (h, d, support, hits)
-        rates.append(hits / trials)
-        free = [random.getrandbits(40) | 1 for _ in range(h)]           # no short relation, with overwhelming probability
-        assert all(test(free, h, d) is None for _ in range(20))
-    return min(rates)
+                assert 1 <= len(relation) <= 2 * d and value(w, relation) == 0
+                found += 1
+            compared += 1
+    assert 0 < found < compared
+    return planted, compared, found
 
 
 def table(trials=240, labels=8):
@@ -873,7 +918,8 @@ if __name__ == '__main__':
           'l = 7..3000' % exponents_qracm())
     e = exponents_ordinary_memory()
     print('exponents without QRACM: p* in (%.12f, %.12f), beta < %.6f < 0.36, alpha < %.6f < 0.281; identities of '
-          'Theorems 3.3 and 3.6, also with floors (Theorem 3.6 for every n from %d to 3000); the test for short relations '
+          'Theorems 3.3 and 3.6, also with floors (Theorem 3.6 for every n from %d to 3000); the cyclic windows of the '
+          'search for short relations '
           'and the radius floor(ph) of Lemma 3.1, and the constants of its proof; the birthday bound of Proposition 3.2'
           % (float(e['p'][0]), float(e['p'][1]), float(e['beta']), float(e['alpha']), e['first_n']))
     print('classical case: Corollary 3.7, 1/2 + alpha < 0.781, also with the floor of the proof for n = 10..3000; a sum '
@@ -889,14 +935,15 @@ if __name__ == '__main__':
     print('structure: display (3) on %d instances; Lemma 3.4 on %d instances with a PESS prefix and %d with a carry modulus, '
           '%d modular collisions lifted; Lemma 3.5 on %d instances'
           % (s['display (3)'], s['Lemma 3.4, prefix'], s['Lemma 3.4, carry'], s['lifted'], s['Lemma 3.5']))
-    print('samplers: display (1), Lemma 2.1, Theorem 2.2, the amplitudes of Theorem 4.1, the appended numbers of '
-          'Theorem 3.3 and the two halves of Theorem 5.1 on %d modular keys (the sums of both halves distinct '
+    print('samplers: display (1), Lemma 2.1, Theorem 2.2, the amplitudes of Theorem 4.1, the completion of '
+          'Lemma C.1(b) and the two halves of Theorem 5.1 on %d modular keys (the sums of both halves distinct '
           'modulo q on %d of them)' % samplers())
     print('samplers in general: the product formula, Parseval and display (1) on %d additive functions into products of '
           'cyclic groups; the constants of Theorem 2.2 on %d of them, the initial segment of Corollary 2.3 on %d'
           % general_sampler())
-    print('short relations (Lemma 3.1, first step): a planted short relation is found in at least %.0f%% of the runs of '
-          'the test, every reported relation is one, and none is reported without one' % (100 * short_relations()))
+    print('short relations (Lemma 3.1, first step): the sweep over the cyclic windows finds a short relation on all %d '
+          'blocks with a planted one, and on %d blocks with small weights it agrees with an exhaustive search (%d of them '
+          'with a short relation); every reported vector is a short relation' % short_relations())
     c, r, k, col = table()
     print('table (Lemma 3.1): %d returned inputs, all with the target value; a fixed input is found in %.1f%% of the trials '
           'with 8 labels; addresses for a random residue / expected number = %.3f; a collision returned in %d trials'

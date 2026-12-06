@@ -1,6 +1,6 @@
 \section{Recovery from classical tables}\label{sec:ordinary}
 
-The algorithm of \cref{sec:excess} takes time $\Ostar(\sqrt M)$ for two reasons: the sampler takes time $\Ostar(\sqrt F)$, and $F$ can be close to $M$; and the search for two inputs with the sampled value runs over all $M$ inputs. Tables that recover a subset from its sum reduce both costs. Our tables are built and read classically, so only the sampler is quantum. We first treat sums modulo $q$, with just enough numbers that $q<M\le2q$: \cref{lem:tables} builds the tables, \cref{prop:many} draws from them, and with the sampler they give \cref{thm:modular}. Then \cref{lem:kernel,lem:cores} reduce PESS to these tools (\cref{thm:integer}). The tables use the \emph{integer key} $g(x)=\sum_ia_ix_i$, the sum without reduction modulo $q$; a collision of the integer key is one modulo $q$.
+The algorithm of \cref{sec:excess} takes time $\Ostar(\sqrt M)$ for two reasons: the sampler takes time $\Ostar(\sqrt F)$, and $F$ can be close to $M$; and the search for two inputs with the sampled value runs over all $M$ inputs. Tables that recover a subset from its sum reduce both costs. Our tables are built and read classically, so only the sampler is quantum. We first treat sums modulo $q$, with just enough numbers that $q<M\le2q$: \cref{lem:tables} builds the tables, \cref{prop:many} draws from them, and with the sampler they give \cref{thm:modular}. Then \cref{lem:kernel,lem:cores} reduce PESS to these tools (\cref{thm:integer}). The tables use the \emph{integer key} $g(x)=\sum_ia_ix_i$ of numbers $a_i\ge0$, the sum without reduction modulo $q$; a collision of the integer key is one modulo $q$.
 
 Choose $h$ of the $\ell$ numbers, the \emph{block}, and store the sums of its $K=2^h$ subsets in a sorted table. If two of them are equal, we have a collision. Otherwise one lookup recovers an input from its value and its part outside the block, so a \emph{scan} of the $M/K$ parts outside the block finds every input with a given value~\cite{HS74}. The representation technique~\cite{HGJ10,BCJ11} makes the table smaller at the price of a longer scan. Fix a \emph{radius} $d$. Instead of the part of an input inside the block, the table may hold any subset of the block that differs from this part in exactly $d$ numbers, as the scan can change these back. For instance, with a block of four numbers, subsets written as bit strings and $d=1$, the part $1011$ can be stored as $0011$, $1111$, $1001$ or $1010$. One of these $R=\binom hd$ representations of each part is enough, so the table keeps only the subsets of the block whose sums lie in a few residue classes modulo a random prime between $R$ and $2R$, and it shrinks by the factor $R$. In return the scan tries, for every part outside the block, the ways to change $d$ numbers of the block; a second table, of $\Ostar(R)$ counts~\cite{AHJKS22}, lists exactly those that lead into the stored residue classes, and the scan grows by the factor $2^d$ only. Two representations of one part with equal sums are a collision, which is found beforehand.
 
@@ -16,7 +16,7 @@ Let $g$ be the integer key of $\ell$ numbers, with $M=2^\ell$ inputs, let the bl
 \end{enumerate}
 \end{lemma}
 
-If collisions are many, we do not sample but \emph{draw}: we evaluate random addresses for one random residue target modulo $Q$. In expectation the inputs in this residue class number $\Ostar(M/K)$, by part~(3), and if the surplus is at least $\Delta$, their surplus is $\Omega(\Delta/K)$. By the birthday paradox, $\Ostar(M/\sqrt{K\Delta})$ random inputs of the class contain a collision, and as only one in $2^d$ addresses returns an input, $\Ostar(2^dM/\sqrt{K\Delta})$ draws find one.
+If collisions are many, we do not sample but \emph{draw}: we evaluate random addresses for one random residue target modulo $Q$. In expectation the inputs in this residue class number $M/Q\le M/K$, and if the surplus is at least $\Delta$, their surplus is $\Omega(\Delta/K)$. By the birthday paradox, $\Ostar(M/\sqrt{K\Delta})$ random inputs of the class contain a collision, and as only one in $2^d$ addresses returns an input, $\Ostar(2^dM/\sqrt{K\Delta})$ draws find one.
 
 \begin{proposition}\label{prop:many}
 Let an integer key have $M$ inputs and surplus at least $\Delta$, and let $0\le p\le p^\ast$ and $K=2^h\le\min\{M,\Delta\}$. Then a collision is found with probability at least $2/3$ in classical time and memory $\Ostar\big(K^{1-H_2(p)}+K^pM/\sqrt{K\Delta}\big)$, for the tables and for the draws.
@@ -29,7 +29,7 @@ Now the costs balance. Let $p=p^\ast$, so that the tables cost $\Ostar(\sqrt K)$
 where the two terms are equal, and $1/(3-2p^\ast)=0.3597\ldots$. Uncompressed tables, $p=0$, have $K$ entries, and the balance $K=M/K$ gives the time $\sqrt M$.
 
 \begin{theorem}\label{thm:modular}
-Two distinct subsets whose sums agree modulo $q<2^n$ can be found with probability at least $2/3$ in quantum time $\Ostar(q^{0.36})$ with as many words of ordinary memory and polynomially many qubits.
+Two distinct subsets whose sums agree modulo $q<2^n$ can be found with probability at least $2/3$ in quantum time $\Ostar(q^{1/(3-2p^\ast)})\subseteq\Ostar(q^{0.36})$ with as many words of ordinary memory and polynomially many qubits.
 \end{theorem}
 
 For PESS we could apply \cref{thm:modular} with $q=1+\sum_ia_i$, but $q$ can be almost $2^n$. PESS instances allow a much smaller modulus or have many collisions (\cref{fig:flow}). Now $a_1\le\dots\le a_n$ is a PESS instance with $N=2^n$ subsets, values are sums, and $F$ is the surplus.
@@ -54,17 +54,17 @@ Let $\zeta=(64n)^2$. In polynomial time one can compute at most $n$ lists of pos
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[>=stealth, font=\small,
-  box/.style={draw=black!60, rounded corners=3pt, fill=black!3, align=center, inner sep=3pt, text width=5.4cm},
+  box/.style={draw=black!60, rounded corners=3pt, fill=black!3, align=center, inner sep=3pt, text width=5.4cm, minimum height=0.95cm},
   arrow/.style={->, black!75}]
-\node[box, text width=8.6cm] (pess) at (0,0) {PESS instance at distance $A$ from $1,2,4,\dots,2^{n-1}$};
+\node[box, text width=8.6cm, minimum height=0pt] (pess) at (0,0) {PESS instance at distance $A$ from $1,2,4,\dots,2^{n-1}$};
 \node[box] (small) at (-3.35,-1.22) {\textbf{\boldmath small $A$:} one modular instance\\ with $q<16A$ (\cref{lem:kernel})};
 \node[box] (large) at (3.35,-1.22) {\textbf{\boldmath large $A$:} short lists\\ with many collisions (\cref{lem:cores})};
-\node[box, fill=black!15, draw=black!85] (few) at (-3.35,-2.58) {\textbf{few collisions:} the excess sampler,\\ then a table scan};
-\node[box] (many) at (3.35,-2.58) {\textbf{many collisions:} birthday draws\\ from tables (\cref{prop:many})};
+\node[box, fill=black!15, draw=black!85] (few) at (-3.35,-2.68) {\textbf{few collisions:} the excess sampler,\\ then a table scan};
+\node[box] (many) at (3.35,-2.68) {\textbf{many collisions:} birthday draws\\ from tables (\cref{prop:many})};
 \draw[arrow] (pess.south -| small.north) -- (small.north);
 \draw[arrow] (pess.south -| large.north) -- (large.north);
 \draw[arrow] (small) -- (few);
-\draw[arrow] (small) -- (many);
+\draw[arrow] ([xshift=1.9cm]small.south) -- ++(0,-0.24) -| ([xshift=-1.5cm]many.north);
 \draw[arrow] (large) -- (many);
 \end{tikzpicture}
 \caption{The algorithm of \cref{thm:integer} branches on $A$. As the surplus is unknown, it runs both procedures on the modular instance. Only the excess sampler (shaded) is quantum.}\label{fig:flow}

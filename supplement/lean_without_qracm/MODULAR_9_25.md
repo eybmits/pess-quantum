@@ -2,7 +2,7 @@
 
 For every list of `n` signed input words and every `1 ≤ q < 2ⁿ`, one hybrid algorithm returns, with probability at least `2/3`, two distinct subsets of the original indices with the same sum modulo `q`. A wrong pair has probability zero. For `m = ⌊log₂ q⌋ + 1` the work on every execution history is at most `P(m) · q^(9/25)` for an explicit polynomial `P`. The number of active qubits is polynomial in `m`. Every execution history has zero coherent table reads. The theorem includes `q=1`, powers of two, repeated input values and unsuccessful attempts. [Lean theorem](ModularWorstCase.lean)
 
-This is the bound of Theorem 3.3 of the paper, as `9/25 = 0.36`. The Lean sources call the surplus the deficit.
+This is the bound `O*(q^0.36)` of Theorem 3.3 of the paper, as `9/25 = 0.36`. The sharper exponent `1/(3 − 2p*) = 0.3597…` of the theorem is not formalised. The Lean sources call the surplus the deficit.
 
 ## How the exponent arises
 

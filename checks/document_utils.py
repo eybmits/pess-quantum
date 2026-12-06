@@ -27,10 +27,13 @@ PRESERVED_REFERENCE_PDFS = {
 # for everything: title page, main text, references, appendices and declarations. On 30 November 2026
 # the author allowed 21 pages for the restructuring that puts the main result first, and later on
 # the same day 23 pages for the rewrite in two levels (informal lemmas in the text, exact ones in
-# the appendices).
-EDITORIAL_MAX_PAGES = 23
+# the appendices). On 6 December 2026 the author allowed one or two more pages for the revision of
+# Appendices A to F, with the main text unchanged (Acknowledgments still on page 11 of the ICALP build).
+EDITORIAL_MAX_PAGES = 25
 # On 30 November 2026 the author asked for an abstract of at most 180 words that gives the big picture
 # and can be read without background knowledge (250 words before, for four results stated with their bounds).
+# On 5 December 2026 the author allowed up to 200 words, and on 6 December 2026 asked again for at most 180
+# words: the problem, then excess sampling, then the results with few numbers.
 EDITORIAL_MAX_ABSTRACT_WORDS = 180
 GUARANTEED_PAGES_AFTER_TITLE = 10
 # Since the rewrite of 24 November 2026: one technique (excess sampling) and its consequences without

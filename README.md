@@ -17,4 +17,5 @@ pip install -r requirements.txt
 make paper   # beide PDFs nach build/
 make check   # endliche Prüfungen
 make supplement  # anonymes Zusatzmaterial als ZIP nach build/
+make arxiv   # Upload-Paket für arXiv und Text fürs Formular nach build/
 ```
