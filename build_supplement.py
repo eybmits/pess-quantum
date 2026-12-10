@@ -1,46 +1,64 @@
-"""Pack the supplementary material for the anonymous ICALP submission.
-
-    build/PESS_ICALP_supplement.zip
-
-The archive holds supplement/ without caches and system files, with fixed timestamps, so that
-the same files give the same archive. The script fails if a file name or the text of a file
-matches an identifying pattern, with the same patterns as the check of the ICALP build.
-"""
-from pathlib import Path
+"""Build the Lean source attachment shared by the paper's two layouts."""
+import hashlib
 import json
+from pathlib import Path
 import sys
 import zipfile
 
-root = Path(__file__).resolve().parent
-sys.path.insert(0, str(root / 'checks'))
-from document_utils import anonymity_findings  # noqa: E402
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'checks'))
+from document_utils import anonymity_findings
 
-source, target = root / 'supplement', root / 'build' / 'PESS_ICALP_supplement.zip'
-skipped_parts, skipped_names, skipped_suffixes = {'__pycache__', '.lake', '.git'}, {'.DS_Store'}, {'.pyc', '.olean', '.ilean'}
-files = sorted(path for path in source.rglob('*')
-               if path.is_file() and not skipped_parts & set(path.relative_to(source).parts)
-               and path.name not in skipped_names and path.suffix not in skipped_suffixes)
+REPORTS = (
+    'MODULAR_9_25_VERIFICATION.json',
+    'INTEGER_HEADLINE_VERIFICATION.json',
+    'RATIONAL_PESS_RATES_VERIFICATION.json',
+)
+SETUP = """# Checking the Lean certificates in Appendix G
 
-leaks = {}
-for path in files:
-    name = path.relative_to(source).as_posix()
-    found = set(anonymity_findings(name))
-    try:
-        found |= set(anonymity_findings(path.read_text(encoding='utf-8')))
-    except UnicodeDecodeError:
-        found.add('binary_file_not_scanned')
-    if found:
-        leaks[name] = sorted(found)
-if leaks:
-    raise SystemExit('Not packed, identifying text or unscanned files:\n' + json.dumps(leaks, indent=2))
+Use Lean 4.35.0 (selected by lean-toolchain) and Python 3. Check out mathlib4
+at revision 56a005855ea17e0b0958f73ec801ae140b0a1679. In the mathlib checkout,
+run `lake exe cache get` to obtain its compiled dependencies, or build it.
 
-target.parent.mkdir(exist_ok=True)
-with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-    for path in files:
-        info = zipfile.ZipInfo('supplement/' + path.relative_to(source).as_posix(), date_time=(1980, 1, 1, 0, 0, 0))
-        info.compress_type = zipfile.ZIP_DEFLATED
-        info.external_attr = (0o755 if path.stat().st_mode & 0o111 else 0o644) << 16
-        archive.writestr(info, path.read_bytes())
+Run these commands from the directory containing this file, replacing PATH with
+the absolute path to the built mathlib checkout.
 
-print(json.dumps({'zip': str(target.relative_to(root)), 'files': len(files), 'bytes': target.stat().st_size,
-                  'anonymous_identifier_scan': 'PASS'}, indent=2))
+    python3 verify.py --mathlib PATH --modular --replay
+    python3 verify.py --mathlib PATH --headline --replay
+    python3 verify.py --mathlib PATH --rational-rates --replay
+
+The three JSON files contain the recorded source hashes, axiom audits and
+kernel replay logs. To record a fresh run add `--report new-report.json`.
+"""
+
+
+def build_lean_archive():
+    source = ROOT / 'supplement' / 'lean_without_qracm'
+    target = ROOT / 'build' / 'pess-lean.zip'
+    files = {'README.md': SETUP.encode()}
+    for name in REPORTS:
+        files[name] = (source / name).read_bytes()
+        hashes = json.loads(files[name])['sha256']
+        for filename, expected in hashes.items():
+            data = (source / filename).read_bytes()
+            if hashlib.sha256(data).hexdigest() != expected:
+                raise ValueError(f'{name}: source hash mismatch for {filename}')
+            files[filename] = data
+    for path in [source / 'verify.py', source / 'lean-toolchain',
+                 *(source / 'upstream' / 'vendor_licenses').glob('*')]:
+        files[path.relative_to(source).as_posix()] = path.read_bytes()
+    target.parent.mkdir(exist_ok=True)
+    for name, data in files.items():
+        leaks = anonymity_findings(name + '\n' + data.decode())
+        if leaks:
+            raise ValueError(f'{name}: identifying text in PDF attachment: {leaks}')
+    with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, data in sorted(files.items()):
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    return target
+
+
+if __name__ == '__main__':
+    print(build_lean_archive().relative_to(ROOT))

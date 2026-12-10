@@ -81,6 +81,8 @@ def run(args, tmp, *, fresh=None, prepare_target=None):
         selected, focused_audit = "ModularWorstCase", "AuditModularWorstCase.lean"
     elif branches:
         selected, focused_audit = "WorstCaseBranches", "AuditWorstCaseBranches.lean"
+    elif getattr(args, "rational_rates", False):
+        selected, focused_audit = "Analysis.RationalPessRates", "AuditRationalPessRates.lean"
     elif args.headline:
         selected, focused_audit = "IntegerWorstCase", "AuditIntegerHeadline.lean"
     else:
@@ -167,12 +169,13 @@ if __name__ == "__main__":
     endpoints.add_argument("--branches", action="store_true", help="Check the proved components of the other three worst-case bounds")
     endpoints.add_argument("--modular", action="store_true", help="Verify the modular ordinary-RAM 9/25 bound")
     endpoints.add_argument("--headline", action="store_true", help="Verify the checked components of the ordinary-RAM 9/32 integer bound")
+    endpoints.add_argument("--rational-rates", action="store_true", help="Verify the rational parameter exponents for ordinary PESS")
     parser.add_argument("--replay", action="store_true", help="Also replay local Analysis, Historical and PESSProof declarations in the Lean kernel")
     parser.add_argument("--report", type=Path)
     options = parser.parse_args()
     if options.jobs < 1:
         parser.error("--jobs must be positive")
-    if (options.headline or options.modular or options.branches) and not options.mathlib:
+    if (options.headline or options.modular or options.branches or options.rational_rates) and not options.mathlib:
         parser.error("The selected endpoint requires --mathlib")
     with tempfile.TemporaryDirectory(prefix="pess-lean-") as tmp:
         run(options, Path(tmp))

@@ -21,13 +21,14 @@ from document_utils import (AUTHOR_FILE, SOURCE_KIND, VARIANTS, VARIANT_ASSETS, 
                             built_aux, pdf_anonymity_findings, source_anonymity_findings, template_integrity,
                             variant_sources)
 from pypdf import PdfReader  # noqa: E402
+from build_supplement import build_lean_archive
 
 WARNINGS = r'^.*(?:Warning|Overfull|undefined|multiply-defined|destination with the same identifier).*$'
 manuscript, build = root / 'manuscript', root / 'build'
 build.mkdir(exist_ok=True)
 
 
-def compile_variant(variant):
+def compile_variant(variant, lean_archive):
     """Compile one build in its own directory; return the page count and the Underfull notices."""
     stage = build / variant
     if stage.exists():
@@ -37,6 +38,7 @@ def compile_variant(variant):
         (stage / name).write_bytes(data)
     for name in ('refs.bib', *VARIANT_ASSETS[variant]):
         shutil.copy(manuscript / name, stage / name)
+    shutil.copy(lean_archive, stage / lean_archive.name)
     with (stage / 'console.log').open('w') as output:
         subprocess.run(['latexmk', '-pdf', '-interaction=nonstopmode', '-halt-on-error', 'main.tex'],
                        cwd=stage, stdout=output, stderr=subprocess.STDOUT, check=True)
@@ -54,8 +56,12 @@ template_integrity()
 leaks = source_anonymity_findings()
 if leaks:
     raise RuntimeError(f'Only {AUTHOR_FILE} may name the author; found {leaks}')
-notices = {variant: compile_variant(variant) for variant in VARIANTS}
+lean_archive = build_lean_archive()
+notices = {variant: compile_variant(variant, lean_archive) for variant in VARIANTS}
 readers = {variant: PdfReader(build / (name + '.pdf')) for variant, name in VARIANTS.items()}
+for variant, reader in readers.items():
+    if list(reader.attachments) != [lean_archive.name] or reader.attachments[lean_archive.name] != [lean_archive.read_bytes()]:
+        raise RuntimeError(f'{variant}: missing or changed Lean attachment')
 findings = pdf_anonymity_findings(readers['icalp'])
 if findings:
     raise RuntimeError(f'The ICALP PDF reveals: {findings}')

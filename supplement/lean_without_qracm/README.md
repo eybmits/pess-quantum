@@ -2,7 +2,7 @@
 
 This Lean 4 development accompanies Sections 3 and 4 of the paper. It contains two certificates that run from the original input to the output, with success probability and resources.
 
-- **PESS, exponent `9/32`.** For every instance, one hybrid algorithm returns two distinct subsets with the same sum with probability at least `2/3`. On every execution history its counted work is at most `p(n) · 2^(9n/32)`, it uses polynomially many active qubits, and it reads no table in superposition. This is the algorithm of Theorem 1.2 with a slightly weaker exponent: `9/32 = 0.28125`, where Theorem 1.2 has `0.2809…`. [Certificate and verification run](INTEGER_9_32.md)
+- **PESS, exponent `9/32 = 0.28125`.** From the original weights the algorithm returns two distinct subsets of equal sum with probability at least `2/3`. On every execution history its counted work is at most `p(n) · 2^(9n/32)` for a fixed polynomial `p`. It uses polynomially many active qubits and every table read is classical. This is the algorithm of Theorem 1.2 with a slightly weaker exponent; Theorem 1.2 has `0.2809…`. [Theorem and model](INTEGER_9_32.md) · [Lean declaration](IntegerWorstCase.lean) · [Verification report](INTEGER_HEADLINE_VERIFICATION.json)
 - **Sums modulo `q`, exponent `9/25`.** For signed input words and every `1 ≤ q < 2ⁿ`, the same holds with work `P(m) · q^(9/25)`, where `m = ⌊log₂ q⌋ + 1`. This is the bound `O*(q^0.36)` of Theorem 1.1. [Certificate and verification run](MODULAR_9_25.md)
 
 [STATUS.md](STATUS.md) maps every statement of the paper to the development, lists the checked components of further bounds and names the open steps. The earlier endpoints are in [MainResults.lean](Historical/MainResults.lean), [NoReadOriginal.lean](Historical/NoReadOriginal.lean) and [WindowOriginal.lean](Historical/WindowOriginal.lean).
@@ -14,19 +14,27 @@ For the earlier choice of parameters without QRACM, Lean also checks the success
 You need Lean **4.35.0** with its Lake, Python 3 and mathlib at commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. An existing checkout of this version with built libraries is enough. From the root of this folder, run
 
 ```sh
-python3 verify.py --mathlib /path/to/mathlib4 --replay --report local-run.json
+python3 verify.py --mathlib /path/to/mathlib4 --replay --report ../../pess-lean-run.json
 ```
 
-A fresh mathlib checkout can be prepared with the following commands. The local PESS and QuantumAlg sources that the development uses are included in `upstream/`. No other repository is needed.
+A fresh mathlib checkout can be prepared with the following commands. The checkout and the generated report go outside `supplement/`. The local PESS and QuantumAlg sources that the development uses are included in `upstream/`.
 
 ```sh
-git clone https://github.com/leanprover-community/mathlib4.git mathlib4
-git -C mathlib4 checkout 56a005855ea17e0b0958f73ec801ae140b0a1679
-(cd mathlib4 && lake exe cache get)
-python3 verify.py --mathlib ./mathlib4 --replay --report local-run.json
+git clone https://github.com/leanprover-community/mathlib4.git ../../mathlib4
+git -C ../../mathlib4 checkout 56a005855ea17e0b0958f73ec801ae140b0a1679
+(cd ../../mathlib4 && lake exe cache get)
+python3 verify.py --mathlib ../../mathlib4 --replay --report ../../pess-lean-run.json
 ```
 
-The verifier compiles all local dependencies of the collecting module [FullResults.lean](FullResults.lean) in a new temporary directory. It checks the Lean version and the mathlib commit, compares the source digests and runs the axiom audit. With `--replay`, the kernel routine shipped with Lean replays the declarations of the local proof modules. The allowed axioms are the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The included [report](VERIFICATION.json) lists the transitive axioms of the named endpoints and the SHA-256 digests of the checked local sources. With `--jobs 2` the verifier needs less memory. The options `--headline` and `--modular` check the two certificates above, and `--branches` the partial results listed in [STATUS.md](STATUS.md).
+The verifier compiles all local dependencies of the collecting module [FullResults.lean](FullResults.lean) in a new temporary directory. It checks the Lean version and the mathlib commit, compares the source digests and runs the axiom audit. With `--replay`, the kernel routine shipped with Lean replays the declarations of the local proof modules. The allowed axioms are the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The [historical full-run report](VERIFICATION.json) lists the transitive axioms of the named endpoints and the SHA-256 digests of the sources from that run, including an earlier revision of the verifier. With `--jobs 2` the verifier needs less memory. The options `--headline` and `--modular` check the two execution certificates, and `--branches` checks the other results listed in [STATUS.md](STATUS.md).
+
+## Checking the rational PESS exponents
+
+[RationalPessRates.lean](Analysis/RationalPessRates.lean) checks the entropy, the three rate bounds and the dyadic rounding for `p = 11/100` and `h = floor(2809n/5000)`. The [focused verification report](RATIONAL_PESS_RATES_VERIFICATION.json) covers these arithmetic theorems. With the same toolchain and mathlib checkout, run
+
+```sh
+python3 verify.py --mathlib /path/to/mathlib4 --rational-rates --replay --report ../../pess-rational-rates.json
+```
 
 ## Checking the combinatorics without mathlib
 

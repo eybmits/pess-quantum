@@ -10,7 +10,8 @@ H_2(p) = 1/2 below 1/2, beta = 1/(3 - 2p*) and alpha = 1/(4(1 - p*)).
      and the constants of the proofs: (3/4)^(4l) <= 2^(-l), sqrt(2) (3/4)^(r/2) <= 2^(-3l) for
      r = 15l + 3 copies, 3/64 >= 1/32, and 1/320 - 2^(1-l) >= 1/640 for l >= 11.
      Theorem 1.3(b): every cost line is 11/50, and the conditions on T that do not involve the
-     polynomial chi hold for every n in a range. The remark of Appendix D: the radius ratio
+     polynomial chi hold for every n in a range. The rounding and the polynomial slack of the two bounds
+     on T, including the last dyadic block size and the smallest allowed list size. The remark of Appendix D: the radius ratio
      0.0948... and the exponents 0.2738 and 0.2190. Lemma 5.1: the error bounds, the cap and
      the success probability of its proof for 7 <= l <= 3000, and the lower bound 2/q for a
      non-zero factor. Lemma 5.3: the constants of its proof (Markov's inequality for the
@@ -168,6 +169,15 @@ def exponents_qracm():
     for n in range(100, 3001):
         hh = (2 * n) // 5; d = hh // 10
         assert hh <= n and d <= n / 25 and 11 * hh / 20 <= 11 * n / 50 + 1e-9   # the list has h numbers; test and table
+        # Exact slack for any prefactor P*C_n with 2*P*C_n <= N^(1/5).
+        # T = P*C_n*rounded_root; the two bounds below also cover n not divisible by 5.
+        N = 1 << n
+        rounded_root = 1 << ((n + 4) // 5)
+        K = 1 << hh
+        minimum_list = 1 << ((4 * n + 4) // 5)
+        assert N <= rounded_root**5 <= 32 * N
+        assert N <= minimum_list * rounded_root                     # P*M/Delta <= T
+        assert rounded_root**5 * N * K**5 <= 32 * minimum_list**5   # T <= M/K
         for logM in (4 + 0.8 * n + 1e-9, float(n)):         # M >= 16A > 16 N^(4/5), or M = N
             logDelta = 2 * logM - zeta_bits(n) - n           # Delta >= M^2/(zeta N)
             assert logM - logDelta <= zeta_bits(n) + n / 5 + 1e-9, n           # M/Delta <= zeta 2^(n/5)

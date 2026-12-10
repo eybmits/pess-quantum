@@ -1,3 +1,4 @@
 # Versions used in the manuscript-generation environment.
 pypdf==6.10.0
 Pillow==12.2.0
+-r supplement/requirements.txt
