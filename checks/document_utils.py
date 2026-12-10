@@ -29,12 +29,16 @@ PRESERVED_REFERENCE_PDFS = {
 # the same day 23 pages for the rewrite in two levels (informal lemmas in the text, exact ones in
 # the appendices). On 6 December 2026 the author allowed one or two more pages for the revision of
 # Appendices A to F, with the main text unchanged (Acknowledgments still on page 11 of the ICALP build).
-EDITORIAL_MAX_PAGES = 25
+# The outline that the author approved on 9 December 2026 (see SECTION_TITLES) aims at 22 to 23 pages; the
+# arXiv build has 23 and the ICALP build 24 (the proof of Theorem 2.2 moved to Appendix A, so Table 3
+# floats to page 24); the Acknowledgments still end on page 11 of the ICALP build.
+EDITORIAL_MAX_PAGES = 23
 # On 30 November 2026 the author asked for an abstract of at most 180 words that gives the big picture
 # and can be read without background knowledge (250 words before, for four results stated with their bounds).
 # On 5 December 2026 the author allowed up to 200 words, and on 6 December 2026 asked again for at most 180
-# words: the problem, then excess sampling, then the results with few numbers.
-EDITORIAL_MAX_ABSTRACT_WORDS = 180
+# words: the problem, then excess sampling, then the results with few numbers. On 9 December 2026 the author
+# asked for more context for readers outside the field; the abstract then has 200 words.
+EDITORIAL_MAX_ABSTRACT_WORDS = 200
 GUARANTEED_PAGES_AFTER_TITLE = 10
 # Since the rewrite of 24 November 2026: one technique (excess sampling) and its consequences without
 # QRACM (the main result), with short quantum runs, with QRACM and in polynomial space; proofs in
@@ -50,30 +54,39 @@ GUARANTEED_PAGES_AFTER_TITLE = 10
 # On 4 December 2026, after an outside review, Section 3 states the table lemma and the draw proposition
 # (Lemma 3.1 and Proposition 3.2, before Lemma A.2 and Proposition A.3) and writes its cost balance as
 # equations, and Sections 4 and 6 are cut to one paragraph and their theorem each.
-SECTION_TITLES = ('Introduction', 'Sampling the excess', 'Recovery from classical tables', 'Short quantum runs',
-                  'Recovery from tables read in superposition', 'Recovery in polynomial space', 'Open questions')
-SECTION_LABELS = ('sec:intro', 'sec:excess', 'sec:ordinary', 'sec:restricted', 'sec:qracm', 'sec:space', 'sec:open')
-# Since the final pass of 3 December 2026 the appendices are uniform: Appendix A holds the tools that several
-# proofs use, and Appendices B to F prove the statements of Sections 2 to 6, one appendix for each section.
-APPENDIX_TITLES = ('Tools: search, tables and draws', 'Proofs for Section 2: the excess sampler',
-                   'Proofs for Section 3: classical tables', 'Proofs for Section 4: short quantum runs',
-                   'Proofs for Section 5: tables read in superposition', 'Proofs for Section 6: polynomial space')
+# On 9 December 2026 the author approved a new outline, a new title and a framing: a quantum computer learns
+# the sum that two subsets share before it has found either subset. The introduction states the three main
+# results (Theorems 1.1 to 1.3). Sections 2 to 5 each add one ingredient (the excess, compressed tables, the
+# distance from 1, 2, 4, ..., tables read in superposition), state its lemmas and prove one theorem.
+# Appendix A holds the notation, the model and the tools that several proofs use, Appendices B to D prove the
+# lemmas of Sections 3 to 5, and Appendix E lists what is checked by machine. Cut from the paper: short
+# quantum runs of the whole algorithm (the sampler keeps them, Corollary 2.4), polynomial space, the classical
+# recovery in time O*(F), and the figure of the algorithm for PESS.
+SECTION_TITLES = ('Introduction', 'The excess sampler', 'Sums modulo q: proof of Theorem 1.1',
+                  'PESS: proof of Theorem 1.2', 'QRACM: proof of Theorem 1.3', 'Conclusion and open questions')
+SECTION_LABELS = ('sec:intro', 'sec:excess', 'sec:modular', 'sec:pess', 'sec:qracm', 'sec:open')
+APPENDIX_TITLES = ('Notation, model and tools', 'Proofs for Section 3: tables, draws and recovery',
+                   'Proofs for Section 4: near and far instances',
+                   'Proofs for Section 5: sampling, recovery and draws with QRACM', 'What is machine-checked')
+APPENDIX_LABELS = ('app:tools', 'app:modular', 'app:pess', 'app:qracm', 'app:checked')
 FIGURE_ASSETS = frozenset()
-# Figure 1 (the example 1, 2, 3 and its excess) is drawn in intro.tex, Figure 2 (the algorithm of Theorem 3.6) in ordinary.tex.
-INLINE_FIGURE_SOURCES = frozenset({'intro.tex', 'ordinary.tex'})
-# Only the three statements of the method carry a name in brackets (Cancellation, Excess sampler, Sampler
-# with a prepared factor); the other anchors are the numbers of the statements and of the proofs that
-# stand apart from them.
-CONTENT_ANCHORS = ('Lemma 2.1', 'Cancellation', 'Theorem 2.2', 'Excess sampler', 'Corollary 2.3',
-                   'Lemma 3.1', 'Proposition 3.2', 'Theorem 3.3', 'Lemma 3.4', 'Lemma 3.5', 'Theorem 3.6',
-                   'Corollary 3.7', 'Theorem 4.1',
-                   'Theorem 5.1', 'Sampler with a prepared factor', 'Theorem 5.2', 'Theorem 6.1',
-                   'Open questions', 'Formalisation', 'Acknowledgments',
-                   'Lemma A.1', 'Proof of Lemma 3.1', 'Proof of Proposition 3.2', 'Proof of Theorem 2.2', 'Proof of Theorem 3.3',
-                   'Proof of Lemma 3.4', 'Proof of Lemma 3.5', 'Proof of Theorem 3.6', 'Proof of Corollary 3.7',
-                   'Proof of Theorem 4.1', 'Proof of Theorem 5.1',
-                   'Proof of Theorem 5.2(a)', 'Proposition E.1', 'Proof of Theorem 5.2(b)',
-                   'Lemma F.1', 'Proof of Theorem 6.1')
+# Figure 1 (the example 1, 2, 3 and its excess) is drawn in intro.tex. It is the only figure.
+INLINE_FIGURE_SOURCES = frozenset({'intro.tex'})
+# In the order of the paper: the numbers of the statements, the names that the lemmas carry in brackets,
+# and the headings of the proofs that stand apart from their statements.
+CONTENT_ANCHORS = ('Theorem 1.1', 'Theorem 1.2', 'Theorem 1.3',
+                   'Lemma 2.1', 'Cancellation', 'Theorem 2.2', 'Excess sampler', 'Corollary 2.3',
+                   'Corollary 2.4', 'Short runs',
+                   'Lemma 3.1', 'Tables', 'Lemma 3.2', 'Draw', 'Lemma 3.3', 'Recover', 'Proof of Theorem 1.1',
+                   'Lemma 4.1', 'Near', 'Lemma 4.2', 'Far', 'Proof of Theorem 1.2', 'Corollary 4.3',
+                   'Lemma 5.1', 'Sample with a prepared factor', 'Lemma 5.2', 'Recover with QRACM',
+                   'Lemma 5.3', 'Draw with QRACM', 'Proof of Theorem 1.3',
+                   'Conclusion and open questions', 'Formalisation', 'Acknowledgments',
+                   'Lemma A.1', 'Capped amplification', 'Proof of Corollary 2.4', 'Lemma A.2', 'Guesses',
+                   'Lemma A.3', 'A random residue class',
+                   'Proof of Lemma 3.1', 'Proof of Lemma 3.2', 'Proof of Lemma 3.3',
+                   'Proof of Lemma 4.1', 'Proof of Lemma 4.2',
+                   'Proof of Lemma 5.1', 'Proof of Lemma 5.2', 'Proof of Lemma 5.3')
 # The bibliography style is the plainurl.bst of the LIPIcs author kit, unchanged.
 LIPICS_RELEASE = 'v2021.1.3'
 CLASS_ASSETS = ('lipics-v2021.cls', 'cc-by.pdf', 'orcid.pdf', 'lipics-logo-bw.pdf')
@@ -279,7 +292,7 @@ def page_layout(texts, aux):
     return {'pages': len(texts), 'title_page': 1, 'section_start_pages': sections,
             'references_start_page': references,
             'main_text_pages_without_title_page_and_bibliography': references - 2 if references else None,
-            'appendix_start_pages': {},
+            'appendix_start_pages': {title: pages.get(label) for title, label in zip(APPENDIX_TITLES, APPENDIX_LABELS)},
             'pages_read_for_sure': [2, last_read],
             'sections_starting_on_pages_read_for_sure': [t for t, page in sections.items() if page and page <= last_read]}
 

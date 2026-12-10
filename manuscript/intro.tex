@@ -1,55 +1,44 @@
 \section{Introduction}\label{sec:intro}
 
-A function with more inputs than values takes some value twice. Two inputs with the same value are a \emph{collision}, and by the pigeonhole principle one exists; the principle does not say where. This paper is about collisions that are guaranteed but rare: functions with only slightly more inputs than values, and possibly a single collision.
+If ten pigeons sit in nine holes, two of them share a hole. This is the pigeonhole principle. It guarantees that such a pair exists, but it does not say where to find it.
 
-Quantum algorithms find collisions fast in two situations. If there are many, a few random inputs are stored, and a quantum search finds another input that collides with one of them~\cite{BHT98}. If there are few, the quantum walk of Ambainis~\cite{Amb07} finds one, but it must keep many values in a quantum memory. For a function with a single collision among its $M$ inputs, an algorithm that can only evaluate the function needs about $M^{2/3}$ evaluations~\cite{AS04,Amb05}, even when the collision is guaranteed~\cite{PHD26}; the walk achieves this, and stores about as many values. With little memory, quantum or classical, about $M$ evaluations are the best known, and for a natural class of algorithms they are necessary if the function may take many more values than it has inputs~\cite{MZ26}. To do better, an algorithm must use what the function is.
+Sums of subsets are the cleanest example. Let $a_1,\dots,a_n$ be positive integers that satisfy the \emph{promise} $a_1+\dots+a_n<2^n-1$. The pigeons are the $2^n$ subsets of these numbers, and the holes are their sums, of which fewer than $2^n$ are possible. So two distinct subsets have the same sum; such a pair is a \emph{collision}. The \emph{Pigeonhole Equal Subset Sum} problem (PESS) asks for one. Papadimitriou~\cite{Pap94} introduced it as a problem in $\mathsf{PPP}$, the class of search problems whose solutions exist by the pigeonhole principle. It is not known to be solvable in polynomial time, nor to be $\mathsf{PPP}$-complete~\cite{Pap94,BJPPR19}.
 
-Consider a small example. Take the numbers $1,2,3$ and map each of their eight subsets to its sum. The sums are $0,1,2,3,3,4,5,6$: seven values for eight subsets, so two subsets must agree, here $\{3\}$ and $\{1,2\}$. Now count how often each value is attained, and subtract one from every count. What is left, the \emph{excess}, is zero on every value attained once, and only the collision remains (\cref{fig:idea}). A value drawn at random with weights given by the excess would show where a collision is.
+The best known classical algorithm takes time $\Ostar(2^{n/3})$~\cite{JWZ25}, where $\Ostar(\cdot)$ hides polynomial factors; whether this can be improved is an open question~\cite{JWZ25}. The best earlier quantum algorithm takes time $\Ostar(2^{2n/5})$: it is slower, and it stores exponentially many values in a quantum memory~\cite{AHJKS22}. So does a concurrent report of time $\Ostar(2^{3n/11})$~\cite{Sen26}; see \cref{sec:related}.
 
-\begin{figure}[b]
-\centering
-\begin{tikzpicture}[font=\small,>=stealth]
-% Left: counts and excess of the sums of subsets of 1,2,3 modulo 7. Right: absolute values of their Fourier transforms.
-% One unit of height is 0.24cm in both panels; the bar of height 8 is cut. The shaded band marks the coefficient t=0.
-\def\xr{6.3}
-\fill[black!7] (\xr+0.02,-0.04) rectangle (\xr+0.53,1.74);
-\node at (1.925,1.97) {values $v$};
-\node at (\xr+1.925,1.97) {Fourier transform, absolute values};
-\node[anchor=east] at (-0.2,1.17) {counts};
-\node[anchor=east] at (-0.2,0.12) {excess};
-\foreach \x in {0,\xr} \foreach \y in {0,1.05} \draw[black!55] (\x-0.08,\y) -- (\x+3.93,\y);
-\foreach \v/\c in {0/1,1/1,2/1,3/2,4/1,5/1,6/1}
-  \fill[black!35] (0.55*\v+0.105,1.05) rectangle +(0.34,0.24*\c);
-\fill[black] (0.55*3+0.105,0) rectangle +(0.34,0.24);
-\fill[black!35] (\xr+0.105,1.05) rectangle +(0.34,0.62);
-\draw[white,line width=0.9pt] (\xr+0.07,1.3) -- (\xr+0.48,1.37) (\xr+0.07,1.38) -- (\xr+0.48,1.45);
-\node[anchor=west,font=\footnotesize] at (\xr+0.46,1.55) {$8$};
-\foreach \t in {1,...,6} \fill[black!35] (\xr+0.55*\t+0.105,1.05) rectangle +(0.34,0.24);
-\foreach \t in {0,...,6} \fill[black] (\xr+0.55*\t+0.105,0) rectangle +(0.34,0.24);
-\foreach \v in {0,...,6} {
-  \node[below=1pt,font=\footnotesize] at (0.55*\v+0.275,0) {$\v$};
-  \node[below=1pt,font=\footnotesize] at (\xr+0.55*\v+0.275,0) {$\v$};
-}
-\draw[->] (5.1,1.22) -- (5.1,0.26) node[midway,right=1pt] {$-1$};
-\end{tikzpicture}
-\caption{The numbers $1,2,3$ and the sums of their subsets modulo $7$. Subtracting one from every count leaves only the value attained twice. In the Fourier transform, a product of three factors, only the coefficient at $t=0$ (shaded) changes, from $8$ to $1$. All others have absolute value $1$.}\label{fig:idea}
-\end{figure}
+We show that a quantum computer can learn the sum that two subsets share before it has found either subset. This alone breaks the classical barrier for PESS, and needs no quantum memory: polynomially many qubits suffice. The principle is simple. Count the subsets that attain each sum, and subtract one from every count. Every sum attained once drops to zero, and only the collisions remain. A quantum computer can sample from the rest; with a single collision this takes polynomial time. Classical tables recover both subsets.
 
-The excess has one entry for every possible value and depends on all inputs; we cannot afford to write it down. But suppose that the value of an input is a sum of independent parts, as the sum of a subset is: every number is in the subset or not. Then the Fourier transform of the counts is a product with one factor for each part, and subtracting one from every count changes a single Fourier coefficient. So every Fourier coefficient of the excess is easy to compute.
+\subsection{Results}\label{sec:results}
 
-A quantum computer can use this. We prepare a state whose amplitudes are proportional to the Fourier coefficients of the excess and apply the inverse quantum Fourier transform. The amplitudes are then proportional to the excess, and a measurement returns a value with probability proportional to its squared excess. We call this \emph{excess sampling}. It never evaluates the function and needs only polynomially many qubits and no other memory. Preparing the state takes about $\sqrt F$ steps, where the \emph{surplus} $F$ is the number of inputs minus the number of values attained, which is small when collisions are few. With a single collision, $F=1$, and the value attained twice is found in polynomial time. The excess has at most $2F$ non-zero entries, and for integer sums classical sparse recovery finds a value attained twice in time about $F$, and the sampler gains a square root over this (\cref{sec:excess}). All this holds for every function into a finite abelian group that is a sum of independent parts and has at least as many inputs as the group has elements (\cref{thm:sampler}).
+Our results differ in the memory that the algorithm may use. There are three kinds.
+\begin{itemize}
+\item \emph{Ordinary} memory is that of a classical computer. It is read one cell at a time.
+\item Quantum random-access classical memory (QRACM)~\cite{Kup13} is a classical table read by a quantum computer \emph{in superposition}, many cells at once: idealised and much stronger.
+\item Quantum random-access quantum memory (QRAQM)~\cite{AHJKS22,CKLM26} holds quantum states in its cells and is stronger still. The earlier quantum algorithms use it; ours do not.
+\end{itemize}
+Next to PESS we treat its \emph{modular} variant~\cite{AHJKS22}. There the numbers are arbitrary integers, and two distinct subsets whose sums agree modulo a given $q<2^n$ are sought. This variant contains PESS: with $q=1+\sum_ia_i$ no sum wraps around. All bounds hold in the worst case, and \cref{tab:results} lists them. Our main results need only ordinary memory.
 
-The sampler returns a value, not the two inputs. So all our algorithms follow one scheme. If collisions are few, sample a value that is attained twice, then \emph{recover} two inputs with this value. If collisions are many, sampling is slow but not needed: random inputs soon collide, as in the birthday paradox. The algorithms differ in how inputs are recovered and in the memory this takes. The simplest recovery is a quantum search over all inputs~\cite{Gro96}, which takes about $\sqrt M$ steps for $M$ inputs, on few qubits. For every such function with more inputs than its group $G$ has elements, sampling and this search find a collision in time about $\sqrt{|G|}$ (\cref{cor:general}), where the best known algorithms that only evaluate the function take time about $|G|$ with little memory.
+\begin{theorem}\label{thm:modular}
+Two distinct subsets whose sums agree modulo $q<2^n$ can be found with probability at least $2/3$ in quantum time $\Ostar(q^{0.36})$ with as many words of ordinary memory and polynomially many qubits.
+\end{theorem}
 
-We develop the method on a problem where the pigeonhole principle is all that is known. Let $a_1,\dots,a_n$ be positive integers that satisfy the \emph{promise} $a_1+\dots+a_n<2^n-1$. There are $2^n$ subsets but fewer than $2^n$ possible sums, so two distinct subsets have the same sum. The \emph{Pigeonhole Equal Subset Sum} problem (PESS) asks for two such subsets. It was introduced by Papadimitriou~\cite{Pap94} and belongs to $\mathsf{PPP}$, the class of search problems whose solutions exist by the pigeonhole principle; it is not known to be solvable in polynomial time, nor to be $\mathsf{PPP}$-complete~\cite{Pap94,BJPPR19}. In the \emph{modular} variant~\cite{AHJKS22} the numbers are arbitrary integers, and two subsets whose sums agree modulo a given $q<2^n$ are sought.
+\begin{theorem}\label{thm:integer}
+PESS can be solved with probability at least $2/3$ in quantum time $\Ostar(2^{0.281n})$ with as many words of ordinary memory and polynomially many qubits.
+\end{theorem}
 
-\Cref{tab:results} lists the best known running times in the worst case, up to factors polynomial in the input length, which the notation $\Ostar(\cdot)$ hides. Classically, dynamic programming or meet in the middle solves PESS in time $\Ostar(2^{n/2})$~\cite{HS74,AHJKS22,JW24}, and Jin and Wu~\cite{JW24} and Jin, Williams and Zhang~\cite{JWZ25} brought this down to $\Ostar(2^{n/3})$. Jin, Williams and Zhang~\cite{JWZ25} ask whether the $\Ostar(2^{n/3})$ bound for PESS and the $\Ostar(2^{n/2})$ bound for modular PESS can be improved. When all numbers are $2^{o(n)}$, Bhati et~al.~\cite{BDJRW26} solve PESS deterministically in time $\mathrm{poly}(n)\,(\max_ia_i)^{o(1)}$.
+So the exponent drops from $1/3$ to $0.281$ for PESS and from $1/2$ to $0.36$ for the modular variant. Both are below all earlier work in \cref{tab:results}, classical and quantum. The quantum computer stays small: the tables are built and read classically, never inside a quantum computation, so polynomially many qubits suffice. It is also rarely needed. Only instances close to the numbers $1,2,4,\dots,2^{n-1}$, which have no collision and just miss the promise, require it; on all other instances our algorithm for PESS is classical (\cref{cor:classical}).
 
-The table distinguishes three kinds of memory. \emph{Ordinary} memory is that of a classical computer, read one address at a time. A classical table that a quantum computer reads \emph{in superposition}, at all addresses that it holds at once, is quantum random-access classical memory (QRACM)~\cite{Kup13}, an idealised, much stronger model. Quantum random-access quantum memory (QRAQM)~\cite{AHJKS22,CKLM26}, whose cells hold quantum states, is stronger still.
+If the tables may be read in superposition, both bounds improve.
+
+\begin{theorem}\label{thm:qracm}
+With polynomially many qubits and as many cells of QRACM as the running time, (a)~two distinct subsets whose sums agree modulo $q<2^n$ can be found with probability at least $2/3$ in quantum time $\Ostar(q^{11/40})$, and (b)~PESS can be solved with probability at least $2/3$ in quantum time $\Ostar(2^{11n/50})$.
+\end{theorem}
+
+The bound $2^{11n/50}=2^{0.22n}$ with QRACM holds on every instance. A classical algorithm of~\cite{BDJRW26} takes time $\Ostar(2^{n/4})$ on $n$ random numbers of about $n$ bits, where it succeeds with probability $\Omega(n^{-2})$, and its authors conjecture this time for PESS in the worst case. Ours are upper bounds, not separations: no lower bound excludes classical algorithms this fast.
 
 \begin{table}[t]
 \centering
-\caption{Worst-case running times up to polynomial factors. Decimal exponents are exact or rounded up; ``below'' means by more than every polynomial factor. The bound $q^{0.453}$ follows from the bound $2^{0.453n}$ of~\cite{CKLM26} by keeping about $\log_2q$ numbers, and the quantum algorithm of~\cite{AHJKS22} is for PESS only; $\eps>0$ depends on the length of the runs.}\label{tab:results}
+\caption{Worst-case running times up to polynomial factors; decimal exponents are exact or rounded up. The bound $q^{0.453}$ follows from the bound $2^{0.453n}$ of~\cite{CKLM26} by keeping about $\log_2q$ numbers; the quantum algorithm of~\cite{AHJKS22} is for PESS only.}\label{tab:results}
 \small
 \begin{tabular}{@{}llll@{}}
 \toprule
@@ -58,21 +47,65 @@ The table distinguishes three kinds of memory. \emph{Ordinary} memory is that of
 Earlier work, classical & none & -- & $2^{2n/3}$~\cite{JWZ25}\\
 Earlier work, classical & ordinary & $q^{1/2}$~\cite{AHJKS22} & $2^{n/3}$~\cite{JWZ25}\\
 Earlier work, quantum & QRAQM & $q^{0.453}$~\cite{CKLM26} & $2^{2n/5}$~\cite{AHJKS22}\\
+Concurrent report, quantum & QRAQM & -- & $2^{3n/11}$~\cite{Sen26}\\
 \midrule
 \multicolumn{4}{@{}l}{This paper: sample a value attained twice, then recover two inputs by}\\
-\quad a search over all inputs (\cref{sec:excess}) & none & $q^{1/2}$ & $2^{n/2}$\\
-\quad classical tables (\cref{sec:ordinary}) & ordinary & $q^{0.36}$ & $2^{0.281n}$\\
-\quad the same, in short quantum runs (\cref{sec:restricted}) & ordinary & -- & $2^{(1/3-\eps)n}$\\
-\quad tables read in superposition (\cref{sec:qracm}) & QRACM & $q^{0.275}$ & $2^{0.22n}$\\
-\quad short addresses (\cref{sec:space}) & none & below $q^{1/2}$ & below $2^{n/2}$\\
+\quad a search over all inputs (\cref{cor:general}) & none & $q^{1/2}$ & $2^{n/2}$\\
+\quad classical tables (\cref{thm:modular,thm:integer}) & ordinary & $q^{0.36}$ & $2^{0.281n}$\\
+\quad tables read in superposition (\cref{thm:qracm}) & QRACM & $q^{0.275}$ & $2^{0.22n}$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Our main result needs no quantum memory. The tables that recover subsets from their sums are never read inside a quantum computation, so they can be built and read classically. With such tables, compressed by the representation technique~\cite{HGJ10,BCJ11}, we solve the modular variant in time $\Ostar(q^{0.36})$ and PESS in time $\Ostar(2^{0.281n})$ (\cref{thm:modular,thm:integer}). So the exponent for PESS drops from $1/3$ to $0.281$ and the modular one from $1/2$ to $0.36$, without quantum memory; both are below every earlier bound of \cref{tab:results}, including those of the quantum algorithms with QRAQM. For comparison, the best known worst-case quantum algorithm for Subset Sum itself has the exponent $2/7>0.281$ and uses QRAQM~\cite{CKLM26}. The quantum computer is needed only close to $1,2,4,\dots,2^{n-1}$, which have no collision and just miss the promise: on all other instances our algorithm is classical (\cref{cor:classical}).
+\subsection{The idea: sampling the excess}\label{sec:idea}
 
-The other rows vary the scheme. The quantum computation need not be long: it can be cut into separate runs of $2^{\eta n}$ steps on $O(n)$ qubits, for any $\eta>0$, and the total time stays below $2^{n/3}$ (\cref{thm:restricted}). If the tables may be read in superposition, recovery becomes a quantum search, and a second sampler, which uses a table itself, takes the same time for any number of collisions; this gives our fastest algorithms, with time $\Ostar(q^{11/40})$ and $\Ostar(2^{11n/50})$ (\cref{thm:prepared,thm:qracm}). And in polynomial space, where no table can be stored, recovering a part of a subset from its sum alone improves $2^{n/2}$ by more than every polynomial factor (\cref{thm:space}). Every algorithm succeeds with probability at least $2/3$ on every input. The bounds improve on the best known algorithms and are not separations: no lower bound excludes a classical algorithm with our running times.
+How can a sum be found before the subsets that share it? View the sum as a function: its \emph{inputs} are the subsets and its \emph{values} are their sums. Take the numbers $1,2,3$. Their eight subsets have the sums $0,1,2,3,3,4,5,6$, so $\{3\}$ and $\{1,2\}$ collide. Counting how often each value occurs and subtracting one from every count gives the \emph{excess}: it is zero on every value attained once, so only the collision remains (\cref{fig:idea}).
 
-To our knowledge, sampling in proportion to the squared excess is new, as are the sampler with a prepared factor, the choice of the modulus in \cref{lem:kernel}, the algorithms without QRACM and the recovery in polynomial space. The excess refines the surplus, a parameter of~\cite{JW24,JWZ25}, and the product formula for the counts is used classically in~\cite{LN10}. Preparing a state by computing a function, erasing its input with a decoder and applying the Fourier transform is the pattern of Regev's reduction~\cite{Reg09} and of~\cite{CLZ22,JSW25}; the sampler with a prepared factor follows it, with a table as the decoder, while the basic sampler sets its amplitudes directly and needs no decoder. The tables follow~\cite{HS74,BCJ11,HGJ10,AHJKS22}, the collision search~\cite{AHJKS22,BHT98,JW24}, and the reduction for inputs far from $1,2,4,\dots,2^{n-1}$~\cite{JWZ25}.
+\begin{figure}[b]
+\centering
+\begin{tikzpicture}[font=\small,>=stealth]
+% Left: counts and excess of the sums of subsets of 1,2,3 modulo 7. Right: absolute values of their Fourier transforms.
+% One unit of height is 0.24cm in both panels; the bar of height 8 is cut. The shaded band marks the coefficient t=0.
+\def\xr{6.3}
+\fill[black!7] (\xr+0.02,-0.04) rectangle (\xr+0.53,1.37);
+\node at (1.925,1.58) {values $v$};
+\node at (\xr+1.925,1.58) {Fourier transform, absolute values};
+\node[anchor=east] at (-0.2,0.82) {counts};
+\node[anchor=east] at (-0.2,0.12) {excess};
+\foreach \x in {0,\xr} \foreach \y in {0,0.7} \draw[black!55] (\x-0.08,\y) -- (\x+3.93,\y);
+\foreach \v/\c in {0/1,1/1,2/1,3/2,4/1,5/1,6/1}
+  \fill[black!35] (0.55*\v+0.105,0.7) rectangle +(0.34,0.24*\c);
+\fill[black] (0.55*3+0.105,0) rectangle +(0.34,0.24);
+\fill[black!35] (\xr+0.105,0.7) rectangle +(0.34,0.62);
+\draw[white,line width=0.9pt] (\xr+0.07,0.95) -- (\xr+0.48,1.02) (\xr+0.07,1.03) -- (\xr+0.48,1.1);
+\node[anchor=west,font=\footnotesize] at (\xr+0.46,1.2) {$8$};
+\foreach \t in {1,...,6} \fill[black!35] (\xr+0.55*\t+0.105,0.7) rectangle +(0.34,0.24);
+\foreach \t in {0,...,6} \fill[black] (\xr+0.55*\t+0.105,0) rectangle +(0.34,0.24);
+\foreach \v in {0,...,6} {
+  \node[below=1pt,font=\footnotesize] at (0.55*\v+0.275,0) {$\v$};
+  \node[below=1pt,font=\footnotesize] at (\xr+0.55*\v+0.275,0) {$\v$};
+}
+\draw[->] (5.1,0.87) -- (5.1,0.26) node[midway,right=1pt] {$-1$};
+\end{tikzpicture}
+\caption{Sums of the subsets of $1,2,3$ modulo $7$. Left: subtracting one from every count leaves only the sum $3$. Right: the absolute values of $P(w)$ and $E(w)$ at the seven points $w$ with $w^7=1$; $0$ is $w=1$ (shaded). Only $P(1)=8$, the number of subsets, changes, to $1$. Each $E(w)=w^3$ has absolute value $1$; its direction, the phase, carries the $3$.}\label{fig:idea}
+\end{figure}
 
-\paragraph{Concurrent work.} In independent and concurrent work, Senge~\cite[Section~10.24.8]{Sen26} reports a quantum algorithm for PESS running in time $\Ostar(2^{3n/11})$ using QRAQM. The focus of the present work is different: we develop a general Fourier-based technique for sampling multiply attained values of additive functions, using only polynomially many qubits and no additional memory. Applied to PESS, this technique yields algorithms running in time $\Ostar(2^{0.281n})$ with ordinary classical memory and $\Ostar(2^{0.22n})$ with QRACM.
+All counts fit in one short product. Every number is in a subset or not, so multiplying out $P(x)=(1+x)(1+x^2)(1+x^3)=1+x+x^2+2x^3+x^4+x^5+x^6$ gives one term $x^v$ for each subset with sum $v$: the coefficient of $x^v$ is the count of $v$. Subtracting one from every count leaves $E(x)=P(x)-(1+x+\dots+x^6)=x^3$, the excess. Expanding $P$ lists all subsets, but evaluating it at a point takes one multiplication per number. The excess is as easy to evaluate at the seven points $w$ with $w^7=1$ (\cref{fig:idea}): $E(1)=P(1)-7=1$, and at every other $w$, $1+w+\dots+w^6=(w^7-1)/(w-1)=0$, so $E(w)=P(w)$. For sums modulo $q$ the same holds at the $q$ points with $w^q=1$; these values are its Fourier transform (\cref{lem:cancel}).
+
+A quantum computer prepares a state with these values as amplitudes and applies the inverse quantum Fourier transform, which turns the values of a polynomial at these points back into its coefficients. Measuring then returns a value with probability proportional to its squared excess, here always $3$. This \emph{excess sampler} never lists the subsets, and it needs only polynomially many qubits and no other memory. It takes about $\sqrt F$ steps, where the \emph{surplus} $F$ is the number of inputs minus the number of values attained (\cref{thm:sampler}); the surplus is small when collisions are few. The method works for every sum of independent parts in a finite abelian group with no more elements than inputs.
+
+The sampler returns a value, not the two inputs, and whether the value is attained twice is seen only when inputs are recovered. So our algorithms follow one scheme. If collisions are few, sample a value attained twice, then \emph{recover} two inputs with this value. If collisions are many, sampling is slow but not needed: random inputs soon collide, by the birthday paradox.
+
+Our results differ in how inputs are recovered: by a quantum search over all inputs~\cite{Gro96} (\cref{cor:general}), or from tables compressed by the representation technique~\cite{HGJ10,BCJ11}, read classically (\cref{thm:modular,thm:integer}) or in superposition (\cref{thm:qracm}). With QRACM the sampler can also use a table, and it is then fast for any number of collisions (\cref{lem:sample}).
+
+\subsection{Related work}\label{sec:related}
+
+\subparagraph{Finding collisions.} A quantum algorithm that can only evaluate a function with a single collision among its $M$ inputs needs about $M^{2/3}$ evaluations~\cite{AS04,Amb05}, even when the collision is guaranteed~\cite{PHD26}. The quantum walk of Ambainis~\cite{Amb07} attains this with about as many values in a quantum memory. With little memory about $M$ evaluations are the best known, and necessary for a natural class of algorithms on functions with many more values than inputs~\cite{MZ26}. Ours use that the function is a sum of independent parts.
+
+\subparagraph{PESS and Subset Sum.} Classically, dynamic programming or meet in the middle solves PESS in time $\Ostar(2^{n/2})$~\cite{HS74,AHJKS22,JW24}, and Jin and Wu~\cite{JW24} and Jin, Williams and Zhang~\cite{JWZ25} brought this down to $\Ostar(2^{n/3})$. The latter also ask whether the bound $\Ostar(2^{n/2})$ for the modular variant can be improved; \cref{thm:modular} does so with a quantum computer. When all numbers are $2^{o(n)}$, Bhati et~al.~\cite{BDJRW26} solve PESS deterministically in time $\mathrm{poly}(n)\,(\max_ia_i)^{o(1)}$. For Subset Sum itself, the best worst-case quantum exponent is $2/7>0.281$, with QRAQM~\cite{CKLM26}.
+
+\subparagraph{Our techniques.} To our knowledge, sampling in proportion to the squared excess is new. So are the sampler with a prepared factor (\cref{lem:sample}), the choice of the modulus in \cref{lem:near} and the algorithms without QRACM. The excess refines the surplus, a parameter of~\cite{JW24,JWZ25}, and the product formula for the counts is used classically in~\cite{LN10}. The sampler with a prepared factor follows the pattern of Regev's reduction~\cite{Reg09} and of~\cite{CLZ22,JSW25}: compute a function, erase its input with a decoder, apply the Fourier transform. Its decoder is a table; the basic sampler needs none. The tables follow~\cite{HS74,BCJ11,HGJ10,AHJKS22}, the collision search~\cite{AHJKS22,BHT98,JW24}, and the reduction for instances far from $1,2,4,\dots,2^{n-1}$~\cite{JWZ25}.
+
+\subparagraph{Concurrent work.} Independently and concurrently, Senge~\cite[Section~10.24.8]{Sen26} reports a quantum algorithm for PESS in time $\Ostar(2^{3n/11})$ with QRAQM, and states that the methods of~\cite{JWZ25} and~\cite{AHJKS22} combine to time $\Ostar(2^{2n/7})$. The focus of the present work is different: we develop a general Fourier-based technique for sampling multiply attained values of additive functions, with polynomially many qubits and no other memory. For PESS it yields algorithms in time $\Ostar(2^{0.281n})$ with ordinary classical memory and $\Ostar(2^{0.22n})$ with QRACM.
+
+\subparagraph{Organisation.} \Cref{sec:excess,sec:modular,sec:pess,sec:qracm} each add an ingredient and prove a theorem. \Cref{app:tools} has the tools, \cref{app:modular,app:pess,app:qracm} prove the lemmas, \cref{app:checked} lists the machine checks.

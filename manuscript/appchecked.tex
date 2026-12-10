@@ -1,0 +1,42 @@
+\section{What is machine-checked}\label{app:checked}
+
+\Cref{tab:checked} lists every numbered statement, where it is proved and what a machine checked; besides them, the proofs use one unnumbered fact, the bound on prime divisors (\cref{app:tools}). No proof here depends on these checks.
+
+\subparagraph{Lean.} The Lean~4 development of \cref{sec:open} covers the algorithms of \cref{thm:modular,thm:integer} without their memory bounds, and sums of subsets only; of \cref{thm:qracm}, only parts of \cref{lem:sample,lem:recoverq}. Its model counts word operations and quantum gates in execution histories, with the sampler as a state-vector computation; classical costs are counts attached to reference implementations, not derived from a machine model. Three certificates run from the input to the output with success probability $2/3$: for \cref{cor:general} modulo $q$, for the count $\mathrm{poly}(\log q)\,q^{9/25}$ of \cref{thm:modular}, and for PESS with $\mathrm{poly}(n)\,2^{9n/32}$, slightly weaker than \cref{thm:integer}. In the table, \emph{end to end} means such a certificate; \emph{one run}, a single run of the sampler with a right guess, which returns a value attained twice with probability at least $1/32$ (the paper: $1/10$); \emph{own version}, a statement proved in its own form inside the certificate of \cref{thm:integer}; \emph{parts}, components of a proof; and a dash, a statement not formalised on its own, though the certificates contain what they need of it. A second, older Lean file checks the lifts of \cref{lem:near,lem:far}.
+
+\subparagraph{Test program.} It checks the exponents and constants of the proofs, exactly or over ranges of the parameters, and several statements on small instances, exhaustively or at random, including the running examples. It simulates no quantum computer and tests no asymptotics.
+
+\begin{table}[t]
+\centering
+\caption{The numbered statements, their proofs and the machine checks.}\label{tab:checked}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Statement & Proved in & Lean & Test program\\
+\midrule
+\cref{lem:cancel}, cancellation & \cref{sec:excess} & -- & random keys\\
+\cref{thm:sampler}, excess sampler & \cref{app:tools} & one run & random keys, constants\\
+\cref{cor:general}, no large memory & \cref{sec:excess} & end to end & random keys\\
+\cref{cor:runs}, short runs & \cref{app:tools} & -- & constants\\
+\midrule
+\cref{lem:tables}, tables & \cref{app:modular} & parts & small blocks, constants\\
+\cref{lem:draw}, draw & \cref{app:modular} & parts & constants\\
+\cref{lem:recover}, recover & \cref{app:modular} & -- & random keys\\
+\cref{thm:modular}, sums modulo $q$ & \cref{sec:modular} & end to end, $9/25$ & exponents\\
+\midrule
+\cref{lem:near}, near & \cref{app:pess} & own version & small instances\\
+\cref{lem:far}, far & \cref{app:pess} & own version & small instances\\
+\cref{thm:integer}, PESS & \cref{sec:pess} & end to end, $9/32$ & exponents\\
+\cref{cor:classical}, far instances & \cref{sec:pess} & -- & exponents\\
+\midrule
+\cref{lem:sample}, sample & \cref{app:qracm} & parts & random keys, constants\\
+\cref{lem:recoverq}, recover & \cref{app:qracm} & parts & exponents, constants\\
+\cref{lem:drawq}, draw & \cref{app:qracm} & -- & constants\\
+\cref{thm:qracm}, QRACM & \cref{sec:qracm}, \ref{app:qracm} & -- & exponents\\
+\midrule
+\cref{lem:cap}, amplification & \cref{app:tools} & -- & angles and caps\\
+\cref{lem:guess}, guesses & \cref{app:tools} & -- & constants\\
+\cref{lem:class}, residue class & \cref{app:tools} & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}

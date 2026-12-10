@@ -4,11 +4,11 @@
 
 | Ordner | Was |
 |---|---|
-| `build/` | PDFs: `PESS_ICALP.pdf` (anonym, LIPIcs, 23 Seiten) und `PESS_arXiv.pdf` (22 Seiten) |
+| `build/` | PDFs: `PESS_ICALP.pdf` (anonym, LIPIcs, 24 Seiten) und `PESS_arXiv.pdf` (23 Seiten) |
 | `manuscript/` | LaTeX-Quellen beider Fassungen |
 | `supplement/worst_case/` | Endliche Prüfungen (`finite_checks.py`) |
 | `supplement/lean_without_qracm/` | Lean-4.35-Beweise ohne QRACM (Exponenten 9/32 und 9/25), siehe README dort |
-| `supplement/lean_lemmas_3_4_3_5/` | Lean-Datei zu den Lemmata 3.4 und 3.5 |
+| `supplement/lean_lemmas_3_4_3_5/` | Lean-Datei zu den Lemmata 4.1 und 4.2 (in einer früheren Fassung 3.4 und 3.5, daher der Ordnername) |
 
 ## Benutzen
 

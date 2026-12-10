@@ -1,6 +1,6 @@
 # PESS with QRACM, exponent 7/32: two input ranges
 
-The paper does not claim this exponent. With QRACM it proves the time `O*(2^(11n/50))` (Theorem 5.2(b)), which is not formalised. Two parts of a proof of the exponent `7/32` with QRACM have their own Lean theorems. Here $A$ is the distance of the sorted weights from the powers of two, and $2^n$ is the original number of subsets.
+The paper does not claim this exponent. With QRACM it proves the time `O*(2^(11n/50))` (Theorem 1.3(b)), which is not formalised. Two parts of a proof of the exponent `7/32` with QRACM have their own Lean theorems. Here $A$ is the distance of the sorted weights from the powers of two, and $2^n$ is the original number of subsets.
 
 | Input range | Formally checked statement |
 |---|---|
@@ -11,4 +11,4 @@ The paper does not claim this exponent. With QRACM it proves the time `O*(2^(11n
 
 For positive or zero span error and larger keys in the range $A\le 2^{401n/500}$, the approach uses overlapping windows of length $\lfloor 0.512\ell\rfloor$. The time gain needed there depends on the lower bound on the surplus and on the negative power of the guess for the surplus. Missing is a joint execution certificate for the construction and coherent query of the compressed tables, the choice of window with truncated rotation, the two witness searches and the error accounting. [Verified Fourier components](Historical/WindowHalves.lean) · [Verified numerical selector](Historical/WindowSelectorAngles.lean)
 
-For $A>2^{401n/500}$ the structural reduction produces candidates for the dense search. The draws with QRACM, as in Proposition E.1, then need a counted QRACM execution that stores measured samples and searches coherently for a partner. The abstract Grover bound assumes a coverage property of the lookup table. Its instantiation for the constructed tables, the cost of the partner search and the overall success on the same run are open. The eight exponents of the parameter calculation are checked. [Marked pairs](Analysis/CompressedSearch.lean) · [Parameter calculation](Analysis/Rates.lean)
+For $A>2^{401n/500}$ the structural reduction produces candidates for the dense search. The draws with QRACM, as in Lemma 5.3, then need a counted QRACM execution that stores measured samples and searches coherently for a partner. The abstract Grover bound assumes a coverage property of the lookup table. Its instantiation for the constructed tables, the cost of the partner search and the overall success on the same run are open. The eight exponents of the parameter calculation are checked. [Marked pairs](Analysis/CompressedSearch.lean) · [Parameter calculation](Analysis/Rates.lean)

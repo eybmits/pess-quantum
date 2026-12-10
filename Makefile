@@ -6,7 +6,7 @@ PYTHON ?= python3
 paper:
 	$(PYTHON) build_paper.py
 
-# Endliche Prüfungen (etwa zwei Minuten).
+# Endliche Prüfungen (etwa eine Minute).
 check:
 	$(PYTHON) -I supplement/worst_case/finite_checks.py
 

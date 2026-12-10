@@ -1,0 +1,39 @@
+\section{PESS: proof of \texorpdfstring{Theorem~\ref{thm:integer}}{Theorem 1.2}}\label{sec:pess}
+
+We now prove \cref{thm:integer}: PESS in time $\Ostar(2^{0.281n})$ with ordinary memory. \Cref{sec:modular} gives two tools: \cref{thm:modular} finds sums that agree modulo $q$ in time $\Ostar(q^{0.36})$, and classical draws (\cref{lem:draw}) find a collision fast if there are many. Alone, the first takes $2^{0.36n}$ with $q=1+\sum_ia_i$, more than the classical $2^{n/3}$. The third ingredient is the distance from $1,2,4,\dots,2^{n-1}$: near instances have a small modulus, and far ones so many collisions that draws suffice (\cref{lem:near,lem:far}, proofs in \cref{app:pess}). Now $a_1\le\dots\le a_n$ is a PESS instance with $N=2^n$ subsets and surplus $F$, the number of subsets minus that of sums.
+
+The numbers $1,2,4,\dots,2^{n-1}$ have no collision, as every integer below $2^n$ has one binary representation, and they just miss the promise. Let $A=\sum_i|a_i-2^{i-1}|$ be the instance's \emph{distance} from them. Few collisions force a small distance, by a variant of~\cite[Section~3.1]{JW24}:
+\begin{equation}\label{eq:structure}
+A<2nF .
+\end{equation}
+Why? The $N$ sums take $N-F$ values among the fewer than $N$ integers $0,\dots,\sum_ia_i$, so they miss fewer than $F$. A number $a_i>2^{i-1}$ makes them miss $a_i-2^{i-1}$ integers below it, as only $2^{i-1}$ subsets have smaller sums; so it exceeds $2^{i-1}$ by less than $F$. The numbers below their powers of two fall short by at most these amounts plus $F$, as $\sum_ia_i\ge N-1-F$.
+
+\subparagraph{Near instances: a small modulus.} If $A$ is small, the first few numbers form a modular instance whose collisions lift. The running example $1,2,3$ is a PESS instance, with sum $6<7$ and $A=1$, and \cref{lem:near} keeps all three, with $q=7$, as in \cref{sec:excess,sec:modular}. In general $q$ is one more than the sum of the first few numbers if these satisfy the promise, and otherwise a later number minus the numbers in between, appended as a number as in~\cite[Lemmas~9 and~10]{JWZ25}. For $(1,2,4,7)$, $q=7$: $\{1,2,4\}$ and $\emptyset$ agree modulo $7$, so $\{1,2,4\}$ and $\{7\}$ collide.
+
+\begin{lemma}[Near]\label{lem:near}
+If $N\ge8A$, one computes in polynomial time $\ell\le n$, a modulus $q<2^\ell<16A$ and a map from collisions of $a_1,\dots,a_\ell$ modulo $q$ to those of the instance.
+\end{lemma}
+
+\subparagraph{Far instances: short lists.} If $A$ is large, \eqref{eq:structure} gives many collisions, which short lists contain. Read a subset $x$ as the binary number $\sum_i2^{i-1}x_i$, its \emph{index}; in the example, $\{1,2\}$ and $\{3\}$ have the indices $3$ and $4$. A subset's sum differs from its index by the sum of $a_i-2^{i-1}$ over its numbers, which lies in an interval of length $A$, so two subsets with the same sum have indices at most $A$ apart. So some stretch of $O(A)$ consecutive indices holds its fair share of the collisions, and its subsets have, up to a shift, the sums of a short list of numbers.
+
+\begin{lemma}[Far, after~\cite{JWZ25}]\label{lem:far}
+In polynomial time one computes at most $n$ lists of positive integers, all with $M$ subsets, $\min\{N,16A\}\le M<32A$, and maps from their collisions to those of the instance, so that one list has surplus above $M^2/(\zeta N)$, where $\zeta=(64n)^2$.
+\end{lemma}
+
+\begin{proof}[Proof of \cref{thm:integer}]
+Let $p=p^\ast$, $\alpha=1/(4(1-p))=0.2809\ldots<0.281$, and use tables of $K=2^h$ subsets, $h=\floor{2\alpha n}$. They cost $\Ostar(\sqrt K)=\Ostar(N^\alpha)$, and the draws of \cref{lem:draw} on a key with $M$ inputs and surplus at least $\Delta\ge K$ cost $\Ostar(K^pM/\sqrt{K\Delta})$. And $N\ge\zeta K$ for large $n$. The \emph{threshold} $A_0=4n\sqrt{NK}$ is the least $A$ for which \cref{lem:far} gives surplus $K$.
+
+\emph{Near case, $A\le A_0$.} Then $N\ge8A$, and \cref{lem:near} gives $q<16A\le64n\sqrt{NK}$. The proof of \cref{thm:modular} on $a_1,\dots,a_\ell$ modulo $q$ finds a collision in time and memory $\Ostar(q^\beta)=\Ostar(N^{(1/2+\alpha)\beta})=\Ostar(N^\alpha)$, with $\beta=1/(3-2p)$; \cref{lem:near} lifts it.
+
+\emph{Far case, $A>A_0$.} Then $M\ge\min\{N,16A\}\ge64n\sqrt{NK}$, so one list has surplus at least $\Delta=\ceil{M^2/(\zeta N)}\ge K$. The draws on every list find a collision in classical time and memory $\Ostar(\sqrt K+K^p\sqrt{N/K})=\Ostar(N^\alpha)$, as $M/\sqrt\Delta\le\sqrt{\zeta N}$; \cref{lem:far} lifts it.
+\end{proof}
+
+\begin{corollary}\label{cor:classical}
+PESS instances with $A>4n\,2^{0.781n}$ are solved by a classical algorithm with probability at least $2/3$ in time and memory $\Ostar(2^{0.281n})$.
+\end{corollary}
+
+\begin{proof}
+As $A_0\le4n\,2^{(1/2+\alpha)n}<4n\,2^{0.781n}$, they fall in the far case of \cref{thm:integer}.
+\end{proof}
+
+So the quantum computer is needed only close to $1,2,4,\dots,2^{n-1}$.

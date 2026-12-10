@@ -1,8 +1,8 @@
-# PESS without QRACM, exponent 9/32 (Theorem 3.6)
+# PESS without QRACM, exponent 9/32 (Theorem 1.2)
 
 The main theorem `PESS.IntegerWorstCase.end_to_end` holds for every input of non-negative weights with `1 + ∑ aᵢ < 2ⁿ`. A single hybrid algorithm returns, with probability at least `2/3`, two distinct index sets with the same integer sum. On every execution history its counted work is at most `p(n) · 2^(9n/32)` for a fixed polynomial `p`. The number of active qubits is polynomial in `n`. The number of coherent table reads is zero on every execution history. [Main theorem](IntegerWorstCase.lean) · [Definition of the algorithm and its cost polynomials](Historical/IntegerFairMain.lean)
 
-This is the algorithm of Theorem 3.6 of the paper. Its exponent `9/32 = 0.28125` is slightly weaker than the exponent `0.2809…` of Theorem 3.6. The Lean sources call the surplus the deficit.
+This is the algorithm of Theorem 1.2 of the paper. Its exponent `9/32 = 0.28125` is slightly weaker than the exponent `0.2809…` of Theorem 1.2. The Lean sources call the surplus the deficit.
 
 ## How the proof connects the input with the resources
 

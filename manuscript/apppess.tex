@@ -1,0 +1,27 @@
+\section{Proofs for \texorpdfstring{Section~\ref{sec:pess}}{Section 4}: near and far instances}\label{app:pess}
+
+We prove~\eqref{eq:structure} and \cref{lem:near,lem:far} for a PESS instance $a_1\le\dots\le a_n$ with surplus $F$ and distance $A$. Let $\delta_i=a_i-2^{i-1}$ be the \emph{deviation} of a number, so that $A=\sum_i|\delta_i|$, and let the first $i$ numbers have the sum $\sigma_i$ and the deviation $e_i=\sum_{k\le i}\delta_k=\sigma_i-(2^i-1)$. By the promise $e_n<0$, so $A\ge1$; in the example $1,2,3$, $\delta_3=e_3=-1$ and $A=1$.
+
+\subparagraph{The distance bound~\eqref{eq:structure}.} We make the count of \cref{sec:pess} exact. The sums are among the $2^n+e_n$ integers $0,\dots,\sigma_n$, and $N-F$ of these are sums, so exactly $F+e_n$ are not. As the list is sorted, a subset with sum below $a_i$ contains only numbers before $a_i$, so at most $2^{i-1}$ of the integers $0,\dots,a_i-1$ are sums, and $\delta_i\le F+e_n$. Summing $|\delta_i|=2\max\{\delta_i,0\}-\delta_i$ gives $A\le2n(F+e_n)-e_n<2nF$, as $e_n<0$.
+
+\subparagraph{The lift.} Both lemmas keep the first $\ell$ numbers and one more number, which stands for a later number $a_j$ and all numbers between, as in~\cite[Lemmas~9 and~10]{JWZ25}. Let $\sigma(y)$ be the sum of a subset $y$, fix $\ell<j\le n$, let $m_j=\sum_{\ell<i<j}a_i$ be the sum of the numbers between, and let $c_j=a_j-m_j$. A subset of the list $(a_1,\dots,a_\ell,c_j)$ is a pair $(x,b)$ of a subset $x$ of the first $\ell$ numbers and a bit $b$ that says whether $c_j$ is used. It \emph{lifts} to the subset $\varphi_j^b(x)$ of the instance that consists of $x$ and, for $b=0$, all $a_i$ with $\ell<i<j$, or, for $b=1$, the number $a_j$. Both families get the shift $m_j$:
+\begin{equation}\label{eq:lift}
+\sigma(\varphi_j^b(x))=m_j+\sigma(x)+b\,c_j,\qquad\text{where}\quad c_j-2^\ell=\delta_j-\sum_{\ell<i<j}\delta_i,\quad\text{so}\quad|c_j-2^\ell|\le A .
+\end{equation}
+The lift is injective, as it keeps $x$, and $b=1$ exactly when $a_j$ occurs, so collisions lift.
+
+\begin{proof}[Proof of \cref{lem:near}]
+Let $\ell$ be the integer with $8A\le2^\ell<16A$. As $N\ge8A$, we have $\ell\le n$. We choose $q$ so that all sums $\sigma(x)$ of subsets $x$ of the first $\ell$ numbers lie in $[0,2q)$: two that agree modulo $q$ are then equal or differ by $q$.
+
+\emph{Case $e_\ell<0$: the first $\ell$ numbers satisfy the promise.} Take $q=\sigma_\ell+1<2^\ell$. Then these sums lie in $[0,q)$, so a collision modulo $q$ is one of the instance. For $1,2,3$: $q=7$.
+
+\emph{Case $e_\ell\ge0$: a later number is needed.} As $e_n<0$, some $\delta_j$ with $j>\ell$ is negative. Let $q=c_j$ for the first. Then $q<2^\ell$ by~\eqref{eq:lift}, as $\delta_i\ge0$ for $\ell<i<j$, and $q\ge2^\ell-A$, so that $\sigma_\ell\le2^\ell-1+A<2(2^\ell-A)\le2q$, as $2^\ell\ge8A$. So sums $\sigma(x)$, $\sigma(x')$ that agree modulo $q$ are equal, a collision of the instance, or differ by $q=c_j$, say $\sigma(x)=\sigma(x')+c_j$. Then $(x,0)$ and $(x',1)$ collide in the list $(a_1,\dots,a_\ell,c_j)$, which lifts. For $(1,2,4,7)$, $\ell=3$, $j=4$ and $q=c_4=7$: $\{1,2,4\}$ and $\emptyset$ differ by $7$, and lift to $\{1,2,4\}$ and $\{7\}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:far}]
+If $N<16A$, take the instance itself: $M=N$ and $F>A/(2n)>N/\zeta$ by~\eqref{eq:structure}. Otherwise let $\ell$ be the integer with $8A\le2^\ell<16A$, so that $\ell<n$. Read a subset $x$ as the binary number $\sum_i2^{i-1}x_i$, its \emph{index}. Its sum differs from its index by $\sum_i\delta_ix_i$, a number in an interval of length $A$, so two subsets with the same sum have indices at most $A$ apart, as $\{1,2\}$ and $\{3\}$ with the indices $3$ and $4$.
+
+\emph{Step 1: a stretch with many collisions.} Join each subset to the next subset with the same sum, in the order of indices. These \emph{edges} form one path through the subsets of every sum, so there are $F$ of them. Cut the indices into $N/2^\ell$ \emph{segments} of $2^\ell$ consecutive ones, and call the union of two adjacent segments a \emph{stretch}. As $2^\ell>A$, each edge lies in a stretch. Inside a stretch the edges of each sum form paths, so a stretch holds at most as many edges as its surplus, and as there are fewer than $N/2^\ell$ stretches, one has surplus above $F2^\ell/N$.
+
+\emph{Step 2: a stretch is a short list.} From a segment to the next, the bits above $\ell$ of the index increase by one. This single carry switches some bit $j>\ell$ on and the bits $\ell+1,\dots,j-1$ off, and leaves the higher bits alone. So a stretch consists of the subsets $\varphi_j^0(x)\cup H$ and $\varphi_j^1(x)\cup H$, for the subsets $x$ of the first $\ell$ numbers and a fixed set $H$ of numbers after $a_j$, and by~\eqref{eq:lift} its sums are, up to the common shift $m_j+\sigma(H)$, those of the list $(a_1,\dots,a_\ell,c_j)$. So the carry position $j$ determines the list, which has the stretch's surplus. \emph{Conclusion:} return the $n-\ell$ lists $(a_1,\dots,a_\ell,c_j)$, $\ell<j\le n$, each with $M=2^{\ell+1}$ subsets. Their numbers are positive, as $c_j\ge2^\ell-A>0$. Then $16A\le M<32A$ and $F2^\ell/N>AM/(4nN)>M^2/(\zeta N)$, by~\eqref{eq:structure}.
+\end{proof}

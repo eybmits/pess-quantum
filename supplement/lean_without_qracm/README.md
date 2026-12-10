@@ -1,9 +1,9 @@
 # Lean proofs for Pigeonhole Equal Subset Sum without QRACM
 
-This Lean 4 development accompanies Section 3 of the paper. It contains two certificates that run from the original input to the output, with success probability and resources.
+This Lean 4 development accompanies Sections 3 and 4 of the paper. It contains two certificates that run from the original input to the output, with success probability and resources.
 
-- **PESS, exponent `9/32`.** For every instance, one hybrid algorithm returns two distinct subsets with the same sum with probability at least `2/3`. On every execution history its counted work is at most `p(n) · 2^(9n/32)`, it uses polynomially many active qubits, and it reads no table in superposition. This is the algorithm of Theorem 3.6 with a slightly weaker exponent: `9/32 = 0.28125`, where Theorem 3.6 has `0.2809…`. [Certificate and verification run](INTEGER_9_32.md)
-- **Sums modulo `q`, exponent `9/25`.** For signed input words and every `1 ≤ q < 2ⁿ`, the same holds with work `P(m) · q^(9/25)`, where `m = ⌊log₂ q⌋ + 1`. This is the bound `O*(q^0.36)` of Theorem 3.3. [Certificate and verification run](MODULAR_9_25.md)
+- **PESS, exponent `9/32`.** For every instance, one hybrid algorithm returns two distinct subsets with the same sum with probability at least `2/3`. On every execution history its counted work is at most `p(n) · 2^(9n/32)`, it uses polynomially many active qubits, and it reads no table in superposition. This is the algorithm of Theorem 1.2 with a slightly weaker exponent: `9/32 = 0.28125`, where Theorem 1.2 has `0.2809…`. [Certificate and verification run](INTEGER_9_32.md)
+- **Sums modulo `q`, exponent `9/25`.** For signed input words and every `1 ≤ q < 2ⁿ`, the same holds with work `P(m) · q^(9/25)`, where `m = ⌊log₂ q⌋ + 1`. This is the bound `O*(q^0.36)` of Theorem 1.1. [Certificate and verification run](MODULAR_9_25.md)
 
 [STATUS.md](STATUS.md) maps every statement of the paper to the development, lists the checked components of further bounds and names the open steps. The earlier endpoints are in [MainResults.lean](Historical/MainResults.lean), [NoReadOriginal.lean](Historical/NoReadOriginal.lean) and [WindowOriginal.lean](Historical/WindowOriginal.lean).
 
@@ -38,4 +38,4 @@ Alternatively, run `lake build` and then `lake env lean AuditCore.lean`. This sm
 
 ## Origin
 
-The development reuses parts of a Lean artifact of 25 October 2026, whose sources are included in `upstream/`. Its own [status file](upstream/STATUS.json) refers to an earlier version of the manuscript. Despite its name, the folder `Historical/` holds many modules of the two certificates as well as the earlier endpoints. The licence notices of the included QuantumAlg sources are in [upstream/vendor_licenses](upstream/vendor_licenses).
+The development reuses parts of a Lean artifact of 25 October 2026, whose sources are included in `upstream/`. Its own [status file](upstream/STATUS.json) refers to an earlier version of the manuscript, and so do the comments in the Lean sources that name sections or appendices. Despite its name, the folder `Historical/` holds many modules of the two certificates as well as the earlier endpoints. The licence notices of the included QuantumAlg sources are in [upstream/vendor_licenses](upstream/vendor_licenses).

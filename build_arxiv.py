@@ -82,7 +82,7 @@ Abstract:
 {abstract}
 
 Comments:
-{pages} pages, {figures} figures, {tables} table{'s' if tables != 1 else ''}. Lean 4 development and verification scripts: {url}
+{pages} pages, {figures} figure{'s' if figures != 1 else ''}, {tables} table{'s' if tables != 1 else ''}. Lean 4 development and verification scripts: {url}
 
 Primary category: quant-ph
 Cross-lists: cs.DS, cs.CC
