@@ -1,0 +1,90 @@
+import Analysis.QRACMPreparedCleanRecovery
+import Analysis.QRACMIntegerOriginalWork
+import Analysis.QRACMPreparedCleanTrials
+import Analysis.QRACMNearOriginalWork
+import Analysis.QRACMFarOriginal
+import Analysis.QRACMFarOriginalLift
+import Analysis.QRACMPreparedJointAngle
+import Analysis.QRACMPreparedCleanInput
+import Analysis.QRACMNearCheckedLift
+import Analysis.QRACMFarOriginalSetup
+import Analysis.QRACMFarMeter
+import Analysis.QRACMFarOriginalCheck
+import Analysis.QRACMPreparedCoefficientRotation
+import Analysis.QRACMPreparedJointInitialized
+import Analysis.QRACMPreparedTapeCaptureCost
+import Analysis.QRACMPreparedFactorMux
+import Analysis.QRACMPreparedCoefficientAngleCost
+import Analysis.QRACMPreparedJointBudget
+import Analysis.QRACMDrawBranches
+import Analysis.QRACMDrawCaseTwo
+import Analysis.QRACMDrawDirect
+import Analysis.QRACMDrawOccupancy
+import Analysis.QRACMDrawPartner
+import Analysis.QRACMDrawShort
+import Analysis.QRACMFarBudget
+import Analysis.QRACMGoodClass
+import Analysis.QRACMNear
+import Analysis.QRACMRecovery
+import Analysis.QRACMSampledRecovery
+import Analysis.QRACMIntegerExecution
+import Analysis.QRACMConcreteSearchCaps
+import Analysis.QRACMPreparedBudget
+import Analysis.QRACMFarTrialWork
+import Analysis.QRACMPreparedPhaseDecoder
+import Analysis.QRACMConcreteAddressWord
+import Analysis.QRACMConcretePivotRows
+import Analysis.QRACMConcretePartnerPrep
+
+import Analysis.QRACMPreparedUniformExecution
+import Analysis.QRACMPreparedSelector
+import Analysis.QRACMConcreteSecondaryRows
+import Analysis.QRACMConcreteValidateWord
+import Analysis.QRACMConcreteRestoreWord
+import Analysis.QRACMConcreteMaskPack
+import Analysis.QRACMHalfTestExecution
+import Analysis.QRACMNativeTableSeed
+
+import Analysis.QRACMSectorSource
+import Analysis.QRACMHalfTestRate
+import Analysis.QRACMFinitePrefix
+import Analysis.QRACMPreparedMarkerLookup
+import Analysis.QRACMPreparedRotation
+import Analysis.QRACMConcreteShortPhase
+import Analysis.QRACMModularReaderLayout
+
+import Analysis.QRACMSectorBudget
+import Analysis.QRACMModularWitnesses
+import Analysis.QRACMModularPhaseWork
+import Analysis.QRACMConcreteSearchWork
+import Analysis.QRACMPreparedTapedMarker
+import Analysis.QRACMPreparedCoherentAngles
+
+import Analysis.QRACMConcreteRecordWork
+import Analysis.QRACMPreparedTapedSearch
+import Analysis.QRACMPreparedAngleArithmetic
+
+import Analysis.QRACMModularFindExecution
+import Analysis.QRACMModularPrefix
+import Analysis.QRACMFarHistoryWork
+import Analysis.QRACMConcreteExactSetup
+import Analysis.QRACMPreparedCoefficientWord
+import Analysis.QRACMPreparedTrialWord
+import Analysis.QRACMPreparedArmWord
+import Analysis.QRACMPreparedTicketPhase
+
+import Analysis.QRACMModularRunRecovery
+import Analysis.QRACMModularRecoveryEnvelope
+import Analysis.QRACMExecutionBudget
+import Analysis.QRACMFarMetadataWork
+import Analysis.QRACMPreparedPaddedSampler
+import Analysis.QRACMPreparedTapedRecoveryMass
+import Analysis.QRACMPreparedPaddedFourierUnitary
+import Analysis.QRACMPreparedCaptureSetup
+
+import Analysis.QRACMSignedPrefixWork
+import Analysis.QRACMFarPolynomial
+import Analysis.QRACMPreparedCoefficientAngle
+import Analysis.QRACMPreparedJointRecovery
+
+/-! Certified probability and parameter components of Theorem 1.3. -/

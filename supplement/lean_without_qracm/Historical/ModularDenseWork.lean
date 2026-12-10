@@ -89,7 +89,9 @@ private theorem extra_bound (n q : ℕ) (ws : List ℕ)
 /-- A bounded execution of the actual fair-bit padded fallback, with its
 short tests, including both unsuccessful attempts. -/
 def phase (n q : ℕ) (ws : List ℕ) (len : ws.length≤n)
-    (fit : q<2^ws.length) (red : ∀ x∈ws,x<q) :
+    (fit : q<2^ws.length) (red : ∀ x∈ws,x<q)
+    (dense : Dense n (IntegerFairMain.densePolynomial.eval n*2^budgetBits n)
+      (IntegerQuantumRun.bitPolynomial.eval n) := IntegerFairMain.dense n) :
     Phase (IntegerFairOriginal.high n q ws) (polynomial.eval n*2^budgetBits n)
       (IntegerQuantumRun.bitPolynomial.eval n) := by
   let z := PaddedDense.padded ws q
@@ -104,7 +106,7 @@ def phase (n q : ℕ) (ws : List ℕ) (len : ws.length≤n)
         apply congrArg (mapLaw (IntegerDenseFairRun.run n z))
         exact funext (ModularDenseWorkIO.decode_value ws q)
       rw [←output]
-      exact (IntegerFairMain.dense n z hlen hb).post _
+      exact (dense z hlen hb).post _
   apply (P.charge (extra n q ws)).relax
   rw [polynomial,eval_add,outside_eval,Nat.add_mul]
   exact Nat.add_le_add_right (extra_bound n q ws hlen hb) _

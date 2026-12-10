@@ -75,7 +75,7 @@ theorem padded_draws (n q : ℕ) (ws : List ℕ) (len : ws.length≤n)
     (hq : q < 2^ws.length) (red : ∀ w∈ws,w<q) :
     let z := padded ws q
     let h := block n z.length
-    2*(2*inverseBound ws q h) * samples z.length z.sum.size (h/9) h (threshold n z.length)
+    2*(2*inverseBound ws q h) * samples z.length z.sum.size (radiusCap h) h (threshold n z.length)
       ≤ drawPolynomial n * 2^budgetBits n := by
   dsimp only
   set z := padded ws q

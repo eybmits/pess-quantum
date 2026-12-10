@@ -57,7 +57,7 @@ def counted (n : ℕ) (ws : List ℕ) : ℕ × ℕ :=
   let h := block n m
   let x := argument n m
   let root := refineRoot x x.size 0
-  let numerator := 20*(addressLoss m ws.sum.size (h/9)*2^m)*(2*(m+1))
+  let numerator := 20*(addressLoss m ws.sum.size (radiusCap h)*2^m)*(2*(m+1))
   (numerator/root.1+1,root.2+12*(n+m+1)+64)
 
 theorem counted_spec (n : ℕ) (ws : List ℕ) :

@@ -78,7 +78,18 @@ private theorem law_correct {n : ℕ} (q : ℕ) [NeZero q] (a : Fin n → ℤ) (
 
 def phasePolynomial : ℕ[X] := ModularPrefixWork.polynomial + (ModularLowWork.polynomial + ModularDenseWork.polynomial)
 
-private def phase {n : ℕ} (q : ℕ) [NeZero q] (a : Fin n → ℤ) (hp : q<2^n) :
+/-- The measured and dense implementations can be replaced while retaining
+this signed-input prefix preparation and original-index decoding. -/
+abbrev MeasuredPhase (v : ℕ) := Low v (ModularLowWork.polynomial.eval v*2^budgetBits v)
+  (IntegerQuantumRun.bitPolynomial.eval v)
+
+abbrev DensePhase (v : ℕ) := ∀ (q : ℕ) (ws : List ℕ), ws.length≤v → q<2^ws.length →
+  (∀ x∈ws,x<q) → Phase (IntegerFairOriginal.high v q ws) (ModularDenseWork.polynomial.eval v*2^budgetBits v)
+    (IntegerQuantumRun.bitPolynomial.eval v)
+
+private def phase {n : ℕ} (q : ℕ) [NeZero q] (a : Fin n → ℤ) (hp : q<2^n)
+    (measured : MeasuredPhase (ambient (prefixLength q)) := ModularLowWork.phase _)
+    (dense : DensePhase (ambient (prefixLength q)) := ModularDenseWork.phase _) :
     let v := ambient (prefixLength q)
     Phase (law q a hp) (phasePolynomial.eval v*2^budgetBits v) (IntegerQuantumRun.bitPolynomial.eval v) := by
   let xs := ModularOriginalMasks.words q a
@@ -98,18 +109,22 @@ private def phase {n : ℕ} (q : ℕ) [NeZero q] (a : Fin n → ℤ) (hp : q<2^n
     rw [add,left]; exact List.length_take.trans (min_eq_left (min_le_left ..))
   obtain ⟨_,fit,_,red⟩ := ModularOriginalMasks.reduced_prefix a (NeZero.pos q) hp
   have len : (l++r).length ≤ v := size ▸ length_le m
-  let lo := ModularLowWork.phase v q l r (lr ▸ fit) len split (by simpa only [←List.length_append,size] using population_small m) (lr ▸ red)
-  let hi := ModularDenseWork.phase v q (l++r) len (lr ▸ fit) (lr ▸ red)
+  let lo := measured q l r (lr ▸ fit) len split (by simpa only [←List.length_append,size] using population_small m) (lr ▸ red)
+  let hi := dense q (l++r) len (lr ▸ fit) (lr ▸ red)
   let P := ((lo.follow hi).post (Option.map (decode hp))).charge (ModularPrefixWork.charge q a)
   apply P.relax
   simp only [phasePolynomial,eval_add,Nat.add_mul]
   exact Nat.add_le_add_right ((ModularPrefixWork.charge_bound a (length_le m)).trans
     (Nat.le_mul_of_pos_right _ (by positivity))) _
 
+def runWith {n : ℕ} (q : ℕ) [NeZero q] (a : Fin n → ℤ) (hp : q<2^n)
+    (measured : MeasuredPhase (ambient (prefixLength q))) (dense : DensePhase (ambient (prefixLength q))) :=
+  (phase q a hp measured dense).exec
+
 def run {n : ℕ} (q : ℕ) [NeZero q] (a : Fin n → ℤ) (hp : q<2^n) :=
   (phase q a hp).exec
 
-def timePolynomial : ℕ[X] := 512 * prefixPolynomial phasePolynomial
+def timePolynomial : ℕ[X] := 1024 * prefixPolynomial phasePolynomial
 
 def qubitPolynomial : ℕ[X] := prefixPolynomial IntegerQuantumRun.bitPolynomial
 

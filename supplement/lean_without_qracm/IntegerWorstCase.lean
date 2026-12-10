@@ -74,12 +74,21 @@ theorem fair_returns_collision {n : ℕ} (a : Fin n → ℕ) (hp : total a+1<2^n
   · simp [h,sound z h]
 
 theorem dyadic_envelope (n : ℕ) :
-    (2:ℝ)^IntegerHeadlineBudget.budgetBits n ≤ (2:ℝ)^((9:ℝ)*n/32) := by
-  rw [← Real.rpow_natCast]
-  apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
-  rw [le_div_iff₀ (by norm_num : (0:ℝ)<32)]
-  unfold IntegerHeadlineBudget.budgetBits
-  exact_mod_cast (Nat.div_mul_le_self (9*n) 32)
+    (2:ℝ)^IntegerHeadlineBudget.budgetBits n ≤ 256 * (2:ℝ)^((281:ℝ)*n/1000) := by
+  have hn : 1000 * IntegerHeadlineBudget.budgetBits n ≤ 281*n + 8000 := by
+    have := IntegerHeadlineBudget.budgetBits_le_sharp n
+    omega
+  have hr : (1000:ℝ) * IntegerHeadlineBudget.budgetBits n ≤ 281*(n:ℝ) + 8000 := by
+    exact_mod_cast hn
+  calc
+    (2:ℝ)^IntegerHeadlineBudget.budgetBits n
+        = (2:ℝ)^((IntegerHeadlineBudget.budgetBits n:ℕ):ℝ) := (Real.rpow_natCast ..).symm
+    _ ≤ (2:ℝ)^((281:ℝ)*n/1000 + 8) :=
+      Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith)
+    _ = 256 * (2:ℝ)^((281:ℝ)*n/1000) := by
+      rw [Real.rpow_add (by norm_num)]
+      norm_num
+      <;> ring
 
 /-- Main integer result in the counted hybrid model. Both resource bounds
 hold on every history, including failed trials and unsuccessful keys. -/
@@ -87,7 +96,7 @@ theorem end_to_end {n : ℕ} (a : Fin n → ℕ) (hp : total a+1<2^n) :
     let E := IntegerFairMain.run a hp
     (2:ℝ)/3 ≤ E.output.mass (fun o => ∃ z, o=some z ∧ Collision a z) ∧
     (∀ z, ¬Collision a z → E.output.weight (some z)=0) ∧
-    E.WorkBound (((IntegerFairMain.timePolynomial.eval n:ℕ):ℝ)*(2:ℝ)^((9:ℝ)*n/32)) ∧
+    E.WorkBound (256 * ((IntegerFairMain.timePolynomial.eval n:ℕ):ℝ) * (2:ℝ)^((281:ℝ)*n/1000)) ∧
     (∀ h, (E.usage h).activeBits≤IntegerQuantumRun.bitPolynomial.eval n ∧ (E.usage h).tableReads=0) ∧
     (∀ runs log, IntegerPhaseMemory.totalCells a hp runs log ≤
       IntegerPhaseMemory.fullStoragePolynomial.eval n * 2^IntegerHeadlineBudget.budgetBits n) := by
@@ -97,7 +106,7 @@ theorem end_to_end {n : ℕ} (a : Fin n → ℕ) (hp : total a+1<2^n) :
   · intro t
     apply (work t).trans
     push_cast
-    exact mul_le_mul_of_nonneg_left (dyadic_envelope n) (Nat.cast_nonneg _)
+    exact (mul_le_mul_of_nonneg_left (dyadic_envelope n) (Nat.cast_nonneg _)).trans_eq (by ring)
 
 /-- The same exponential time envelope allows initialization of the explicit
 ordinary array for every admissible buffer layout. -/

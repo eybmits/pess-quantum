@@ -1,0 +1,28 @@
+import Analysis.ConcreteAllocatorBudget
+import Analysis.ConcreteAllocatorDense
+import Analysis.ConcreteAllocatorMeasured
+import Analysis.ConcreteAllocatorCounterFrames
+import Analysis.ConcreteAllocatorUnrank
+import Analysis.ConcreteAllocatorDPBuild
+import Analysis.ConcreteAllocatorCorrectionRead
+import Analysis.ConcreteAllocatorDenseFinish
+import Analysis.ConcreteAllocatorMeasuredRecovery
+import Analysis.ConcreteAllocatorOriginal
+import Analysis.ConcreteAllocatorRetained
+import Analysis.ConcreteAllocatorEndpoint
+import Analysis.ConcreteAllocatorLifetime
+import Analysis.ConcreteAllocatorCharge
+import Analysis.ConcreteAllocatorPackingCosts
+import Analysis.ConcreteAllocatorTrackedWorkspace
+import Analysis.ConcreteAllocatorReachRAM
+import Analysis.ConcreteAllocatorOriginalSpace
+import Analysis.ConcreteAllocatorRecordedInteger
+import Analysis.ConcreteAllocatorModularOuter
+import Analysis.ConcreteAllocatorModularDenseShape
+import Analysis.ConcreteAllocatorRecordedModular
+import Analysis.ConcreteAllocatorRecordedBounds
+import Analysis.ConcreteAllocatorRecordedModularRates
+import Analysis.ConcreteAllocatorReachedTrieStaging
+
+/-! Concrete arena operations and same-history frame reservations for the
+ordinary-memory solvers' dense and measured dictionary kernels. -/

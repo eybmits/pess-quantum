@@ -17,7 +17,11 @@ theorem window_ok {n : ℕ} (a : Fin n → ℕ) (hn : 32≤n) (small : Small a) 
   let S : ℤ := 2^budgetBits n
   let A := distance (weights (sorted a) n)
   have nn : 0≤N := by dsimp [N]; positivity
-  have bg : 64*S^2 ≤ N := IntegerHeadlineStructure.headline_budget hn
+  have hs : S ≤ (2:ℤ)^(9*n/32) :=
+    pow_le_pow_right₀ (show (1:ℤ) ≤ 2 by decide) (budgetBits_le_old n)
+  have bg : 64*S^2 ≤ N := calc
+    64*S^2 ≤ 64*((2:ℤ)^(9*n/32))^2 := by gcongr
+    _ ≤ N := IntegerHeadlineStructure.headline_budget hn
   have sm : A^2 ≤ S^2*N := by simpa only [Small,A,S,N,Nat.cast_pow,Nat.cast_ofNat] using small
   by_contra! bad
   have sq := mul_self_lt_mul_self nn bad

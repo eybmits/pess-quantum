@@ -152,9 +152,89 @@ theorem cut_budget (ws : List ℕ) (cutIndex : ℕ) :
   have base := cutTreeBudget_le ws (radius ws.length) cutIndex
   omega
 
-/-- Exponential budget for the whole integer input, using dyadic integer
-parameters instead of the real-valued optimum. -/
-def budgetBits (n : ℕ) := 9*n/32
+set_option maxRecDepth 20000 in
+set_option exponentiation.threshold 10000 in
+private theorem sharp_tile : 2 ^ 4860 ≤ (9720 : ℕ).choose 1072 := by
+  rw [Nat.choose_eq_descFactorial_div_factorial]
+  decide
+
+private theorem choose_sharp_tiles (k : ℕ) :
+    2 ^ (4860 * k) ≤ (9720 * k).choose (1072 * k) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Nat.mul_succ, Nat.mul_succ, Nat.mul_succ, pow_add]
+    exact (Nat.mul_le_mul ih sharp_tile).trans (product_le_choose _ _ _ _)
+
+/-- Group six of the original 1620-coordinate tiles to improve the bound on
+the existing radius to `134/1215` of the block length, up to a constant. -/
+theorem radius_bound (h : ℕ) : 1215 * radius h ≤ 134 * h + 8100 := by
+  let k := h / 9720
+  let j := h / 1620 % 6
+  let rest := 1620 * j
+  have quotient : h / 1620 / 6 = k := by
+    rw [Nat.div_div_eq_div_mul]
+  have decomp : h / 1620 = 6 * k + j := by
+    have := Nat.mod_add_div (h / 1620) 6
+    omega
+  have room : 9720 * k + rest ≤ h := by dsimp [rest]; omega
+  have hj : j ≤ 5 := by dsimp [j]; omega
+  have split : scale h = 4860 * k + scale rest := by
+    unfold scale
+    dsimp [rest]
+    omega
+  have remainder := (radius_bounds rest).2.1
+  have fits : radius h ≤ 1072 * k + radius rest := by
+    unfold radius at ⊢
+    apply Nat.find_min'
+    change 2 ^ (scale h) ≤ (h + 1) ^ 2 * h.choose (1072 * k + radius rest)
+    rw [split, pow_add]
+    calc
+      _ ≤ (9720 * k).choose (1072 * k) * ((rest + 1) ^ 2 * rest.choose (radius rest)) :=
+        Nat.mul_le_mul (choose_sharp_tiles k) remainder
+      _ = (rest + 1) ^ 2 * ((9720 * k).choose (1072 * k) * rest.choose (radius rest)) := by
+        ac_rfl
+      _ ≤ (h + 1) ^ 2 * h.choose (1072 * k + radius rest) := by
+        apply Nat.mul_le_mul
+        · exact Nat.pow_le_pow_left (by omega) _
+        · exact (product_le_choose _ _ _ _).trans (Nat.choose_le_choose _ room)
+  have restBound := (radius_bounds rest).1
+  change 9 * radius rest ≤ 1620 * j at restBound
+  change 9720 * k + 1620 * j ≤ h at room
+  omega
+
+/-- The same dyadic schedule, with an asymptotically tighter budget. -/
+def budgetBits (n : ℕ) := min (9*n/32) (281*n/1000+8)
+
+theorem budgetBits_le_old (n : ℕ) : budgetBits n ≤ 9*n/32 :=
+  min_le_left ..
+
+theorem budgetBits_le_sharp (n : ℕ) : budgetBits n ≤ 281*n/1000+8 :=
+  min_le_right ..
+
+theorem budgetBits_ge_quarter (n : ℕ) : n/4 ≤ budgetBits n := by
+  unfold budgetBits
+  exact le_min (by omega) (by omega)
+
+/-- A computed cap for the radii of every prefix of a block. -/
+def radiusCap (h : ℕ) := min (h/9) ((134*h+8100)/1215)
+
+theorem radius_le_cap (a h : ℕ) (h_le : a ≤ h) : radius a ≤ radiusCap h := by
+  have old := (radius_bounds a).1
+  have sharp := radius_bound a
+  unfold radiusCap
+  exact le_min (by omega) (by omega)
+
+theorem radius_cap_exponent (n h : ℕ) (hh : h ≤ 2*budgetBits n) :
+    radiusCap h + ((n+1)/2 - budgetBits n) ≤ budgetBits n + 2 := by
+  unfold budgetBits at hh ⊢
+  by_cases old : 9*n/32 ≤ 281*n/1000+8
+  · rw [min_eq_left old] at hh ⊢
+    have cap : radiusCap h ≤ h/9 := min_le_left ..
+    omega
+  · rw [min_eq_right (by omega : 281*n/1000+8 ≤ 9*n/32)] at hh ⊢
+    have cap : radiusCap h ≤ (134*h+8100)/1215 := min_le_right ..
+    omega
 
 /-- Work for corrections is proportional to 2^d times the domain-to-bin
 ratio D. In the headline regime D is rounded up to 2^((n+1)/2-k). -/
@@ -162,14 +242,13 @@ theorem correction_budget (n h : ℕ) (hh : h ≤ 2*budgetBits n) :
     budgetBits n ≤ (9*n+31)/32 ∧
     (n+1)/2 - budgetBits n ≤ budgetBits n + 2 ∧
     2^(radius h) * 2^((n+1)/2 - budgetBits n) ≤ 4 * 2^(budgetBits n) := by
-  have hr := (radius_bounds h).1
-  unfold budgetBits at *
+  have old := budgetBits_le_old n
+  have quarter := budgetBits_ge_quarter n
+  have exponent := radius_cap_exponent n h hh
+  have cap := radius_le_cap h h le_rfl
   refine ⟨by omega, by omega, ?_⟩
-  calc
-    2^(radius h) * 2^((n+1)/2 - 9*n/32) =
-        2^(radius h + ((n+1)/2 - 9*n/32)) := (pow_add ..).symm
-    _ ≤ 2^(2 + 9*n/32) := Nat.pow_le_pow_right (by decide) (by omega)
-    _ = _ := by rw [pow_add]; rfl
+  rw [←pow_add, show 4=2^2 by decide, ←pow_add]
+  exact Nat.pow_le_pow_right (by decide) (by omega)
 
 /-- Integer inequalities supplying the parameter part of the 9/32 bound in a
 single statement. They cover every block that can be tried, not just the
@@ -188,7 +267,7 @@ theorem integer_headline_parameters (n : ℕ) (ws : List ℕ) (cutIndex : ℕ)
       cutTreeBudget ws d cutIndex ≤ 4*S ∧
       2^d * 2^b * 2^(b-k) ≤ 16*S := by
   dsimp only
-  have rounded : 32 * budgetBits n ≤ 9*n := by unfold budgetBits; omega
+  have rounded : 32 * budgetBits n ≤ 9*n := by have := budgetBits_le_old n; omega
   have smaller : (ws.length+1)/2 ≤ budgetBits n := by omega
   have Sbound := Nat.pow_le_pow_right (n:=2) (by decide) smaller
   obtain ⟨rUp, rLow⟩ := pivot_table_bounds ws.length

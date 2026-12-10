@@ -14,21 +14,19 @@ def trialCap (n m bits : ℕ) :=
 /-- All trial keys, including unsuccessful keys, use at most this many raw
 draws per tape. Even the choice of threshold is independent of the excess. -/
 theorem draw_cap (n m bits : ℕ) :
-    samples m bits ((block n m)/9) (block n m) (threshold n m) ≤ trialCap n m bits := by
+    samples m bits (radiusCap (block n m)) (block n m) (threshold n m) ≤ trialCap n m bits := by
   obtain ⟨pos,p₁,p₂⟩ := usable n m
-  have t := dense_draw_budget m bits (block n m / 9) _ _ _ pos p₁ p₂
-  have hr : 2^(block n m / 9) * 2^((n+1)/2-budgetBits n) ≤ 4*2^budgetBits n := by
+  have t := dense_draw_budget m bits (radiusCap (block n m)) _ _ _ pos p₁ p₂
+  have hr : 2^(radiusCap (block n m)) * 2^((n+1)/2-budgetBits n) ≤ 4*2^budgetBits n := by
     have hh : block n m ≤ 2 * budgetBits n := min_le_right .. 
     rw [← pow_add, show 4=2^2 by decide, ← pow_add]
-    apply Nat.pow_le_pow_right (by decide)
-    unfold budgetBits at *
-    omega
+    exact Nat.pow_le_pow_right (by decide) (by have := radius_cap_exponent n (block n m) hh; omega)
   apply t.trans
   dsimp only [trialCap,addressLoss,ratioCap]
   apply Nat.add_le_add_right
   calc
     _ = (80*32000*(width m bits)^2*bucketCap m bits*(m+1)*(64*(2*n+1)^2)) *
-        (2^(block n m / 9)*2^((n+1)/2-budgetBits n)) := by ring
+        (2^(radiusCap (block n m))*2^((n+1)/2-budgetBits n)) := by ring
     _ ≤ _ := (Nat.mul_le_mul_left _ hr).trans_eq (by ring)
 
 abbrev radii (n : ℕ) (weights : List ℕ) (i : Fin (block n weights.length + 1)) :=
@@ -46,7 +44,7 @@ theorem with_visible_parameters (n : ℕ) (ws : List ℕ)
     (second : (2^ws.length)^2*(2^budgetBits n)^2 ≤ 64^2*(2*n+1)^4*2^n*(excess ws)^2) :
     let h := block n ws.length
     let d := radii n ws
-    let k := samples ws.length ws.sum.size (h/9) h (threshold n ws.length)
+    let k := samples ws.length ws.sum.size (radiusCap h) h (threshold n ws.length)
     ∃ valid : ∀ i, d i ≤ (ws.take i.val).length,
       let B := fun i => (arms ws h d valid tested i).flatPlan
       let law := mixedTrial (fun i => (B i).History k) (uniformLaw (Fin (h+1))) (fun i => (B i).trialLaw k)
@@ -65,11 +63,8 @@ theorem with_visible_parameters (n : ℕ) (ws : List ℕ)
     have b := i.isLt
     rw [List.length_take,min_eq_left (by omega)]
     dsimp only [radii]; omega
-  have r (i : Fin (h+1)) : radii n ws i ≤ h/9 := by
-    have a := (radius_bounds i.val).1
-    have b := i.isLt
-    dsimp only [radii]; omega
-  obtain ⟨a,b,c⟩ := repeated_dense_sorted ws h (h/9) (threshold n ws.length) bound _ valid r
+  have r (i : Fin (h+1)) : radii n ws i ≤ radiusCap h := radius_le_cap i.val h (by omega)
+  obtain ⟨a,b,c⟩ := repeated_dense_sorted ws h (radiusCap h) (threshold n ws.length) bound _ valid r
     tested (usable ..).1 (within_excess _ _ _ first second)
   exact ⟨valid,a,b,draw_cap ..,c⟩
 

@@ -12,7 +12,8 @@ open IntegerHeadlineBudget IntegerRunResources IntegerPhaseMemory IntegerMeasure
 open PivotAccess IntegerLimitedLowStream IntegerMeasuredScan CorrectionAccess
 open CorrectionRank CountingEncoding CountingAutomaton CountingDigits
 
-private def calibrate (n : ℕ) := (32*(n/4)+8)/9
+private def calibrate (n : ℕ) :=
+  max ((32*(n/4)+8)/9) ((1000*(n/4-8)+280)/281)
 
 private theorem bits (n : ℕ) : budgetBits (calibrate n)=n/4 := by
   unfold budgetBits calibrate

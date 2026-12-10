@@ -19,12 +19,12 @@ def leading {R : Type*} [CommSemiring R] (u : R) :=
   20*(32000*w^2*b)*(2*(u+1))
 
 theorem sample_numerator (n : ℕ) (ws : List ℕ) (hl : ws.length≤maxLen n) (hd : ws.sum.size≤maxLen n) :
-    (20*(addressLoss ws.length ws.sum.size (block n ws.length/9)*2^ws.length)*(2*(ws.length+1))).size
+    (20*(addressLoss ws.length ws.sum.size (radiusCap (block n ws.length))*2^ws.length)*(2*(ws.length+1))).size
       ≤ leading (maxLen n)+2*maxLen n+1 := by
   let m := ws.length
-  let d := block n m/9
+  let d := radiusCap (block n m)
   let L := maxLen n
-  have dk : d≤L := (Nat.div_le_self ..).trans ((min_le_left ..).trans hl)
+  have dk : d≤L := (min_le_left ..).trans ((Nat.div_le_self ..).trans ((min_le_left ..).trans hl))
   apply scaled
   change 20*(addressLoss m ws.sum.size d*2^m)*(2*(m+1))≤_
   unfold addressLoss

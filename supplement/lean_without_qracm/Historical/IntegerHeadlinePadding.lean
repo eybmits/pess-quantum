@@ -60,7 +60,7 @@ theorem padded_run (n q : ℕ) [NeZero q] (ws : List ℕ) (len : ws.length ≤ n
     let z := padded ws q
     let h := block n z.length
     let d := radii n z
-    let k := samples z.length z.sum.size (h/9) h (threshold n z.length)
+    let k := samples z.length z.sum.size (radiusCap h) h (threshold n z.length)
     ∃ valid : ∀ i, d i ≤ (z.take i.val).length,
       let B := fun i => (arms z h d valid tested i).flatPlan
       let E := trial ws q B k
@@ -75,12 +75,9 @@ theorem padded_run (n q : ℕ) [NeZero q] (ws : List ℕ) (len : ws.length ≤ n
     have b := i.isLt
     rw [List.length_take,min_eq_left (by omega)]
     dsimp only [radii]; omega
-  have rad (i : Fin (h+1)) : radii n z i ≤ h/9 := by
-    have a := (radius_bounds i.val).1
-    have b := i.isLt
-    dsimp only [radii]; omega
+  have rad (i : Fin (h+1)) : radii n z i ≤ radiusCap h := radius_le_cap i.val h (by omega)
   have hx := (padded_threshold n q ws len small reduced large).1
-  obtain ⟨hs,ok⟩ := bounded_modular_dense ws q h (h/9) (threshold n z.length)
+  obtain ⟨hs,ok⟩ := bounded_modular_dense ws q h (radiusCap h) (threshold n z.length)
     reduced bound _ valid rad tested (usable ..).1 hx
   exact ⟨valid,hs,ok,draw_cap ..⟩
 

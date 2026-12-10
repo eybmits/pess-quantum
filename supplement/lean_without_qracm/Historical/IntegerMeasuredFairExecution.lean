@@ -43,10 +43,15 @@ private theorem label_bits (hd : d ws≤ws.length) (o : Option (ZMod q)) :
     bitCap (calls ws (d ws)) (labelProgram ws q (d ws) hd o)≤bitsPer ws :=
   bit_bound _ _ _ (label_fits ws q (d ws) hd o)
 
-def post (o : Option (H ws q)) : Execution (Option (F ws os)) :=
+/-- The measured validation and witness recovery receive the actual ticket.
+The ordinary cost counts work in that interpretation. -/
+abbrev Interpret := H ws q → Option (F ws os) × ℕ
+
+def post (o : Option (H ws q)) (interpret : Interpret ws os q := candidate ws os q) :
+    Execution (Option (F ws os)) :=
   let out := match o with
     | none => (none,0)
-    | some h => candidate ws os q h
+    | some h => interpret h
   ordinary (pureLaw out.1) out.2
 
 theorem post_output (o : Option (H ws q)) :
@@ -95,9 +100,10 @@ theorem ticket_controls (hd : d ws≤ws.length) (o : Option (ZMod q))
   have b := label_bits ws q hd o
   nlinarith only [c,setup,b,dd,sq_nonneg (depth ws (d ws))]
 
-def attemptExec (hd : d ws≤ws.length) (B : ℕ) (hb : 0<B) : Execution (Option (F ws os)) :=
+def attemptExec (hd : d ws≤ws.length) (B : ℕ) (hb : 0<B)
+    (interpret : Interpret ws os q := candidate ws os q) : Execution (Option (F ws os)) :=
   let E := NativeSmallExecution.sample (fun _ : Fin (ws++os).length => 2) (a ws os q) B hb
-  E.bind fun o => (ticketExec ws q hd o).bind (post ws os q)
+  E.bind fun o => (ticketExec ws q hd o).bind (fun z => post ws os q z interpret)
 
 theorem attempt_output (hd : d ws≤ws.length) (B : ℕ) (hb : 0<B) :
     (attemptExec ws os q hd B hb).output = attempt ws os q (d ws) B hd hb := by
@@ -107,8 +113,9 @@ theorem attempt_output (hd : d ws≤ws.length) (B : ℕ) (hb : 0<B) :
 def nativeCap (B : ℕ) :=
   NativeSamplerCost.attemptCap (fun _ : Fin (ws++os).length => 2) (a ws os q) B
 
-def armExec (hd : d ws≤ws.length) (B : ℕ) : Execution (Option (F ws os)) :=
-  if hb : 0<B then (attemptExec ws os q hd B hb).repeated 64 else ordinary failLaw 0
+def armExec (hd : d ws≤ws.length) (B : ℕ) (interpret : Interpret ws os q := candidate ws os q) :
+    Execution (Option (F ws os)) :=
+  if hb : 0<B then (attemptExec ws os q hd B hb interpret).repeated 64 else ordinary failLaw 0
 
 theorem arm_output (hd : d ws≤ws.length) (B : ℕ) :
     (armExec ws os q hd B).output = IntegerMeasuredFair.arm ws os q (d ws) hd B := by
@@ -117,9 +124,10 @@ theorem arm_output (hd : d ws≤ws.length) (B : ℕ) :
   · rw [Execution.repeated_output,attempt_output]
   · exact ordinary_output ..
 
-def schedule (hd : d ws≤ws.length) : List ℕ → Execution (Option (F ws os))
-  | [] => ordinary failLaw 0
-  | b::bs => (armExec ws os q hd b).followed (schedule hd bs)
+def schedule (hd : d ws≤ws.length) :
+    List ℕ → (interpret : Interpret ws os q := candidate ws os q) → Execution (Option (F ws os))
+  | [], _ => ordinary failLaw 0
+  | b::bs, interpret => (armExec ws os q hd b interpret).followed (schedule hd bs interpret)
 
 theorem schedule_output (hd : d ws≤ws.length) (bs : List ℕ) :
     (schedule ws os q hd bs).output =
@@ -142,9 +150,10 @@ private theorem short_pure (hd : d ws≤ws.length) (bound : ℕ) (z : List PESSP
 
 /-- Search once using the bounded trie joins. A hit is decoded from this
 cached sign vector. The original-input wrapper pays for search and decoding. -/
-def lowExec (hd : d ws≤ws.length) (bound : ℕ) : Execution (Option (F ws os)) :=
+def lowExec (hd : d ws≤ws.length) (bound : ℕ) (interpret : Interpret ws os q := candidate ws os q) :
+    Execution (Option (F ws os)) :=
   match (IntegerShortWork.test ws (d ws)).1 with
-  | none => schedule ws os q hd (guessSchedule bound)
+  | none => schedule ws os q hd (guessSchedule bound) interpret
   | some z => ordinary (pureLaw (shortAnswer ws os q z)) 0
 
 theorem low_output (hd : d ws≤ws.length) (bound : ℕ) :

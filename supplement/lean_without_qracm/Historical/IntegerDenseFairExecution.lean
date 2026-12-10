@@ -23,12 +23,18 @@ private theorem map_agrees {A B : Type} [Fintype A] [Fintype B] (d e : Decidable
 abbrev rate (n : ℕ) (ws : List ℕ) := rejectionCap (program n ws).1*programWidth n ws
 abbrev armCost (n : ℕ) := armFactor n*2^budgetBits n
 
-private def terminal (n : ℕ) (ws : List ℕ) (t : Tested n ws) (h : IntegerDenseRun.History n ws t) :=
-  let answer := measuredTrial n ws t h
+/-- A terminal receives the exact split and address history produced by the
+fair tickets. Its second projection gives the charged ordinary work. -/
+abbrev Interpret (n : ℕ) (ws : List ℕ) := (t : Tested n ws) →
+  IntegerDenseRun.History n ws t → Option (Pair ws.length) × ℕ
+
+private def terminal (n : ℕ) (ws : List ℕ) (t : Tested n ws) (h : IntegerDenseRun.History n ws t)
+    (interpret : Interpret n ws := measuredTrial n ws) :=
+  let answer := interpret t h
   ordinary (pureLaw (some answer.1)) answer.2
 
-private def trialRun (n : ℕ) (ws : List ℕ) (t : Tested n ws) :=
-  after (execute (program n ws).1 (IntegerDenseIndexed.history n ws t)) (terminal n ws t)
+private def trialRun (n : ℕ) (ws : List ℕ) (t : Tested n ws) (interpret : Interpret n ws := measuredTrial n ws) :=
+  after (execute (program n ws).1 (IntegerDenseIndexed.history n ws t)) (fun h => terminal n ws t h interpret)
 
 private theorem trial_output (n : ℕ) (ws : List ℕ) (t : Tested n ws) :
     (trialRun n ws t).output=fairLaw (program n ws).1 (tagged n ws t) := by
@@ -66,10 +72,11 @@ private theorem trial_work (n : ℕ) (ws : List ℕ) (e : early n ws=none)
     exact (ordinary_work (pureLaw (some (measuredTrial n ws t h).1)) (measuredTrial n ws t h).2 z).trans
       (Nat.cast_le.mpr (measuredTrial_work n ws t h hl hb))
 
-private def rounds (n : ℕ) (ws : List ℕ) (t : Tested n ws) : ℕ → Execution (Option (Option (Pair ws.length)))
-  | 0 => ordinary (pureLaw (some none)) 0
-  | k+1 => after (trialRun n ws t) (fun o => match o with
-    | none => rounds n ws t k
+private def rounds (n : ℕ) (ws : List ℕ) (t : Tested n ws) :
+    ℕ → (interpret : Interpret n ws := measuredTrial n ws) → Execution (Option (Option (Pair ws.length)))
+  | 0, _ => ordinary (pureLaw (some none)) 0
+  | k+1, interpret => after (trialRun n ws t interpret) (fun o => match o with
+    | none => rounds n ws t k interpret
     | some z => execute (program n ws).1 (dummy (some z) (repeatDepth (slotBudget n ws+1) k)))
 
 private theorem rounds_output (n : ℕ) (ws : List ℕ) (t : Tested n ws) (k : ℕ) :
@@ -122,8 +129,8 @@ private theorem rounds_work (n : ℕ) (ws : List ℕ) (e : early n ws=none)
       have W : 1≤programWidth n ws := by rw [width_eq n ws e]; unfold width; omega
       exact_mod_cast (bit_bound (program n ws).1 _ _ (fits_dummy W (some z) (repeatDepth d k))).trans (Nat.le_add_right _ _)
 
-private def once (n : ℕ) (ws : List ℕ) :=
-  if e : early n ws=none then rounds n ws (tested_of_empty n ws e) (repetitions n ws)
+private def once (n : ℕ) (ws : List ℕ) (interpret : Interpret n ws := measuredTrial n ws) :=
+  if e : early n ws=none then rounds n ws (tested_of_empty n ws e) (repetitions n ws) interpret
   else execute (program n ws).1 (dummy (early n ws) (program n ws).1)
 
 private theorem once_output (n : ℕ) (ws : List ℕ) :
@@ -152,8 +159,9 @@ private theorem once_work (n : ℕ) (ws : List ℕ) (hl : ws.length≤maxLen n) 
 
 /-- Both complete independent attempts use physical fair bits; any failed
 prefix charges all earlier dictionary and random-generation operations. -/
-private def body (n : ℕ) (ws : List ℕ) : Execution (Option (Pair ws.length)) :=
-  ((once n ws).mapped Option.join).repeated 2
+private def body (n : ℕ) (ws : List ℕ) (interpret : Interpret n ws := measuredTrial n ws) :
+    Execution (Option (Pair ws.length)) :=
+  ((once n ws interpret).mapped Option.join).repeated 2
 
 private theorem body_output (n : ℕ) (ws : List ℕ) : (body n ws).output = IntegerDenseFairRun.run n ws := by
   rw [body,Execution.repeated_output,Execution.mapped_output,once_output]
@@ -237,11 +245,56 @@ theorem controllers_covered (n : ℕ) (ws : List ℕ) :
       2*repetitions n ws*(6*(slotBudget n ws+1)) ≤ 24*cap
   omega
 
+/-- Run the original capped fair-bit control with the supplied implementation
+at every reached ordinary dictionary terminal. -/
+def runWith (n : ℕ) (ws : List ℕ) (interpret : Interpret n ws) :=
+  (body n ws interpret).prepend [] {classicalOps := reservation n ws}
+
 def run (n : ℕ) (ws : List ℕ) :=
-  (body n ws).prepend [] {classicalOps := reservation n ws}
+  runWith n ws (measuredTrial n ws)
+
+/-- The state handed to an actual dictionary-and-sort terminal. Ticket
+rejection is observed before this state exists. -/
+structure ReachedTrial (n : ℕ) (ws : List ℕ) where
+  tested : Tested n ws
+  history : IntegerDenseRun.History n ws tested
+
+private def reachedTrial (n : ℕ) (ws : List ℕ) (t : Tested n ws)
+    (h : (trialRun n ws t).History) : Option (ReachedTrial n ws) :=
+  ((execute (program n ws).1 (IntegerDenseIndexed.history n ws t)).flow.result h.1).map
+    (fun z => ⟨t,z⟩)
+
+private def reachedRounds (n : ℕ) (ws : List ℕ) (t : Tested n ws) :
+    (k : ℕ) → (rounds n ws t k).History → List (ReachedTrial n ws)
+  | 0, _ => []
+  | k+1, h => by
+    change (after (trialRun n ws t) _).History at h
+    let first := (reachedTrial n ws t h.1).toList
+    if failed : (trialRun n ws t).flow.result h.1 = some none then
+      have rest : (rounds n ws t k).History := by
+        simpa only [failed, Execution.prepend, DenseAlgorithmExecution.Execution.prepend] using h.2
+      exact first ++ reachedRounds n ws t k rest
+    else exact first
+
+private def reachedOnce (n : ℕ) (ws : List ℕ) (h : (once n ws).History) : List (ReachedTrial n ws) := by
+  by_cases e : early n ws = none
+  · have hh : (rounds n ws (tested_of_empty n ws e) (repetitions n ws)).History := by
+      simpa only [once, dite_eq_left e] using h
+    exact reachedRounds n ws _ _ hh
+  · exact []
+
+/-- Dictionary terminals reached on this exact execution history, in
+execution order. The short-relation result, ticket timeouts, and stopped
+repetitions do not allocate a dictionary terminal. -/
+def reachedTrials (n : ℕ) (ws : List ℕ) (h : (run n ws).History) : List (ReachedTrial n ws) := by
+  change Tape (once n ws).History 2 at h
+  let first := reachedOnce n ws h.1
+  exact match ((once n ws).flow.result h.1).join with
+    | some _ => first
+    | none => first ++ reachedOnce n ws h.2.1
 
 theorem output (n : ℕ) (ws : List ℕ) : (run n ws).output = IntegerDenseFairRun.run n ws := by
-  rw [run,Execution.prepend_output,body_output]
+  rw [run,runWith,Execution.prepend_output,body_output]
 
 def costPolynomial : ℕ[X] := basePolynomial+24*bitExpression X (maxLen X) (maxLen X)+
   2*repeatFactor (maxLen X)*IntegerDenseSetup.factor X

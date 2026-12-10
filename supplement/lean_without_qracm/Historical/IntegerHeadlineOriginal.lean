@@ -19,7 +19,7 @@ theorem large_core {n : ℕ} (a : Fin n → ℕ) (promise : total a+1<2^n)
       (∀ x ∈ inputs ws, ∀ y ∈ inputs ws, x≠y → pivotKey ws x=pivotKey ws y →
         decode x≠decode y ∧ value a (decode x)=value a (decode y)) ∧
       (0 < threshold n m ∧ threshold n m ≤ IntegerHeadlineDense.excess ws) ∧
-      ConcreteDense.samples m ws.sum.size (block n m / 9) (block n m) (threshold n m) ≤
+      ConcreteDense.samples m ws.sum.size (radiusCap (block n m)) (block n m) (threshold n m) ≤
         trialCap n m ws.sum.size := by
   obtain ⟨m,hm,w,decode,hdecode,_,a₁,a₂⟩ :=
     IntegerHeadlineCore.large_binary_source a promise (2^budgetBits n) large
@@ -39,7 +39,7 @@ theorem large_core_trial {n : ℕ} (a : Fin n → ℕ) (promise : total a+1<2^n)
       let ws := List.ofFn w
       let h := block n ws.length
       let d := radii n ws
-      let k := samples ws.length ws.sum.size (h/9) h (threshold n ws.length)
+      let k := samples ws.length ws.sum.size (radiusCap h) h (threshold n ws.length)
       ∀ tested : ∀ i, PESSProof.Dictionary.balancedTest (ws.take i.val) (d i) = none,
       ∃ valid : ∀ i, d i ≤ (ws.take i.val).length,
         let B := fun i => (arms ws h d valid tested i).flatPlan

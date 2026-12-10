@@ -93,7 +93,7 @@ theorem valid (n : ℕ) (ws : List ℕ) (i : Fin (block n ws.length+1)) :
 noncomputable abbrev B (n : ℕ) (ws : List ℕ) (tested : Tested n ws) (i : Fin (block n ws.length+1)) :=
   (arms ws _ (radii n ws) (valid n ws) tested i).flatPlan
 def draws (n : ℕ) (ws : List ℕ) :=
-  samples ws.length ws.sum.size (block n ws.length/9) (block n ws.length) (threshold n ws.length)
+  samples ws.length ws.sum.size (radiusCap (block n ws.length)) (block n ws.length) (threshold n ws.length)
 def repetitions (n : ℕ) (ws : List ℕ) := 2*(100*(1+hashLoss ws.length ws.sum.size)*(block n ws.length+1))
 
 abbrev History (n : ℕ) (ws : List ℕ) (t : Tested n ws) := Σ i,(B n ws t i).History (draws n ws)

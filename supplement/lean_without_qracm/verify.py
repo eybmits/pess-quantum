@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 ROOT = Path(__file__).resolve().parent
 PIN = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 IMPORT = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w.]+)", re.M)
-LOCAL = {"PESS", "QuantumAlg", "PESSProof", "Historical", "Analysis", "FullProof", "PaperResults", "Release", "FullResults", "IntegerHeadline", "IntegerWorstCase", "ModularWorstCase", "WorstCaseBranches"}
+LOCAL = {"PESS", "QuantumAlg", "PESSProof", "Historical", "Analysis", "FullProof", "PaperResults", "Release", "FullResults", "IntegerHeadline", "IntegerWorstCase", "ModularWorstCase", "WorstCaseBranches", "QRACMComponents", "AllocatorComponents"}
 
 def source(module):
     group = module.split(".")[0]
@@ -69,6 +69,19 @@ def kernel_replay(lean, env, modules, jobs):
     with ThreadPoolExecutor(max_workers=min(2, jobs)) as pool:
         return list(pool.map(replay, chunks))
 
+def kernel_replay_closure(lean, env, modules, tmp):
+    """Replay the entire local dependency closure in a single kernel environment."""
+    listing = tmp / "replay.modules"
+    listing.write_text("\n".join(modules) + "\n")
+    local = dict(env, PESS_REPLAY_CLOSURE=str(listing))
+    proc = subprocess.run([lean, "-j", "1", "KernelReplayClosure.lean"], cwd=ROOT, env=local,
+                          text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    observed = [line.removeprefix("replaying ") for line in proc.stdout.splitlines()
+                if line.startswith("replaying ")]
+    if proc.returncode or observed != modules:
+        raise RuntimeError(f"Kernel replay failed for the complete closure\n{proc.stdout}")
+    return [proc.stdout]
+
 def run(args, tmp, *, fresh=None, prepare_target=None):
     lean, version = compiler()
     paths = [tmp]
@@ -81,6 +94,14 @@ def run(args, tmp, *, fresh=None, prepare_target=None):
         selected, focused_audit = "ModularWorstCase", "AuditModularWorstCase.lean"
     elif branches:
         selected, focused_audit = "WorstCaseBranches", "AuditWorstCaseBranches.lean"
+    elif getattr(args, "allocator_components", False):
+        selected, focused_audit = "AllocatorComponents", "AuditAllocatorComponents.lean"
+    elif getattr(args, "qracm_components", False):
+        selected, focused_audit = "QRACMComponents", "AuditQRACMComponents.lean"
+    elif getattr(args, "finite_abelian", False):
+        selected, focused_audit = "Analysis.FiniteAbelianImplementation", "AuditFiniteAbelianExcess.lean"
+    elif getattr(args, "finite_collision", False):
+        selected, focused_audit = "Analysis.FiniteAbelianCollisionPredicate", "AuditFiniteAbelianCollision.lean"
     elif getattr(args, "rational_rates", False):
         selected, focused_audit = "Analysis.RationalPessRates", "AuditRationalPessRates.lean"
     elif args.headline:
@@ -103,7 +124,7 @@ def run(args, tmp, *, fresh=None, prepare_target=None):
         key = (fingerprint, tuple((dep, build_keys[dep]) for dep in sorted(graph[name])))
         digest = hashlib.sha256(repr(key).encode()).hexdigest()
         if fresh.get((tmp, name)) == digest and obj.is_file():
-            return name, str((directory/relative).relative_to(ROOT)), fingerprint, digest
+            return name, str((directory/relative).relative_to(ROOT)), fingerprint, digest, False
         proc = subprocess.run([lean, "-j", "2", str(relative), "-o", str(obj)],
                               cwd=directory, env=env, text=True, stdout=subprocess.PIPE,
                               stderr=subprocess.STDOUT)
@@ -111,8 +132,9 @@ def run(args, tmp, *, fresh=None, prepare_target=None):
             raise SystemExit(f"{name}\n{proc.stdout}")
         if "declaration uses 'sorry'" in proc.stdout:
             raise SystemExit(f"Proof placeholder in {name}\n{proc.stdout}")
-        return name, str((directory/relative).relative_to(ROOT)), fingerprint, digest
+        return name, str((directory/relative).relative_to(ROOT)), fingerprint, digest, True
     done = set()
+    compiled = 0
     active = {}
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         while len(done) < len(graph):
@@ -124,7 +146,8 @@ def run(args, tmp, *, fresh=None, prepare_target=None):
                 raise SystemExit("Cyclic dependency")
             completed, _ = wait(active, return_when=FIRST_COMPLETED)
             for task in completed:
-                name, relfile, fingerprint, digest = task.result()
+                name, relfile, fingerprint, digest, rebuilt = task.result()
+                compiled += int(rebuilt)
                 build_keys[name] = digest
                 fresh[tmp, name] = digest
                 done.add(name)
@@ -149,15 +172,19 @@ def run(args, tmp, *, fresh=None, prepare_target=None):
         if hashlib.sha256((ROOT / filename).read_bytes()).hexdigest() != digest:
             raise SystemExit(f"Source changed during verification: {filename}")
     replay_logs = []
-    if args.replay:
-        modules = sorted(n for n in graph if n in {"IntegerHeadline", "IntegerWorstCase", "ModularWorstCase", "WorstCaseBranches"} or n.startswith(("Analysis.", "Historical.", "PESSProof.")))
+    if getattr(args, "replay_closure", False):
+        replay_logs = kernel_replay_closure(lean, env, sorted(graph), tmp)
+        hashes["KernelReplayClosure.lean"] = hashlib.sha256((ROOT / "KernelReplayClosure.lean").read_bytes()).hexdigest()
+    elif args.replay:
+        modules = sorted(n for n in graph if n in {"IntegerHeadline", "IntegerWorstCase", "ModularWorstCase", "WorstCaseBranches", "AllocatorComponents"} or n.startswith(("Analysis.", "Historical.", "PESSProof.")))
         replay_logs = kernel_replay(lean, env, modules, args.jobs)
         hashes["KernelReplay.lean"] = hashlib.sha256((ROOT / "KernelReplay.lean").read_bytes()).hexdigest()
-    print(f"PASS · {len(done)} local modules freshly compiled.", flush=True)
+    print(f"PASS · {len(done)} local modules checked, {compiled} compiled from source in this run.", flush=True)
     if args.report:
         args.report.write_text(json.dumps({
             "target": target, "lean": version, "mathlib": PIN if args.mathlib else None,
-            "local_modules_compiled_from_source": len(done), "axiom_audits": audit_logs,
+            "local_modules_compiled_from_source": compiled, "local_modules_checked": len(done),
+            "axiom_audits": audit_logs,
             "kernel_replay": replay_logs, "sha256": dict(sorted(hashes.items()))
         }, indent=2, ensure_ascii=False) + "\n")
 
@@ -166,16 +193,24 @@ if __name__ == "__main__":
     parser.add_argument("--mathlib", type=Path, help="Pinned mathlib checkout with compiled dependencies; selects full proof")
     parser.add_argument("--jobs", type=int, default=4)
     endpoints = parser.add_mutually_exclusive_group()
+    endpoints.add_argument("--allocator-components", action="store_true", help="Verify the ordinary word arena, reached frame reservations and arena-backed decoder")
     endpoints.add_argument("--branches", action="store_true", help="Check the proved components of the other three worst-case bounds")
+    endpoints.add_argument("--qracm-components", action="store_true", help="Verify the recovery, draw, and exponent components of the QRACM bound")
     endpoints.add_argument("--modular", action="store_true", help="Verify the modular ordinary-RAM 9/25 bound")
-    endpoints.add_argument("--headline", action="store_true", help="Verify the checked components of the ordinary-RAM 9/32 integer bound")
+    endpoints.add_argument("--headline", action="store_true", help="Verify the checked components of the ordinary-RAM 281/1000 integer bound")
     endpoints.add_argument("--rational-rates", action="store_true", help="Verify the rational parameter exponents for ordinary PESS")
-    parser.add_argument("--replay", action="store_true", help="Also replay local Analysis, Historical and PESSProof declarations in the Lean kernel")
+    endpoints.add_argument("--finite-abelian", action="store_true", help="Verify the finite abelian sampler, rounded coefficients and coordinate measurements")
+    endpoints.add_argument("--finite-collision", action="store_true", help="Verify the explicit-list group evaluator and native equality predicate")
+    replay_modes = parser.add_mutually_exclusive_group()
+    replay_modes.add_argument("--replay", action="store_true", help="Also replay local Analysis, Historical and PESSProof declarations in the Lean kernel")
+    replay_modes.add_argument("--replay-closure", action="store_true", help="Replay the entire local dependency closure together, including vendored project modules")
     parser.add_argument("--report", type=Path)
     options = parser.parse_args()
     if options.jobs < 1:
         parser.error("--jobs must be positive")
-    if (options.headline or options.modular or options.branches or options.rational_rates) and not options.mathlib:
+    if (options.headline or options.modular or options.branches or options.qracm_components
+            or options.rational_rates or options.finite_abelian or options.allocator_components
+            or options.finite_collision) and not options.mathlib:
         parser.error("The selected endpoint requires --mathlib")
     with tempfile.TemporaryDirectory(prefix="pess-lean-") as tmp:
         run(options, Path(tmp))

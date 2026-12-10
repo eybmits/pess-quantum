@@ -6,8 +6,7 @@ import Historical.IntegerHeadlinePrimary
 import PESS.PrimeHashCost
 
 /-! Entry point for the checked components of the integer PESS algorithm
-at the ordinary-RAM exponent 9/32. See INTEGER_9_32.md for the exact
-claims about the executions and the remaining composition obligation. -/
+with the sharpened ordinary-memory budget used by IntegerWorstCase.end_to_end. -/
 
 namespace PESS.IntegerHeadline
 open IntegerHeadlineBudget IntegerHeadlineLifts IntegerHeadlineRecovery PivotAccess
@@ -33,10 +32,13 @@ theorem ordinary_recovery_cap {p z : ℕ} [NeZero z] (table : Family p z)
     apply (Nat.pow_lt_pow_iff_right (by decide : 1<2)).1
     simpa only [Nat.mul_comm 2 m, Nat.mul_comm 2 k, pow_add,pow_mul,
       show (2:ℕ)^8=256 by decide,m,k] using size
-  have hr := (radius_bounds ws.length).1
+  have within : ws.length ≤ 2*k := split.trans_le (Nat.min_le_right _ _)
+  have correction := radius_cap_exponent n ws.length within
+  have radius_le := radius_le_cap ws.length ws.length (Nat.le_refl _)
   have bits : radius ws.length + os.length ≤ k+6 := by
-    dsimp [m,k,budgetBits] at exponent ⊢
-    unfold budgetBits at split
+    change radiusCap ws.length + ((n+1)/2 - k) ≤ k+2 at correction
+    change ws.length = min (ws.length + os.length) (2*k) at split
+    dsimp [m] at exponent
     omega
   have dyadic : 2^(radius ws.length)*2^os.length ≤ 64*2^k := by
     rw [←pow_add,show 64=2^6 by decide,←pow_add,Nat.add_comm 6 k]

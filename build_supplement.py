@@ -13,6 +13,10 @@ REPORTS = (
     'MODULAR_9_25_VERIFICATION.json',
     'INTEGER_HEADLINE_VERIFICATION.json',
     'RATIONAL_PESS_RATES_VERIFICATION.json',
+    'FINITE_ABELIAN_VERIFICATION.json',
+    'FINITE_COLLISION_VERIFICATION.json',
+    'QRACM_COMPONENTS_VERIFICATION.json',
+    'ALLOCATOR_COMPONENTS_VERIFICATION.json',
 )
 SETUP = """# Checking the Lean certificates in Appendix E
 
@@ -23,11 +27,15 @@ run `lake exe cache get` to obtain its compiled dependencies, or build it.
 Run these commands from the directory containing this file, replacing PATH with
 the absolute path to the built mathlib checkout.
 
-    python3 verify.py --mathlib PATH --modular --replay
-    python3 verify.py --mathlib PATH --headline --replay
+    python3 verify.py --mathlib PATH --modular --replay-closure
+    python3 verify.py --mathlib PATH --headline --replay-closure
     python3 verify.py --mathlib PATH --rational-rates --replay
+    python3 verify.py --mathlib PATH --finite-abelian --replay-closure
+    python3 verify.py --mathlib PATH --finite-collision --jobs 1 --replay-closure
+    python3 verify.py --mathlib PATH --allocator-components --replay-closure
+    python3 verify.py --mathlib PATH --qracm-components --replay-closure
 
-The three JSON files contain the recorded source hashes, axiom audits and
+The JSON files contain the recorded source hashes, axiom audits and
 kernel replay logs. To record a fresh run add `--report new-report.json`.
 """
 

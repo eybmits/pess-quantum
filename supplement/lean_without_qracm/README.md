@@ -1,15 +1,15 @@
-# Lean proofs for Pigeonhole Equal Subset Sum without QRACM
+# Lean proofs for Pigeonhole Equal Subset Sum
 
-This Lean 4 development accompanies Sections 3 and 4 of the paper. It contains two certificates that run from the original input to the output, with success probability and resources.
+Lean checks the success probability, running time, active qubits and coherent table reads for the ordinary-RAM algorithms on original inputs. Their peak ordinary-memory bounds cover the modelled buffers. The finite abelian sampler has a complete gate, qubit and success theorem in its stated circuit model. The QRACM results include original-index correctness, an unconditional far-branch resource theorem and all-input resource theorems conditional on the modular sampler. The [checkpoint](CHECKPOINT.md) records the verified statements, remaining obligations and replay reports.
 
-- **PESS, exponent `9/32 = 0.28125`.** From the original weights the algorithm returns two distinct subsets of equal sum with probability at least `2/3`. On every execution history its counted work is at most `p(n) · 2^(9n/32)` for a fixed polynomial `p`. It uses polynomially many active qubits and every table read is classical. This is the algorithm of Theorem 1.2 with a slightly weaker exponent; Theorem 1.2 has `0.2809…`. [Theorem and model](INTEGER_9_32.md) · [Lean declaration](IntegerWorstCase.lean) · [Verification report](INTEGER_HEADLINE_VERIFICATION.json)
+- **PESS, exponent `281/1000 = 0.281`.** From the original weights the algorithm returns two distinct subsets of equal sum with probability at least `2/3`. On every execution history its counted work is at most `p(n) · 2^(281n/1000)` for a fixed polynomial `p`. It uses polynomially many active qubits and every table read is classical. This is the exponent stated in Theorem 1.2. [Theorem and model](INTEGER_281.md) · [Lean declaration](IntegerWorstCase.lean) · [Verification report](INTEGER_HEADLINE_VERIFICATION.json)
 - **Sums modulo `q`, exponent `9/25`.** For signed input words and every `1 ≤ q < 2ⁿ`, the same holds with work `P(m) · q^(9/25)`, where `m = ⌊log₂ q⌋ + 1`. This is the bound `O*(q^0.36)` of Theorem 1.1. [Certificate and verification run](MODULAR_9_25.md)
 
 [STATUS.md](STATUS.md) maps every statement of the paper to the development, lists the checked components of further bounds and names the open steps. The earlier endpoints are in [MainResults.lean](Historical/MainResults.lean), [NoReadOriginal.lean](Historical/NoReadOriginal.lean) and [WindowOriginal.lean](Historical/WindowOriginal.lean).
 
 For the earlier choice of parameters without QRACM, Lean also checks the success probability of the combined procedure for all admissible inputs. Modulo `q` and for integer sums, it returns a correct pair of distinct original subsets with probability at least `2/3`. For the sharper integer exponent `0.280908` the complete resource accounting is open. [Endpoints for original inputs](Historical/ModularOriginalRun.lean) · [Branches for small and large surplus](Historical/ModularBranchResult.lean) The part on random inputs contains uniform local limit theorems for one and two equations. [One dimension](Analysis/RandomLineRates.lean) · [Two dimensions](Analysis/RandomCentralRates.lean)
 
-## Repeating the full verification
+## Replaying the historical FullResults target
 
 You need Lean **4.35.0** with its Lake, Python 3 and mathlib at commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. An existing checkout of this version with built libraries is enough. From the root of this folder, run
 
@@ -27,6 +27,23 @@ python3 verify.py --mathlib ../../mathlib4 --replay --report ../../pess-lean-run
 ```
 
 The verifier compiles all local dependencies of the collecting module [FullResults.lean](FullResults.lean) in a new temporary directory. It checks the Lean version and the mathlib commit, compares the source digests and runs the axiom audit. With `--replay`, the kernel routine shipped with Lean replays the declarations of the local proof modules. The allowed axioms are the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The [historical full-run report](VERIFICATION.json) lists the transitive axioms of the named endpoints and the SHA-256 digests of the sources from that run, including an earlier revision of the verifier. With `--jobs 2` the verifier needs less memory. The options `--headline` and `--modular` check the two execution certificates, and `--branches` checks the other results listed in [STATUS.md](STATUS.md).
+
+Use `--replay-closure` in place of `--replay` to replay the entire local dependency graph together, including the vendored PESS and QuantumAlg declarations. The current ordinary-memory reports record a joint replay of both graphs after checking which existing compiled modules matched their sources.
+
+## Checking the current execution certificates
+
+```sh
+python3 verify.py --mathlib /path/to/mathlib4 --modular --replay-closure
+python3 verify.py --mathlib /path/to/mathlib4 --headline --replay-closure
+python3 verify.py --mathlib /path/to/mathlib4 --finite-abelian --replay-closure
+python3 verify.py --mathlib /path/to/mathlib4 --finite-collision --jobs 1 --replay-closure
+python3 verify.py --mathlib /path/to/mathlib4 --qracm-components --replay-closure
+python3 verify.py --mathlib /path/to/mathlib4 --allocator-components --replay-closure
+```
+
+The finite abelian audit checks the circuit for explicit products of cyclic groups. Every allowed guess uses at most `√Γ` times a polynomial in the input length in gates, and polynomially many qubits. At the correct scale the measured result has at least two preimages with probability at least `1/10`. The native gate model includes single-qubit rotations at public angles. [Joint theorem](Analysis/FiniteAbelianComplexity.lean) The finite-collision audit checks the coordinate evaluator and native equality predicate used in the general collision-finding corollary. [Predicate and scope](FINITE_ABELIAN_COLLISION.md)
+
+The QRACM audit proves success at least `2/3` on all promised inputs and checks the full resource bounds of the far integer branch for `n ≥ 5120`. In the near branch the resource result still depends on the concrete modular sampler satisfying its law and cost assumptions at each queried scale. The allocator audit covers the ordinary word arena, reached dictionary frames and their construction buffers. [Proof scope](STATUS.md) · [Allocator](AllocatorMemory.md)
 
 ## Checking the rational PESS exponents
 
