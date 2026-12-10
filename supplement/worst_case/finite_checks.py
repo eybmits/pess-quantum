@@ -15,7 +15,8 @@ H_2(p) = 1/2 below 1/2, beta = 1/(3 - 2p*) and alpha = 1/(4(1 - p*)).
      0.0948... and the exponents 0.2738 and 0.2190. Lemma 5.1: the error bounds, the cap and
      the success probability of its proof for 7 <= l <= 3000, and the lower bound 2/q for a
      non-zero factor. Lemma 5.3: the constants of its proof (Markov's inequality for the
-     direct search, the presence of a witness among T samples, Chebyshev's inequality).
+     direct search, the presence of a witness among T draws, Chebyshev's inequality, and the
+     explicit chain from the bounds on the addresses to E Y >= 4 with chi = 2^12 P^2).
   2. Exponents and constants without QRACM, in exact rational arithmetic on an interval that
      contains p* (bisection; H_2 is evaluated in floating point with an explicit margin).
      Theorem 1.1: beta < 0.36, the identities of its proof and the success probability 3/40.
@@ -32,7 +33,7 @@ H_2(p) = 1/2 below 1/2, beta = 1/(3 - 2p*) and alpha = 1/(4(1 - p*)).
      inequalities between the constants of its proof. Lemma 3.2: the birthday bound of its
      proof, s(s-1) >= 4m' and s <= 4 sqrt(m') for s = ceil(2 sqrt(m')) + 1 and m' up to 200000,
      and the constant (1 - e^-2)/2 - 1/10 > 1/4. Lemma A.1 on a grid of angles theta <= pi/2
-     and caps. Corollary 2.4: the number of computations, their success probability and their
+     and caps. Corollary A.4: the number of computations, their success probability and their
      rounds, on a grid of guesses and caps. Lemma A.2: (1 - pi)^ceil(2/pi) <= e^-2 < 1/3 on a
      grid of pi, and the guess F <= Gamma < 2F for every F up to 4096.
   3. Structure. Display (3) of Section 4, A < 2nF, on every sorted instance with at most 5
@@ -216,6 +217,29 @@ def exponents_qracm():
         if rho <= 0.5:
             assert 1 - 2 * rho <= (1 - rho) ** 2
     assert Fr(16, 9 * 4) < Fr(1, 2)
+    # The explicit constants of the proof, in exact arithmetic, for a polynomial factor P >= 1, the radius d, the
+    # ratio m = M/K and the surplus ratio D = Delta/K. With |A| <= P 2^d m, U <= 2 P^2 m and J = ceil(2^(d/2)), each
+    # flagged address is drawn with probability at least min{1/(4U), J^2/(2|A|)} >= 1/(8 P^2 m). A witness is then
+    # present with probability at least min{1, T rho}/2 >= T/(16 P^2 m) for T <= m, and Z >= D/64 witnesses give
+    # E Y >= 4 T Delta/(chi M) with chi = 2^12 P^2, which is at least 4 for T >= chi M/Delta. The fixed pairs:
+    # floor(f/2) >= (f-1)/2. The direct search: C_2 > Delta^2/(4K) and C_2/2 marked pairs give the fraction
+    # Delta^2/(8 K M |A|). The success probabilities: 1/2 * 1/4 and 1/(2P) * 5/9 * 1/4 >= 1/(16P)
+    assert all(f // 2 >= Fr(f - 1, 2) for f in range(1, 2000))
+    for P in (1, 2, 7, 100, 10**4):
+        chi = 2**12 * P * P
+        assert Fr(1, 64) * Fr(1, 16 * P * P) == Fr(4, chi)
+        assert Fr(1, 2 * P) * Fr(5, 9) * Fr(1, 4) >= Fr(1, 16 * P) and Fr(1, P) - Fr(1, 2 * P) == Fr(1, 2 * P)
+        for d in range(0, 41):
+            J = math.isqrt(2**d - 1) + 1 if d else 1                # ceil(2^(d/2))
+            assert J * J >= 2**d
+            for m in (1, 3, 2**10, 10**9):
+                A, U = P * 2**d * m, 2 * P * P * m                  # the largest |A| and U allowed
+                rho = min(Fr(1, 4 * U), Fr(J * J, 2 * A))
+                assert rho >= Fr(1, 8 * P * P * m)
+                for T in {1, max(1, m // 2), m}:                    # T <= M/K
+                    assert min(Fr(1), T * rho) / 2 >= Fr(T, 16 * P * P * m)
+    assert Fr(1, 4) * Fr(1, 2) == Fr(1, 8)                          # half of Delta^2/(4K): the factor 1/8
+    assert 1 - Fr(4, 9) == Fr(5, 9) and Fr(1, 2) * Fr(1, 4) == Fr(1, 8)
     return checked
 
 
@@ -339,7 +363,7 @@ def exponents_ordinary_memory():
             if J * J * a >= 1:                                                 # sin(theta) >= 1/J
                 assert average >= 0.25 * (1 - 1e-9), (a, J)
             cases += 1
-    # Corollary 2.4: Gamma a power of two, J >= 1 the cap. The loading sets its flag with probability a > 1/(128 Gamma),
+    # Corollary A.4: Gamma a power of two, J >= 1 the cap. The loading sets its flag with probability a > 1/(128 Gamma),
     # so by Lemma A.1 one computation with fewer than 2J rounds does with probability at least
     # pi = min{1/4, J^2/(256 Gamma)} <= min{1/4, J^2 a/2}. Either pi = 1/4, or the ceil(256 Gamma/J^2) >= 1/pi
     # computations all fail with probability at most (1 - pi)^(1/pi) <= 1/e; so a flag is set with probability at
@@ -883,7 +907,7 @@ if __name__ == '__main__':
           % (float(e['p'][0]), float(e['p'][1]), float(e['beta']), float(e['alpha']), e['first_n']))
     print('classical case: Corollary 4.3, 1/2 + alpha < 0.781, also with the floor of the proof for n = 10..3000; a sum '
           'of at most 2^n - 5n 2^(0.781n) puts an instance above the threshold for n = 1..3000')
-    print('tools: Lemma A.1 in %d cases of an angle and a cap; Corollary 2.4 in %d cases of a guess and a cap; '
+    print('tools: Lemma A.1 in %d cases of an angle and a cap; Corollary A.4 in %d cases of a guess and a cap; '
           'the constants of Lemma A.2' % (e['caps'], e['runs']))
     s = structure()
     print('structure: display (3) on %d instances; Lemma 4.1 on %d instances with a PESS prefix and %d with a carry modulus, '

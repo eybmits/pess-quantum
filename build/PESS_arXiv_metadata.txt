@@ -10,7 +10,7 @@ We show that a quantum computer can learn the shared sum before it has found eit
 This alone breaks the classical barrier: we solve PESS in time $O^*(2^{0.281n})$ with ordinary classical memory and polynomially many qubits. With quantum random-access classical memory (QRACM) we reach $O^*(2^{0.22n})$ on every instance, below the classical time $2^{n/4}$ known in the average case and conjectured for the worst case.
 
 Comments:
-23 pages, 1 figure, 3 tables. The PDF includes the mathematical proofs, Lean 4 proof sources and verification records.
+24 pages, 1 figure, 4 tables. The PDF includes the mathematical proofs, Lean 4 proof sources and verification records. Code: https://github.com/eybmits/pess-quantum
 
 Primary category: quant-ph
 Cross-lists: cs.DS, cs.CC

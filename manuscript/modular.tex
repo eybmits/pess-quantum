@@ -8,13 +8,29 @@ The representation technique~\cite{HGJ10,BCJ11} shrinks the table at the price o
 
 With $d=\floor{ph}$ for a fraction $p$, $2^d\le K^p$ and $R\le K^{H_2(p)}$, with the binary entropy $H_2(p)=-p\log_2p-(1-p)\log_2(1-p)$. Let $p^\ast=0.1100\ldots<1/2$ solve $H_2(p^\ast)=1/2$. For $p=p^\ast$ the table has about $\sqrt K$ entries, and the scan about $K^pM/K$ steps, its \emph{addresses}. A polynomially large $\lambda\ge\max\{\ell,8\}$ with $2^\lambda>\sum_ia_i$ sets the chance $1/\lambda$ of missing an input.
 
+\Cref{lem:tables} is all that later proofs use of the tables; its ingredients are standard~\cite{HGJ10,BCJ11,AHJKS22}. The addresses are fixed before any target is known, so they can be drawn at random (\cref{lem:draw}) and searched by Grover's search (\cref{sec:qracm}). \Cref{tab:terms} lists the terms so far.
+\begin{table}[t]
+\centering
+\caption{The terms and symbols of \cref{sec:excess,sec:modular}; \cref{tab:notation} has the full list.}\label{tab:terms}
+\footnotesize
+\begin{tabular}{@{}ll@{\quad}ll@{}}
+\toprule
+$f_v$, $E_v$ & count of a value $v$; excess $f_v-1$ & block, $h$, $K$ & $h$ numbers with $K=2^h$ subsets\\
+$F$ & surplus: inputs minus values attained & target, scan & the sum sought; the search for it\\
+$\Gamma$, $\Lambda$ & guess for $F$; normalisation & $d$, $R$ & radius; $R=\binom hd$ representations\\
+$\ell$, $M$ & numbers of a key; its $2^\ell$ inputs & address & one step of a scan\\
+$\lambda$ & chance $1/\lambda$ of missing an input & $Q$, draw & classes; a random address\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{lemma}[Tables]\label{lem:tables}
 Let $g$ be the integer key of $\ell$ numbers, with $M=2^\ell$ inputs, let the block of $h$ of them have $K=2^h$ subsets, and let $0\le p\le p^\ast$ and $d=\floor{ph}$. A randomised classical procedure with time and memory $\Ostar(K^{1-H_2(p)})$ returns a collision, or a table with a number $Q\in[K,8K]$ and a set $\mathcal A$ of $\Ostar(2^dM/K)$ addresses fixed in advance, such that:
 \begin{enumerate}[(1)]
-\item given a target, an integer or a residue modulo $Q$, and an address, polynomially many operations and table reads return nothing or an input whose value agrees with the target;
-\item for every fixed input $x$, except with probability $1/\lambda$ a collision is returned, or $x$ is returned by some address for the target $g(x)$ and by some address for the target $g(x)\bmod Q$;
-\item for a uniform residue target, in expectation $\Ostar(M/K)$ addresses return an input;
-\item two distinct integers in $[0,2^\lambda)$ are congruent modulo $Q$ with probability $\Ostar(1/K)$.
+\item \emph{Lookup:} given a target, an integer or a residue modulo $Q$, and an address, polynomially many operations and table reads return nothing or an input with this value;
+\item \emph{Coverage:} for every fixed input $x$, except with probability $1/\lambda$ a collision is returned, or $x$ is returned by some address for the target $g(x)$ and by some for $g(x)\bmod Q$;
+\item \emph{Hits:} for a uniform residue target, on average $\Ostar(M/K)$ addresses return an input;
+\item \emph{Classes:} two distinct integers in $[0,2^\lambda)$ are congruent modulo $Q$ with probability $\Ostar(1/K)$.
 \end{enumerate}
 \end{lemma}
 

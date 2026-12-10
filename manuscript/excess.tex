@@ -6,7 +6,7 @@ This section turns the idea of \cref{sec:idea} into an algorithm, the first ingr
 
 A register of qubits can hold a \emph{superposition} $\sum_t\alpha_t\ket t$ of numbers $t$ with complex \emph{amplitudes} $\alpha_t$, and measuring it gives $t$ with probability $|\alpha_t|^2$. Putting all inputs in equal superposition and measuring their value gives $v$ with probability $f_v/M$: in the example the shared sum $3$ only with probability $2/8$, and with few collisions almost always a value attained once. We want one attained twice.
 
-\subparagraph{The excess.} Subtracting one from every count removes the values attained once: the \emph{excess} $E_v=f_v-1$ is $0$ on a value attained once, positive on a value attained at least twice, and $-1$ on a residue that is not attained. In the example it is $(0,0,0,1,0,0,0)$; for the numbers $1,1,1$ modulo $7$ the counts are $(1,3,3,1,0,0,0)$ and the excess is $(0,2,2,0,-1,-1,-1)$. The \emph{surplus} $F$~\cite{JW24,JWZ25}, the number of inputs minus the number of values attained, measures how many collisions there are: here $1$ and $4$. The key fact is that most of the excess sits on collisions:
+\subparagraph{The excess.} Subtracting one from every count removes the values attained once: the \emph{excess} $E_v=f_v-1$ is $0$ on a value attained once, positive on a value attained at least twice, and $-1$ on a residue that is not attained. In the example it is $(0,0,0,1,0,0,0)$; for the numbers $1,1,1$ modulo $7$ the counts are $(1,3,3,1,0,0,0)$ and the excess is $(0,2,2,0,-1,-1,-1)$. The \emph{surplus} $F$~\cite{JW24,JWZ25}, the number of inputs minus the number of values attained, measures how many collisions there are: here $1$ and $4$. Most of the excess sits on collisions:
 \begin{equation}\label{eq:norms}
 \sum_{f_v\ge2}E_v^2\ \ge\ F\ \ge\sum_{f_v=0}E_v^2 .
 \end{equation}
@@ -35,7 +35,7 @@ So each $X_t$ takes $\ell$ multiplications. The product has $\ell$ factors of ab
 \item \emph{Amplitude amplification}~\cite{BBHT98,BHMT02} (\cref{lem:cap}). If a procedure sets a flag with probability $1/T$, then $O(\sqrt T)$ \emph{rounds}, each running the procedure and its inverse, set the flag with constant probability and keep the state where the flag is set. Grover's search~\cite{Gro96} is the case of a procedure that picks one of $T$ items at random and flags it if it is marked.
 \item \emph{Fourier sampling.} The inverse quantum Fourier transform over $\Z_q$~\cite{Kit95} maps $\sum_tX_t\ket t$ to a multiple of $\sum_vE_v\ket v$ in polynomial time. Measuring gives $v$ with probability $E_v^2/\|E\|^2$.
 \end{enumerate}
-Only step~2 takes long. As $|X_t|\le2F$, the normalisation $\Lambda=2F$ will do. The flag is then $1$ with probability at least $F/(2F)^2=1/(4F)$, as $\|E\|^2\ge F$, and $O(\sqrt F)$ rounds suffice. In the example $F=1$: the flag is $1$ with probability $1/4$, a constant number of rounds suffices, and the measurement returns $3$. In general $F$ is unknown, and we try every power of two as a guess $\Gamma$ (\cref{lem:guess}).
+Only step~2 takes long. As $|X_t|\le2F$, the normalisation $\Lambda=2F$ will do. The flag is then $1$ with probability at least $F/(2F)^2=1/(4F)$, as $\|E\|^2\ge F$, and $O(\sqrt F)$ rounds suffice. In the example $F=1$: the flag is $1$ with probability $1/4$, a few rounds suffice, and the measurement returns $3$. As $F$ is unknown, we try every power of two as a guess $\Gamma$ (\cref{lem:guess}).
 
 So with a single collision the sampler takes polynomial time. That case alone needs no quantum computer, as $X_1=\omega^v$ reveals the one value $v$; the sampler handles every surplus $F$, at the cost of a factor $\sqrt F$.
 
@@ -53,16 +53,10 @@ The procedure is the three steps with a normalisation chosen from the guess $\Ga
 A collision of an additive function into $G$ with more than $|G|$ inputs can be found with probability at least $2/3$ in quantum time $\Ostar(|G|^{1/2})$ with polynomially many qubits and no other memory.
 \end{corollary}
 
-\begin{proof}
-Keep the shortest initial segment of the lists that has more than $|G|$ inputs, and fix one element of every other list, which adds the same element to every value. At most $|G|\max_i|L_i|$ inputs remain, and their surplus is at least $1$. For every power of two $\Gamma$ up to twice their number, run the sampler and search these inputs twice for one with the returned value, by Grover's search (\cref{lem:cap} with the cap $\ceil{(|G|\max_i|L_i|)^{1/2}}$), the second time excluding the first input found. For the $\Gamma$ in $[F,2F)$, where $F$ is their surplus, the value is attained at least twice with probability at least $1/10$, and then each search succeeds with probability at least $1/4$. Repetition gives $2/3$ (\cref{lem:guess}). The time is $\Ostar(\sqrt{|G|\max_i|L_i|})=\Ostar(|G|^{1/2})$.
-\end{proof}
+\Cref{app:tools} has the proof: the sampler runs for every guess, and Grover's search finds two inputs with the value it returns.
 
 This is time $\Ostar(q^{1/2})$ for sums of subsets modulo $q<2^n$ and $\Ostar(2^{n/2})$ for PESS, in polynomial space. For vectors $a_1,\dots,a_m\in\Z_q^k$ with $2^m>q^k$ it is $\Ostar(q^{k/2})$; for $q$ a power of two, the classical algorithm of~\cite{CDSW26} is faster if $m$ is much larger than $k\log_2q$.
 
-The sampler is one long quantum computation of $\Ostar(\sqrt\Gamma)$ steps. For hardware that keeps qubits coherent only briefly, it can be cut into short runs (\cref{app:tools} proves this).
-
-\begin{corollary}[Short runs]\label{cor:runs}
-For every integer $J\ge1$, \cref{thm:sampler} also holds with the time $\Ostar(J+\Gamma/J)$ for a procedure that consists of $\ceil{256\Gamma/J^2}$ separate quantum computations, each with fewer than $2J$ rounds of amplitude amplification and measured at its end.
-\end{corollary}
+The sampler is one long quantum computation of $\Ostar(\sqrt\Gamma)$ steps; for hardware that keeps qubits coherent only briefly, it can be cut into short runs (\cref{cor:runs}).
 
 \Cref{cor:general} is slow for two reasons: the sampler takes time $\Ostar(\sqrt F)$, and $F$ can be close to $M$; and the search runs over all $M$ inputs. \Cref{sec:modular} reduces both.

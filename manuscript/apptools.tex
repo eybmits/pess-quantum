@@ -1,6 +1,6 @@
 \section{Notation, model and tools}\label{app:tools}
 
-This appendix fixes the notation (\cref{tab:notation}) and the cost model, completes the proof of the sampler (\cref{thm:sampler,cor:runs}), and provides three tools that later proofs share: capped amplification, guesses and random residue classes (\cref{lem:cap,lem:guess,lem:class}).
+This appendix fixes the notation (\cref{tab:notation}) and the cost model, proves the sampler (\cref{thm:sampler}) and its short runs (\cref{cor:runs}), and provides three tools that later proofs share: capped amplification, guesses and random residue classes (\cref{lem:cap,lem:guess,lem:class}).
 
 \begin{table}[t]
 \centering
@@ -73,9 +73,8 @@ Let a unitary circuit $\mathcal C$ of size $S$ map $\ket0$ to $\sin\theta\ket{\p
 
 \emph{Rounded amplitudes.} An exponentially small error $\delta$ in every loaded amplitude moves the flagged part by at most $\delta$, a fraction $O(\delta\sqrt\Gamma)$ of its norm. So the cap still suffices, the returned state moves by $O(\delta\sqrt\Gamma)$, and the success probability stays at least $1/10$.
 \end{proof}
-
-\begin{proof}[Proof of \cref{cor:runs}]
-Each computation applies \cref{lem:cap}(a) with the cap $J$, in place of $\ceil{12\sqrt\Gamma}$, to the loading of \cref{thm:sampler}, and the state of the first one whose flag is set is sampled. Let $F\le\Gamma<2F$. The loading sets its flag with probability more than $1/(128\Gamma)$, so each computation does with probability at least $\eta=\min\{1/4,J^2/(256\Gamma)\}$. Either $\eta=1/4$, or there are at least $1/\eta$ computations, one of which sets its flag with probability at least $1-(1-\eta)^{1/\eta}\ge1-e^{-1}$. So a flag is set with probability at least $1/4$, and the rest is as in the proof of \cref{thm:sampler}. Each computation has fewer than $2J$ rounds, so the time is $\Ostar(J\ceil{256\Gamma/J^2})=\Ostar(J+\Gamma/J)$.
+\begin{proof}[Proof of \cref{cor:general}]
+Keep the shortest initial segment of the lists that has more than $|G|$ inputs, and fix one element of every other list, which adds the same element to every value. At most $|G|\max_i|L_i|$ inputs remain, and their surplus is at least $1$. For every power of two $\Gamma$ up to twice their number, run the sampler and search these inputs twice for one with the returned value, by Grover's search (\cref{lem:cap} with the cap $\ceil{(|G|\max_i|L_i|)^{1/2}}$), the second time excluding the first input found. For the $\Gamma$ in $[F,2F)$, where $F$ is their surplus, the value is attained at least twice with probability at least $1/10$, and then each search succeeds with probability at least $1/4$. Repetition gives $2/3$ (\cref{lem:guess}). The time is $\Ostar(\sqrt{|G|\max_i|L_i|})=\Ostar(|G|^{1/2})$.
 \end{proof}
 
 \subparagraph{Guesses.} A guess for the surplus or a hypothesis that cannot be checked is simply tried out.
@@ -102,4 +101,14 @@ Let $Z$ be the number of these items. Given $Q$, a value is congruent to $r$ wit
 \Ex Z^2\ \le\ \frac DK+\frac{D^2}K\cdot\frac1K+D^2\cdot\frac{\mathrm{poly}(\lambda)}{K^2}\ \le\ \mathrm{poly}(\lambda)\,\frac{D^2}{K^2},
 \]
 as $D\ge K$. By the Paley--Zygmund inequality, $Z\ge\Ex Z/2\ge D/(32K)$ with probability at least $(\Ex Z)^2/(4\,\Ex Z^2)\ge1/\mathrm{poly}(\lambda)$.
+\end{proof}
+
+\subparagraph{Short runs of the sampler.} The sampler can be cut into short quantum computations, at the price of more rounds in total.
+
+\begin{corollary}[Short runs]\label{cor:runs}
+For every integer $J\ge1$, \cref{thm:sampler} also holds with the time $\Ostar(J+\Gamma/J)$ for a procedure that consists of $\ceil{256\Gamma/J^2}$ separate quantum computations, each with fewer than $2J$ rounds of amplitude amplification and measured at its end.
+\end{corollary}
+
+\begin{proof}
+Each computation applies \cref{lem:cap}(a) with the cap $J$, in place of $\ceil{12\sqrt\Gamma}$, to the loading of \cref{thm:sampler}, and the state of the first one whose flag is set is sampled. Let $F\le\Gamma<2F$. The loading sets its flag with probability more than $1/(128\Gamma)$, so each computation does with probability at least $\eta=\min\{1/4,J^2/(256\Gamma)\}$. Either $\eta=1/4$, or there are at least $1/\eta$ computations, one of which sets its flag with probability at least $1-(1-\eta)^{1/\eta}\ge1-e^{-1}$. So a flag is set with probability at least $1/4$, and the rest is as in the proof of \cref{thm:sampler}. Each computation has fewer than $2J$ rounds, so the time is $\Ostar(J\ceil{256\Gamma/J^2})=\Ostar(J+\Gamma/J)$.
 \end{proof}

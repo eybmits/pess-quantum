@@ -31,7 +31,12 @@ PRESERVED_REFERENCE_PDFS = {
 # Appendices A to F, with the main text unchanged (Acknowledgments still on page 11 of the ICALP build).
 # The outline that the author approved on 9 December 2026 (see SECTION_TITLES) aims at 22 to 23 pages; the
 # arXiv build has 23 and the ICALP build 24 (the proof of Theorem 2.2 moved to Appendix A, so Table 3
-# floats to page 24); the Acknowledgments still end on page 11 of the ICALP build.
+# floats to page 24); the Acknowledgments still end on page 11 of the ICALP build. On 10 December 2026, after a
+# review, Section 3 got Table 2 with the terms so far (the notation table is now Table 3, the table of
+# machine checks Table 4), the proof of Corollary 2.3 and the short runs (Corollary A.4) moved to Appendix A,
+# and the caption of Table 4 states the limits of the Lean checks. The proof of Lemma 5.3 was then written
+# out with explicit constants (chi = 2^12 P^2), and Table 4 moved to the start of Appendix E; the builds have
+# 24 (arXiv) and 25 (ICALP) pages.
 EDITORIAL_MAX_PAGES = 23
 # On 30 November 2026 the author asked for an abstract of at most 180 words that gives the big picture
 # and can be read without background knowledge (250 words before, for four results stated with their bounds).
@@ -60,7 +65,7 @@ GUARANTEED_PAGES_AFTER_TITLE = 10
 # distance from 1, 2, 4, ..., tables read in superposition), state its lemmas and prove one theorem.
 # Appendix A holds the notation, the model and the tools that several proofs use, Appendices B to D prove the
 # lemmas of Sections 3 to 5, and Appendix E lists what is checked by machine. Cut from the paper: short
-# quantum runs of the whole algorithm (the sampler keeps them, Corollary 2.4), polynomial space, the classical
+# quantum runs of the whole algorithm (the sampler keeps them, Corollary A.4), polynomial space, the classical
 # recovery in time O*(F), and the figure of the algorithm for PESS.
 SECTION_TITLES = ('Introduction', 'The excess sampler', 'Sums modulo q: proof of Theorem 1.1',
                   'PESS: proof of Theorem 1.2', 'QRACM: proof of Theorem 1.3', 'Conclusion and open questions')
@@ -76,14 +81,13 @@ INLINE_FIGURE_SOURCES = frozenset({'intro.tex'})
 # and the headings of the proofs that stand apart from their statements.
 CONTENT_ANCHORS = ('Theorem 1.1', 'Theorem 1.2', 'Theorem 1.3',
                    'Lemma 2.1', 'Cancellation', 'Theorem 2.2', 'Excess sampler', 'Corollary 2.3',
-                   'Corollary 2.4', 'Short runs',
                    'Lemma 3.1', 'Tables', 'Lemma 3.2', 'Draw', 'Lemma 3.3', 'Recover', 'Proof of Theorem 1.1',
                    'Lemma 4.1', 'Near', 'Lemma 4.2', 'Far', 'Proof of Theorem 1.2', 'Corollary 4.3',
                    'Lemma 5.1', 'Sample with a prepared factor', 'Lemma 5.2', 'Recover with QRACM',
                    'Lemma 5.3', 'Draw with QRACM', 'Proof of Theorem 1.3',
                    'Conclusion and open questions', 'Formalisation', 'Acknowledgments',
-                   'Lemma A.1', 'Capped amplification', 'Proof of Corollary 2.4', 'Lemma A.2', 'Guesses',
-                   'Lemma A.3', 'A random residue class',
+                   'Lemma A.1', 'Capped amplification', 'Proof of Corollary 2.3', 'Lemma A.2', 'Guesses',
+                   'Lemma A.3', 'A random residue class', 'Corollary A.4', 'Short runs',
                    'Proof of Lemma 3.1', 'Proof of Lemma 3.2', 'Proof of Lemma 3.3',
                    'Proof of Lemma 4.1', 'Proof of Lemma 4.2',
                    'Proof of Lemma 5.1', 'Proof of Lemma 5.2', 'Proof of Lemma 5.3')

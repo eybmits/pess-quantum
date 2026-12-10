@@ -6,7 +6,7 @@
 
 | Ordner | Was |
 |---|---|
-| `build/` | PDFs: `PESS_ICALP.pdf` (anonym, LIPIcs, 24 Seiten) und `PESS_arXiv.pdf` (mit Autorennamen, 23 Seiten); beide enthalten die Lean-Quellen als Anhang `pess-lean.zip` |
+| `build/` | PDFs: `PESS_ICALP.pdf` (anonym, LIPIcs, 25 Seiten) und `PESS_arXiv.pdf` (mit Autorennamen, 24 Seiten); beide enthalten die Lean-Quellen als Anhang `pess-lean.zip` |
 | `manuscript/` | LaTeX-Quellen beider Fassungen |
 | `supplement/worst_case/` | Endliche Prüfungen (`finite_checks.py`) |
 | `supplement/lean_without_qracm/` | Lean-4.35-Beweise ohne QRACM für PESS und modulare Summen (Exponenten 9/32 und 9/25), siehe [Zertifikate](supplement/lean_without_qracm/README.md) |
