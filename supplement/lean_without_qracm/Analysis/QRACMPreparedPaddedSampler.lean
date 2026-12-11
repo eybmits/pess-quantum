@@ -24,20 +24,12 @@ word whose inverse is defined on the entire padded frame. -/
 def paddedAnglePerSeed (hq : q ≤ 2 ^ (left.length + right.length))
     (t : RoundedSeeds left right dl dr) (B : ℕ) : Law (Option (ZMod q)) :=
   let ell := left.length + right.length
-  let a := key left q
-  let b := key right q
-  let nl := wordName (ws:=left) ell
-  let nr := wordName (ws:=right) ell
-  let rl := readAt (lread left right dl dr q) t
-  let rr := readAt (rread left right dl dr q) t
-  let v := beforeForward a b nl nr rl rr (ell+2)
+  let v := recoveredInput left right dl dr hq t
   let source := paddedNativeForward ell (3*(ell+2)) v
   have hn : mass source = 1 := by
     dsimp only [source]
     rw [paddedNativeForward_eq ell _ hq,forwardPrepared_mass ell _ hq]
-    exact beforeForward_mass a b nl nr rl rr
-      (wordName_injective left ell (by dsimp only [ell]; omega))
-      (wordName_injective right ell (by dsimp only [ell]; omega)) (ell+2)
+    exact recoveredInput_mass left right dl dr hq t
   rotatedNativeLaw left right B source hn (Fintype.card (Word right))
 
 theorem paddedAnglePerSeed_eq (hq : q ≤ 2 ^ (left.length + right.length))

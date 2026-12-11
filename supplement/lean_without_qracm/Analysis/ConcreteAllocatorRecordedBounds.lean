@@ -23,24 +23,24 @@ theorem preprocessing_le_capacity (n : ℕ) : preprocessingCells n ≤ capacity 
 theorem recorded_integer_words_at_rate {n : ℕ} (a : Fin n → ℕ) (hp : total a+1<2^n)
     (h : (recordedInteger a hp).History) :
     (((recordedInteger a hp).usage h).retainedRecords:ℝ) ≤
-      ((71*256:ℝ)*(fullStoragePolynomial.eval n:ℕ)+12)*2^((281:ℝ)*n/1000) := by
+      ((78*256:ℝ)*(fullStoragePolynomial.eval n:ℕ)+12)*2^((281:ℝ)*n/1000) := by
   have memory : (((recordedInteger a hp).usage h).retainedRecords:ℝ) ≤
-      (preprocessingCells n+(70*capacity n+12):ℕ) := Nat.cast_le.mpr (recorded_integer_words a hp h)
+      (preprocessingCells n+(77*capacity n+12):ℕ) := Nat.cast_le.mpr (recorded_integer_words a hp h)
   have preparation : ((preprocessingCells n:ℕ):ℝ) ≤ capacity n := Nat.cast_le.mpr (preprocessing_le_capacity n)
   have backing := ConcreteAllocator.integer_capacity n
   have rate : (1:ℝ) ≤ 2^((281:ℝ)*n/1000) := Real.one_le_rpow (by norm_num) (by positivity)
   push_cast at memory
   nlinarith only [memory, preparation, backing, rate]
 
-theorem recorded_workspace_addresses (n : ℕ) (address : Fin (preprocessingCells n+(70*capacity n+12))) :
+theorem recorded_workspace_addresses (n : ℕ) (address : Fin (preprocessingCells n+(77*capacity n+12))) :
     address.val < 2^wordBits n := by
   have reserve := preprocessing_le_capacity n
   have cap_pos : 1≤capacity n := (show 1≤preprocessingCells n from by
     unfold preprocessingCells
     omega).trans reserve
-  have upper : preprocessingCells n+(70*capacity n+12) ≤ 83*capacity n := by omega
-  have width : (83:ℕ) ≤ 2^(8*(n+1)) :=
-    (show (83:ℕ) ≤ 2^8 by decide).trans (Nat.pow_le_pow_right (by decide) (by omega))
+  have upper : preprocessingCells n+(77*capacity n+12) ≤ 90*capacity n := by omega
+  have width : (90:ℕ) ≤ 2^(8*(n+1)) :=
+    (show (90:ℕ) ≤ 2^8 by decide).trans (Nat.pow_le_pow_right (by decide) (by omega))
   apply address.isLt.trans_le
   unfold wordBits
   rw [pow_add]

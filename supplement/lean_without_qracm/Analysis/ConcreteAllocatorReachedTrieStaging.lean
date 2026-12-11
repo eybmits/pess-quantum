@@ -1,14 +1,32 @@
-import Analysis.ConcreteAllocatorReachRAM
+import Analysis.ConcreteAllocatorTrackedWorkspace
 
 /-! The selected dictionary accounts for its actual extra packed-bank
 payload and descriptor arrays, together with the existing live layout. -/
 namespace PESS.ConcreteAllocatorTrackedWorkspace
 
-open ConcreteAllocatorTrie IntegerWordArena IntegerRunResources IntegerPhaseMemory
+open ConcreteAllocatorRAM ConcreteAllocatorTrie IntegerWordArena IntegerRunResources IntegerPhaseMemory
 open CorrectionAccess IntegerHeadlineBudget PivotAccess
 noncomputable section
 set_option maxHeartbeats 55000
 set_option maxRecDepth 3500
+
+/-- Allow the largest possible live set of the logged primary and merge
+calls at the selected terminal. Includes the source and both copies of
+the sort indices, with no release assumed within this scope. -/
+def denseJournalCells {n : ℕ} {weights : List ℕ} (arm : Arm n weights) : ℕ :=
+  densePrimaryWords arm+60*sortNodes byKey (denseRaw arm)+7*(denseRaw arm).length+6
+
+theorem dense_journal_cells_bound {n : ℕ} {weights : List ℕ} (arm : Arm n weights)
+    (len : weights.length ≤ maxLen n) (bits : weights.sum.size ≤ maxLen n) :
+    denseJournalCells arm ≤ 69*capacity n+12 := by
+  have work := ConcreteAllocatorDense.arm_room arm len bits (Nat.zero_le _)
+  have pay := dense_primary_peak arm len bits
+  have raw : sortNodes byKey (denseRaw arm)+3*(denseRaw arm).length ≤ ConcreteAllocatorDense.armCells arm := by
+    unfold ConcreteAllocatorDense.armCells denseLayout
+    dsimp only [denseRaw,ConcreteAllocatorDenseFinish.ordinaryCandidates]
+    omega
+  unfold denseJournalCells
+  omega
 
 /-- This selects the bank rows from the same measured dense terminal
 whose two address tapes supplied the result. -/

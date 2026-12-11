@@ -18,11 +18,11 @@ attribute [local irreducible] capacity fullStoragePolynomial ModularWorstCase.ti
 theorem recorded_modular_words_at_rate {n : ℕ} (q : ℕ) [NeZero q] (a : Fin n → ℤ) (hp : q<2^n)
     (h : (recordedModular q a hp).History) :
     (((recordedModular q a hp).usage h).retainedRecords:ℝ) ≤
-      (71*(((1024*prefixPolynomial fullStoragePolynomial).eval (prefixLength q):ℕ):ℝ)+12)*
+      (78*(((1024*prefixPolynomial fullStoragePolynomial).eval (prefixLength q):ℕ):ℝ)+12)*
         (q:ℝ)^((9:ℝ)/25) := by
   let v := ambient (prefixLength q)
   have memory : (((recordedModular q a hp).usage h).retainedRecords:ℝ) ≤
-      (preprocessingCells v+(70*capacity v+12):ℕ) := Nat.cast_le.mpr (recorded_modular_words q a hp h)
+      (preprocessingCells v+(77*capacity v+12):ℕ) := Nat.cast_le.mpr (recorded_modular_words q a hp h)
   have preparation : ((preprocessingCells v:ℕ):ℝ) ≤ capacity v := Nat.cast_le.mpr (preprocessing_le_capacity v)
   have backing : (capacity v:ℝ) ≤
       (((1024*prefixPolynomial fullStoragePolynomial).eval (prefixLength q):ℕ):ℝ)*(q:ℝ)^((9:ℝ)/25) :=

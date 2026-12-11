@@ -33,7 +33,7 @@ private def densePhase (n : ℕ) (state : ConcreteAllocator.State n) (held : sta
   exact recordPhase P (fromSameHistory same (denseJournalPeak n ws))
 
 private theorem densePhase_words (n : ℕ) (state : ConcreteAllocator.State n) (held : state.live ≤ preprocessingCells n) :
-    ∀ ws len bits, WordsBound ((densePhase n state held) ws len bits).exec (70*capacity n+12) := by
+    ∀ ws len bits, WordsBound ((densePhase n state held) ws len bits).exec (77*capacity n+12) := by
   intro ws len bits
   unfold densePhase
   apply recordPhase_words
@@ -52,7 +52,7 @@ private def lowPhase (n : ℕ) (state : ConcreteAllocator.State n) (held : state
 
 private theorem lowPhase_words (n : ℕ) (state : ConcreteAllocator.State n) (held : state.live ≤ preprocessingCells n) :
     ∀ q [NeZero q] l r fits len split small red, WordsBound
-      ((lowPhase n state held) q l r fits len split small red).exec (70*capacity n+12) := by
+      ((lowPhase n state held) q l r fits len split small red).exec (77*capacity n+12) := by
   intro q _ l r fits len split small red
   unfold lowPhase
   apply recordPhase_words
@@ -69,7 +69,7 @@ def recordedInteger {n : ℕ} (a : Fin n → ℕ) (hp : total a+1<2^n) :=
   (recordedIntegerPhase a hp).val.exec.retain (preprocessingCells n)
 
 theorem recorded_integer_words {n : ℕ} (a : Fin n → ℕ) (hp : total a+1<2^n) :
-    WordsBound (recordedInteger a hp) (preprocessingCells n+(70*capacity n+12)) := by
+    WordsBound (recordedInteger a hp) (preprocessingCells n+(77*capacity n+12)) := by
   intro history
   exact Nat.add_le_add_left ((recordedIntegerPhase a hp).property history) _
 
