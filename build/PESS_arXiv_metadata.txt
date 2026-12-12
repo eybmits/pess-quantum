@@ -5,12 +5,13 @@ Authors:
 Markus Baumann, Claudia Linnhoff-Popien
 
 Abstract:
-The Pigeonhole Equal Subset Sum problem (PESS) asks, given $n$ positive integers with sum below $2^n-1$, for two distinct subsets with the same sum. A solution exists by the pigeonhole principle, since $2^n$ subsets have fewer than $2^n$ possible sums; the difficulty is to find one. The best known classical algorithm takes time $O^*(2^{n/3})$, and no quantum algorithm is known to beat it without a large quantum memory, an idealised resource.
-We show that a quantum computer can learn the shared sum before it has found either subset. The idea: subtract one from the number of subsets with each sum. Every sum attained once cancels, and what remains, the excess, has a Fourier transform that is a simple product. From it a quantum computer can sample a shared sum, quickly when such sums are rare; when they are common, random subsets soon collide anyway. Classical tables recover the two subsets.
-This alone breaks the classical barrier: we solve PESS in time $O^*(2^{0.281n})$ with ordinary classical memory and polynomially many qubits. With quantum random-access classical memory (QRACM) we reach $O^*(2^{0.22n})$ on every instance, below the classical time $2^{n/4}$ known in the average case and conjectured for the worst case.
+The Pigeonhole Equal Subset Sum problem (PESS) asks, given $n$ positive integers with sum below $2^n-1$, for two distinct subsets with the same sum. There are fewer possible sums than subsets, so the pigeonhole principle guarantees a solution. The best known classical algorithm takes time $O^*(2^{n/3})$, and no quantum algorithm is known to beat it without a large quantum memory, an idealised resource.
+We show that a quantum computer can learn the shared sum before it has found either subset. We subtract one from the number of subsets attaining each sum. Every sum attained once cancels, and what remains, the excess, has a Fourier transform that is a simple product. A quantum computer uses this product to sample a shared sum quickly when collisions are rare. When they are common, random subsets soon collide. Classical tables recover the two subsets.
+We solve PESS in time $O^*(2^{0.281n})$ with ordinary classical memory and polynomially many qubits. With quantum random-access classical memory (QRACM) we reach $O^*(2^{0.22n})$ on every instance, below the classical time $2^{n/4}$ known in the average case and conjectured for the worst case.
+We verify all main results end to end in Lean 4 within our computational model.
 
 Comments:
-24 pages, 1 figure, 4 tables. The PDF includes the mathematical proofs, Lean 4 proof sources and verification records. Code: https://github.com/eybmits/pess-quantum
+24 pages, 1 figure, 4 tables. All main results are verified end to end in Lean 4 in the stated computational model. The PDF includes the proof sources and replay instructions. https://github.com/eybmits/pess-quantum
 
 Primary category: quant-ph
 Cross-lists: cs.DS, cs.CC

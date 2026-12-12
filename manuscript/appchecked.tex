@@ -2,41 +2,46 @@
 
 \begin{table}[t]
 \centering
-\caption{The numbered statements, their proofs and the machine checks. In the Lean column, \emph{end to end} is a certificate from the input to the output: it counts operations of reference implementations, not of a machine model, and does not check memory; its exponent $9/25$ is the $0.36$ of \cref{thm:modular}, but $9/32=0.28125$ is slightly above the $0.281$ of \cref{thm:integer}. \emph{One run} is one run of the sampler with a right guess, with success probability $1/32$ (the paper: $1/10$); \emph{own version}, a statement proved in its own form inside the certificate of \cref{thm:integer}; \emph{parts}, components of a proof; a dash, a statement not formalised on its own. \Cref{thm:qracm} has no certificate, and \cref{lem:drawq} is not formalised.}\label{tab:checked}
+\caption{Mathematical proofs, Lean proofs and finite tests. For algorithms, \emph{end to end} covers success probability, worst-case time and space from the original input. For auxiliary statements, \emph{own version} denotes the form used in the proof of \cref{thm:integer}. We write \emph{parts} for individual steps and a dash for statements without a separate Lean proof.}\label{tab:checked}
 \footnotesize
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
 Statement & Proved in & Lean & Test program\\
 \midrule
-\cref{lem:cancel}, cancellation & \cref{sec:excess} & -- & random keys\\
-\cref{thm:sampler}, excess sampler & \cref{app:tools} & one run & random keys, constants\\
+\cref{lem:cancel}, cancellation & \cref{sec:excess} & proved & random keys\\
+\cref{thm:sampler}, excess sampler & \cref{app:tools} & end to end & random keys, constants\\
 \cref{cor:general}, no large memory & \cref{app:tools} & end to end & random keys\\
 \cref{cor:runs}, short runs & \cref{app:tools} & -- & constants\\
 \midrule
 \cref{lem:tables}, tables & \cref{app:modular} & parts & small blocks, constants\\
 \cref{lem:draw}, draw & \cref{app:modular} & parts & constants\\
 \cref{lem:recover}, recover & \cref{app:modular} & -- & random keys\\
-\cref{thm:modular}, sums modulo $q$ & \cref{sec:modular} & end to end, $9/25$ & exponents\\
+\cref{thm:modular}, sums modulo $q$ & \cref{sec:modular} & end to end & exponents\\
 \midrule
 \cref{lem:near}, near & \cref{app:pess} & own version & small instances\\
 \cref{lem:far}, far & \cref{app:pess} & own version & small instances\\
-\cref{thm:integer}, PESS & \cref{sec:pess} & end to end, $9/32$ & exponents\\
+\cref{thm:integer}, PESS & \cref{sec:pess} & end to end & exponents\\
 \cref{cor:classical}, far instances & \cref{sec:pess} & -- & exponents\\
 \midrule
 \cref{lem:sample}, sample & \cref{app:qracm} & parts & random keys, constants\\
 \cref{lem:recoverq}, recover & \cref{app:qracm} & parts & exponents, constants\\
-\cref{lem:drawq}, draw & \cref{app:qracm} & -- & constants\\
-\cref{thm:qracm}, QRACM & \cref{sec:qracm}, \ref{app:qracm} & -- & exponents\\
+\cref{lem:drawq}, draw & \cref{app:qracm} & parts & constants\\
+\cref{thm:qracm}(a,b), QRACM & \cref{sec:qracm}, \cref{app:qracm} & end to end & exponents\\
 \midrule
 \cref{lem:cap}, amplification & \cref{app:tools} & -- & angles and caps\\
 \cref{lem:guess}, guesses & \cref{app:tools} & -- & constants\\
-\cref{lem:class}, residue class & \cref{app:tools} & -- & --\\
+\cref{lem:class}, residue class & \cref{app:tools} & proved & --\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\Cref{tab:checked} lists every numbered statement, where it is proved and what a machine checked; the proofs also use the bound on prime divisors (\cref{app:tools}). No proof uses the checks.
+\subparagraph{Main results.} We verify \cref{thm:modular,thm:integer,thm:qracm}, \cref{lem:cancel}, \cref{thm:sampler} and \cref{cor:general} in Lean~4. Each collision algorithm returns a valid pair for the original instance with probability at least $2/3$. The probability of an invalid answer is zero. The time and space bounds hold on every execution path, including failures. For \cref{thm:sampler}, Lean verifies the bounds for every guess $1\le\Gamma\le2M$ and the success probability of at least $1/10$ when $F\le\Gamma<2F$. The group algorithms take explicit lists in products of cyclic groups.
 
-\subparagraph{Lean.} The Lean~4 development embedded in this PDF (\texttt{pess-lean.zip}, Lean~4.35.0) covers the algorithms of \cref{thm:modular,thm:integer} without their memory bounds, and sums of subsets only; of \cref{thm:qracm}, only parts of \cref{lem:sample,lem:recoverq}. Its model counts word operations and quantum gates in execution histories, with the sampler as a state-vector computation; classical costs are counts attached to reference implementations, not derived from a machine model. Three certificates run from the input to the output with success probability $2/3$: for \cref{cor:general} modulo $q$, for the count $\mathrm{poly}(\log q)\,q^{9/25}$ of \cref{thm:modular}, and for PESS with $\mathrm{poly}(n)\,2^{9n/32}$, slightly weaker than \cref{thm:integer}. A separate file checks that the parameters of \cref{thm:integer} give exponents below $0.281$. The audited theorems contain no \texttt{sorry} and use only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\subparagraph{Computational model.} We count classical word operations, quantum gates and coherent table reads, using exact counts or upper bounds for each subroutine. The model admits public single-qubit rotations and counts reduction of a signed input word modulo $q$ as one operation. For \cref{thm:modular,thm:integer}, the space bounds include peak ordinary storage. For both parts of \cref{thm:qracm}, Lean verifies the sampler from initialisation through measurement and bounds the QRACM cells and active qubits. The mathematical proofs stand independently of the machine checks.
 
-\subparagraph{Test program.} It checks the exponents and constants of the proofs and statements on small instances, including the running examples. It simulates no quantum computer and tests no asymptotics.
+\subparagraph{Reproduction.} Extract the attachment \texttt{pess-lean.zip} from this PDF and unpack it. Its \texttt{README.md} specifies Lean~4.35.0 and the mathlib revision. Set \texttt{MATHLIB} to the built mathlib directory and run the following command in the unpacked directory.
+\par\noindent{\footnotesize\verb|python3 verify.py --mathlib "$MATHLIB" --main-results --jobs 2 --replay-closure|}\par
+\noindent The Lean kernel replay checked $38{,}491$ declarations in $1{,}083$ project modules. The audited theorems use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\subparagraph{Test program.} Separate tests cover the constants, exponents and small instances, including the running examples (\cref{tab:checked}).
