@@ -90,7 +90,9 @@ def run(args, tmp, *, fresh=None, prepare_target=None):
     env = {**os.environ, "LEAN_PATH": os.pathsep.join(map(str, paths))}
     modular = getattr(args, "modular", False)
     branches = getattr(args, "branches", False)
-    if modular:
+    if getattr(args, "main_results", False):
+        selected, focused_audit = "Analysis.Submission", "AuditSubmission.lean"
+    elif modular:
         selected, focused_audit = "ModularWorstCase", "AuditModularWorstCase.lean"
     elif branches:
         selected, focused_audit = "WorstCaseBranches", "AuditWorstCaseBranches.lean"
@@ -193,6 +195,7 @@ if __name__ == "__main__":
     parser.add_argument("--mathlib", type=Path, help="Pinned mathlib checkout with compiled dependencies; selects full proof")
     parser.add_argument("--jobs", type=int, default=4)
     endpoints = parser.add_mutually_exclusive_group()
+    endpoints.add_argument("--main-results", action="store_true", help="Check all main theorems together, including the original-input resource bounds")
     endpoints.add_argument("--allocator-components", action="store_true", help="Verify the ordinary word arena, reached frame reservations and arena-backed decoder")
     endpoints.add_argument("--branches", action="store_true", help="Check the proved components of the other three worst-case bounds")
     endpoints.add_argument("--qracm-components", action="store_true", help="Verify the recovery, draw, and exponent components of the QRACM bound")
@@ -200,7 +203,7 @@ if __name__ == "__main__":
     endpoints.add_argument("--headline", action="store_true", help="Verify the checked components of the ordinary-RAM 281/1000 integer bound")
     endpoints.add_argument("--rational-rates", action="store_true", help="Verify the rational parameter exponents for ordinary PESS")
     endpoints.add_argument("--finite-abelian", action="store_true", help="Verify the finite abelian sampler, rounded coefficients and coordinate measurements")
-    endpoints.add_argument("--finite-collision", action="store_true", help="Verify the explicit-list group evaluator and native equality predicate")
+    endpoints.add_argument("--finite-collision", action="store_true", help="Verify the finite abelian collision solver, measured searches and resource bounds")
     replay_modes = parser.add_mutually_exclusive_group()
     replay_modes.add_argument("--replay", action="store_true", help="Also replay local Analysis, Historical and PESSProof declarations in the Lean kernel")
     replay_modes.add_argument("--replay-closure", action="store_true", help="Replay the entire local dependency closure together, including vendored project modules")
@@ -208,7 +211,7 @@ if __name__ == "__main__":
     options = parser.parse_args()
     if options.jobs < 1:
         parser.error("--jobs must be positive")
-    if (options.headline or options.modular or options.branches or options.qracm_components
+    if (options.main_results or options.headline or options.modular or options.branches or options.qracm_components
             or options.rational_rates or options.finite_abelian or options.allocator_components
             or options.finite_collision) and not options.mathlib:
         parser.error("The selected endpoint requires --mathlib")

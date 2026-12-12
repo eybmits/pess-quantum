@@ -1,6 +1,28 @@
 # Lean proofs for Pigeonhole Equal Subset Sum
 
-Lean checks the success probability, running time, active qubits and coherent table reads for the ordinary-RAM algorithms on original inputs. Their peak ordinary-memory bounds cover the modelled buffers. The finite abelian sampler has a complete gate, qubit and success theorem in its stated circuit model. The QRACM results include original-index correctness, an unconditional far-branch resource theorem and all-input resource theorems conditional on the modular sampler. The [checkpoint](CHECKPOINT.md) records the verified statements, remaining obligations and replay reports.
+The main results are verified end to end in Lean 4 under the [formalised computational model](CHECKPOINT.md#scope-of-the-certificate). For Theorems 1.1, 1.2, 1.3(a,b) and Corollary 2.3, the [submission module](Analysis/Submission.lean) proves correctness on the original inputs, worst-case work and space for the same executions. The [combined audit](AuditSubmission.lean) also checks the Fourier identities in Lemma 2.1 and the finite abelian sampler in Theorem 2.2.
+
+[Statement map](CHECKPOINT.md#statement-map) · [Verification report](MAIN_RESULTS_VERIFICATION.json) · [Standalone archive](../../build/pess-lean.zip)
+
+## Check the main results
+
+Run the following from this directory or the unpacked ZIP with Python 3, Git and Lean 4.35.0. If you have already built mathlib at the revision below, set `MATHLIB` to that directory and run just the last command.
+
+```sh
+MATHLIB="$HOME/mathlib4"
+git clone https://github.com/leanprover-community/mathlib4.git "$MATHLIB"
+git -C "$MATHLIB" checkout 56a005855ea17e0b0958f73ec801ae140b0a1679
+(cd "$MATHLIB" && lake exe cache get)
+python3 verify.py --mathlib "$MATHLIB" --main-results --jobs 2 --replay-closure
+```
+
+The command builds in an empty temporary directory and ends with `PASS` on success. Add `--report new-report.json` to keep a fresh record. The saved report includes the source hashes, toolchain, axiom checks and full kernel replay. Its compilation step reused dependencies with matching transitive source hashes.
+
+## Scope
+
+- **General finite abelian lists.** The solver returns distinct original tuples with equal sum with probability at least `2/3`. It uses `O*(√|G|)` work, polynomial qubits and no external records or coherent table reads. [Proof guide](FINITE_ABELIAN_COLLISION.md)
+- **QRACM.** The measured program starts on a blank register. It supplies both the signed modular bound `O*(q^(11/40))` and the integer bound `O*(2^(11n/50))` with polynomial qubits. [Program](Analysis/QRACMPhysicalProgramExecution.lean) · [Original inputs](Analysis/QRACMPhysicalCertified.lean)
+- **Ordinary RAM.** Both recorded executions include the preprocessing storage, persistent dictionary updates and failed decode visits. [Peak accounting](AllocatorMemory.md) · [Combined guarantees](Analysis/ConcreteAllocatorSubmission.lean)
 
 - **PESS, exponent `281/1000 = 0.281`.** From the original weights the algorithm returns two distinct subsets of equal sum with probability at least `2/3`. On every execution history its counted work is at most `p(n) · 2^(281n/1000)` for a fixed polynomial `p`. It uses polynomially many active qubits and every table read is classical. This is the exponent stated in Theorem 1.2. [Theorem and model](INTEGER_281.md) · [Lean declaration](IntegerWorstCase.lean) · [Verification report](INTEGER_HEADLINE_VERIFICATION.json)
 - **Sums modulo `q`, exponent `9/25`.** For signed input words and every `1 ≤ q < 2ⁿ`, the same holds with work `P(m) · q^(9/25)`, where `m = ⌊log₂ q⌋ + 1`. This is the bound `O*(q^0.36)` of Theorem 1.1. [Certificate and verification run](MODULAR_9_25.md)

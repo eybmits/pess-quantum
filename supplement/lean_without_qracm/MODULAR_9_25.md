@@ -14,7 +14,7 @@ This run reaches the exponent `9/25` with the newly rounded parameters and the c
 
 ## Model of computation
 
-The theorem counts ordinary RAM word operations and the native quantum gates specified in the hybrid model. The model admits exact rotations, and the remainder of a signed input word as a scalar operation. The bound on active qubits allows ordinary exponential RAM. The output uses indices in the original array.
+The theorem counts ordinary RAM word operations and the native quantum gates specified in the hybrid model. The model admits exact rotations, and the remainder of a signed input word as a scalar operation. The bound on active qubits allows ordinary exponential RAM. The output uses indices in the original array. The [recorded execution](Analysis/ConcreteAllocatorSubmission.lean) also bounds the ordinary-memory peak on every history, including staging, persistent insertions and failed decodes. [Combined theorem](Analysis/Submission.lean)
 
 ## Reproducing
 

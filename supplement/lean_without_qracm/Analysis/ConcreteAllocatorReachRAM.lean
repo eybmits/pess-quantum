@@ -1,4 +1,4 @@
-import Analysis.ConcreteAllocatorReachedTrieStaging
+import Analysis.ConcreteAllocatorDecodeLog
 
 /-! A peak summary calculated from the dictionary scopes that were reached
 on one dense or measured history. Empty scopes leave only their arena. -/
@@ -43,15 +43,15 @@ private theorem dense_control_room (n : ℕ) (ws : List ℕ)
 
 def denseJournalPeak (n : ℕ) (ws : List ℕ) (h : (IntegerDenseFairExecution.run n ws).History) : ℕ :=
   timeoutKey n ws+4*shortCells n ws+
-    (ConcreteAllocatorDense.arms n ws h).foldl (fun live arm => max live (denseJournalCells arm+denseBankStaging arm)) (capacity n)
+    (ConcreteAllocatorDense.arms n ws h).foldl (fun live arm => max live (denseLive arm)) (capacity n)
 
 theorem dense_journal_peak (n : ℕ) (ws : List ℕ) (len : ws.length ≤ maxLen n) (bits : ws.sum.size ≤ maxLen n)
-    (h : (IntegerDenseFairExecution.run n ws).History) : denseJournalPeak n ws h ≤ 77*capacity n+12 := by
+    (h : (IntegerDenseFairExecution.run n ws).History) : denseJournalPeak n ws h ≤ 91*capacity n+12 := by
   have body : (ConcreteAllocatorDense.arms n ws h).foldl
-      (fun live arm => max live (denseJournalCells arm+denseBankStaging arm)) (capacity n) ≤ 76*capacity n+12 := by
+      (fun live arm => max live (denseLive arm)) (capacity n) ≤ 90*capacity n+12 := by
     apply peak_le
     · omega
-    · exact reached_dense_bank_staging n ws len bits h
+    · exact fun arm _ => dense_live_le arm len bits
   have control := dense_control_room n ws len bits
   unfold denseJournalPeak
   omega
@@ -86,7 +86,7 @@ def measuredJournalPeak (n : ℕ) (ws os : List ℕ) (q : ℕ) [NeZero q]
     (h : (IntegerMeasuredFairExecution.lowExec ws os q hd (2^block n (ws++os).length)).History) : ℕ :=
   measuredSlots n q ws os hd (fun _ _ => none)+4*shortCells n (ws++os)+
     (ConcreteAllocatorMeasured.lowReads ws os q hd (2^block n (ws++os).length) h).foldl
-      (fun live z => max live (measuredPrimaryWords n ws os q z+2*measuredBankStaging ws z)) (capacity n)
+      (fun live z => max live (measuredLive n ws os q z)) (capacity n)
 
 theorem measured_journal_peak (n : ℕ) (ws os : List ℕ) (q : ℕ) [NeZero q]
     (fits : q < 2^(ws++os).length) (len : (ws++os).length ≤ n)
@@ -94,12 +94,12 @@ theorem measured_journal_peak (n : ℕ) (ws os : List ℕ) (q : ℕ) [NeZero q]
     (small : (2^(ws.length+os.length))^2 < 256*2^n*(2^budgetBits n)^2) (red : ∀ x∈ws++os, x<q)
     (hd : IntegerMeasuredJoint.d ws ≤ ws.length)
     (h : (IntegerMeasuredFairExecution.lowExec ws os q hd (2^block n (ws++os).length)).History) :
-    measuredJournalPeak n ws os q hd h ≤ 31*capacity n+12 := by
+    measuredJournalPeak n ws os q hd h ≤ 53*capacity n+12 := by
   have body : (ConcreteAllocatorMeasured.lowReads ws os q hd (2^block n (ws++os).length) h).foldl
-      (fun live z => max live (measuredPrimaryWords n ws os q z+2*measuredBankStaging ws z)) (capacity n) ≤ 30*capacity n+12 := by
+      (fun live z => max live (measuredLive n ws os q z)) (capacity n) ≤ 52*capacity n+12 := by
     apply peak_le
     · omega
-    · exact reached_measured_bank_staging n ws os q fits len split small red hd _ h
+    · exact fun z _ => measured_live_le ws os (NeZero.pos q) fits len split small red z
   have control := measured_control_room n ws os q fits len split small red hd
   unfold measuredJournalPeak
   omega
@@ -131,7 +131,7 @@ theorem recorded_dense_words (n : ℕ) (ws : List ℕ)
     (state : ConcreteAllocator.State n) (retained : state.live ≤ preprocessingCells n)
     (len : ws.length ≤ maxLen n) (bits : ws.sum.size ≤ maxLen n)
     (h : (recordedDense n ws state retained len bits).History) :
-    ((recordedDense n ws state retained len bits).usage h ).retainedRecords ≤ 77*capacity n+12 :=
+    ((recordedDense n ws state retained len bits).usage h ).retainedRecords ≤ 91*capacity n+12 :=
   dense_journal_peak n ws len bits _
 
 def recordedMeasured (n : ℕ) (ws os : List ℕ) (q : ℕ) [NeZero q]
@@ -151,7 +151,7 @@ theorem recorded_measured_words (n : ℕ) (ws os : List ℕ) (q : ℕ) [NeZero q
     (small : (2^(ws.length+os.length))^2 < 256*2^n*(2^budgetBits n)^2) (red : ∀ x∈ws++os, x<q)
     (hd : IntegerMeasuredJoint.d ws ≤ ws.length)
     (h : (recordedMeasured n ws os q state retained fits len split small red hd).History) :
-    ((recordedMeasured n ws os q state retained fits len split small red hd).usage h).retainedRecords ≤ 31*capacity n+12 :=
+    ((recordedMeasured n ws os q state retained fits len split small red hd).usage h).retainedRecords ≤ 53*capacity n+12 :=
   measured_journal_peak n ws os q fits len split small red hd _
 
 end

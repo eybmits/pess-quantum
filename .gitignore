@@ -3,6 +3,7 @@ build/*
 !build/*.pdf
 !build/PESS_arXiv_source.tar.gz
 !build/PESS_arXiv_metadata.txt
+!build/pess-lean.zip
 __pycache__/
 *.pyc
 .venv/

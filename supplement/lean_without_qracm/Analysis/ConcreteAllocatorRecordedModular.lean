@@ -37,7 +37,7 @@ private def modularLowPhase (n : ℕ) (state : ConcreteAllocator.State n)
 private theorem modularLowPhase_words (n : ℕ) (state : ConcreteAllocator.State n)
     (held : state.live ≤ preprocessingCells n) :
     ∀ q [NeZero q] l r fits len split small red, WordsBound
-      ((modularLowPhase n state held) q l r fits len split small red).exec (77*capacity n+12) := by
+      ((modularLowPhase n state held) q l r fits len split small red).exec (91*capacity n+12) := by
   intro q _ l r fits len split small red
   unfold modularLowPhase
   apply recordPhase_words
@@ -58,7 +58,7 @@ private def modularDensePhase (n : ℕ) (state : ConcreteAllocator.State n)
 private theorem modularDensePhase_words (n : ℕ) (state : ConcreteAllocator.State n)
     (held : state.live ≤ preprocessingCells n) :
     ∀ q ws len fit red, WordsBound
-      ((modularDensePhase n state held) q ws len fit red).exec (77*capacity n+12) := by
+      ((modularDensePhase n state held) q ws len fit red).exec (91*capacity n+12) := by
   intro q ws len fit red
   unfold modularDensePhase
   apply recordPhase_words
@@ -78,7 +78,7 @@ def recordedModular {n : ℕ} (q : ℕ) [NeZero q] (a : Fin n → ℤ) (hp : q<2
 
 theorem recorded_modular_words {n : ℕ} (q : ℕ) [NeZero q] (a : Fin n → ℤ) (hp : q<2^n) :
     let v := ambient (prefixLength q)
-    WordsBound (recordedModular q a hp) (preprocessingCells v+(77*capacity v+12)) := by
+    WordsBound (recordedModular q a hp) (preprocessingCells v+(91*capacity v+12)) := by
   unfold recordedModular
   dsimp only
   intro history

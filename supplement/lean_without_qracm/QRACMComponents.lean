@@ -1,3 +1,7 @@
+import Analysis.QRACMPhysicalCertified
+import Analysis.QRACMPhysicalPortsLayout
+import Analysis.QRACMPhysicalDirections
+import Analysis.QRACMPhysicalRunCost
 import Analysis.QRACMPhysicalHistory
 import Analysis.QRACMPhysicalEndpoints
 import Analysis.QRACMPhysicalWordBits

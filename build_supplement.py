@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / 'checks'))
 from document_utils import anonymity_findings
 
 REPORTS = (
+    'MAIN_RESULTS_VERIFICATION.json',
     'MODULAR_9_25_VERIFICATION.json',
     'INTEGER_HEADLINE_VERIFICATION.json',
     'RATIONAL_PESS_RATES_VERIFICATION.json',
@@ -20,23 +21,44 @@ REPORTS = (
 )
 SETUP = """# Checking the Lean certificates in Appendix E
 
-Use Lean 4.35.0 (selected by lean-toolchain) and Python 3. Check out mathlib4
-at revision 56a005855ea17e0b0958f73ec801ae140b0a1679. In the mathlib checkout,
-run `lake exe cache get` to obtain its compiled dependencies, or build it.
+The archive contains the Lean sources, verification scripts and eight reports.
+The paper repository is optional. Run the commands from this directory with
+Python 3, Git and Lean 4.35.0 (selected by lean-toolchain).
 
-Run these commands from the directory containing this file, replacing PATH with
-the absolute path to the built mathlib checkout.
+## Reproduce the main results
 
-    python3 verify.py --mathlib PATH --modular --replay-closure
-    python3 verify.py --mathlib PATH --headline --replay-closure
-    python3 verify.py --mathlib PATH --rational-rates --replay
-    python3 verify.py --mathlib PATH --finite-abelian --replay-closure
-    python3 verify.py --mathlib PATH --finite-collision --jobs 1 --replay-closure
-    python3 verify.py --mathlib PATH --allocator-components --replay-closure
-    python3 verify.py --mathlib PATH --qracm-components --replay-closure
+For a fresh mathlib installation, choose an unused directory for MATHLIB.
+If you already have this revision built, set MATHLIB to its path and skip
+the clone, checkout and cache commands.
 
-The JSON files contain the recorded source hashes, axiom audits and
-kernel replay logs. To record a fresh run add `--report new-report.json`.
+    MATHLIB="$PWD/../mathlib4"
+    git clone https://github.com/leanprover-community/mathlib4.git "$MATHLIB"
+    git -C "$MATHLIB" checkout 56a005855ea17e0b0958f73ec801ae140b0a1679
+    (cd "$MATHLIB" && lake exe cache get)
+    python3 verify.py --mathlib "$MATHLIB" --main-results --jobs 2 --replay-closure
+
+This compiles the project from source and replays its declarations in the
+Lean kernel. A successful run ends with PASS. For a separate record add
+`--report new-report.json`. Compare its source hashes, axiom audits and
+kernel replay with MAIN_RESULTS_VERIFICATION.json. The recorded run reused
+compiled dependencies with matching transitive source hashes.
+
+Analysis/Submission.lean proves Theorems 1.1, 1.2, 1.3(a,b) and Corollary 2.3
+on the original inputs. AuditSubmission.lean checks these statements together
+with Lemma 2.1 (Analysis/FiniteAbelianExcess.lean) and Theorem 2.2
+(Analysis/FiniteAbelianComplexity.lean). The algorithms use the counted
+execution model in upstream/PESS/HybridExecution.lean and explicit products
+of cyclic groups. The audit allows only propext, Classical.choice and Quot.sound.
+
+## Optional individual checks
+
+    python3 verify.py --mathlib "$MATHLIB" --modular --replay-closure
+    python3 verify.py --mathlib "$MATHLIB" --headline --replay-closure
+    python3 verify.py --mathlib "$MATHLIB" --rational-rates --replay
+    python3 verify.py --mathlib "$MATHLIB" --finite-abelian --replay-closure
+    python3 verify.py --mathlib "$MATHLIB" --finite-collision --jobs 1 --replay-closure
+    python3 verify.py --mathlib "$MATHLIB" --allocator-components --replay-closure
+    python3 verify.py --mathlib "$MATHLIB" --qracm-components --replay-closure
 """
 
 
