@@ -1,0 +1,4 @@
+Block end 0.145 rates 0.1450000000 0.2131205304 0.2301846558 0.2472487813
+Block end 0.152 rates 0.1596000000 0.2342906856 0.2418740855 0.2494574854
+All endpoint and derivative bounds passed.
+Direct comparisons 204 planted label recoveries 51 of 51

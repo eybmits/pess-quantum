@@ -1,0 +1,51 @@
+decoder outer y z r 0.897450579351 0.890506315568 0.629124548546
+extra entropy V Z 0.046236354287 0.053180166631
+Known-target recovery
+  outer guard                      0.314562274273
+  inner V guard                    0.314563344316
+  inner Z guard                    0.254833278441
+  DP V                             0.314564224006
+  DP Z                             0.314562575070
+  V child list                     0.314561354816
+  Z child list                     0.314561953565
+  V raw matches                    0.314562385093
+  Z raw matches                    0.314561933654
+  oversized Z group                0.092471651640
+  final matching                   0.314561856626
+  smallest margin 3.57759936768e-05
+short low-surplus branch, decoder 0.2497924
+endpoint A, h r 0.552232866402 0.276116058705
+A, including small modular instances
+  inner DP                         0.000000000000
+  inner guard                      0.000000000000
+  outer guard                      0.138058029352
+  initial children                 0.276116433201
+  generated side                   0.276116807698
+  final matches                    0.276115674100
+  direct DP                        0.276116058705
+  smallest margin 1.92302274948e-07
+modular exponent upper .355767
+endpoint B, h r j e 0.770772851515 0.448045703030 0.263761225448 0.043438649892
+B
+  inner DP                         0.263761225448
+  inner guard                      0.242977845008
+  outer guard                      0.224022851515
+  initial children                 0.275225137979
+  generated side                   0.275265798377
+  final matches                    0.275300000000
+  smallest margin 0.000817
+thinning charge at A and B 0.500000192302 0.859072851515
+budget for those charges 276117/500000 1
+large fixed-mass endpoint time max 0.2753
+Additional sub-quarter cases
+  direct modular at .702           0.249748434000
+  small surplus recovery           0.249792400000
+  small surplus sampling           0.249900000000
+  large surplus initial lists      0.249546581610
+  large surplus side               0.249580926456
+  large surplus root               0.249100000000
+  large surplus DP                 0.234700965182
+  large surplus outer guard        0.242106600972
+  large surplus inner guard        0.236336706602
+  smallest margin 0
+restricted price floor strictly between .2761163886 and .2761163887

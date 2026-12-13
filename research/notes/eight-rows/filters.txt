@@ -1,0 +1,10 @@
+Exact projection checks 478
+Exact CRT and parity classes 210 equal counts 105
+Random labels, n 12 support 2 one trial successes 27 of 400 mechanism only
+Random labels, n 14 support 3 one trial successes 37 of 400 mechanism only
+Random labels, n 16 support 4 one trial successes 31 of 400 mechanism only
+Random labels, n 20 support 5 one trial successes 54 of 400 mechanism only
+Random labels, n 14 support 2 one trial successes 25 of 400 inside cutoff
+Random labels, n 20 support 3 one trial successes 34 of 400 inside cutoff
+Random labels, n 27 support 4 one trial successes 25 of 400 inside cutoff
+Random labels, n 33 support 5 one trial successes 33 of 400 inside cutoff

@@ -1,0 +1,10 @@
+Exhaustive prefix histograms 30
+n 40 prefix excess formula verified
+n 60 prefix excess formula verified
+n 80 certified energy fraction above cap > 0.1872
+n 100 certified energy fraction above cap > 0.2187
+n 120 certified energy fraction above cap > 0.2343
+n 160 certified energy fraction above cap > 0.246
+n 200 certified energy fraction above cap > 0.249
+n 400 certified energy fraction above cap > 0.2499
+n 1000 certified energy fraction above cap > 0.2499

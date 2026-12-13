@@ -1,0 +1,2 @@
+signed pair reconstructions 59049
+signed cases 40 assignments 821248 matches 9553 nonzero valid 3677 with opposite extras in first pair 148

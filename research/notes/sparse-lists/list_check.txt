@@ -1,0 +1,22 @@
+Exact checks 40 raw assignments 260608 root matches 3575 valid nonzero 1355
+n 16 k 1 P (17, 19, 23) ordered first trial 2/15 aborts 0 peak 22
+n 16 k 1 P (17, 19, 23) iid first trial 4/15 aborts 0 peak 24
+n 16 k 1 P (17, 19, 23) specific first trial 0/15 aborts 0 peak 21
+n 24 k 1 P (37, 41, 43) ordered first trial 4/15 aborts 0 peak 44
+n 24 k 1 P (37, 41, 43) iid first trial 8/15 aborts 0 peak 55
+n 24 k 1 P (37, 41, 43) specific first trial 0/15 aborts 0 peak 47
+n 32 k 1 P (83, 89, 97) ordered first trial 4/15 aborts 0 peak 102
+n 32 k 1 P (83, 89, 97) iid first trial 3/15 aborts 0 peak 124
+n 32 k 1 P (83, 89, 97) specific first trial 0/15 aborts 0 peak 100
+n 40 k 1 P (179, 181, 191) ordered first trial 0/15 aborts 0 peak 248
+n 40 k 1 P (179, 181, 191) iid first trial 3/15 aborts 0 peak 248
+n 40 k 1 P (179, 181, 191) specific first trial 0/15 aborts 0 peak 249
+n 48 k 2 P (1657, 1663, 1667) ordered first trial 10/10 aborts 0 peak 2048
+n 48 k 2 P (1657, 1663, 1667) iid first trial 10/10 aborts 0 peak 2048
+n 48 k 2 P (1657, 1663, 1667) specific first trial 0/10 aborts 0 peak 2048
+n 56 k 2 P (3851, 3853, 3863) ordered first trial 6/10 aborts 0 peak 4096
+n 56 k 2 P (3851, 3853, 3863) iid first trial 5/10 aborts 0 peak 4102
+n 56 k 2 P (3851, 3853, 3863) specific first trial 0/10 aborts 0 peak 4137
+n 64 k 2 P (8783, 8803, 8807) ordered first trial 1/8 aborts 0 peak 9416
+n 64 k 2 P (8783, 8803, 8807) iid first trial 3/8 aborts 0 peak 9416
+n 64 k 2 P (8783, 8803, 8807) specific first trial 0/8 aborts 0 peak 9416

@@ -1,0 +1,3 @@
+Certified full [0,1]^2 with 1222 terminal rectangles, maximum depth 27
+Distinct corners 1455 minimum certified margin > 3.242592164498069e-08
+Within the stated family, t >= 278069/1000000 = 0.278069

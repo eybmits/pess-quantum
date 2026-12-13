@@ -1,0 +1,14 @@
+q 0.059716035575  cap 0.059717  H(cap)+cap 0.386037489060  zero-column mass 0.467933740795
+entropy of 2 rows 0.771302366905
+entropy of 4 rows 1.539275617548
+entropy of 16 rows 5.980505306427
+level 0 sum entropy 0.386032689220  conditional split 0.141809596988
+level 1 sum entropy 0.629492769917  conditional split 0.293464831124
+level 2 sum entropy 0.962191592449  conditional split 0.576840288791
+level 3 sum entropy 1.331144235777  conditional split 1.018488628446
+one row given total 0.360261374931
+one-relation example, decay exponent at least 0.1299224911
+rates in units of 1/100000
+label cost 498019 modulus product 77747 row, pair, four, eight, root [19980, 19980, 19978, 19975, 19645]
+b 0 classes 269 min gap (366, (1, 0, 0, 0, 0)) second (898, (2, 1, 0, 0, 0))
+b 1 classes 270 min gap (31, (16, 8, 4, 2, 1)) second (3732, (9, 5, 2, 1, 1))

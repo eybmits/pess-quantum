@@ -1,0 +1,18 @@
+model natural t 0.2195 p 0.053
+rare marginal 0.042099981219 < 0.0421200   H(cap) 0.251929274494 < 0.2520000
+entropy 3.414884236827 > 3.4148000   ternary law [0.2673732611, 0.4652534778, 0.2673732611]
+b 0 classes 29 min gap 573/10000 = 0.0573 at (2, 2, 1)
+b 1 classes 30 min gap 3/10000 = 0.0003 at (8, 4, 2)
+root gaps 0.122 0.122 box gap 0.3415
+model balanced t 0.2206 p 0.0546
+rare marginal 0.042748290258 < 0.0427600   H(cap) 0.254806637675 < 0.2549000
+entropy 3.427392146635 > 3.4273000   ternary law [0.25, 0.5, 0.25]
+b 0 classes 29 min gap 249/5000 = 0.0498 at (2, 2, 1)
+b 1 classes 30 min gap 7/10000 = 0.0007 at (8, 4, 2)
+root gaps 0.1176 0.1178 box gap 0.3382
+model balanced t 0.2267 p 0.059
+rare marginal 0.046369853196 < 0.0464000   H(cap) 0.270902960263 < 0.2710000
+entropy 3.515480516777 > 3.5154000   ternary law [0.25, 0.5, 0.25]
+b 0 classes 29 min gap 269/10000 = 0.0269 at (2, 2, 1)
+b 1 classes 30 min gap 217/10000 = 0.0217 at (8, 4, 2)
+root gaps 0.0932 0.0944 box gap 0.3199

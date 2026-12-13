@@ -1,0 +1,37 @@
+Reference exponents after tuning the original radii
+original ordinary bound                     0.280907671182   <   0.280908000
+original QRACM bound                        0.218976415740   <   0.218977000
+
+Ordinary memory
+relation test                               0.266503188426   <   0.266510000
+DP modulus                                  0.278069814475   <   0.278070000
+pivot list                                  0.278069900482   <   0.278070000
+target scan                                 0.278069904185   <   0.278070000
+excess sampler                              0.278069857479   <   0.278070000
+dense draws                                 0.278069871664   <   0.278070000
+class size within far surplus               0.556139714957   <   0.556139780
+modular rate                                0.357384224424   <   0.357385000
+
+QRACM
+near half table                             0.214899448975   <   0.214900000
+near sampler and two searches               0.214899333153   <   0.214900000
+half injectivity test                       0.214234098014   <   0.214900000
+large table                                 0.214886112777   <   0.214900000
+large-distance QRACM draws                  0.213733500000   <   0.214900000
+number of draws dominates M/Delta           0.189000000000   <   0.190100000
+draw budget at most M/K                     0.190100000000   <   0.381300000
+half grouping DP                            0.190600000000   <   0.214900000
+largest half label fits Q                   0.190600000000   <   0.392550000
+largest Q fits smaller half                 0.392550000000   <   0.392552500
+joint hash second moment slack             -0.000005000000   <   0.000000000
+expected matched witnesses grow            -0.000007500000   <   0.000000000
+minimum far surplus exceeds K               0.392550000000   <   0.570210000
+coarse label fits first hash                0.177651919628   <   0.177652500
+partner table                               0.214898080372   <   0.214900000
+partner search                              0.214897964550   <   0.214900000
+radius entropy 0.094882                     0.452558704951   <   0.500000000
+short test at 0.094882                      0.897929457471   <   1.000000000
+radius entropy 0.11                         0.499915958165   <   0.500000000
+short test at 0.11                          0.989999709646   <   1.000000000
+
+All inequalities passed with rational enclosures.

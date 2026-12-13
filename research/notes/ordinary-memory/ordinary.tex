@@ -1,0 +1,534 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,enumitem}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{153350}
+\definecolor{accent}{HTML}{006C69}
+\definecolor{soft}{HTML}{E8F4F2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}PESS \enspace / \enspace Quantum computation with ordinary memory}
+\fancyhead[R]{\small\sffamily\color{accent}13 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Proposed results \enspace / \enspace Independent review pending}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.5em}
+\newcommand{\hd}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\ttl}[1]{{\LARGE\sffamily\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\sub}[1]{\textbf{\color{accent}#1.}\enspace}
+\newcommand{\Ost}{O^*}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ct}[1]{\texttt{#1}}
+\newcommand{\rate}[1]{2^{#1 n}}
+\newcommand{\mi}{\mathord{-}}
+\raggedbottom
+\newcommand{\Prb}{\mathop{\rm Pr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\col}{\operatorname{cp}}
+\newcommand{\HH}{\mathsf H_2}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+{\sffamily\bfseries\color{accent}PIGEONHOLE EQUAL SUBSET SUM}\par
+{\huge\sffamily\bfseries\color{ink}The ordinary-memory exponent\par}
+{\large\sffamily\color{accent}A worst-case construction and the remaining gap to one quarter\par}
+\medskip
+\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{4pt}\hspace{6pt}\begin{minipage}{.96\linewidth}
+\textbf{Research status.} I obtain a proposed worst-case exponent of \(\mathbf{0.276117}\). A bound below \(0.25\) on every promised input remains open in this analysis. The numerical inequalities have exact checks. The algorithmic arguments need independent review and have no end-to-end Lean certificate.
+\end{minipage}\vspace{4pt}}}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Problem or guarantee & Proposed time bound\\
+\midrule
+All integer PESS instances on \(n\) weights & \(\Ost(2^{0.276117n})\)\\
+Modular PESS, \(q<2^n\) & \(\Ost(q^{0.355767})\)\\
+Fixed integer target, collision or witness on \(\ell\) bits & \(\Ost(2^{0.3146\ell})\)\\
+Distance or surplus conditions (Section 11) & \(\Ost(2^{0.2499n})\)\\
+Polynomial-space case with \(C\) decodable weights (11C) & \(\Ost(2^{n/2-C/3})\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Setting} The general algorithm uses polynomially many qubits and ordinary classical memory at most the time bound. No step queries a stored table in superposition. All probabilities of success refer to the algorithm's coins and measurements on a fixed input. All outputs are checked. Polynomial repetitions give success probability at least \(2/3\).
+
+\hd{What changes}
+A measurement can reveal a repeated residue without revealing either subset. To recover witnesses, both sides of a list search can carry signed corrections. I use the same construction at a second level to generate the lists, and prove a separate collision search when too many representations collapse to a single sum.
+
+For large surplus the algorithm first separates heavily repeated sums into many different repeated sums. It then samples a residue class and matches two independently filtered lists of binary witnesses. A second-moment bound accounts for shared components. The transition between short and full-length lists uses two fixed parameter choices.
+
+\sub{Comparison} The \href{https://arxiv.org/abs/2612.10800}{preprint} gives \(0.281\) with ordinary memory. An earlier private calculation gave \(0.278070\). The new saving is \(0.001953\) in the exponent over that calculation. The restriction proved in Section 12 applies only to the specified cost formulas. The faster coherent-memory bounds use a different resource.
+
+\sub{Starting point} \href{https://arxiv.org/abs/2612.10800}{\textit{Sampling the Excess}, arXiv:2612.10800}, excess sampler and distance reductions. This note is separate from the manuscript and proof repository.
+
+\newpage
+\ttl{1 \enspace Reductions and proof plan}
+Write \(N=2^n\). Sort the positive integer weights \(a_1\le\cdots\le a_n\) with \(\sum_i a_i\le N-2\). We need distinct binary masks of the same integer sum. A nonzero ternary vector of sum zero suffices by taking its positive and negative supports. In a reduced instance write \(g(x)=\sum_i a_ix_i\), extended linearly to signed words. In the modular problem compare sums modulo \(q<2^n\). For any of these keys let
+\[
+ F=\sum_{v:f_v>0}(f_v-1)=\#\{\text{inputs}\}-\#\{\text{attained values}\},
+ \qquad f_v=\#\{x:g(x)=v\}.
+\]
+Use the appropriate key in each count. Write \(A=\sum_i |a_i-2^{i-1}|\). Set
+\[
+ t=.276117,\qquad a=\tfrac12+t=.776117,\qquad \beta=.355767 .
+\]
+All logs are binary. A rate \(d\) means a quantity of size \(2^{dn}\) up to polynomial factors. We use \(\Ost\) to suppress polynomial factors in the original input size. Fixed numbers of rounded lengths and counts cost polynomial factors throughout.
+
+\hd{Two reductions from the preprint}
+\sub{Near} For \(N\ge8A\) one can compute a prefix of length \(\ell\) and a modulus \(q\) with \(q<2^\ell<16A\). Every modular collision lifts to a collision of the original instance. Thus when \(A\le N^a\) it will suffice to solve modular instances on at most \(an+O(1)\) bits. The rounded modular rate already gives \(a\beta<t\).
+
+\sub{Far} For \(A>N^a\), the short-list reduction gives at most \(n\) integer instances with \(M=2^\ell\) masks, \(\min(N,16A)\le M<32A\), all of whose collisions lift. At least one has \(F>M^2/((64n)^2 N)\). With \(m=\ell/n\), this means
+\[
+ a\le m\le1,\qquad F\ge 2^{\delta n}/\poly(n),\qquad \delta=2m-1.
+\]
+We run the algorithm on every list. Cases below the constant size needed by the reductions can be solved exhaustively.
+
+\hd{Proof plan}
+Section 2 handles small surplus and reduces large surplus to integer sums. Sections 3--7 give the list construction and its success proof. Section 8 handles exact targets. Section 9 proves the large-surplus estimate with thinning. Section 10 combines the bounds. Sections 11--13 give the extra promises, the restricted obstruction and verification details.
+
+\newpage
+\ttl{2 \enspace From surplus to a search problem}
+\sub{Small modular surplus} Reduce the weights to \([0,q)\). If \(F\le 2^{2tn}\), try all dyadic guesses up to the first power of two covering this threshold. For \(F\le\Gamma<2F\) the preprint's excess sampler returns a residue \(v\) with \(f_v\ge2\) with probability at least \(1/10\), in \(\Ost(\sqrt{\Gamma})\) time. This is the only quantum step for the general bound. It uses polynomially many qubits.
+
+For each returned \(v\), try all integer targets \(v+jq\), \(0\le j\le\ell\). Section 8 gives a classical search costing \(\Ost(2^{.3146\ell})\). For any fixed witness of the prescribed integer target, with inverse-polynomial probability the search either lists that witness or gives an integer collision. Fix two modular witnesses for analysis. Independent repetitions for all lifts suffice to obtain both or another collision, even when the two integer targets differ. Retain the checked outputs between trials and compare distinct masks.
+
+\sub{Large modular surplus} For \(F\ge 2^{2tn}\) append \(\lceil\log_2(\ell+1)\rceil\) weights \(q,2q,4q,\ldots\). Each original sum \(v+jq\) can be extended to \(v+\ell q\). Integer surplus is therefore at least \(F\). Two distinct expanded masks of equal sum must differ in their original bits by uniqueness of the binary extension. This adds \(O(\log n)\) bits, harmless throughout. Run both branches with time caps. No surplus oracle is used.
+
+\hd{Obtaining many distinct repeated integer values}
+Suppose integer surplus is at least \(\Delta\). Among dyadic multiplicities \([H_0,2H_0)\), \(H_0\ge2\), some tier of \(V\) values has \(V H_0\ge\Delta/\poly(n)\). Try all tiers. Let \(L_0\) be the current number of bits. For \(H_0<8L_0\) the tier suffices as it stands. Otherwise take the largest power of two \(L\le H_0/(4L_0)\). Replace each weight by
+\[
+ (L_0 L+1)a_i+t_i,\qquad t_i\ \text{independent uniform in }\{0,\ldots,L-1\}.
+\]
+Equal new sums imply equal old sums. Designate \(H_0\) masks per value for analysis. At most \(L_0 L+1\le H_0/2\) exact tag sums are possible per value. Hence at least half the designated masks lie in repeated bins. Two different masks have equal tags with probability at most \(1/L\) by fixing all but a differing bit's tag. The expected sum of squared bin sizes is at most \(V(H_0+H_0^2/L)\). Markov and Cauchy--Schwarz give at least \(V H_0/\poly(n)\) distinct repeated integer sums with constant probability. Fix one ordered pair per such sum before drawing any later randomness.
+
+\newpage
+\ttl{3 \enspace Two blocks with opposite roles}
+Write \(H(p)=-p\log p-(1-p)\log(1-p)\), with \(0\log0=0\), and \(S(p)=H(p)+p\). Binary supports of density \(p\) on \(bn\) positions have rate \(bH(p)\). Arbitrary signs on those supports raise it to \(bS(p)\).
+
+Take two blocks of lengths \(bn,cn\) with \(b+c=m\). For any binary input \(x\) construct \(x=V+Z\). The addition is coordinatewise over the integers. In this section \(p,q_0\) are flip fractions.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Block & \(V\) & \(Z\)\\
+\midrule
+First, length \(bn\) & \(x\) with fraction \(p\) flipped & \(x-V\), signed density \(p\)\\
+Second, length \(cn\) & \(x-Z\), signed density \(q_0\) & \(x\) with fraction \(q_0\) flipped\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, where \(x_i=0\) on the first block a flip produces \((1,-1)\). Where \(x_i=1\) a flip produces \((0,1)\). Thus a binary candidate and a signed correction reconstruct a valid input exactly when the componentwise sum is binary and the block counts hold.
+
+Require the indicated fractions separately on each predetermined half of each block, up to rounding. Every \(x\) still has the same number \(R\) of representations. No probabilistic assumption on the bits is necessary. Write \(y,z\) for the rates of the raw component sets, \(r\) for the rate of \(R\), and \(e\) for the excess in the raw product rate over the valid product rate. Counting supports gives
+\begin{align*}
+ y&=b+cS(q_0), &z&=c+bS(p),\\
+ r&=bH(p)+cH(q_0), &e&=y+z-r-m=bp+cq_0 .
+\end{align*}
+For multiple independent block pairs add their rates. In a symmetric pair, \(b=c=m/2\) and \(p=q_0\), so
+\[
+ y=z=h=(m+r+e)/2,\qquad r=mH(p),\qquad e=mp.
+\]
+
+\hd{Completions of a fixed component}
+For a fixed \(V\), choose the first block's flip support. Its signs are forced by \(V\). On the second block, \(Z\) is forced on the support of \(V\) and arbitrary elsewhere. This gives rate \(bH(p)+c(1-q_0)=z-e\). For fixed \(Z\) the rate is \(y-e\). In the symmetric case the bound \(h-e\) applies on both sides, including concatenations of symmetric blocks. This saving will control correlations when lists are thinned.
+
+\newpage
+\ttl{4 \enspace Generating a component from two lists}
+A component \(U\) is either \(V\) or \(Z\). Write \(B,C\) for the normalized lengths of its binary and signed parts, respectively, and \(p_0\) for its signed density. Its rate is \(h_U=B+C S(p_0)\). We need to generate components of a chosen residue without scanning their whole space. Represent each \(U\) as \(L+R'\).
+
+\sub{Binary positions} Split the binary part in half. Use Section 3 on it with both flip fractions equal to \(\lambda\). This contributes \(BH(\lambda)\) to the representation rate and \(B\lambda\) to the raw product overhead.
+
+\sub{Signed positions} On the first half, send a fraction \(d\) of the nonzeros to \(L\) and the rest to \(R'\), preserving the sign. On a fraction \(u\) of the zero positions put \((+1,-1)\), and on the rest put \((0,0)\). On the second half exchange \(d\) and \(1-d\), keeping the cancellation orientation fixed. Use \(0<d\le1/2\). The two densities of \(L\) are
+\[
+ w=p_0d+(1-p_0)u,\qquad w'=p_0(1-d)+(1-p_0)u .
+\]
+The densities of \(R'\) are reversed. The first-level half-count constraints ensure the nonzero counts used here. On any coordinate of a fixed parent each child's possible entries differ by at most one. Reversing some cancellation signs freely would lose this property.
+
+\hd{List sizes}
+Let \(J_U\) count representations of a fixed \(U\). Its rate \(j_U\), and the overhead \(\eta_U\) before checking a child's compatibility with its partner, are
+\begin{align*}
+ D_0&=p_0 H(d)+(1-p_0)H(u),\\
+ j_U&=BH(\lambda)+C D_0,\\
+ \eta_U&=B\lambda+C\big[S(w)+S(w')-S(p_0)-D_0\big].
+\end{align*}
+Each raw child set has rate \((h_U+j_U+\eta_U)/2\). Indeed, on each signed half we enumerate all signs with the indicated support size. At a join we then check the parent alphabet, support counts and the full split rule, including the orientation and counts of cancellations.
+
+\sub{Deterministic split} Some blocks only need to be divided into two pieces. Put the first half of each part in \(L\) and the other half in \(R'\), filling unused positions with zeros. Each child then costs \(h_U/2\) before filtering, with \(j_U=\eta_U=0\). One may combine this with active splits on other blocks by adding rates.
+
+\newpage
+\ttl{5 \enspace When representations have few sums}
+Filtering a first component by its sum can fail when many different representations give the same integer sum. The following auxiliary search applies to both levels. It uses no knowledge of the parent for which the failure occurs.
+
+\sub{Dichotomy} Fix any parent with \(K\) representations but fewer than \(K/2\) different integer sums of its first component. Pair these components without reuse within equal-sum groups. There are at least \(K/4\) pairs. Orient each once. Every difference is a nonzero ternary vector of sum zero, by the coordinate rules for a fixed parent. For a uniform pair, each endpoint has probability at most four times the uniform probability on representations.
+
+\sub{Random split for the search} Freshly bisect each fixed block on which a count was imposed. For a given pair the counts of each joint symbol of the parent and both representations can all be split to within a constant of half with inverse-polynomial probability. Indeed a feasible nearest-half allocation has probability equal to a product of central binomial coefficients divided by the binomial coefficient for the entire block. The number of symbol types and blocks is fixed. Averaging, with inverse-polynomial probability an inverse-polynomial fraction of pairs are so balanced. Condition the uniform pair on these balanced pairs for analysis, and let \(\mu\) be the resulting difference law. The endpoint density bound now loses only a polynomial.
+
+\hd{Weights for a block of flips}
+Consider a side of length \(b_0\) from a block with flip fraction \(p\). For a specified local difference of support \(k\), its signs and the fixed parent force the two flip indicators on those \(k\) coordinates. Say \(i\) are flips of the first endpoint and \(k-i\) of the second. On this side each endpoint has \(p b_0+O(1)\) flips. For counts \(d_1,d_2\) in this range, the two endpoint bounds contain the factors
+\[
+ \frac{\binom{b_0-k}{d_1-i}}{\binom{b_0}{d_1}},
+ \qquad
+ \frac{\binom{b_0-k}{d_2-k+i}}{\binom{b_0}{d_2}} .
+\]
+Indeed, conditioning uniform flip sets on their two side counts gives uniform choices on each side independently. In an upper bound one sums over the allowed counts and drops the probability of those counts. The same calculation works on just one side or both, and jointly across blocks.
+
+Take the geometric mean of the two bounds. By log concavity of binomial coefficients the product in the numerator is maximized at the two nearest integers to \((d_1+d_2-k)/2\). The next page turns this bound into a distribution that the search can sample.
+
+\newpage
+\ttl{6 \enspace A search that needs no parent}
+For a flip block on one side assign each signed pattern of support \(k\) the weight
+\[
+ W_{b_0}(k)=\sum_{|v-2p b_0|\le C_0}
+ \frac{\binom{b_0-k}{(v-k)/2}}{\binom{b_0}{\lfloor p b_0\rfloor}} .
+\]
+Use integer \(v\), interpreting invalid binomials as zero. Choose a fixed \(C_0\) covering the constant count errors of Section 5 and both roundings of the midpoint. Changing a binomial index by a constant costs at most a polynomial when both are valid. This weight therefore dominates the geometric-mean estimate up to a polynomial. Summing over signs and supports uses
+\[
+ \sum_k\binom{b_0}{k}2^k\binom{b_0-k}{(v-k)/2}
+ = [X^v](1+2X+X^2)^{b_0}=\binom{2b_0}{v}.
+\]
+The total weight is at most \(\poly(n)2^{b_0 H(p)}\).
+
+\sub{Other positions} In a signed half of Section 4, a difference of two left children equals the negative difference of the right children. Use the sparser child to bound its support by twice that child's support. After the fresh balanced split, allow all ternary patterns of support at most \(2w b_0+O(1)\), each with weight one. Their total is at most \(\poly(n)2^{b_0 S(2w)}\) since here \(2w<1/2\). Deterministic parts allow only the zero difference.
+
+\sub{Sampling} Multiply the weights across blocks on each side, getting \(W_1,W_2\) of total weights \(T_1,T_2\). The endpoint bounds imply \(\mu_i\le\poly(n) W_i\) for each side marginal and \(\mu\le\poly(n)W_1W_2\) jointly. For side \(i\) draw \(N_i=\max(1,\lceil T_i\rceil)\) independent patterns of law \(p_i=W_i/T_i\) by choosing support size, positions and signs. Sort and match opposite sums, also checking nonzero zero-sum patterns on each side individually.
+
+\sub{Why this works} Over the grid of draws \((U_i,V_j)\) average
+\(\mu(U_i,V_j)/(p_1(U_i)p_2(V_j))\). This has mean one. Terms in the second moment sharing no index contribute at most one in total. Terms sharing just the first contribute at most \(\sum_u\mu_1(u)^2/(N_1p_1(u))\le\poly(n)T_1/N_1\). The other side is analogous. Terms sharing both contribute at most \(\poly(n)T_1T_2/(N_1N_2)\). Cauchy--Schwarz gives inverse-polynomial success. No evaluation of \(\mu\) is needed.
+
+The outer search costs rate \(r/2\), the inner one \((BH(\lambda)+CS(2w))/2\) on active blocks. Run all searches. If any bad parent exists, fixing just one suffices. Otherwise every parent has the required diversity for the remaining proof.
+
+\newpage
+\ttl{7 \enspace Generating filtered lists}
+For integer target \(v\) use the total label \(v\bmod P\). To search a whole class use a uniform \(\gamma\bmod Q\), with \(P\mid Q\) of rates \(r\le k\), respectively. Use divisors \(P_U\mid P\) of rates \(j_U\le r\). A zero rate may use modulus one.
+
+\sub{Moduli} Sort the required rates and form successive prefix products of independent uniform primes, using a dyadic scale for each rate increment. Subdivide increments into a constant number of pieces within the time budget for sieving. Rounding prime bit lengths changes rates only by \(O(\log n/n)\). One can equally use the exact representation counts to choose the bit lengths. For any fixed nonzero integer difference of polynomial bit length the probability of divisibility by any such product of rate \(z_0\) is at most \(\poly(n)2^{-z_0 n}\). Each prime separately must divide the difference, which has polynomially many prime factors. The draws are independent, even when intervals overlap. No independence of nested products is used.
+
+\sub{Labels} Choose \(\alpha\) uniform modulo \(P\) for \(V\). Assign \(Z\) the complementary label modulo \(P\), using \(v\) or \(\gamma\). For each \(U\) of assigned label \(\alpha_U\), choose independently a uniform \(\beta_U\bmod P_U\). Generate left and right children with respective sum labels \(\beta_U,\alpha_U-\beta_U\bmod P_U\).
+
+\sub{Optional thinning} For rate \(s\) take \(L=3^{\lfloor sn/\log_2 3\rfloor}\). Independently for each list choose a uniform affine map from the component vector modulo three to \(\log_3 L\) coordinates over \(\mathbb F_3\). Require a zero output. This passes with probability \(1/L\) and gives independent outputs on distinct ternary vectors. One can implement the condition inside a join by matching the two linear parts against the negative offset. The rule is automatic for \(s=0\).
+
+\hd{Work before the last join}
+Generate children by classical dynamic programming on position, remaining counts and residue. There are polynomially many counts and \(P_U\) residues. Unranking or traversing nonempty branches costs polynomial time per output. Sort to join on the sum modulo \(P\) and the affine condition. Check compatibility and deduplicate by the full vector. The expected work rates are
+\[
+ \underbrace{j_U}_{\text{table}},\qquad
+ \underbrace{(h_U-j_U+\eta_U)/2}_{\text{each child list}},\qquad
+ \underbrace{h_U-r+\eta_U-s}_{\text{raw joined pairs}} .
+\]
+Each raw pair requires the parent label, one child label and the affine condition, costing a factor \(1/(P P_U L)\). The mean deduplicated list size is at most \(\Ost(2^{(h_U-r-s)n})\) by the parent label and affine condition alone.
+
+\newpage
+\ttl{7A \enspace Coverage of one prescribed mask}
+Assume the diversity condition of Sections 5--6 throughout. We first ignore thinning and work caps. Fix a binary \(x\). For the exact search take \(v=g(x)\). For the class search set \(\gamma=g(x)\bmod Q\) after choosing the moduli. This is a way to analyze the run for a designated mask. Section 9 charges the probability of guessing its class.
+
+\sub{Outer representation} Choose one first component from each distinct integer sum among the \(R\) representations of \(x\). At least \(R/2\) remain, fixed before the prime draws. Let \(C\) count ordered agreements of their sums modulo \(P\), including the diagonal. The divisor estimate gives
+\[
+ \E C\le R+\poly(n)R^2 2^{-rn}\le\poly(n)R .
+\]
+Thus except with probability at most \(1/20\) over primes we have \(C\le\poly(n) R\). The polynomial can be increased to make the exceptional probability smaller.
+
+\sub{Both child searches} For a fixed component \(U\), the same argument with its \(J_U\) representations and \(P_U\) bounds the ordered agreements by \(\poly(n)J_U\) except with arbitrarily small constant probability. On good primes, Cauchy--Schwarz gives at least \(J_U/\poly(n)\) distinct child labels. The complementary child's residue is automatic when the parent label is correct. The deterministic split uses only one child label and always works.
+
+Average the two child failure indicators across the previously fixed outer representatives. Taking each failure probability below \(1/200\), Markov shows that except with probability at most \(1/20\) fewer than a quarter of those representatives have a bad child search. This step averages over primes before choosing any labels. It does not expose a child prime conditionally on a parent selection.
+
+\sub{Choosing labels} On these joint good events there are \(\Omega(R)\) remaining representations and at most \(\poly(n) R\) ordered outer agreements. Cauchy--Schwarz again yields \(P/\poly(n)\) usable outer labels. A uniform \(\alpha\) succeeds with inverse-polynomial probability. Choose one suitable representation for analysis after \(\alpha\). Both independent child labels succeed with inverse-polynomial probability. Hence \(x\) is covered.
+
+Two prescribed masks can use common primes and independent label trials. A union bound gives simultaneous good primes with constant probability. In the class search they will be used only for masks of the same integer sum, so the common total class is the right one for both. In particular no random-input or random-sum assumption enters this estimate.
+
+\newpage
+\ttl{8 \enspace A prescribed integer target}
+Here use \(\ell\) in place of \(n\) for the rates, with \(m=1\) and \(s=0\). For any fixed witness of a given target \(v\), the algorithm returns a list containing it or produces a collision with inverse-polynomial probability. The collision can have a different sum. This is a sufficient guarantee for the modular problem because any such collision already solves it.
+
+\sub{Last join} Group the deduplicated \(Z\) list by exact integer sum. Each \(Z\) has \(d_0=bp\ell+O(1)\) signed positions among the first \(b\ell\) coordinates. Extend these signs arbitrarily to a full sign assignment on the first block. Each \(Z\) admits \(2^{b\ell-d_0}\) such assignments. If any group has more than \(2^{d_0}\) members, two of its first \(2^{d_0}+1\) members admit a common assignment. Their difference is nonzero and ternary, since signs never oppose and the other block is binary. Check all pairs in that one group and return the resulting collision.
+
+Otherwise for each \(V\), enumerate the at most \(2^{d_0}\) matches of exact sum \(v-g(V)\). Check binary compatibility and output every valid mask. Section 7A gives coverage. The two extra costs have rates \(2bp\) and \(y-r+bp\), the latter using the size of the deduplicated \(V\) list.
+
+\hd{Parameters and charges}
+Use \(b=.353566,\ c=1-b,\ p=.13077,\ q_0=.174181\). Both inner splits are active.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Component & \(B\) & \(C\) & \(p_0\) & \(\lambda\) & \(d\) & \(u\)\\
+\midrule
+\(V\)&\(b\)&\(c\)&\(q_0\)&.099182&.347462&.010459\\
+\(Z\)&\(c\)&\(b\)&\(p\)&.076607&.5&.005949\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(r\simeq.62912455\), \(y\simeq.89745058\) and \(z\simeq.89050632\). Split the large modulus into small prime factors as in Section 7. The following entries are rounded up.
+\begin{center}
+\begin{tabular}{@{}lrr@{\qquad}lr@{}}
+\toprule
+Per component & \(V\) & \(Z\) & Other charges & Rate\\
+\midrule
+Inner search & .314564 & .254834 & Outer search & .314563\\
+Count table & .314565 & .314563 & Excess group & .092472\\
+Child list & .314562 & .314562 & Final join & .314562\\
+Raw join & .314563 & .314562 & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+All charges are below \(0.3146\). Cap each stage as described in Section 9A. A single target may have many witnesses. Coverage is per fixed witness, and the algorithm can finish on a different verified collision at any time.
+
+\newpage
+\ttl{9 \enspace A residue class with many possible hits}
+Suppose Section 2 supplied \(D\ge2^{\delta n}/\poly(n)\) designated pairs on distinct integer sums. The algorithm does not know these pairs. Use symmetric blocks, \(h=y=z\). Draw common moduli and one uniform \(\gamma\bmod Q\), then make two independent label trials with that total residue. Generate the \(V,Z\) lists in each trial, with independent affine filters for all four lists. Join \(V,Z\) by total residue modulo \(Q\), check binary compatibility, and sort the resulting masks by integer sum. Look for an equal sum across trials with two distinct masks, keeping up to two different masks per sum on each side.
+
+\sub{Final work} For any fixed raw pair \(V,Z\), matching requires its total class, the correct first-component label and two tags. This costs a factor \(1/(QP L^2)\). The mean number of raw pairs inspected per trial is therefore at most
+\[
+ \Ost(2^{(2h-k-r-2s)n})=\Ost(2^{(m+e-k-2s)n}).
+\]
+One must join on the total residue before checking individual pairs. The lists are sorted by that key. The later exact-sum check can also use sorted runs.
+
+\hd{Success after thinning}
+Analyze both trials with the tags initially absent and with no caps. For each designated pair \((x_i,x_i')\) that is covered in its proper order, select one representing quadruple \((V_i,Z_i,V'_i,Z'_i)\) before exposing any tags. The deterministic order of choice is immaterial. Passing all four tags preserves this quadruple even though the actual algorithm applies the tags earlier. Let \(W\) count designated pairs whose selected quadruples survive. Section 7A gives, with \(Q_0=2^{kn}\) the nominal size,
+\[
+ \E W\ \ge\ \frac{D}{\poly(n) Q_0 L^4}.
+\]
+Indeed on good primes the chance of the right class is \(1/Q\), independent of the two trials' labels, and \(Q\) differs from \(Q_0\) by polynomial factors at most.
+
+\sub{Second moment} Diagonal terms in \(\E W^2\) are at most \(\Ost(D/(Q_0L^4))\). For two different designated sums, the chance of agreement modulo \(Q\) and then of hitting the chosen residue is at most \(\poly(n)/Q_0^2\). If none of the four component positions is shared, the two selected quadruples pass all their tags with probability \(L^{-8}\), since each list has a pairwise independent hash and the lists use independent seeds. Thus these terms contribute at most \(\Ost(D^2/(Q_0^2 L^8))\). The shared case needs a separate bound.
+
+\newpage
+\ttl{9A \enspace Shared components and time caps}
+For two designated pairs of different sums, both components in a single trial cannot coincide. Otherwise their binary masks and sums would coincide too. They can share at most one position in each trial. The joint tag probability is therefore at most \(L^{-6}\).
+
+\sub{Counting possible sharing} Bound the number of ordered pairs sharing \(V\) in the first trial before tags. Choose the first designated pair in \(D\) ways and one of its first mask's \(R\) representations. A fixed \(V\) has at most \(\Ost(2^{(h-e)n})\) completions by Section 3. Each completion gives one mask. A mask belongs to at most one designated pair in that position, because their integer sums are distinct.
+
+For each of those choices, both different sums must agree modulo \(Q\), and their class must be selected. Moreover the uniform outer label must take the unique value for the shared \(V\). For a shared \(Z\) the complementary label is just as restrictive. These are necessary events, even though the selected representations depend on the random choices. A union bound over the four positions therefore gives expected count at most
+\[
+ \Ost\!\left(\frac{D R\,2^{(h-e)n}}{2^{rn}Q_0^2}\right)
+ =\Ost\!\left(\frac{D\,2^{(h-e)n}}{Q_0^2}\right).
+\]
+No further label constraints are charged. Combining the three classes of terms shows
+\[
+ \frac{\E W^2}{(\E W)^2}
+ \ \le\ \poly(n)\left(1+\frac{Q_0 L^4}{D}
+               +\frac{2^{(h-e)n}L^2}{D}\right).
+\]
+Thus Cauchy--Schwarz gives inverse-polynomial probability of a collision provided
+\[
+ \boxed{\quad k+4s\le\delta,\qquad h-e+2s\le\delta.\quad}
+\]
+If \(s=0\), the nonsharing bound already applies to every distinct pair, so the second inequality is unnecessary.
+
+\hd{Capping all work}
+Analyze uncapped searches first. Tables have deterministic bounds. Each expected list size and each raw join count has the stated bound before conditioning on success. Cap them at sufficiently large polynomial multiples of those bounds. Markov and a union bound make the probability of any overflow smaller than half the guaranteed success probability. An overflow aborts that attempt. Uniform discrete draws can use rejection from binary strings with linear retry limits per draw. The resulting exponentially small error can be made negligible across all draws. This argument also applies to Section 8, including the deduplicated list size. Use separate caps for every guess, so a failed guess has bounded cost too. Polynomially many independent attempts then amplify success, and explicit checks preclude false answers.
+
+\newpage
+\ttl{10 \enspace A uniform bound for all lengths}
+\sub{Far lists} Normalize lengths to the original \(n\). Use two symmetric constructions with the following rates. The first uses a deterministic inner split. In the second the same active parameters apply to both components.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Endpoint & \(m\)& \(p\)& \(\lambda\)& \(d\)& \(u\)& \(s\)& \(k\)& \(\delta\)\\
+\midrule
+A & .776117&.0673&\multicolumn{3}{c}{deterministic}&0&.552234&.552234\\
+B & 1&.0935&.0805&.5&.00345&.0909&.6364&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+At each endpoint \(j_U\le r\le k\), \(k+4s=\delta\), and \(h-e+2s\le\delta\). For the last inequality the left sides are below \(.500001\) and \(.859073\), respectively. These are upper bounds for the work rates rounded outwards.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Work & A & B\\
+\midrule
+Outer auxiliary search \(r/2\) & .1380581 & .2240229\\
+Inner auxiliary search & 0 & .2429779\\
+Child counting table \(j_U\) & 0 & .2637613\\
+Child list \((h-j_U+\eta_U)/2\) & .2761165 & .2752252\\
+Component join \(h-r+\eta_U-s\) & .2761169 & .2752658\\
+Final join \(m+e-k-2s\) & .2761157 & .2753000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For any \(m\in[a,1]\), put \(\theta=(m-a)/(1-a)\). Allocate \(a(1-\theta)n\) bits to A and \(\theta n\) bits to B. Concatenate the respective block constructions and add their rates with coefficients \(1-\theta,\theta\). Use one common set of total moduli and labels. Thus every displayed work charge and every required inequality interpolates linearly, with \(\delta=2m-1\). This handles the whole far branch at rate \(t\).
+
+\sub{Modular and near} For a modular problem use just \(\ell=\lfloor\log q\rfloor+1\) available bits. Take the small/large threshold \(2^{2\beta\ell}\) in Section 2. Target recovery costs rate \(.3146<\beta\) per bit. In the large branch use the A construction scaled to \(\ell\), with \(k=2\beta\) per bit. Generate each component directly by counting modulo \(P\), at rates \(H(p)\) and \((1+p-H(p))/2\) for table and output. The final join costs \(1+p-2\beta\). Each is below \(\beta\) by the exact checks. The extra \(O(\log n)\) bits change costs only polynomially. This proves the proposed \(\Ost(q^\beta)\) bound. Since \(a\beta=.276116816739<t\), Section 1 completes the integer case.
+
+\newpage
+\ttl{11 \enspace Where the quarter is beaten}
+Let \(t_0=.2499\). The following are sufficient conditions on a fixed input. The first two use the prefix and modulus of Section 1, with weights reduced modulo \(q\). In the second, \(F\) is the surplus of this modular instance before any shortening or tagging. Only branches with the smaller time cap need be run on these promises.
+
+\hd{Short prefixes}
+For \(A\le 2^{.702n}\), the modular result alone gives rate
+\[
+ .702\cdot .355767=.249748434<t_0 .
+\]
+This covers every surplus in this distance range, including the case of one repeated pair.
+
+\hd{A larger distance range, with a surplus condition}
+For \(A\le 2^{.794n}\) we have \(\ell\le .794n+O(1)\). Either of the two conditions
+\[
+  F\le 2^{.4998n}\qquad\text{or}\qquad F\ge 2^{.664n}
+\]
+suffices. In the first case plain sampling costs at most \(2^{.2499n}\) up to polynomial factors. The exact recovery rate is at most \(.794\cdot .3146=.2497924\).
+
+In the second case extend the instance and separate repeated sums as in Section 2. Use one symmetric pair with \(p=.15\), inner parameters \(\lambda=.0757,\ d=.5,\ u=.00753\), no thinning and \(k=.664\) normalized to \(n\). Since \(s=0\) only the first inequality of Section 9A is needed. The work rates increase with \(m\), so use \(m=.794\) for upper bounds.
+\begin{center}
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Charge & Upper bound & Charge & Upper bound\\
+\midrule
+Outer search & .242107 & Children & .249547\\
+Inner search & .236337 & Component join & .249581\\
+Inner table & .234701 & Final join & .249100\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{A continuous version} The last argument also works if \(m=\ell/n\le.794+O(1/n)\), \(m\ge.702\), and \(F\ge2^{(1.15m-.2499)n}/\poly(n)\). Set \(k=1.15m-.2499\). Indeed \(r=mH(.15)<k\) on this interval, the other list charges are unchanged and the final join has rate \(.2499\). At \(m=.75\) this condition is \(F\ge2^{.6126n}/\poly(n)\).
+
+These are sufficient conditions only. The interval between the two surplus regimes and longer lists are where the simple argument leaves work to do.
+
+\newpage
+\ttl{11A \enspace A spectral condition for faster sampling}
+There is a further sufficient condition for the shorter time cap with \(\ell\le .794n+O(1)\). It concerns the Fourier transform used by the quantum sampler. Set \(T=2^{.2499n}\). Define, on the modular instance,
+\[
+ E_v=f_v-1,\qquad X_j=\sum_v E_v\,\exp(2\pi i jv/q).
+\]
+Here \(\sum_j |X_j|^2=q\|E\|_2^2\). At least half the squared norm of \(E\) lies on repeated residues, since its positive entries sum to \(F\), are integers, and there are at most \(F\) entries equal to \(-1\).
+
+\sub{Sufficient condition} Suppose there exists a number \(\Lambda\) such that
+\[
+ 1\le\Lambda\le T\|E\|_2,\qquad
+ \sum_{|X_j|>\Lambda}|X_j|^2\le \tfrac1{16}q\|E\|_2^2 .
+\]
+One need not know \(\Lambda\). Try dyadic caps \(C\) from \(1\) through the first power of two at least \(2^{\ell+1}\). If \(\Lambda\) is larger, replacing it by \(2^{\ell+1}\) works since \(\max_j |X_j|\le2F\le2^{\ell+1}\). One guess therefore satisfies \(\Lambda\le C<2\Lambda\).
+
+\sub{Clipped loading} Project each complex \(X_j\) to the closed disk of radius \(C\), obtaining \(Y_j\). This radial projection is continuous and nonexpansive. Compute \(X_j\) using \(X_0=2^\ell-q\) and \(\prod_i(1+\exp(2\pi i ja_i/q))\) for \(j\ne0\). Load flag amplitude \(Y_j/C\) instead of \(X_j/C\). The extra arithmetic needs only polynomial precision. For example, exponentially small absolute error survives exponential amplification time by choosing the precision constant large enough, as in the preprint's sampler. Projection avoids a discontinuous threshold comparison.
+
+Let \(E'\) be the inverse transform of \(Y\) with the same conventions. Parseval gives \(\|E'-E\|_2\le\|E\|_2/4\), so \(\|E'\|_2\ge3\|E\|_2/4\). The loading success probability is \(\|E'\|_2^2/C^2\ge9/(64T^2)\). Capped amplitude amplification takes \(O(T)\) rounds. With \(\Pi\) projecting onto repeated residues, the conditional probability of a shared residue is at least
+\[
+ \|\Pi E'\|_2^2/\|E'\|_2^2\ge (1/\sqrt2-1/4)^2
+\]
+since projection decreases total norm. Recover the witnesses as before. In particular \(2F\le T\|E\|_2\) suffices even without clipping. There is no proof here that the spectral condition always holds.
+
+\newpage
+\ttl{11B \enspace A stress test for the spectral condition}
+The condition of Section 11A can fail in the gap between the two surplus regimes. Here is an explicit family for the prefix choice in the near reduction. Take large multiples \(n\) of 20 and set
+\[
+ \ell=3n/4,\quad M=2^\ell,\quad b=M/64,\quad D=2^{11n/20},
+ \quad q=M-D .
+\]
+Begin with the binary powers through \(2^{n-1}\). Make the following three replacements and sort.
+\[
+ b\longmapsto 3b,\qquad M\longmapsto M-D,\qquad
+ 2^{n-1}\longmapsto 2^{n-1}-(2b-D+1).
+\]
+The total decreases by one to \(2^n-2\). The first change swaps the order of the modified weight and \(2b\), giving two positive deviations of \(b\) each. Thus \(A=4b+1\), and \(8A\le M<16A\). The prefix of length \(\ell\) has positive deviation. Its next weight is the first later one with negative deviation, so the modulus in the preprint's near reduction is \(q\).
+
+\sub{Residues} The prefix has the integer sums in \([0,M)\) with the interval \([b,2b)\) replaced by \([M+b,M+2b)\), each once. Indeed each binary mask using \(b\) has its sum translated up by \(2b\). All intervals except the first and the last cancel in this description. Reducing modulo \(q\) gives
+\[
+ E=\one_{[0,D)}-\one_{[b,b+D)}+\one_{[2b,2b+D)} .
+\]
+The intervals are disjoint for large \(n\). Hence \(F=2D\), \(\|E\|_2^2=3D\), and \(m=.75\). This sits strictly between the small-surplus threshold and the continuous large-surplus threshold of Section 11.
+
+\sub{Fourier mass} Write \(z=\exp(2\pi i j/q)\), so \(X_j=(1-z^b+z^{2b})\sum_{d=0}^{D-1} z^d\). On the circular band \(|j|\le q/(2D)\) the geometric sum has magnitude at least \(2D/\pi>D/2\) by the sine formula, including its limit at zero. The band size is \(B=q/D=2^{n/5}-1\), an odd integer. The sum of \(|1-z^b+z^{2b}|^2\) there is at least \(3B-160\). Indeed the sums of \(z^b,z^{2b}\) over the band have magnitudes at most \(q/(2b)\le32\) and \(q/(4b)\le16\) by the geometric series and \(\sin(\pi x)\ge2x\) on \([0,1/2]\). Their real parts have coefficients \(-4,2\).
+
+Since \(\Lambda^2\le3D\,2^{n/2}\), the fraction of total energy above any admissible cap is at least
+\[
+ \frac{(3B-160)D^2/4-B\cdot3D\,2^{n/2}}{3qD}
+ =\frac14-\frac{40}{3B}-2^{-n/20}>\frac1{16}\qquad(n\ge80).
+\]
+Thus the condition fails. Here residue zero is visibly repeated, so the example demonstrates a limitation of that sufficient condition alone.
+
+\newpage
+\ttl{11C \enspace A polynomial-space result}
+\sub{Claim} Suppose a set of \(C\) original weights has injective integer subset sums with a polynomial-time inverse. Assume the set and inverse are given or can be found in polynomial time. Then for \emph{every} such PESS input we can use polynomial space and time
+\[
+ \boxed{\quad\Ost(2^{\,n/2-C/3}) .\quad}
+\]
+In particular \(C\ge .7503n\) gives rate \(.2499\), and any fixed fraction above \(3/4\) gives a strict improvement over \(1/4\). This result is independent of the list constructions.
+
+\sub{Key observation} Restrict the set to any sublist by requiring the recovered bits outside the sublist to be zero. Verify every inverse by evaluating the sum, so arbitrary behavior off its image is harmless. On a domain of \(\ell\) bits with \(u\) bits outside the decodable set, search over a first full mask \(x\) and the \(u\) outside bits of a second mask \(y\). Compute the required remaining integer sum, invert it and check \(y\ne x\). For a modular prefix try each possible integer lift of the desired residue as an extra search index. The near reduction keeps the original prefix sums below \(2q\), so there are at most two lifts.
+
+Each ordered collision gives a distinct marked address. Thus there are at least \(F\) marked addresses, and with a lower guess \(\Delta\le F\), capped Grover search takes \(\Ost(2^{(\ell+u)/2}/\sqrt\Delta)\). The predicate has a polynomial-size reversible implementation. For a known repeated value one instead searches just the outside bits and lifts, then repeats excluding the first mask. This costs \(\Ost(2^{u/2})\).
+
+\hd{Combining the two surplus regimes}
+Put \(T=2^{n/2-C/3}\). If \(A\le 2^{n-C/3}\), the near reduction gives \(\ell\le n-C/3+O(1)\) with \(u\le n-C\). In this branch \(\ell+u\le 4\log T+O(1)\). For \(F\le T^2\) use the ordinary sampler and known-value search. For \(F\ge T^2\) use the pair search with \(\Delta\) of order \(T^2\). Both cost \(\Ost(T)\).
+
+For \(A>2^{n-C/3}\), use the original integer instance. The distance inequality \(A<2nF\) from the preprint gives \(F>2^{n-C/3}/(2n)\). Pair search with \(\ell=n,\ u=n-C\) costs
+\[
+ \Ost\!\left(2^{(2n-C-(n-C/3))/2}\right)=\Ost(T).
+\]
+The case \(2^n<8A\) where the near reduction is unavailable can always use this same far estimate up to a constant factor. The algorithm uses only the ordinary sampler and Grover search, with no exponentially large table of any kind.
+
+\newpage
+\ttl{11D \enspace Finding the decodable weights}
+The condition of Section 11C can be checked directly in several useful cases. The following two tests run in polynomial time, so one can try both and use the larger set.
+
+\hd{A superincreasing subsequence}
+In sorted order, keep the next weight whenever it exceeds the sum of all weights kept so far. The resulting list has maximum cardinality among superincreasing subsequences. For any proposed subsequence, the first greedy choice is no later and no larger than its first choice. Inductively the greedy running sum is no larger, and the next proposed choice is therefore feasible if it has not already been reached. This proves the claim coordinate by coordinate.
+
+Decode from largest to smallest. If the remaining target reaches the current weight, that weight must be used because all smaller ones sum to less. Subtract it in this case. Reject if a nonzero remainder survives the last step. This works over the integers even if the modular reduction has merged some of the sums. The pair search supplies the possible integer lifts explicitly.
+
+\hd{Distinct powers of two dividing the weights}
+For a positive integer \(v\), let \(\nu_2(v)\) be the largest \(j\) for which \(2^j\) divides \(v\). Keep one weight for each distinct valuation. In order of increasing valuation \(j\), read bit \(j\) of the remaining target. This bit determines whether the current weight occurs since all later weights are divisible by \(2^{j+1}\). If it occurs, subtract it. Check the final sum. This proves injectivity and gives a polynomial-time inverse.
+
+\hd{What this resolves}
+In the family of Section 11B at least \(n-3\) weights are unchanged binary powers, so either test finds at least \(n-3\) decodable positions. Thus the family violating the spectral condition has a polynomial-space solution of rate at most \(1/6+O(1/n)\) by Section 11C alone. A direct check of residue zero also works there.
+
+The parameter \(C\) concerns \emph{one} set of weights that can be decoded together. Two overlapping sets cannot simply be counted twice. The construction gives no guarantee of finding \(C>3n/4\) in general. For example, among weights in a common interval \([B,2B)\) any superincreasing subsequence has length at most two, and if all weights are odd the second test keeps just one. Such inputs may admit other fast algorithms.
+
+\sub{Next question} A sufficient extension would be to find a large decodable set whenever the other short-list methods fail, or to exploit a partial inverse with a rigorously bounded search cost. The present analysis leaves these possibilities open.
+
+\newpage
+\ttl{12 \enspace The obstruction in this cost model}
+Consider any threshold scheme with the following charges. For modular short lists it uses the plain sampler through surplus rate \(2t'\) and the many-sum method from there. For far lists it uses the guaranteed rate \(\delta=2m-1\). On the many-sum side it charges the symmetric two-component construction of Section 3, independent thinning at rate \(s\) and enumeration of raw final matches. The desired time rate is \(t'\).
+
+At \(m_0=1/2+t'\) both surplus prescriptions give \(\delta=2t'\). Even if the distance threshold is moved, one of the two branches must be budgeted at this crossover under these rules. Ignore all child costs and allow free generation up to the nominal filtered component size. Let \(p\) denote the mean flip fraction weighted by block length. By concavity of \(H\), \(r\le m_0 H(p)\) while \(e=m_0 p\). The charged component size and raw final matches impose
+\begin{align*}
+ 2t'&\ge m_0(1-H(p)+p)-2s,\\
+ t'&\ge m_0(1+p)-\delta+2s,
+\end{align*}
+where the second line uses \(k+4s\le\delta\). Consequently
+\[
+ 3t'\ge m_0(1+p),\qquad 5t'\ge m_0(2-H(p)+2p).
+\]
+Let \(p_*\) be the small root of \(3H(p_*)=1+p_*\), bracketed by
+\[
+ .06730018597<p_*<.06730018598 .
+\]
+For \(p\ge p_*\) the first inequality suffices. For \(p\le p_*\) use the second, since \(2-H(p)+2p\) is decreasing there by \(H'(p)=\log((1-p)/p)>2\). The two give the same cost at the root. Writing \(B_*=(1+p_*)/3\), we obtain
+\[
+ t'\ge (1/2+t')B_*,
+ \qquad t'\ge\frac{B_*}{2(1-B_*)}=.2761163886\ldots .
+\]
+
+\hd{Implication for the research target}
+The construction is within \(0.000001\) of this restricted floor. Altering the child split cannot close the remaining gap of about \(0.0261\). This is a lower bound on the specified charges only. It makes no claim about the intrinsic complexity of PESS. Even if the raw overhead \(e\) could be eliminated entirely, at \(t'=1/4\) the final output charge \(m_0-\delta=1/4\) alone would exhaust the budget. Reaching strictly below a quarter needs a way around at least one of these charges or surplus prescriptions.
+
+\newpage
+\ttl{13 \enspace Evidence and reproduction}
+\sub{Status} The argument uses the preprint's reductions and plain quantum excess sampler as inputs. The proposed improvements are mathematical arguments in this note. The accompanying checks cover selected calculations and finite examples. They do not certify the full proof, give a practical running time, or establish priority.
+
+\hd{What the archive checks}
+\begin{itemize}[itemsep=5pt]
+\item \ct{bounds.py} uses rational interval arithmetic for all entropy and work-rate comparisons, including the restricted floor. On \(x\in[1,2]\) put \(v=(x-1)/(x+1)\). It bounds \(\ln x\) by the sum of \(2v^i/i\) over odd \(i\le61\), with remainder at most \(2v^{63}/(63(1-v^2))\). Base-two logs use interval division and powers of two. Floats are used only for display.
+\item \ct{instances.py} enumerates small signed lists and compares the valid joins with direct representations. It checks the auxiliary search's counting identity, group handling, pairwise tag independence and the fixed-component degree. One hundred planted searches compare filtered joins with exhaustive enumeration. Planting tests correctness of the enumeration, without estimating the probability that a random label succeeds.
+\item \ct{spectrum.py} compares the three-interval formula with the actual reduced multisets for small instances, then checks the Fourier energy calculation on progressively larger symbolic instances.
+\item \ct{core.py} checks both inverses of Section 11D and verifies the counts of marked addresses in 280 small integer and modular cases.
+\item \ct{Budget.lean} is a separate arithmetic check of the interpolated bounds and the crossover calculation from rational premises. The premises about list sizes, success probabilities, entropy and the quantum subroutine are outside this Lean check.
+\end{itemize}
+
+\hd{Reproducing the calculations}
+Run the four Python files with assertions enabled. They use only the standard library. Run \ct{lean Budget.lean} with Lean 4 and its standard library. To rebuild the note, run \ct{latexmk -pdf ordinary.tex}. The archive includes a README, source, check outputs and a copy of the PDF.
+
+\hd{What deserves review first}
+Two sensitive probabilistic steps are the projection estimate for balanced pairs in Sections 5--6 and the shared-component count in Section 9A. A reviewer can check these independently of the parameter search. Both steps use upper bounds over fixed choices made before exposing the filters. Keeping that order is essential to the stated worst-case guarantee.
+
+\medskip
+\textcolor{accent}{\textbf{Reference}}\quad
+\href{https://arxiv.org/abs/2612.10800}{\textit{Sampling the Excess}, arXiv:2612.10800}, especially the excess sampler, the integer reduction and the proofs for near and far instances.
+\end{document}

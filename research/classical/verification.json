@@ -1,0 +1,3426 @@
+{
+  "theorem": "PESS.ClassicalBridge.Matrices.Search.theorem_4_4",
+  "scope": "Uniform ordered legal inputs in the indexed record and integer arithmetic model.",
+  "lean": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "kernel_replay": {
+    "declarations": 3058,
+    "modules": 88
+  },
+  "finite_checks": [
+    "rates.py",
+    "trials.py"
+  ],
+  "lean_source_lines": 13084,
+  "audit_count": 422,
+  "axiom_audits": [
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Encoding.concrete_waste",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Encoding.eligible_of_shape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Encoding.error_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Encoding.labels_prescribed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Encoding.loss_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Encoding.loss_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Encoding.node_column",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Encoding.root_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Encoding.shape_of_tests",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Encoding.sum_level",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Encoding.total_root",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Encoding.two_moments",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Encoding.uniform_waste",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Encoding.waste_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.A",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.A_basis",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.A_injective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.A_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.agree_seq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.block_choices",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.child_choices",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.combine",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.conditional_choices",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.conditional_test",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.count_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.cut_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.cut_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.descent_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.down_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.fibre_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.fixed_root",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.fixed_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.free_indices",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.given_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.given_choices",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.marginal_choices",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Fibre.marginal_test",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.by_graph",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.error_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.estimate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.exceptional",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.expansion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.finite_graphs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.fixed_pair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.group_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.regular",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.second",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.site_both",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.translated",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.translations",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.upper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.weight_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pairs.weighted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.agree",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.compress",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.error_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.exact_term",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.expected_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.expected_node",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.expected_subtree",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.fiber",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.fixed_peak",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.mass_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.mass_upper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.mass_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.normalized",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.overflow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.overflow_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.pool0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.pool1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.pool2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.pool3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.pool4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.pool_shape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.pool_succ_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.product_lower",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.proper_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.proper_fiber",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.root_equation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.root_fiber",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.uniform_overflow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.weighted_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.work_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.zero_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.zero_rate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Peak.zero_term",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.Combined",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.Shifts",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.adj_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.code_size",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.combined",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.coprime_det",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.coprime_levels",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.coprime_scale",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.det_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.ell",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.ell_plus",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.exact_span",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.integral_dual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.isolate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.minor_exists",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.node_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.quotient_dim",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.rank_gap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.rank_product",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.rank_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.regular_ranks",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.residue_inj",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.same_residue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.scale_mul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.separate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.shifts",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.subfamily",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.translate_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Pivot.translate_total",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.charge_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.contents",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.correct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.decoding",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.empty_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.error_free_rate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.exponent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.failure",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.high_probability",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.implemented",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.keyBits_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.keys",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.level_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.list_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.list_empty",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.list_sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.local_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.none_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.prefix_total",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.primeBits_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.program_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.records",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.records_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.refines_program",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.resources",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.small_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.small_sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.solve_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.solve_sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.storage",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.success_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.success_probability",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.theorem_4_4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.time_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.tree_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.valid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.vanishing_empty",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.vanishing_failure",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Search.weights",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.LogCertificate.enclosure",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.atypical_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.base_total_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.block_rates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.cert_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.child_info",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.child_rates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.conditional_info",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.double_at",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.given_info",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.given_rates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.law_total",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.likelihood_rate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.mean_log_base",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.ordered_at",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.ordered_info",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.ordered_rates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.prob_total",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.rates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.root_entropy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.row_mean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.row_strict",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.sum_at",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.summed_info",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.tail_formula",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.tail_fraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.typical_probability",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.typical_shape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.Typical.window_average",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.contract",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.discard",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.matrix_search_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.recover_input",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Matrices.treeModel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.cap_fit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.compared_bits",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.comparison_fit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.compute_bits",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.compute_spec",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.compute_tests",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.compute_ticks",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.moduli_bits",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.radix_bits",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.run_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.run_settings",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.run_tests",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.run_ticks",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.seek_spec",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.width_bits",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.Setup.width_certificate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.conditional_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.eventually_fit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.exceptional_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.exceptional_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.exceptional_rate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.fit_of_rate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.fits",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.five_fit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.pick_two",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.population_le_width",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.power_bound",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.prefix_fit",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.primes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.regular_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.regular_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.regular_rate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.sizes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.Parameters.width_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.box_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.input_first",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.input_last",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.layout",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalBridge.legal_search_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalMass.Transfer.cover_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalMass.Transfer.growth_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalMass.Transfer.growth_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalMass.Transfer.transfer_fraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalMass.Transfer.uniform_legal_failure",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalMass.Transfer.uniform_legal_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalMass.mass_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalMass.pairs_from_excess",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalMass.sixteen_columns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalMass.small_radius",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalMass.uniform_legal_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalMass.uniform_legal_sixteen",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.Box.average_loss",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.Box.count",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.Box.exact_fraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.Cells.boundary",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.Cells.equal_fibres",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.Cells.uniform",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.Decode.balanced_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.Decode.split_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.Decode.unpack_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.card_labels",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.decodeRun_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.decodeRun_ticks",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.decode_box",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.deterministic_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.digits_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.entry_covers",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.entry_range",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.entry_unique",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.high_mass_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.high_mass_tends_to_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.independent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.mixed_value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.pack",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.point_probability",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.SixSeed.uniform",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.Trial.exact_failure_tends_to_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.Trial.failure_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.Trial.failure_tends_to_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.balanced_count",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.conditional_failure",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.conditional_variance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.expected_matches",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.kept_mean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.marginal_count",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.seedBox_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.seedLaw_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalSurvival.seed_bias",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Generation.cells_le",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Generation.complete",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Generation.linear",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Filter.gather_data",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Filter.per_position",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Filter.power_bound",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Filter.power_data",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Filter.sweep_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Filter.sweep_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Filter.sweep_ticks",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Filter.tally_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Filter.tally_ticks",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Filter.test_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Filter.test_peak",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Filter.test_ticks",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Key.col_data",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Key.extract_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Key.extract_ticks",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Key.first_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Key.first_ticks",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Key.last_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Key.last_ticks",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Key.root_data",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Key.root_ticks",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Key.scan_bound",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Key.selected_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Key.weight_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Key.weight_ticks",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Trie.get_put",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Trie.get_ticks",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Trie.index_cells",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Trie.index_ticks",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Trie.lookup",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.Trie.put_cells",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.allocations_and_calls",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.allocations_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.buildCalls_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.buildCells_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.buildList_ok",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.calls_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.checkPass_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.checkPass_peak",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.checkPass_ticks",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.code_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.execute_ok",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.full_nodup",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.indexCells_le",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.indexed_correct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.indexed_ticks",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.joinCalls_le",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.joinCells_le",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.join_refines",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.matchCells_le",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.outputList_correct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.outputList_length",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.outputList_nodup",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.rootTest_ok",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.runList_ok",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.runList_steps",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.scan_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.start_ok",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.stream_cells",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.stream_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.stream_spec",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.stream_ticks",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.totalCost_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.Index.totalCost_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.KeyBounds.neg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.build_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.combine_budget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.correct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.generate_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.generate_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.generate_half",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.generate_nodup",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Execution.record_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Model.empty_implies_miss",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Model.failure_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Model.failure_event",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Model.failure_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Model.failure_le_miss",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Model.high_mass_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Model.positive_hit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.Model.success_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.coefficient_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.column_injective",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.column_length",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.column_product",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.column_sum",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.difference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.enters",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.half_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.mass_all",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.mass_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.mem_capped",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.mem_join",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.mem_root",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.mem_search",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.next_coeff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.peak_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.positions_disjoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.positions_ne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.recover",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.sparse_rate",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.typed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.valid_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.words_injective",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.wt_pair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.wt_row",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ClassicalTree.zero_digit_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.ColumnRates.row_cap",
+      "axioms": []
+    },
+    {
+      "name": "PESS.ColumnRates.zero_column",
+      "axioms": []
+    },
+    {
+      "name": "PESS.Concentration.continuous_average",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Concentration.continuous_conditionalEntropy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Concentration.continuous_entropy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Concentration.continuous_tests",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Concentration.discarded_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Concentration.empirical_log_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Concentration.empirical_marginal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Concentration.frequency_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Concentration.masked_support",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.EmpiricalTypes.conditional_entropy_test_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.EmpiricalTypes.cut_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.EmpiricalTypes.descent_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.EmpiricalTypes.entropy_test_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.EmpiricalTypes.no_residual_choices",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.EmpiricalTypes.single_type_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Grid.compare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Grid.count",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Grid.count_null",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Grid.expand",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Grid.side",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Grid.slice",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.Grid.translate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.SparseProjection.block_sibling_rank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.SparseProjection.exceptional_budget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.SparseProjection.finite_lifts",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.SparseProjection.fixed_fibre",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.SparseProjection.indicator_span",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.SparseProjection.level_identity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.SparseProjection.recover",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.SparseProjection.sixteen_ranks",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PESS.SparseProjection.unique_lift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SixteenBudget.all_ranks",
+      "axioms": []
+    },
+    {
+      "name": "SixteenBudget.charges",
+      "axioms": []
+    }
+  ],
+  "sha256": {
+    "research/classical/lean/AllLengths.lean": "4a8bc7191bb214e614a9415f9c36a184ffd1a391eebe56425d0af21e10079508",
+    "research/classical/lean/BlockCertificates.lean": "7f453b5d423e0e55f65133bc51a7e718f77edd37bb155c5229b19eda271918d8",
+    "research/classical/lean/Boundary.lean": "456fcb52bc202c270d6b98c2677f7440a32ca92ae6eef508dce9a8c3eb126025",
+    "research/classical/lean/Bridge.lean": "70c0948fbe6d88be8517f7f908656e5fecd8a454065c7ec3fdf85f712a2c23a2",
+    "research/classical/lean/BucketStream.lean": "1153f3d96922d19b0b7f7ee65fefef740e9894e9221d4a1e79377980c2853974",
+    "research/classical/lean/BucketTrie.lean": "b57cbf576edf0543d5e371a1ee04d96a0d3c52e3e95a7aed5f4a7ad349a7fdb5",
+    "research/classical/lean/Cells.lean": "ef773f72e0a60f646e6f44ca2483aec34dcb68709cfd25e9a10394c0d88bec65",
+    "research/classical/lean/ChildInformation.lean": "67485d3d78eab51ee11b50c3be7de2dc386ecb41696773486dc3363b5c9fa9b7",
+    "research/classical/lean/ColumnRates.lean": "b3432abf3388926518c3883e9ff002f255b6366c7c3823ef937eb6182140173a",
+    "research/classical/lean/Combined.lean": "ced2eedae76ab8ff5b1bb73ddafb3741dec9493ffe60543d9fdd18172eb45f5a",
+    "research/classical/lean/Concentration.lean": "fc0c9cdae81a13618f774c07ec53cc021b515a5d48875752d811c0abd86d5f07",
+    "research/classical/lean/CountColumns.lean": "17be440d96aa6e1c6aec0f609c459b1ea2d306d7f4f3f4df0882bb4b24b76b51",
+    "research/classical/lean/CountedTree.lean": "e190b96e311ae5a73887cbf270f97dd6890e020b85294bf6bf6209f06b603ed8",
+    "research/classical/lean/DecodeCost.lean": "4b7b35d2dc0a7308f0cfbc1a306c8b6478fa586911fd5f1f48f36de28006e5ef",
+    "research/classical/lean/Discard.lean": "665e6b790d441c25d656f7f01c32094bd01ce69950e2dd128b0d32028fb89353",
+    "research/classical/lean/Encoding.lean": "bf38b603a33bd7fc2c56366e9c4fde98b6d28a98d412a1432dde6fa828e506e5",
+    "research/classical/lean/EndToEnd.lean": "7ba9060bc56aebfe55f4f6df0a89d3621cfbffc6be341f41c3c0b89b89aae9cf",
+    "research/classical/lean/ExceptionalRates.lean": "146eccc5fda3e550fef15cd2d54210018d1db9987cb92353485f083c57fc2c6a",
+    "research/classical/lean/Exponent.lean": "4e83832137799843bded03f734576eac2236fe71a49e0406f0fcbe5da56877c0",
+    "research/classical/lean/Fibre.lean": "27b4549fc4bf8b455eef435b543d9e78601e7fea486ee380fce628a3165456a5",
+    "research/classical/lean/FibreCount.lean": "692422854682408c2e865e4219b280000ebb8893b7dab817acfb7e397bca10d1",
+    "research/classical/lean/FibreTypes.lean": "d2e637348d42f13295ad2fd3b371379bc83c070a1457fae9bb88fd29e114b056",
+    "research/classical/lean/FibresMap.lean": "98ef85c599114a413e5b8ed1eac2b2f3f08bb7a2953a68b60f0a1b389b01c785",
+    "research/classical/lean/FilterArithmetic.lean": "d8d9978b636170915dc603e2c1e80b9afa06428aee2481cc10cbdea99211b39d",
+    "research/classical/lean/FilterCost.lean": "19ff16afa7daec2b695a299963310f51a5102604a24a8d122093bc8b5a4ac032",
+    "research/classical/lean/FreeRows.lean": "9fa40910ea72f199b41a77a6dce03c439b74059163e62dac1abe64326ab87e3a",
+    "research/classical/lean/GraphSum.lean": "6f7f468c72d1e57d366e649edf1129eb73b4562bcf83b0005f2d9dccd335b02f",
+    "research/classical/lean/Grid.lean": "f3c0d074bd54459ba49950f2bb5d62a6077d775992a950dcadc68eb70dded673",
+    "research/classical/lean/IndexCells.lean": "226cf1135576e3694818394378cd175c60593b50e7e74c35b96bdc9b8f7b6534",
+    "research/classical/lean/IndexedCost.lean": "a104f68f7267caa71812d1aaa5b6cc465314ebb147589a13c942dbd5d5143989",
+    "research/classical/lean/IndexedSpace.lean": "50b300dcaf9e499de14bc0d6e57d173eb54affb034a0fd3dcce3c11a6fb197c8",
+    "research/classical/lean/IndexedTree.lean": "e37a343f6f358d0d26ee744e7c5771583042b3f3680afcad26cb661e326f75c8",
+    "research/classical/lean/IntegralDual.lean": "2c458eb396230286c98e9aec3dbb37fa0a1ee3723b2cc854bdede52287d845f3",
+    "research/classical/lean/Joint.lean": "5ab639b1a350a2b558620fb5495897fe3ee1e1127608fa1fb5c2407a6fc1af65",
+    "research/classical/lean/JointInformation.lean": "abef21cb65f05c32d57b3513fb288805154a0684430d03ece6f0a63097684aef",
+    "research/classical/lean/KeyWidth.lean": "ee49589e8b2d1714304bc41ac348d273d2023773ab4c76cc2b93118805c62375",
+    "research/classical/lean/KeyWork.lean": "9fc28d0627fc7aaf9c0a0a03a7f02adeed393f291c372060bda221aa58c06257",
+    "research/classical/lean/LegalWidth.lean": "d5a72d8b709e5a3f85ccaa2b138f0daa39a47be0c46b8f3ce90033edb7542101",
+    "research/classical/lean/Likelihood.lean": "331a82663579d482e5d2023386826464e137f39376d782a3502bb4569c6f2fbd",
+    "research/classical/lean/ListBuild.lean": "8bc40755354a52e09fedbd105e78f5ff746cce696390d936c5bff5380d193f57",
+    "research/classical/lean/ListJoin.lean": "7b9d49b78ebc595969006b348e90d4311c48399eb6849cc04a69a4f2b0045de3",
+    "research/classical/lean/LogCertificate.lean": "966adaa135fc597a9996f5f615650012bc587f0d648f3a79da79c9f91fa23870",
+    "research/classical/lean/MarginalLaw.lean": "ab8dc932b54bd9ba2a382222152ce8ad99abefd2e537e3eb9f074bfb729d6413",
+    "research/classical/lean/Mass.lean": "bd20b85ec24e1623d0f41dd9be2c2ead4791149502e1ff66cc4e6bce8da0c19b",
+    "research/classical/lean/Matrices.lean": "01d8eef4d1fe9f77f63dbc0fddab7149651fa8ccbeac6f155fab1e7f3efc84c1",
+    "research/classical/lean/OrderedInformation.lean": "ac4d6dc0074ef53d83f7a2beed38264f3aa366424e85b4f52254321f47e73474",
+    "research/classical/lean/Overflow.lean": "d079e40e5d62578c9289e5252931bb256be08b3e854f5b34c0ad9650f23dad5e",
+    "research/classical/lean/PairBounds.lean": "8240a6d0c996ffc72bbc1b25b8eb745feaf3d8df00e0ebee2637ecc6eab73b00",
+    "research/classical/lean/PairEstimate.lean": "522a1aaeb8fc6f28fb7e50bbb802b836060a20fa9969b4d5f9f8f97794b461f5",
+    "research/classical/lean/PairExpansion.lean": "e6a0cb6d0d3f9efe232a15241148078deaa666a34a8c96f241935649f7467bd5",
+    "research/classical/lean/PairGrid.lean": "1b87d7049218818e7edb0ab701480ec24f83eb34d9cefe8290be0ba07217b6b5",
+    "research/classical/lean/Parameters.lean": "ad2d440a0113b03faecd4560443d5ac8e74ca4b2190eab163e2b7ff1ca56e116",
+    "research/classical/lean/Peak.lean": "a497ba51c6cc84c10134a38f38da239d96e7fddd81d7d3da3a5c7c772dc0f4f2",
+    "research/classical/lean/PeakColumns.lean": "c5dbf422a0db4fd05650e7c8f08a6345148e46c703e624fb8741e594207dd904",
+    "research/classical/lean/PeakRates.lean": "634e9c39d70cdc7f33e222fa81d9695effca6313763c4252c3cc57c5ef05b325",
+    "research/classical/lean/PopulationRates.lean": "3088d8f6d13264cd5d4c63c27143481e1493610ba56a76b08d2dc7c0cf129bb5",
+    "research/classical/lean/PowerSearch.lean": "25d12d3fb9b924d027783aaa592e56ae869c228641a0b42dd05205ec81cc95c2",
+    "research/classical/lean/PrimeTranslate.lean": "93db513cc3b9d003ef7ab9a12836d22c63c0da067ef262b46d8eb7afc3b44b47",
+    "research/classical/lean/Program.lean": "8dac2233063aa54010f39d1d155c4651c04ccdd6515108ca103a4bc95e9972e9",
+    "research/classical/lean/Projection.lean": "00643df45d9af5218cf8a2f585ae0aa94924b4aed2b012de67a9f3857b36f336",
+    "research/classical/lean/RankBudget.lean": "6ac981e4de4c8d645349fb5767e933716cf799e45c0ca2eefbd6bebae442cbd0",
+    "research/classical/lean/RankProduct.lean": "547589166e48b004cde67fe35081de638e6bbf04e2ad2846f2807795b34381ff",
+    "research/classical/lean/RowLaw.lean": "1074b9aa4c4804b83d68d5f105361a254b5a1361ed514efb35656672c9f611a7",
+    "research/classical/lean/SameResidue.lean": "53481a17fff73603a5129e0ffcd2a8029a1295afa06d21e2c67681cc22b3dade",
+    "research/classical/lean/Schedule.lean": "b2cdac59caf16ccd832e715254e140981e12dc674ea4cb970e2a132f5edf0202",
+    "research/classical/lean/Search.lean": "8a60a00473f57ba3e73c4fbaeedadd3d4dde7ce9cedc3bbec01f401a23fed22c",
+    "research/classical/lean/Seed.lean": "ce18b79a7e616bd46eb13f10c02b1b4c0a7a8636e279d032d31ffcc8197b7999",
+    "research/classical/lean/Setup.lean": "794e079c9cc8088ce85e4aea639f013216c1d1737613b7b59b7a78ccf3505441",
+    "research/classical/lean/SetupRange.lean": "b950244638dd54388600958d031c9938772d6886e13c68fd189706ebc189f871",
+    "research/classical/lean/ShiftSpec.lean": "1a61b529f98cbd637d234775e0b14aeabb0d9697cd0e591eb8513eb1e5d68853",
+    "research/classical/lean/Shifts.lean": "f5f6bac7350e637fcb96d4b8ecc21b6690bf5c24e2a9f8a65a3561aac8b7c23c",
+    "research/classical/lean/SixteenBudget.lean": "ec14c18e9e78848f217c7bc8dcab94f5639cdfaca4c126c9e8530d2e2cfb7a93",
+    "research/classical/lean/Solver.lean": "fa96935853ee22fb7db18e1ac53ca7783e05256a44179822157f398a01545387",
+    "research/classical/lean/SparseCount.lean": "a9cbe38e764fc5ff0fc3a5ab32f9d8fb9464d64fa619176e61908c9dc05e4965",
+    "research/classical/lean/SparseGenerate.lean": "3fcd48791a775c06fbc0ce6f31da817467986421acf48827990f43596e9fbec7",
+    "research/classical/lean/Success.lean": "529e37c1a865b3da4dfb8212523901e0ba52b5f060f66c356ab849ea724685a0",
+    "research/classical/lean/Transfer.lean": "ae823190fd53f0e1077555269c1c0ef4d636645be415259ccb9021c2e5bb89f4",
+    "research/classical/lean/Translate.lean": "c12945fcd042f04847c6975dea5b0ad8e194f5b8b95c0e5a853842accf2f2584",
+    "research/classical/lean/TranslationFit.lean": "1138db4b67a5fab7aad813a022526ae340c4ac035a6255c03b5358b00d50bf95",
+    "research/classical/lean/Tree.lean": "f3b573f268b6d60e2777275766b2674181529d69e1edeebaaac6f49f0a1b4a7b",
+    "research/classical/lean/TreeTrial.lean": "e69a8445a2a12700ffb5d38c2927c4ecb5a08f6dab2b9b9e77ebf3b7ad61aa03",
+    "research/classical/lean/Types.lean": "eb98136c737f8defe277dc5d61792012f3e7462e0fc4054a6de6fa09b7f7ca52",
+    "research/classical/lean/Typical.lean": "8d517f882685d8bcb6c32cb63c3b67497036382d5ba39bd18bb2bad9934e06eb",
+    "research/classical/lean/TypicalWaste.lean": "bb5a0dd8832e95bbcde8763e3e6f59a1af6ec5befe37ce497443d9a1a9bd78b2",
+    "research/classical/lean/Variance.lean": "ee805146bc05a33aa100060fa6b2a98a714b7df375eacee406be8e63c779c8bf",
+    "research/classical/lean/Waste.lean": "a3945f7f2c7bdb73de8fd552ad0980f7b367f81d229f3f7d2b8ed6e6ea71c3c3",
+    "research/classical/lean/Width.lean": "207cc873508d703f8152f1afb4dde9377df58d1e60f4f4a11f1314d76fd6131d",
+    "research/classical/lean/ZeroColumn.lean": "fe0496a94c269200e77e7511f0f3be65ee9d572c1a06fa0f7a617f8b8cdfe557",
+    "research/classical/lean/check.py": "99850dad99c64b9d2166b66878e6649a8c3652e4ea3369258b8a0288acae6629",
+    "research/classical/lean/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/classical/lean/rates.py": "9a26987daf4aeca84af344d54d76333bf483f4e7bf2dfb99232d24ee7fe32461",
+    "research/classical/lean/trials.py": "cdd7b6fa5e213a10b38fbfbd928d92900a097f917a31eeab59d50136f63be2ad",
+    "supplement/lean_without_qracm/KernelReplayClosure.lean": "799d794c6edb5166de0a2920e993eb5a6c3390dcfb758944a78816bd51b6b6dd"
+  }
+}

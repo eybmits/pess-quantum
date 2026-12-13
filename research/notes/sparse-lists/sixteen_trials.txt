@@ -1,0 +1,7 @@
+separate 4-row fixture passed, length 300000
+assignments after row labels 15188
+instances 90
+nonternary 225
+rejected 2 359
+valid 865
+zero 50

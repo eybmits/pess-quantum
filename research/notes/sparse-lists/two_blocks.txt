@@ -1,0 +1,8 @@
+single-radius threshold strictly between 0.17985972 and 0.17985973
+R, Y, Z, e 0.179393909929 0.358784983453 0.269046014653 0.038157088177
+preparation 0.17939390992935136
+injection 0.23545505702
+sampler and recovery 0.24998605236
+draws 0.19847854409
+partner 0.24998605236
+small shapes 27 raw pairs 18168 valid representations 3504

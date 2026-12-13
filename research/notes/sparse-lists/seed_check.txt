@@ -1,0 +1,5 @@
+mixed-radix labels 360 tuples verified
+seed exponent gap 1481/100000
+weighted simplex (1, 1, 1, 1, 1) side 3 slack 120 TV 0.026860 boundary bound 0.478144
+weighted simplex (6, 5, 4, 3, 2, 1) side 3 slack 120 TV 0.144506 boundary bound 0.980793
+sorted conditional counts 120 6

@@ -1,0 +1,11 @@
+signed extras natural t 0.216 valid columns 1500
+marginal 0.033072260638  opposite 0.000938257176  entropy 3.376091437985  H(cap)+cap 0.242649084884
+b 0 margin 4139/50000 = 0.08278 at (2, 2, 1)
+b 1 margin 1/12500 = 8e-05 at (8, 4, 2)
+signed extras balanced t 0.21685 valid columns 1500
+marginal 0.033448845966  opposite 0.000989630194  entropy 3.385909970958  H(cap)+cap 0.244917285835
+b 0 margin 77/1000 = 0.077 at (2, 2, 1)
+b 1 margin 1/2000 = 0.0005 at (8, 4, 2)
+amplification check 0 .02 u 0.01 bounds 0.53677574 0.52653565
+amplification check .02 .04 u 0.03 bounds 0.53150591 0.51359044
+amplification check .04 .05 u 0.045 bounds 0.50886554 0.50419041

@@ -1,0 +1,11 @@
+entropy bracket checks passed 0.499915958164528 0.7601675029619656 1.584962500721156
+memory 0.18 k 0.3599 a 0.82 time 0.2498445
+  half test=0.234925000  table=0.179982391  correction DP=0.179950000  relation search=0.176710900  near sampler=0.249844500  near recovery=0.249844500  far draws=0.199794500  far partner=0.249844500
+memory 0.19 k 0.3799 a 0.81 time 0.2359445
+  half test=0.225962500  table=0.189984191  correction DP=0.189950000  relation search=0.186530900  near sampler=0.235944500  near recovery=0.235944500  far draws=0.210894500  far partner=0.235944500
+memory 0.2 k 0.3999 a 0.8 time 0.2220445
+  half test=0.217000000  table=0.199985991  correction DP=0.199950000  relation search=0.196350900  near sampler=0.222044500  near recovery=0.222044500  far draws=0.221994500  far partner=0.222044500
+Exact split-predicate comparisons 15625
+same shape, p 0.1 table upper 0.2124017625642875 time 0.22 cells 0.212402
+same shape, p 0.09955 table upper 0.21297299914491258 time 0.21991 cells 0.213
+same shape, p 0.094882 table upper 0.2189765180197131 time 0.218977 cells 0.218977

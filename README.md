@@ -49,3 +49,7 @@ make supplement   # Standalone Lean attachment
 make paper        # Both PDF editions
 make arxiv        # Both editions, arXiv source package and metadata
 ```
+
+## Separate research
+
+The [submission snapshot](https://github.com/eybmits/pess-quantum/tree/c69018e5231c40ea01b13123ea73519781cae205) contains the paper and its supporting files. Later results, exploratory notes and their checks live in [research/](research/README.md). Neither submission build includes them.

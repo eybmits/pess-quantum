@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,enumitem}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{153350}
+\definecolor{accent}{HTML}{006C69}
+\definecolor{soft}{HTML}{E8F4F2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}PESS \enspace / \enspace Ordinary classical memory}
+\fancyhead[R]{\small\sffamily\color{accent}12 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Proposed results \enspace / \enspace Independent review pending}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.5em}
+\newcommand{\hd}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\ttl}[1]{{\LARGE\sffamily\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\sub}[1]{\textbf{\color{accent}#1.}\enspace}
+\newcommand{\Ost}{O^*}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ct}[1]{\texttt{#1}}
+\newcommand{\rate}[1]{2^{#1 n}}
+\newcommand{\mi}{\mathord{-}}
+\raggedbottom
+\newcommand{\Prb}{\mathop{\rm Pr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\col}{\operatorname{cp}}
+\newcommand{\HH}{\mathsf H_2}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+{\sffamily\bfseries\color{accent}PIGEONHOLE EQUAL SUBSET SUM}\par
+{\huge\sffamily\bfseries\color{ink}Equal sums below the quarter exponent\par}
+{\large\sffamily\color{accent}Classical algorithms for random inputs and short relations\par}
+\medskip
+\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{4pt}\hspace{6pt}\begin{minipage}{.96\linewidth}
+\textbf{Status.} This note proposes two classical algorithms with different guarantees. The goal of a worst-case exponent below \(0.25\) remains open here. Section 8 gives explicit PESS inputs on which the first algorithm has exponentially small success. The arguments have no Lean certificate and need independent mathematical review.
+\end{minipage}\vspace{4pt}}}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Input model & Time exponent & Space exponent \\
+\midrule
+Uniform among all legal ordered PESS inputs & \(\mathbf{0.2267}\) & \(0.2267\)\\
+Independent uniform integers of about \(n\) bits & \(\mathbf{0.2267}\) & \(0.2267\)\\
+Adversarial intervals with independent random offsets & \(\mathbf{0.2375}\) & \(0.2375\)\\
+All but a \(2^{-0.024n}\) fraction of legal ordered inputs & \(\mathbf{0.2398}\) & \(0.2398\)\\
+Arbitrary input with a relation on at most \(0.152n\) bits & \(\mathbf{0.2495}\) & \(0.2495\)\\
+Many suitably distributed collisions up to distance \(0.30n\) & \(\mathbf{0.2495}\) & \(0.2495\)\\
+Arbitrary PESS input & \multicolumn{2}{r@{}}{No new general guarantee}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The costs are \(O^*(2^{tn})\), suppressing polynomials in \(n\). All lists use ordinary classical memory. Neither a quantum computer nor coherent table access is required. The first three rows have success \(1-o(1)\) over the input and internal randomness. The next three give success at least \(2/3\) on each qualifying input. Both have time caps and check every reported collision.
+
+\hd{Why this route is different}
+The task is to find distinct subsets of positive integers \(a_1,\ldots,a_n\) with equal sum. PESS promises \(\sum_i a_i<2^n-1\). Equivalently, seek a nonzero signed word \(d\in\{-1,0,1\}^n\) with \(a\cdot d=0\). Its two signs give disjoint subsets.
+
+The previous approach precomputed a table and recovered witnesses by scanning it. Here we search directly for a signed word. At selected positions we allow eight binary contributions to overlap, giving many encodings of one signed coefficient. Intermediate residue tests trade those encodings for short lists. At the end we discard coefficients outside the ternary alphabet. The main question is how often two candidate encodings survive the same tests.
+
+\sub{A second route} Sections 9--12 handle short signed relations by padding both sides with the same set of indices. There is no distributional assumption on the input. Section 13 identifies a sufficient condition for the first route on fixed inputs and explains what remains unresolved.
+
+\hd{Context and scope}
+The starting points are the worst-case memory models of \href{https://arxiv.org/abs/2612.10800}{\emph{Sampling the Excess}} (Theorems 1.2--1.3) and the use of multiple stages of list filtering by \href{https://arxiv.org/abs/2610.31056}{Bhati, Dutta, Joux, Rajasree and W\k{e}grzycki} (Theorem 1.3). The latter is a deterministic average-case algorithm with time \(\widetilde O(2^{n/4})\) and success \(\Omega(n^{-2})\) on uniform inputs with \(M=\Theta(2^n)\). This note does not assume their input analysis or assert priority. The manuscript, repository and formal development are separate from this experiment.
+
+\newpage
+\ttl{1 \enspace Precise claims and the list construction}
+Write \(N=2^n\). All logarithms are binary unless indicated. Sections 1--8C concern the first algorithm. Sections 8A--8B extend the analysis to the uniform law on all legal ordered inputs.
+
+\sub{Uniform model} Draw independent uniform \(a_i\) in \(\{1,\ldots,M\}\). Assume \(N/\poly(n)\le M\le N\poly(n)\). Use \(t=0.2267\). The choice \(M=\lfloor(N-2)/n\rfloor\) guarantees PESS on every draw. At \(M=N\) the same claim concerns random Equal Subset Sum without the promise.
+
+\sub{Smoothed model} An adversary chooses positive integers \(b_i\) and a common interval length \(U\) with \(\sum_i(b_i+U-1)\le N-2\). Choose \(a_i\) independently and uniformly on \([b_i,b_i+U-1]\cap\Z\). Use \(t=0.2375\) when \(U\ge2^{0.995n}\). If the upper endpoints sum to at most \(N-N/\poly(n)\), \(U\ge2^{0.985n}\) suffices. The input to be solved is the perturbed list. Adding noise to a given exact instance would generally change its solutions.
+
+\sub{Assigning the coordinates} Use eight groups, numbered 1 to 8, split into consecutive pairs and then two halves. Call a fraction \(f\) of the positions wide and the rest narrow, with
+\[
+ f=0.2712\ \text{in the uniform model},\qquad f=0.30\ \text{in the smoothed model},
+ \qquad t=\frac{2+6f}{16}.
+\]
+A wide position is active in every group. A narrow one is active in one group from each half, using the sixteen possible choices equally often up to rounding. These choices are fixed before the input is drawn. Rounding costs only \(O(1)\) bits per group. Every position is used.
+
+An active bit contributes \(0\) or \(+1\) on the left and \(-1\) or \(0\) on the right. Equivalently write its contribution as \(x\) on the left and \(x-1\) on the right for \(x\in\{0,1\}\). The group contributions are the rows of an \(8\times n\) matrix \(V\), zero elsewhere. The total is \(d=\one^{\mathsf T}V\). For a wide column the valid eight-bit words have weight 3, 4 or 5, giving \(56+70+56=182\) possibilities. At a narrow column all four words are valid.
+
+\sub{The filters} Independently choose labels at levels with 8, 4 and 2 nodes. Use one modulus per level, denoted \(P_8,P_4,P_2\), each \(\Theta(2^{tn})\). Take powers of three distinct fixed primes larger than \(10!\,4^{10}\), rounding powers down with minimum exponent one. At level \(j\) choose a uniform \(j\)-tuple modulo \(P_j\) with sum zero, independently of other levels. Require every node's partial sum to have its label. Define
+\[
+ K=P_8P_4P_2=\Theta(2^{3tn}),\qquad
+ \LL=P_8^7 P_4^3 P_2=\Theta(2^{11tn}).
+\]
+For every fixed representation whose total is exactly zero, the probability of passing all labels is precisely \(1/\LL\).
+
+\newpage
+\ttl{2 \enspace Building the lists and charging all work}
+\sub{Sixteen leaves} Each group has \(2tn+O(1)\) active bits. Divide those bits evenly into two leaves and generate their possible assignments. Retain the assignment information as well as each partial integer sum. Each list has \(O(2^{tn})\) entries.
+
+\sub{Three merges} To create a parent of target \(s\) modulo \(P_j\), sort one child by residue, then for each sum \(v\) in the other child emit all matches of \(s-v\bmod P_j\). Keep every matching pair, even when two pairs yield the same partial sum. Do this for eight groups, then four pairs of groups, then two halves. All arithmetic and all bookkeeping per entry cost polynomial time. At the root, match the two lists by exact opposite integer sums. Check the original coefficients and reject the zero word and any invalid coefficient.
+
+\sub{Intermediate costs} At every intermediate node only a proper subset of the labels at each contributing level is constrained. Such subsets are jointly uniform at that level. For any fixed input, the expected sizes for a single node at the three levels are respectively
+\[
+ O(2^{2tn}/P_8),\qquad O(2^{4tn}/(P_8^2P_4)),\qquad
+ O(2^{8tn}/(P_8^4P_4^2P_2)).
+\]
+Each is \(O(2^{tn})\). These estimates do not require independent input weights or independence of the intermediate lists.
+
+\sub{Root work} Let \(U=M\) in the uniform model and use the given \(U\) in the smoothed model. Write \(U\ge2^{un}/\poly(n)\), taking \(u=1,0.995,0.985\) as appropriate. For any fixed raw word with nonzero total coefficient vector, even an invalid one, the chance of exact integer equality is at most \(1/U\), by revealing all but one nonzero coordinate. There are \(2^{16tn+O(1)}\) raw words. Including the labels, these words cost at most
+\[
+ O^*(2^{(5t-u)n})
+\]
+root matches in expectation. For the zero vector, exactly 70 choices per wide position and two per narrow position are possible. Their expected cost is
+\[
+ O\left(2^{(f\log 70+1-f-11t)n}\right).
+\]
+In each model \(5t-u<t\) and the second exponent is negative. This accounts for false matches even when the algorithm checks every exact pair.
+
+\sub{Capping} Abort a trial once emitted entries or root comparisons exceed \(n^2\lceil2^{tn}\rceil\) per list or at the root. Markov's inequality and the constant number of nodes make the abort probability \(o(1)\). Sorting, indexing, storage and checking thus fit both stated bounds. Uniform finite labels may be generated by rejection with a polynomial attempt cap and negligible extra failure.
+
+\newpage
+\ttl{3 \enspace Measuring how much survives}
+We first analyse the uncapped algorithm. Introduce a probability distribution on valid representations \(V\) for analysis only. The algorithm still enumerates raw binary assignments. At narrow positions use independent uniform pairs of bits. At wide positions choose independently according to the following per-word probabilities.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Weight 3 & Weight 4 & Weight 5 \\
+\midrule
+Uniform & \(1/182\) & \(1/182\) & \(1/182\)\\
+Smoothed & \(1/224\) & \(1/140\) & \(1/224\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For fixed input \(a\), let \(W(a)\) be the probability mass of representations with \(d\ne0\) and \(d\cdot a=0\). Let \(Z(a,\ell)\) be the mass additionally passing the random labels \(\ell\). Then
+\[
+ \E_\ell[Z\mid a]=W(a)/\LL .
+\]
+A positive \(Z\) guarantees success in the uncapped search. We will use the two bounds
+\begin{align}
+ W(a)&\ge 2^{-\beta n}/\poly(n)\quad\text{with probability }1-o(1),\tag{1}\\
+ \LL^2\E_a\Var_\ell(Z\mid a)&\le O^*(2^{-(2\beta+\epsilon)n})\quad
+ \text{for some }\epsilon>0. \tag{2}
+\end{align}
+Here \(\beta=1\) in the uniform and guaranteed-slack cases and \(\beta=1.005\) in the general smoothed case. Conditional Chebyshev and then averaging prove \(\Prb[Z=0]=o(1)\). Section 2 then gives the capped claim. No estimate of \(W(a)\) is needed by the algorithm.
+
+\hd{The mass lower bound for adversarial intervals}
+In the smoothed case each \(d_i\) is distributed as the difference of two independent fair bits, by the table above. Thus \(W(a)\) is exactly the probability that two independent uniform subsets differ and have equal sums. If \(S=\sum_i a_i\), and \(m_v\) counts subsets of sum \(v\), then
+\[
+ W(a)=\frac{\sum_v m_v^2}{N^2}-\frac1N
+       \ge\frac1{S+1}-\frac1N\ge\frac{N-S-1}{N^2}.
+\]
+The case with guaranteed slack gives (1) directly. In the general smoothed case the total distance below the upper endpoints has mean \(n(U-1)/2\) and variance \(O(nU^2)\). With probability \(1-o(1)\) it exceeds \(nU/4\). This proves (1) with the stated \(\beta\).
+
+For uniform inputs we use a less concentrated law on wide positions to improve the exponent. The resulting signed coefficients have a different distribution. Section 7 proves (1) for that law using elementary Fourier inversion.
+
+\newpage
+\ttl{4 \enspace Dependencies between representations}
+Take two independent representations \(V,V'\) under the analysis law and write \(d,d'\) for their coefficient words. In the variance we only need nonzero \(d,d'\). Let \(s=\rank(d,d')\in\{1,2\}\) over the rationals and \(b=2-s\). When \(b=1\), necessarily \(d'=\pm d\).
+
+Let \(E_j\subset\Q^8\), \(j=8,4,2\), consist of vectors constant on each of the \(j\) nodes at that level. Thus \(E_8=\Q^8\), and \(E_2\) contains the vectors constant on each half. Put
+\[
+ D=\{\lambda\in\Q^8:\lambda^{\mathsf T}(V-V')\in
+            \operatorname{span}(d,d')\},\qquad h_j=\dim(D\cap E_j)-1.
+\]
+The subtraction removes the all-ones vector in \(D\). After quotienting by the exact equality rows \(d,d'\), the level-\(j\) differences of partial words have rank \(j-1-h_j\). Call the pair regular if \(s=2\) and all \(h_j=0\).
+
+\sub{Projection identity} For each \(\lambda\in D\) write
+\[
+ \lambda^{\mathsf T}(V-V')=a_\lambda d+b_\lambda d',\qquad
+ (\lambda-a_\lambda\one)^{\mathsf T}V=(\lambda+b_\lambda\one)^{\mathsf T}V'.
+\]
+For \(s=2\) the coefficients are unique and linear. Both maps of \(\lambda\) on the right and left kill the constants and are the identity modulo constants. Their images have dimension \(h_8\) and intersections with \(E_j\) of dimension \(h_j\). For \(s=1\) set \(b_\lambda=0\). The other map is invertible on \(D\) since it acts by \(+1\) or \(-1\) on constants. Both images are then \(D\) and contain the constants.
+
+In either case, applying the identity to a basis gives fixed projection matrices \(B,B'\) with
+\[
+ BV=B'V',\qquad (r,c,e)=(h_8+b,h_4+b,h_2+b).
+\]
+Here \(r,c,e\) are the dimensions of each row space and its intersections with \(E_4,E_2\), respectively. The same projection matrices act on every position.
+
+\sub{Why only constantly many matrices are needed} All columns of \((V,V')\) come from one finite alphabet in sixteen coordinates. The equations defining \(D\) and the coefficient maps depend only on the set of column types present. Choose one basis for each possibility. Their number can be enormous, but it is independent of \(n\) and no basis list is built by the algorithm. We may sum probability bounds for fixed matrices. Conditioning the random representations on being of a given rank before applying an independence estimate would be unjustified.
+
+\newpage
+\ttl{5 \enspace A bound on the exceptional pairs}
+Write \(\col(X)=\sum_x\Prb[X=x]^2\) and call \(-\log\col(X)\) the collision entropy. By Cauchy--Schwarz the chance that independent \(X,Y\) agree is at most \(\sqrt{\col(X)\col(Y)}\). Collision entropies add over independent positions. We bound them for either projection in Section 4.
+
+\sub{Narrow columns} A linear map of two uniform bits having rank \(j\) has every atom at most \(2^{-j}\), by fixing the other bits and solving for pivot bits. For the sixteen narrow choices the average rank is at least
+\[
+ L_2=\max(r/4,c/2,e).
+\]
+Indeed each of \(r\) independent columns is included with probability \(1/4\). Restricting the rows to \(E_4\), each of \(c\) independent pair-columns is included with probability \(1/2\). Restricting to \(E_2\) always sees both halves. Fixed translations do not affect these bounds.
+
+If \(b=1\), constants belong to the row space, so two selected columns have rank two whenever they differ. If \(r\ge2\), at least four of the sixteen cross pairs differ. One column value of multiplicities \(i,j\) on the two halves forces \(i(4-j)+j(4-i)\ge4\) differences if \(0<i+j<8\). Thus take \(L_2\ge5/4\) in this case. On the four pair-columns the same argument gives at least \(0,2,3,4\) unequal cross pairs out of four for \(c=1,2,3,4\), since there are at least \(c\) distinct values. Take \(L_2\ge1,3/2,7/4,2\), respectively. Throughout, take the maximum of the applicable lower bounds.
+
+\sub{Wide columns} Let \(p_x\) be the per-word probability from Section 3 and \(C=\sum p_x^2\). Take \(L=7.50779\) in the uniform model and \(L=7.4288\) in the smoothed model. Then \(-\log C>L\). Write \(F_x\) for the full binary cube fibre at \(x\) under \(B\), and \(\nu(x)=p_x^2/C\). Cauchy--Schwarz within each fibre gives
+\[
+ \col(BX)\le \sum_x p_x^2|F_x|=C\,\E_\nu |F_x|\le C\,2^{8-r}.
+\]
+Thus start with \(L_8=r+L-8\). When \(\max(2c,4e)>r\), add \(0.3\) to this bound. Indeed the row space uses more than \(r\) columns, so one solved pivot bit depends on at least one free bit. If it depends on two or more, at most three of four choices of two such bits give a binary value, since the four affine outputs include at least three distinct numbers. If it depends on one, changing that bit can work only for coefficient \(\pm1\), and then only for an equal or an unequal pair of bits, according to the sign. Under \(\nu\) either event has probability below \(3/5\). The average fraction of feasible free assignments is at most \(4/5<2^{-0.3}\).
+
+\newpage
+\ttl{6 \enspace From the rank bounds to variance}
+\sub{Two extra wide-column bounds} When \(b=1\), the projection determines the column total, whose collision entropy exceeds \(1.3\) in both laws. Take \(L_8\ge1.3\). If \(c=4\), the projection determines all four pair sums. On its kernel, one bit per pair suffices as coordinates, and \(m=8-r\) of those coordinates can be chosen to determine the whole kernel vector. Thus \(|F_x|\le2^{J(x)}\) where \(J(x)\) counts the selected pairs containing exactly one set bit. For each \(m\le4\), direct summation over the 182 possible words gives \(\E_\nu 2^{J(x)}\le2^{0.66m}\). By symmetry the chosen pairs do not matter. Take \(L_8\ge L-0.66m\) in this case.
+
+Consequently, by Section 4 and independence of columns, the probability of each rank class of representation pairs is at most \(O(2^{-\gamma n})\), where
+\[
+ \gamma=f L_8+(1-f)L_2.
+\]
+Write \(\lambda=t(h_8+h_4+h_2)=t(r+c+e-3b)\). For every exceptional class the required numerical inequality is
+\[
+ \gamma>2\beta-su+\lambda . \tag{3}
+\]
+The script \ct{certificate.py} verifies all 59 dimension cases for each parameter choice by exact integer and rational comparisons. It uses \(b\le r\le7+b\), \(\max(b,r-4)\le c\le\min(3+b,r)\), and \(\max(b,c-2)\le e\le\min(1+b,c)\), omitting \(r=0\). The least margin is above \(0.00001\).
+
+\sub{Counting compatible pairs of integer assignments} For fixed \(V,V'\) let \(A\) denote both exact equalities, and \(B_0\) agreement of their partial sums modulo every corresponding modulus. After averaging over labels the contribution to \(\LL^2\E_a\Var_\ell(Z\mid a)\) is
+\[
+ \LL\Prb_a(A\cap B_0)-\Prb_a(A).
+\]
+Solve the \(s\) independent exact equations for \(s\) pivot weights. The nonzero pivot determinant has absolute value one or two. In the free weights the remaining congruences have rank \(j-1-h_j\) modulo the prime below \(P_j\). Indeed the original combined matrices have at most ten rows and entries of magnitude at most four, so all nonzero minors stay nonzero modulo the chosen primes. Elimination is legitimate modulo each prime power.
+
+In a full box of side \(2K\) of free integer weights, the fraction satisfying all congruences is exactly \(\prod_j P_j^{-(j-1-h_j)}\), by invertible minors and the Chinese remainder theorem. The same fraction holds within every fixed parity class. Cover the free intervals by full boxes, extending the edges by at most \(2K\). The volume factor is at most \((1+2K/U)^n=1+o(1)\). Ignoring pivot ranges and integrality for an upper bound gives \(\LL\Prb(A\cap B_0)\le O(U^{-s}2^{\lambda n})\). Thus (3) bounds the exceptional contribution as needed.
+
+\newpage
+\ttl{7 \enspace Regular pairs and the uniform input law}
+\sub{Regular pairs} Here \(s=2\) and \(\lambda=0\). On full boxes where the solved pivot weights stay in range, exact integrality depends only on the free weights modulo two. Hence the two terms in the variance contribution on the previous page cancel exactly there. Boxes entirely outside contribute zero. Boxes crossing a free interval boundary have total volume \(O(nK/U)\) times the original free volume. The same estimate, up to polynomial factors, holds for boxes crossing a solved pivot boundary. Indeed each solved affine form varies by \(O(nK)\) in a box. A nonconstant form has some coefficient of magnitude at least \(1/2\). Fix the other variables and count a strip of width \(O(nK)\) in that variable. Constant forms require no boundary boxes.
+
+On boundary boxes bound the positive term by extending to full boxes and using the congruence fraction \(1/\LL\). After division by \(U^n\) the resulting contribution is \(O^*(K/U^3)\). In all cases \(2\beta+3t-3u<0\), completing (2).
+
+\hd{Why the uniform law has enough mass}
+To finish (1), let \(p(d)=\Prb_a[d\cdot a=0]\) for a nonzero word and set \(p(0)=0\). Under our uniform representation law the \(d_i\) are independent, symmetric and ternary, with probabilities of being nonzero \(8/13\) on wide positions and \(1/2\) on narrow ones. In particular \(\E_a W=\E_d p(d)\).
+
+For two independent words the following events hold except with probability \(\exp(-\Omega(n^{1/3}))\). Each has \(\Theta(n)\) nonzeros, the dot product \(d\cdot d'\) is at most \(n^{2/3}\) in absolute value, and at least a constant times \(n\) positions have each of the forms \((1,0)\), \((0,1)\). These statements follow from bounded independent summands. For such pairs,
+\[
+ \Prb_a[d\cdot a=d'\cdot a=0]=p(d)p(d')+o(1/(M^2n)), \tag{4}
+\]
+uniformly, as shown next. For any independent rows a coarse bound \(1/M^2\) follows by solving for two weights. Nonzero dependent words coincide up to sign, an event of probability at most \(2(3/8)^n\) since the per-position coincidence probabilities are at most \(3/8\). Such pairs cost at most \(1/M\) each. Their total contribution is \(o(1/(M^2n))\). Pairs containing the zero word are excluded throughout.
+
+It follows that \(\Var_a W=o(1/(M^2n))\). The one-dimensional estimate on the next page gives \(\E_a W=\Omega(1/(M\sqrt n))\), since with constant probability the signed sum of the coefficients is \(O(\sqrt n)\) and the number of nonzeros is linear. Chebyshev gives (1) in the uniform case.
+
+\newpage
+\ttl{8 \enspace Fourier estimate and a worst-case failure}
+\sub{Local estimate for (4)} Let \(D\) have one or two rows, the coefficient words above, and \(k\) denote its row count. Suppose each coordinate unit vector occurs as a column at least \(\eta n\) times, with \(\eta>0\) fixed. For one row, either sign of the unit suffices. Put
+\[
+ \Sigma=\frac{M^2-1}{12M^2 n}DD^{\mathsf T},\qquad
+ z=\frac{M+1}{2M\sqrt n}D\one .
+\]
+Then with \(\phi_\Sigma\) the centred Gaussian density of covariance \(\Sigma\),
+\[
+ \Prb[Da=0]=(M\sqrt n)^{-k}\left(\phi_\Sigma(-z)+o(1)\right).
+\]
+For completeness, the centred characteristic function of a uniform integer on \([1,M]\) is \(g(\theta)=\sin(M\theta/2)/(M\sin(\theta/2))\). In Fourier inversion substitute \(\theta=x/(M\sqrt n)\). On every bounded region Taylor expansion of the product of \(g\) at the column inner products gives \(\exp(-x^{\mathsf T}\Sigma x/2)+o(1)\) uniformly. The centring phase has modulus one, so the error is uniform in \(z\).
+
+For tail control the unit columns bound the product by \(\prod_j |g(\theta_j)|^{\eta n}\). In one variable, for \(|\theta|\le c/M\) with small fixed \(c\), Taylor expansion bounds this power by \(\exp(-c_1 nM^2\theta^2)\). On \(c/M\le|\theta|\le C/M\) it decays exponentially by uniform convergence to the absolute sinc function after rescaling. On \(C/M\le|\theta|\le\pi\), use \(|g(\theta)|\le\pi/(M|\theta|)\) and integrate the power with \(C>2\pi\). Thus the scaled tails are uniformly integrable. The covariance eigenvalues stay bounded above and away from zero. The off-diagonal entry is \(O(n^{-1/3})\) for typical pairs, so the bivariate density differs uniformly from the product of its marginal densities by \(o(1)\). This proves (4).
+
+\hd{A far instance with many collisions and one relation}
+Take the first \(n-1\) powers of two and append \(3\cdot2^{n-3}\). This is a sorted, distinct PESS input. Its surplus and distance from the binary sequence are both \(2^{n-3}\). The prefix sums are exactly \(0,\ldots,2^{n-1}-1\). Two prefix sums differing by the appended weight have identical low \(n-3\) bits and switch their top two bits from \(00\) to \(11\). Thus all collisions use the same signed word up to sign.
+
+Any one word has at most \(70^{fn+O(1)}2^{(1-f)n+O(1)}\) encodings. Each passes the filters with probability \(1/\LL\). Even after including both signs, the success probability is at most \(O(2^{-0.1024 n})\) for the uniform parameters. This example rules out a surplus argument alone. More generally, replacing the last weight by \(2^{n-1}-2^{n-k}\) gives just one relation up to sign, of support \(k\), and surplus \(2^{n-k}\). Taking \(k=\lceil n/5\rceil\) also escapes the short-relation promise below. These examples are easy to solve by inspection.
+
+\newpage
+\ttl{8A \enspace Uniform sampling from all legal PESS inputs}
+There is a second natural uniform model. Choose one ordered positive list uniformly among \emph{all} lists with sum at most \(N-2\). The weights are dependent. We claim the same \(t=0.2267\), \(f=0.2712\), and success \(1-o(1)\) with the uniform representation law. This statement concerns the fraction of all ordered inputs. It does not imply a guarantee for any particular input.
+
+\sub{Full boxes} Append a positive slack variable so the total is \(N-1\). There are \(\binom{N-2}{n}\) compositions, sampled by choosing \(n\) distinct uniform cut points from \(1,\ldots,N-2\). The probability that the slack is \(\le b\) is at most \(nb/(N-2)\) by a union bound over the last \(b\) possible cut positions. Partition each of the original \(n\) coordinates into consecutive intervals of length \(U=\lfloor N/n^4\rfloor\), starting at 1. A box extending outside the legal set has slack at most \(nU\) at every legal point it contains. Thus the union \(G\) of fully legal boxes has probability \(1-O(n^{-2})\).
+
+Within each full box the coordinates are independent uniform on their intervals. All cost and variance estimates in Sections 2 and 4--7 use just the lengths in this part of the proof. Thus the abort probability and the expected conditional label variance satisfy the required bounds on \(G\), with \(u=\beta=1\), uniformly in the chosen full box. It remains to show (1) with high probability. We do this under the whole composition law, which also suffices conditional on \(G\).
+
+\hd{Conditioning geometric variables on their sum}
+Write \(m=n+1\), \(\mu=(N-1)/m\). Take independent positive geometric variables \(Y_i\) of mean \(\mu\), so \(\Prb(Y_i=b)=\mu^{-1}(1-1/\mu)^{b-1}\). Given \(\sum Y_i=N-1\) their law is uniform on the desired compositions because every such tuple has the same probability.
+
+For \(j=0,1,2\), let \(T\) have first row all ones and \(j\) more rows consisting of signed words extended by a zero slack entry. Set
+\[
+ y=(N-1,0,\ldots,0)^{\mathsf T},\quad
+ z=\frac{y-\mu T\one}{\mu\sqrt m},\quad
+ \Sigma=\frac{\mu-1}{\mu m}TT^{\mathsf T}.
+\]
+If the columns include at least \(\eta m\) copies each of the vector \((1,0,\ldots,0)\) and the vectors \((1,e_i)\) for all \(j\) unit vectors \(e_i\), then uniformly
+\[
+ \Prb(TY=y)=(\mu\sqrt m)^{-1-j}\bigl(\phi_\Sigma(z)+o(1)\bigr). \tag{5}
+\]
+Here \(\eta>0\) is fixed. These columns form an integer basis with determinant one. In particular the covariance eigenvalues stay bounded above and away from zero.
+
+\newpage
+\ttl{8B \enspace The local estimate after conditioning}
+\sub{Proof of (5)} As in Section 8, use Fourier inversion and centre each variable. The third absolute centred moment is \(O(\mu^3)\) by the geometric tail, and the variance is \(\mu(\mu-1)\). After rescaling frequencies by \(1/(\mu\sqrt m)\), Taylor expansion on a fixed bounded set has accumulated error \(O(m^{-1/2})\) in the characteristic function product. The centring phase again has modulus one.
+
+For the tails, the modulus of the characteristic function is
+\[
+ \left(1+2\mu(\mu-1)(1-\cos \theta)\right)^{-1/2}.
+\]
+Make the change of variables on the frequency torus to the inner products with the indicated integer basis. It preserves volume, has a fixed bounded inverse near zero, and provides a product of the above one-dimensional bounds raised to \(\eta m\). For \(|\theta|\le\pi\), put \(s=\mu\sqrt m\,\theta\). Each powered bound is at most \((1+c s^2/m)^{-\eta m/2}\) for a fixed \(c>0\) and large \(m\). This is dominated by the same expression with \(m\) replaced by a fixed \(m_0\) satisfying \(\eta m_0>2\), since \((1+u/m)^m\) increases with \(m\). The resulting bound is integrable. This proves uniform tail control and (5).
+
+\sub{Applying the estimate} For \(j=0\), the conditioning probability is \(\Theta((\mu\sqrt m)^{-1})\). For the random words of Section 7 also require at least \(\eta m\) copies of the indicated basis columns and absolute signed word sums at most \(n^{2/3}\). These conditions and the earlier typicality conditions fail with probability \(\exp(-\Omega(n^{1/3}))\) for sufficiently small \(\eta\), by independence over the original \(n\) positions. All off-diagonal entries of \(\Sigma\) are then \(O(n^{-1/3})\). Divide (5) by the conditioning probability. The Gaussian factors separate with uniform additive error \(o(1)\) inside the scaled density, so (4) holds with \(M\) replaced by \(\mu\) under this conditional law.
+
+For any signed row rank \(s=1,2\), adding the all-ones row increases the rank by one because the signed rows vanish at the slack coordinate. Solve for \(s+1\) variables. Each geometric atom is at most \(1/\mu\), giving the coarse conditional bound \(O(\sqrt m\,\mu^{-s})\). This polynomial loss is harmless for atypical and dependent pairs in Section 7. A single typical word has signed sum \(O(\sqrt n)\) with constant probability, yielding \(\E W=\Omega((\mu\sqrt m)^{-1})\). Hence (1) follows by the same variance argument. Combining it with the bounds on \(G\) proves the claim.
+
+\sub{Finite check} The script \ct{simplex.py} checks the composition and full-box counts for \(n=3,4,5\). The last page reports the success counts for this model alongside those for independent weights. All reported pairs were verified. These small samples do not estimate the asymptotic failure rate.
+
+\newpage
+\ttl{8C \enspace How many inputs can remain exceptional?}
+\sub{Quantitative claim} For all sufficiently large \(n\), a classical algorithm with time and space \(O^*(2^{0.2398n})\) succeeds with probability at least \(2/3\) on each input outside a fraction \(2^{-0.024n}\) of the legal ordered lists. This bound counts inputs. The success probability for any fixed input is over the algorithm's random labels.
+
+Use the same tree with \(f=0.3061\), \(t=0.2397875\) and the smoothed representation law in Section 3. Thus \(W\) is the probability that two independent uniform subsets collide and differ. We make three estimates.
+
+\sub{A deterministic mass bound} If every weight is at most \(N/16\), the variance of a uniform subset sum is \(\sum_i a_i^2/4\le N^2/64\). At least \(3/4\) of all subsets therefore have sums within \(N/4\) of the mean. This gives
+\[
+ W(a)\ge \frac{(3/4)^2}{N/2+1}-\frac1N\ge \frac{1}{10N}
+\]
+for large \(n\), by Cauchy--Schwarz. The exceptional fraction for the weight condition is at most \(n(15/16)^n\). Indeed for any specified weight greater than \(N/16\) one may subtract \(N/16\) and count the remaining compositions, giving a ratio \(\binom{N-2-N/16}{n}/\binom{N-2}{n}\le(15/16)^n\).
+
+\sub{Retaining the boundary boxes} In Section 8A take the same \(U\) and now include every box that touches a legal input, extending it to a full box. Their union has at most \(\binom{N-2+nU}{n}\) points since the coordinate sum can increase by at most \(nU\). The ratio to the number of legal points is at most \((1+nU/(N-1-n))^n=1+o(1)\). For a nonnegative function, averaging over these complete boxes thus bounds its legal-input average up to this factor. Neither the tree nor its label law depends on the box. All the intermediate estimates apply to the extended inputs even if their sums exceed the promise.
+
+\sub{Failure probability} With \(u=\beta=1\), the smallest margins in (3) for ranks two and one are \(0.02414818\) and \(0.02409318\). The regular-pair bound has margin \(3u-3t-2\beta>0.28\). Apply the full-box estimate to the nonnegative conditional variance. On inputs meeting the weight condition, Chebyshev bounds the probability of \(Z=0\) by \(100N^2\LL^2\Var_\ell(Z\mid a)\). Its contribution averaged over legal inputs is \(O^*(2^{-0.02409n})\).
+
+The root abort probability averaged over inputs is \(O^*(2^{-0.0408n})\) by Section 2, since \(1-4t=0.04085\). Intermediate aborts and random-bit generation together cost less than \(1/12\) probability for each fixed input for large \(n\). Markov's inequality at threshold \(1/4\) for the other failure probabilities, plus the weight exceptions, proves the claim. Polynomial factors are absorbed by the strict margin above \(0.024\).
+
+\newpage
+\ttl{9 \enspace A worst-case guarantee for short relations}
+\sub{Claim} For arbitrary positive integers of polynomial bit length, suppose some nonzero \(d\in\{-1,0,1\}^n\) with \(a\cdot d=0\) has at most \(0.152n\) nonzeros. A randomized classical search then takes \(O^*(2^{0.2495n})\) time and words, with success at least \(2/3\). It does not need the pigeonhole promise. No support or signs are supplied.
+
+Try every possible minimum support size \(k\) up to the threshold. In the proof fix a relation of minimum support \(k\). Give every weight an independent random sign and transfer the same signs to the relation, preserving all equalities and minimum support. With inverse-polynomial probability the relation's signs now split into sets \(I,J\) of sizes \(\lfloor k/2\rfloor,\lceil k/2\rceil\) in some order. We may reverse the relation. Write \(g\) for the signed subset sum, so \(g(I)=g(J)\). Any collision of this signed system converts to one for the original weights by transferring signs back.
+
+\sub{Padding} Put \(w=k/n\). Set \(c=0.50\) if \(w\le0.145\), and \(c=0.55\) otherwise. Choose \(h=\lfloor ck\rfloor\), and for each \(h\)-set \(E\) disjoint from \(I\cup J\) consider the two masks \(I\cup E,J\cup E\). These give
+\[
+ R=\binom{n-k}{h}\qquad\text{pairs, each with a common integer sum.}
+\]
+At least \(R/\poly(n)\) of the common sums are distinct. Indeed, any two distinct equal-sum sets \(E\) have Hamming distance at least \(k\). A family of \(m\) such sets in \(v=n-k\) coordinates has average distance over ordered pairs, including the diagonal, at most \(2h(1-h/v)\). To see this, sum \(2p_i(1-p_i)\) over the coordinate frequencies \(p_i\) and use concavity. Thus
+\[
+ (1-1/m)k\le2h(1-h/v)<k .
+\]
+For \(c=0.50\) the gap is at least \(k^2/(2v)\). For \(c=0.55\), \(1.1(1-0.55w/(1-w))<1\) already at \(w=0.145\) and decreases. Hence \(m\) is polynomial in both cases.
+
+\sub{Splitting a mask} Each padded mask has size \(q=(1/2+c)k+O(1)\). It can be split into disjoint parts of sizes \(\lfloor q/2\rfloor,\lceil q/2\rceil\) in \(2^q/\poly(n)\) or more ways. The first parts again have many distinct sums. The same distance argument with \(v=q\) bounds the average distance inside any equal-sum class by \(q/2<k\), for large \(k\), so its size is bounded. Bounded \(k\) can be searched directly.
+
+\newpage
+\ttl{10 \enspace Two filters for the padded search}
+Let \(\ell=\lfloor k/2\rfloor+h\) be the smaller mask size. Use independent random primes \(P,P'\) at scales \(S=2^\ell\) and \(\max(2,\lceil R/S\rceil)\). Sieve each interval from the scale to twice the scale as in the table construction of \emph{Sampling the Excess}. Put \(Q=PP'\). We have \(R\le Q\le R\,\poly(n)\) by the rates below. Choose \(j\) uniformly modulo \(Q\).
+
+For each mask size \(q\), use a fresh independent uniform \(b\bmod P\). Form lists of the two part sizes from Section 9, with residues \(b,j-b\bmod P\). Dynamic programming by position, remaining weight and residue counts and enumerates each list in \(O^*(P+\text{output size})\) time. Match them by addition to \(j\bmod Q\). Inspect every match, keep disjoint unions, and deduplicate by the entire mask. Build two lists with independent labels even if the sizes agree. Match the two resulting lists by exact integer sum, checking for distinct masks. When sums coincide a sorted run needs only two distinct representatives. No quadratic pass over the run is needed.
+
+\sub{Coverage} For each padded pair, on each side pick one split per distinct first-part sum for analysis. There are \(S/\poly(n)\) or more. For two distinct sums, their difference has polynomial bit length and thus vanishes modulo \(P\) with probability at most \(\poly(n)/S\). The expected number of ordered agreements, diagonal included, is \(O^*(S)\). Markov and Cauchy--Schwarz give at least \(S/\poly(n)\) represented labels except with arbitrarily small constant probability over \(P\). Apply this on both sides. By averaging, with high constant probability at least half the padded pairs have this property on both sides.
+
+Before sampling either prime also designate one padded pair per distinct common sum. Apply the preceding averaging to this fixed collection. The expected number of agreements among its common sums modulo \(Q\) is \(O^*(R)\), by independence of the primes. No independence from the good-split event is needed. With constant probability both estimates hold. Cauchy--Schwarz then gives \(Q/\poly(n)\) or more good residues. A random \(j\) hits one with inverse-polynomial probability. Fix one of its good pairs before drawing the two \(b\)'s. They catch both splits with inverse-polynomial probability.
+
+\sub{Cost} Put \(x=(1/2+c)w\), \(r=(1-w)H(cw/(1-w))\) for binary entropy \(H\). A part list has expected size \(O^*(2^{H(x/2)n}/S)\). Each raw pair of parts matches both labels with probability \(1/(P Q)\), even if the parts overlap. Hence the four charged exponents are
+\[
+ x,\qquad r-x,\qquad H(x/2)-x,\qquad 2H(x/2)-x-r.
+\]
+Cap each count at a polynomial multiple of its mean large enough to preserve inverse-polynomial success. Repeat polynomially many trials. Section 13 checks that every rate is below \(0.2495\).
+
+\newpage
+\ttl{11 \enspace Extending the search to distances up to 30\%}
+For a fixed input let \(C_k\) count \emph{unordered} pairs of distinct subsets with equal integer sum and Hamming distance \(k\). Let \(V_k\) count the distinct sums of those pairs and let \(k_0\) be the minimum distance of any collision. Use any fixed polynomial \(L(n)\ge1\).
+
+\sub{Additional guarantee} The same \(0.2495\) bound holds if some \(0.152n< k\le0.30n\) satisfies \(C_k\ge 2^{0.999n}/L(n)\) and at least one of the following holds, with \(w=k/n\) and \(x=w/2+0.188w^2\).
+\begin{itemize}
+\item \(V_k\ge C_k/L(n)\). For example, this follows with a suitable \(L\) if the maximum subset sum multiplicity is polynomial.
+\item \(k_0/n\ge 2x(1-x)+0.001\). In particular this holds when \(k=k_0\).
+\end{itemize}
+The algorithm tries every eligible \(k\) without knowing the counts. If \(k_0\le0.152n\), use the earlier result. Hence assume \(k_0>0.152n\). Set \(h=\lfloor0.188 k^2/n\rfloor\), \(R=\binom{n-k}{h}\), and \(D=C_k/2^{n-k}\). Exactly \(D\) distinct signed relations occur up to reversal. Each has \(2^{n-k}\) choices for the common bits. Use the same random sign switches as in Section 9.
+
+\sub{Counting distinct common sums} A fixed pair becomes a padded pair of mask sizes \(\lfloor k/2\rfloor+h,\lceil k/2\rceil+h\) with probability
+\[
+ \rho\,R/2^{n-k},\qquad \rho=2^{-k}\binom{k}{\lfloor k/2\rfloor}(1+\mathbf{1}_{k\ \mathrm{odd}}).
+\]
+Indeed its differing bits must balance and exactly \(h\) common bits must become ones. Complementing the negative coordinates translates every subset sum by the same amount, preserving distinctness of values. For any one sign choice at most \(DR\) such pairs survive, since each balanced relation permits exactly \(R\) paddings.
+
+Under the first condition, designate one pair per distinct value before choosing the signs. The expected number of survivors among them is at least \(\rho DR/L(n)\). The upper bound \(DR\) implies an inverse-polynomial chance of at least half this lower bound, all with distinct sums. Under the second condition use all pairs, with expectation \(\rho DR\). In each mask size the average distance inside a class with one sum is at most \(2nx(1-x)+O(1)\). By Section 9 the class has bounded size. Hence in either case we get at least
+\[
+ B/\poly(n)\quad\text{distinct common sums, with}\quad B=2^{k-\lfloor0.001n\rfloor}R,
+\]
+with inverse-polynomial probability. Here \(D\ge 2^{k-0.001n}/L(n)\). Use at most \(B\) of these sums for the coverage analysis.
+
+\newpage
+\ttl{12 \enspace Checking the extended search}
+\sub{Applying the same filters} Keep \(S=2^{\lfloor k/2\rfloor+h}\), but take the scale of \(P'\) to be \(\lceil B/S\rceil\). Thus \(Q=PP'=\Theta(B)\). The masks have sizes \(xn+O(1)\), with \(x\le0.16692\). For splits of one mask into two equal parts up to rounding, the average-distance upper bound within a class of first parts of equal sum is at most \(xn/2+O(1)<k_0\), with linear slack. Hence each such class has bounded size. The proof in Section 10 applies to the selected distinct sums with \(B\) in place of \(R\). In particular, conditional on the successful signs the expected number of congruences among these sums is \(O^*(B)\). The selection in the proof is independent of the primes and requires no computation by the search.
+
+\sub{Cost check} Reuse the four rates of Section 10 with
+\[
+ x=w/2+0.188w^2,\qquad r=w-0.001+(1-w)H\!\left(\frac{0.188w^2}{1-w}\right).
+\]
+The respective upper bounds are \(0.16692\), \(0.247452\), \(0.247642\) and \(0.249364\).
+
+The script \ct{abundance.py} covers the entire range \([0.152,0.30]\) with 296 intervals of width \(1/2000\). For endpoints \(l,u\), the ratio in \(H\) is increasing and below \(1/2\). Hence substituting \(l\) for \(w\) in the increasing factors and \(u\) in \(1-w\) outside the entropy gives a lower bound for \(r\). The reverse gives an upper bound. Use the upper endpoint for \(H(x/2)\) and the lower endpoint for any subtracted \(x\). All logarithms are enclosed by rational series bounds. This check also proves \(r>x\) and \(w-2x(1-x)>0.0037\) over the whole interval.
+
+\hd{What this additional guarantee means}
+The hypothesis is about the number and distribution of actual collisions. The bound \(k\le0.30n\) alone is insufficient for this argument. For instance, Section 8 gives an input with \(k=\lceil n/5\rceil\) and only \(2^{n-k}\) pairs, all obtained from one signed relation. Its pair count falls exponentially short of this test.
+
+As a finite check, \ct{abundance.py} enumerates all sign choices on three small inputs and verifies the exact survivor formula, the \(DR\) bound and distinctness after designating representatives. It also checks the conversion of random list matches back to collisions of positive weights. These are checks of counting identities and the list procedure. They do not model the asymptotic abundance promise.
+
+\newpage
+\ttl{13 \enspace Scope of the worst-case argument}
+\sub{Endpoint check} Write \(a=1/2+c\). On each interval the four rates in Section 10 are increasing. Indeed \(H'(v)=\log((1-v)/v)\) and
+\[
+ r'=c\log\frac{1-(1+c)w}{cw}+\log\frac{1-(1+c)w}{1-w}.
+\]
+Thus \(r'>0.5\log8+\log0.9>1.05\), and \(H'(x/2)>2\). For the last rate its derivative is at least
+\[
+ \tfrac12\log(1/w)+a\log((2-aw)/a)-a+c\log c>0,
+\]
+since \(w\le0.152\), \((2-aw)/a>1.7\) and \(c\log c\ge-0.55\). The values at the two right endpoints are as follows, rounded upward.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(w\) & \(x\) & \(r-x\) & Part generation & Matching\\
+\midrule
+0.145 & 0.145 & 0.213121 & 0.230185 & 0.247249\\
+0.152 & 0.1596 & 0.234291 & 0.241875 & 0.249458\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bounds on derivatives also imply \(r-x\ge0\), by extending each formula to zero. Rounding losses in entropy estimates are polynomial, including for small supports.
+
+\hd{A sufficient condition for the list method on fixed inputs}
+Here is another way to isolate the missing argument. In the first algorithm write each weight in 64 digits of base \(B=2^{\lceil n/64\rceil}\), giving a digit matrix \(A\) of shape \(64\times n\). For any solution \(d\), its digit sum \(Ad\) lies in one of polynomially many classes \(v\). Indeed the digit equations give \(v_j=Bc_{j+1}-c_j\) with initial and final carry zero and \(|c_j|\le n\). Guess all carry vectors.
+
+For a fixed class \(v\) replace each scalar filter by an independent uniform linear form modulo a prime of size \(\Theta(2^{tn})\) on the digit vector. Draw labels at that level summing to the form applied to \(v\). At the root require the digit sum \(v\). The intermediate costs are unchanged. Suppose at most \(O^*(2^{12tn})\) raw representations have digit sum \(v\). Expected root work then fits, since each passes with probability \(1/\LL\).
+
+Suppose further that there is a distribution on valid nonzero solutions in that class for which two independent draws have level ranks \(r_j\) satisfying
+\[
+ \E\prod_{j=8,4,2} P_j^{j-1-r_j}\le\poly(n).
+\]
+Here \(r_j\) is the rank modulo \(P_j\) of the \(j\) differences of node digit sums. For fixed draws the chance of agreement under the three forms is exactly \(\prod_jP_j^{-r_j}\). The displayed expectation is therefore the normalized second moment of surviving mass. Cap all lists and root matches for every guessed class, including unsuccessful ones. Cauchy--Schwarz and polynomial repetition then suffice if one class qualifies. The two conditions remain unproved for general PESS inputs.
+
+\newpage
+\ttl{14 \enspace Reproduction and limits}
+\sub{Reproduce the checks} In the extracted directory use Python 3.9 or later with assertions enabled. All six scripts use the standard library.
+\begin{verbatim}
+python3 -B certificate.py
+python3 -B short.py
+python3 -B filters.py
+python3 -B abundance.py
+python3 -B simplex.py
+python3 -B experiment.py --full
+\end{verbatim}
+\ct{certificate.py} verifies the collision probability bounds by exact rational arithmetic and integer powers. The smallest certified margins in (3) are as follows.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Model & Independent rows & Dependent rows\\
+\midrule
+Uniform & \(0.085572648\) & \(0.000012648\)\\
+Smoothed, \(u=0.995\) & \(0.01114\) & \(0.00114\)\\
+Smoothed, \(u=0.985\), guaranteed slack & \(0.00114\) & \(0.00114\)\\
+Exceptional fraction, Section 8C & \(0.02414818\) & \(0.02409318\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\ct{short.py} encloses logarithms with rational bounds from the positive series for \(\operatorname{atanh}\). It compares the two-level mask filters with 204 direct evaluations and recovers all 51 witnesses using labels selected from their representations. \ct{filters.py} separately tests unplanted labels, 478 projection cases and 210 parity and residue classes. Four random-label fixtures lie within the support cutoff. Every recovered pair was checked on the original weights. The small mask tests enumerate the part lists directly. They do not measure the asymptotic dynamic programming cost.
+
+\hd{Finite trials of the first algorithm}
+\ct{experiment.py} compares the merged lists with 3,145,728 raw assignments across 24 small cases. All 102,165 exact matches agreed, including 51,704 valid representations. The table shows first-trial successes for uniform legal inputs, independent uniform weights up to \(\lfloor(N-2)/n\rfloor\), and two fixed families. The near family uses binary weights with the last one reduced by one. The far family is from Section 8.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(n\) & 24 & 32 & 40 & 48 & 56 & 64 \\
+\midrule
+All legal & 7/25 & 9/20 & 16/16 & 13/16 & 10/10 & 3/6 \\
+Independent & 13/25 & 13/20 & 16/16 & 16/16 & 10/10 & 6/6 \\
+Near & 0/25 & 0/20 & 0/16 & 0/16 & 0/10 & 0/6 \\
+Far & 0/25 & 0/20 & 1/16 & 0/16 & 0/10 & 0/6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+These seeded experiments use nearby small primes and integer block sizes. The proof uses large fixed prime bases to preserve ranks. Both fixed families have special structure and are easily solved by other means. These tests check how the algorithm works at finite sizes.
+
+\sub{Open step} The stronger general claim would require a method for arbitrary inputs with no short relation and no input randomness. Section 13 specifies one possible route. None of the numerical certificates verifies the mathematical reduction in Lean.
+
+\end{document}

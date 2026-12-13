@@ -1,0 +1,19 @@
+Brute comparisons 24 raw assignments 3145728 root matches 102165 valid 51704
+n 24 wide 7 random first trial successes 13/25 capped 0 peak list 89 matches examined 222
+n 24 wide 7 near first trial successes 0/25 capped 0 peak list 80 matches examined 121
+n 24 wide 7 far first trial successes 0/25 capped 0 peak list 79 matches examined 116
+n 32 wide 8 random first trial successes 13/20 capped 0 peak list 164 matches examined 274
+n 32 wide 8 near first trial successes 0/20 capped 0 peak list 129 matches examined 157
+n 32 wide 8 far first trial successes 0/20 capped 0 peak list 135 matches examined 133
+n 40 wide 12 random first trial successes 16/16 capped 0 peak list 1024 matches examined 1208
+n 40 wide 12 near first trial successes 0/16 capped 0 peak list 1024 matches examined 2303
+n 40 wide 12 far first trial successes 1/16 capped 0 peak list 1024 matches examined 3125
+n 48 wide 13 random first trial successes 16/16 capped 0 peak list 2838 matches examined 1148
+n 48 wide 13 near first trial successes 0/16 capped 0 peak list 2736 matches examined 1054
+n 48 wide 13 far first trial successes 0/16 capped 0 peak list 2827 matches examined 1262
+n 56 wide 16 random first trial successes 10/10 capped 0 peak list 8760 matches examined 2751
+n 56 wide 16 near first trial successes 0/10 capped 0 peak list 9042 matches examined 3944
+n 56 wide 16 far first trial successes 0/10 capped 0 peak list 8883 matches examined 1849
+n 64 wide 17 random first trial successes 6/6 capped 0 peak list 32768 matches examined 1628
+n 64 wide 17 near first trial successes 0/6 capped 0 peak list 32768 matches examined 2940
+n 64 wide 17 far first trial successes 0/6 capped 0 peak list 32768 matches examined 762

@@ -1,0 +1,13 @@
+(1, 2, 4) (1, 2, 4) P 2 S 4 tier union size 62 rectangles 9216 E[Z] 31/8 E[Z^2]/E[Z]^2 1.987022 Pr[Z >= E[Z]/2] 0.737113
+(1, 2, 4) (1, 2, 4) P 4 S 2 tier union size 62 rectangles 9216 E[Z] 31/16 E[Z^2]/E[Z]^2 3.049846 Pr[Z >= E[Z]/2] 0.678685
+(1, 2, 4) (1, 2, 4) P 8 S 1 tier union size 62 rectangles 9216 E[Z] 31/32 E[Z^2]/E[Z]^2 5.356087 Pr[Z >= E[Z]/2] 0.518555
+(1, 2, 4) (2, 4, 8) P 2 S 4 tier union size 60 rectangles 40320 E[Z] 15/4 E[Z^2]/E[Z]^2 1.809782 Pr[Z >= E[Z]/2] 0.746161
+(1, 2, 4) (2, 4, 8) P 4 S 2 tier union size 60 rectangles 40320 E[Z] 15/8 E[Z^2]/E[Z]^2 2.815316 Pr[Z >= E[Z]/2] 0.680498
+(1, 2, 4) (2, 4, 8) P 8 S 1 tier union size 60 rectangles 40320 E[Z] 15/16 E[Z^2]/E[Z]^2 4.991106 Pr[Z >= E[Z]/2] 0.497468
+(1, 3, 7) (2, 3, 6) P 2 S 4 tier union size 58 rectangles 50400 E[Z] 29/8 E[Z^2]/E[Z]^2 1.800539 Pr[Z >= E[Z]/2] 0.75214
+(1, 3, 7) (2, 3, 6) P 4 S 2 tier union size 58 rectangles 50400 E[Z] 29/16 E[Z^2]/E[Z]^2 2.729606 Pr[Z >= E[Z]/2] 0.671002
+(1, 3, 7) (2, 3, 6) P 8 S 1 tier union size 58 rectangles 50400 E[Z] 29/32 E[Z^2]/E[Z]^2 4.797641 Pr[Z >= E[Z]/2] 0.453622
+(1, 2, 5) (2, 3, 7) P 2 S 4 tier union size 60 rectangles 36864 E[Z] 15/4 E[Z^2]/E[Z]^2 1.820458 Pr[Z >= E[Z]/2] 0.750786
+(1, 2, 5) (2, 3, 7) P 4 S 2 tier union size 60 rectangles 36864 E[Z] 15/8 E[Z^2]/E[Z]^2 2.785931 Pr[Z >= E[Z]/2] 0.663905
+(1, 2, 5) (2, 3, 7) P 8 S 1 tier union size 60 rectangles 36864 E[Z] 15/16 E[Z^2]/E[Z]^2 4.827684 Pr[Z >= E[Z]/2] 0.456615
+All exact rotation checks passed. 410400 rectangles and 9062164 nonempty label groups.

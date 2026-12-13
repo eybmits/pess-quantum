@@ -1,0 +1,2 @@
+Exhaustive core inversions and ordered-pair counts 280 cases, 124588 hits
+Six stress-test instances have a decodable block of at least n-3 weights

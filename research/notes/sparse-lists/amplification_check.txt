@@ -1,0 +1,7 @@
+interval 0 .02 parameter .02 lower endpoint values 0.535944692 0.548204594
+interval .02 .04 parameter .05 lower endpoint values 0.564849449 0.537869855
+interval .04 .062 parameter .09 lower endpoint values 0.539397007 0.534414656
+t .2195 uniform one-direction success exponent at most -0.11448626596252984 charged amplification at least 0.2767431329812649
+t .2206 uniform one-direction success exponent at most -0.1118541010944961 charged amplification at least 0.2765270505472481
+t .2267 uniform one-direction success exponent at most -0.09516491340755419 charged amplification at least 0.2742824567037771
+Binary prefix identities passed through n=16

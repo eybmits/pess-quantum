@@ -1,0 +1,21 @@
+Uniform u 1.0 wide fraction 339/1250 time 0.2267
+  wide collision probability 1/182 lower exponent 7.50779
+  upper exponents: root nonzero, root zero, boundary 0.1335 -0.102444 -0.3199
+  independent cases 29 tightest (r,c,e) (2, 2, 1) minimum certified slack 0.085572648
+  dependent cases 30 tightest (r,c,e) (8, 4, 2) minimum certified slack 1.2648e-05
+Smoothed u 0.995 wide fraction 3/10 time 0.2375
+  wide collision probability 13/2240 lower exponent 7.4288
+  upper exponents: root nonzero, root zero, boundary 0.1925 -0.0735 -0.2625
+  independent cases 29 tightest (r,c,e) (2, 2, 1) minimum certified slack 0.01114
+  dependent cases 30 tightest (r,c,e) (8, 4, 2) minimum certified slack 0.00114
+Smoothed u 0.985 wide fraction 3/10 time 0.2375
+  wide collision probability 13/2240 lower exponent 7.4288
+  upper exponents: root nonzero, root zero, boundary 0.2025 -0.0735 -0.2425
+  independent cases 29 tightest (r,c,e) (2, 2, 1) minimum certified slack 0.00114
+  dependent cases 30 tightest (r,c,e) (8, 4, 2) minimum certified slack 0.00114
+Exceptional fraction u 1.0 wide fraction 3061/10000 time 0.2397875
+  wide collision probability 13/2240 lower exponent 7.4288
+  upper exponents: root nonzero, root zero, boundary 0.1989375 -0.0673695 -0.2806375
+  independent cases 29 tightest (r,c,e) (2, 2, 1) minimum certified slack 0.02414818
+  dependent cases 30 tightest (r,c,e) (8, 4, 2) minimum certified slack 0.02409318
+All strict bounds passed using integer and rational arithmetic.

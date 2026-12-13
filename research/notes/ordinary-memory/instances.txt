@@ -1,0 +1,8 @@
+Guard coefficient checks 90
+Guard midpoint inequality passed through length 7
+Outer pairs 147456 valid 9216 inner pairs 147456 valid 6144
+Oversized equal-sum groups 34
+Planted two-witness searches 100, inner comparisons 400, returned masks 276
+Pairwise hashing comparisons 729
+Fixed-component completions 24 for each of 384 components
+Independence checks on triples for value splitting 4960

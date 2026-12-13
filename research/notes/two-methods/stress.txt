@@ -1,0 +1,6 @@
+reps_and_guard {'cases': 492, 'low_diversity': 13, 'disjoint_edges': 249}
+arc_tests {'cases': 222336, 'worst_ratio': 3.937823834196891}
+join_tests {'instances': 428, 'bucket_queries': 5136, 'matched_pairs': 19835}
+subsample_tests {'draw_sequences': 16064}
+decode_tests {'representations': 80640, 'matched': 80640}
+All finite checks passed.

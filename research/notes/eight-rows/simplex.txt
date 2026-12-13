@@ -1,0 +1,9 @@
+Uniform legal tuples 3 total 20 full boxes 1 boundary points 12
+Uniform legal tuples 4 total 1001 full boxes 35 boundary points 441
+Uniform legal tuples 5 total 142506 full boxes 252 boundary points 81270
+Uniform legal n 24 success 7/25 aborts 0 peak list 96
+Uniform legal n 32 success 9/20 aborts 0 peak list 249
+Uniform legal n 40 success 16/16 aborts 0 peak list 1024
+Uniform legal n 48 success 13/16 aborts 0 peak list 2760
+Uniform legal n 56 success 10/10 aborts 0 peak list 8567
+Uniform legal n 64 success 3/6 aborts 0 peak list 32768

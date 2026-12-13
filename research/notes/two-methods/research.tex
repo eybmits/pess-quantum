@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,enumitem}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{153350}
+\definecolor{accent}{HTML}{006C69}
+\definecolor{soft}{HTML}{E8F4F2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}PESS \enspace / \enspace Algorithm research}
+\fancyhead[R]{\small\sffamily\color{accent}12 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research note \enspace / \enspace Proposed arguments, pending review}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.5em}
+\newcommand{\hd}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\ttl}[1]{{\LARGE\sffamily\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\sub}[1]{\textbf{\color{accent}#1.}\enspace}
+\newcommand{\Ost}{O^*}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ct}[1]{\texttt{#1}}
+\newcommand{\rate}[1]{2^{#1 n}}
+\newcommand{\mi}{\mathord{-}}
+\raggedbottom
+\begin{document}
+{\sffamily\bfseries\color{accent}WORST-CASE PIGEONHOLE EQUAL SUBSET SUM}\par
+{\huge\sffamily\bfseries\color{ink}Two ways to reduce collision search time\par}
+\medskip
+\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{4pt}\hspace{6pt}\begin{minipage}{.96\linewidth}
+\textbf{Status.} These are proposed mathematical bounds in the paper's model. The numerical inequalities have rational certificates. The new arguments have no Lean certificate and need independent mathematical review. The ordinary-memory target below \(2^{n/4}\) remains open here.
+\end{minipage}\vspace{4pt}}}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Memory available to the quantum algorithm & Headline & Tuned baseline & Proposed \\
+\midrule
+Ordinary classical memory & \(0.281\) & \(0.280908\) & \(\mathbf{0.278070}\) \\
+Read-only classical tables queried coherently & \(0.220\) & \(0.218977\) & \(\mathbf{0.2149}\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries are exponents \(t\) in \(\Ost(2^{tn})\). The tuned baselines adjust the original radii and are rounded up. The proposed bounds cover time and ordinary words or QRACM cells, respectively, with polynomially many active qubits. All returned collisions are checked. The proposed success probability after polynomial repetition is at least \(2/3\) on each promised input. The first construction also gives the modular exponent \(0.357385\).
+
+\hd{What changes}
+\sub{Ordinary memory} Split the coordinates into two kinds. On one block a stored subset may differ from the desired one in a few positions. On the other it retains about 13\% of the desired ones and adds very few other positions. A weighted search for a signed relation deals with duplicate representation sums. This last step is essential for a worst-case bound.
+
+\sub{QRACM} In the narrow range where the old sampler and the old quantum draws are both expensive, index the possible first witnesses by a classical sorted join. Sample from it without enumerating the whole list. Two random rotations select the class. The same rotation acts on both halves, so the two tests are correlated. A divisor bound controls that correlation. Only the partner search needs coherent access to the resulting list.
+
+\hd{Starting points and conventions}
+Theorem and lemma references follow \emph{Sampling the Excess}, manuscript revision \ct{0056cf9}. The public \href{https://arxiv.org/abs/2612.10800}{preprint} gives the baseline problem and rates. I use the manuscript's sampler (Theorem 2.2), its near and far reductions (Lemmas 4.1--4.2), table and search arguments (Sections 3 and 5, Appendices B and D), and capped amplification (Lemma A.1). The use of structured lists is also motivated by \href{https://arxiv.org/abs/2610.31056}{Bhati et al.} Their average-case guarantee is not used as a worst-case lemma.
+
+The input consists of \(n\) positive integers with sum below \(2^n-1\). Seek distinct subsets with the same sum. Set \(N=2^n\) and \(A=\sum_i |a_i-2^{i-1}|\) for the sorted instance. At distance \(A\le 2^{an}\), a modular instance of modulus \(q<16A\) suffices for large \(n\). Above that distance, try polynomially many integer lists with \(M=2^{mn}\) subsets, \(a\le m\le1\). One has surplus \(F\ge\Delta=M^2/(\poly(n)N)\). All their collisions lift. Here \(F=\sum_{v:f_v>0}(f_v-1)\) with \(f_v\) the multiplicity of \(v\). All logarithms are binary. Fixed fractions of lengths are rounded to integers. Polynomial factors include rounding losses. A fixed finite initial range may be solved exhaustively.
+
+\newpage
+\ttl{1 \enspace Two kinds of stored coordinates}
+For an integer list let \(g(x)=\sum a_ix_i\) on binary inputs and extend \(g\) linearly to signed words. In this section scale the block sizes by a parameter \(s\), possibly fractional. Use two blocks \(B,C\) of lengths \(bs,cs\), rounded down to even numbers, followed by any unused tail. Write \(m_0=b+c=0.77806989\).
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Block & Fraction of \(s\) & Flip a zero, \(\pi\) & Flip a one, \(\theta\) \\
+\midrule
+\(B\) & \(b=0.43755527\) & \(0.08443207\) & \(0.08443207\)\\
+\(C\) & \(c=0.34051462\) & \(0.00005889\) & \(0.86939819\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Complement each block bit independently with probability \(1/2\). This replaces its weight by its negative when complemented and adds a known offset, so all integer equalities and residue tests translate back. For any fixed input, the probability of exactly half ones in each block is at least \(1/((|B|+1)(|C|+1))\).
+
+\sub{Representation} In these coordinates write a balanced input as \(x=v+z\). In each block of length \(h\) the binary pivot \(v\) flips \(d_0\) of the \(h/2\) zeros and \(d_1\) of the \(h/2\) ones. Take \(d_0=\pi h/2\), \(d_1=\theta h/2\), rounding down for rates below \(1/2\) and up above \(1/2\). The correction \(z\) has \(d_0\) negative ones and \(d_1\) positive ones. The pivot vanishes on the tail, where \(z\) copies the input.
+
+Let \(R\) count representations per balanced input, \(Y\) the possible pivots and \(Z\) the possible corrections before compatibility checks. Multiply the contributions from each block,
+\[
+ R_h=\binom{h/2}{d_0}\binom{h/2}{d_1},\qquad Y_h=\binom h{h/2+d_0-d_1},
+ \qquad Z_h=\binom h{d_0}\binom{h-d_0}{d_1},
+\]
+and include a factor \(2\) per tail bit in \(Z\) only. With \(H\) binary entropy and \(\chi(x)=-x\log x\), \(\chi(0)=0\), the rates per block bit are
+\[
+ R_*=\tfrac12(H(\pi)+H(\theta)),\qquad Y_*=H\big((1+\pi-\theta)/2\big),\qquad
+ Z_*=\chi(\pi/2)+\chi(\theta/2)+\chi(1-(\pi+\theta)/2).
+\]
+Write \(r,y,z_0\) for the corresponding sums weighted by \(b,c\), and \(e=y+z_0-r-m_0\). Up to polynomial factors \(R=2^{rs}\), \(Y=2^{ys}\) and \(Z=M2^{(z_0-m_0)s}\), where \(M\) counts all inputs. We get \(y=0.55613971\ldots\), \(e=0.05613972\ldots\). We want a table costing \(\Ost(2^{ts})\), \(t=0.27807\), with \(\Ost(Z/R)=\Ost(2^{es}M/Y)\) possible addresses for each target.
+
+\sub{Why duplicate sums matter} If many representations have the same integer sum, hashing pivot sums need not spread them across \(R\) buckets. The next test only needs to find a relation if some balanced input has fewer than \(R/2\) distinct pivot sums. It works without knowing the input or the choice of complements.
+
+\newpage
+\ttl{2 \enspace A test for concentrated pivot sums}
+Suppose a balanced input has fewer than \(R/2\) distinct pivot sums. Pair pivots arbitrarily within each equal-sum class, without reuse. This gives at least \(R/4\) pairs. Orient each pair once, take its difference and undo the signs of the complemented coordinates. Let \(\mu\) be the law of this signed difference for a uniform pair. Each difference is nonzero and has integer sum zero in the original weights.
+
+\sub{Projection bound} For any subset \(J\) of the two blocks and any pattern \(w\) on it, set
+\[
+ W_J(w)=\prod_{i\in J:w_i\ne0}\rho_i,\qquad
+ \rho_B=0.279,\quad \rho_C=0.337.
+\]
+Then \(\mu_J(w)\le L W_J(w)\) with \(L\) polynomial. To see this, start with a uniform pivot representing the fixed input. Its four flip sets (zeros and ones in each of two blocks) are independent fixed-size samples. They can be drawn by conditioning independent Bernoulli variables of means \(2d_j/h\) on their respective counts. This costs a factor of at most \((|B|/2+1)^2(|C|/2+1)^2\), since the counts are modes. Zero sizes are interpreted deterministically.
+
+On the support of \(w\), after accounting for the fixed complements, the two pivot bits are forced and opposite. Neither endpoint of a uniform matched pair has mass more than four times that of a uniform pivot. Thus the probability of the difference pattern is at most four times the smaller of the two uniform-pivot probabilities of the forced assignments. Bound the minimum by their geometric mean. Each variable with Bernoulli mean \(v\) contributes \(\sqrt{v(1-v)}\), at most the indicated \(\rho_i\). Here rounding moves the mean away from half. A forced difference on a fixed bit is impossible. Dropping all zero-coordinate restrictions only increases the bound. This proves it for the full vector and for either half, without assuming independent endpoints.
+
+\sub{Search} Split each block as evenly as possible across two sides. On side \(J\), generate \(n_J=\lceil S_J\rceil\) independent patterns with law \(p_J(w)=W_J(w)/S_J\), where \(S_J=\prod_{i\in J}(1+2\rho_i)\). Sample coordinates independently with relative weights \(1,\rho_i,\rho_i\) for \(0,+1,-1\). Match opposite integer sums between the two sorted lists. Check nonzero patterns with sum zero separately. The time exponent is
+\[
+ \frac b2\log(1+2\rho_B)+\frac c2\log(1+2\rho_C)<0.26651.
+\]
+\sub{Success} Write \(U_i,V_j\) for the two sets of draws. The average of \(\mu(U_i,V_j)/(p_1(U_i)p_2(V_j))\) over all \(i,j\) has mean one. Terms sharing neither index contribute at most one to the second moment in total. Terms sharing only the first index contribute at most
+\(\sum_u\mu_1(u)^2/(n_1 p_1(u))\le L S_1/n_1\).
+The other index gives the analogous bound. Identical pairs contribute at most \(L S_1S_2/(n_1n_2)\). The second moment is polynomial. Cauchy--Schwarz gives inverse-polynomial probability of a positive average and hence of finding a collision.
+
+Consequently, if any low-diversity case exists, repeated searches solve the instance. For the other case we may analyse all balanced inputs as having at least \(R/2\) distinct pivot sums. The algorithm runs both routes. It never needs a negative certificate from the search. For an integer relation, the positions carrying \(+1\) and those carrying \(-1\) give the two distinct subsets.
+
+\newpage
+\ttl{3 \enspace Turning the table into a solver}
+\sub{Construction} Use independent random primes \(P\asymp R\) and \(P'\asymp Y/R\), with \(Q=PP'\asymp Y\). Sieve the dyadic intervals as in the manuscript. A nonzero difference of polynomial bit length vanishes modulo a random such prime with probability at most a polynomial divided by the prime scale. Independence gives a bound \(\poly(n)/Y\) modulo \(Q\), even if the intervals overlap, since divisibility by the product requires both individual divisibilities.
+
+Use polynomially many independent complements and random labels \(j\bmod P\), retaining the same primes. Store the pivots of each chosen label by integer sum and by residue modulo \(Q\). Dynamic programming by position, remaining counts of each sign per block and residue counts and unranks pivots and corrections in \(\Ost(P)\) preprocessing. Reject oversized lists above polynomial multiples of \(Y/R\) pivots or \(Z/R\) corrections. Two distinct pivots with the same integer sum give a collision after undoing the complements. An address specifies a complement, a label trial, a correction rank and a match rank, padded to the caps. Given a target, subtract the complement offset to obtain \(v_0\). Enumerate corrections of label \(v_0-j\bmod P\), and look up the remainder \(v_0-g(z)\) exactly or modulo \(Q\). Allow polynomially many matches per lookup. Check the reconstructed bits, undo the complements and verify the target.
+
+\sub{Coverage} Fix one input and take the first balancing complement. Select one representative from each distinct pivot sum in the analysis. Among these \(\ge R/2\) sums the expected number of ordered pairs agreeing modulo \(P\), including the diagonal, is \(\Ost(R)\). By Markov and Cauchy--Schwarz, except with inverse-polynomially small probability over \(P\), a polynomial fraction of the labels work. For a uniform label the mean list sizes are \(Y/P,Z/P\), also for a fixed target. Set list caps large enough that their exceptions remove at most half the good fraction. Polynomially many labels suffice. The label of a residue target modulo \(P\) uses only \(P\), since \(P\mid Q\). Select a good representation before exposing \(P'\). Among stored pivots with distinct integer sums, only polynomially many match its residue in expectation over \(P'\). Markov justifies the match cap. Thus each fixed input is covered or a collision is found with high probability. No simultaneous coverage of exponentially many inputs is needed.
+
+\sub{Dense branch} For surplus at least \(\Delta\ge Y\), the draw argument gives cost
+\[
+ \Ost\!\left(2^{ts}+2^{es}M/\sqrt{Y\Delta}\right).
+\]
+Indeed, choose a multiplicity tier with \(V\) values of multiplicity between \(L\) and \(2L-1\), \(L\ge2\), \(VL=\Omega(\Delta/\log M)\). Try integer scales up to \(s\) and \(s\) itself. Taking the nearest scale to \(\min(s,\log(V)/y)\) gives \(Y'\) within polynomial factors of \(\min(Y,V)\). Use a constant-size table in the smallest case. For a uniform residue, the prime second moment gives \(\Omega(V/Y')\) values with more than half of their \(L\) designated inputs covered, with inverse-polynomial probability, as in Lemma 3.2. If the table procedure returns a collision with probability at least \(1/2\), we are done. Otherwise conditioning on a table costs at most a factor two. Mark one address for each of \(L/2+1\) covered inputs per good value. On a hit, the good value is uniform. At a first birthday repeat the two marked addresses differ with probability at least \(1/2\). For \(W\) good values in the class, this costs \(\Ost((2^{es}M/Y')/(L\sqrt W))=\Ost(2^{es}M/(L\sqrt{VY'}))\) independent uniform draws. When \(V<Y\), use \(VL\ge\Delta/\poly(n)\) and \(\Delta\ge Y\). This yields the displayed bound.
+
+\sub{Rates} For a modular instance of length \(m_0s\), use the excess sampler up to surplus \(Y\), followed by an exact scan over all possible integer lifts. Above \(Y\), append binary multiples of the modulus as in Lemma 3.3 and use the dense branch. Both costs fit because \(\max(r,y-r,z_0-r,y/2)<t\). Use both routes, trying dyadic guesses for the unknown surplus in the sampler. Truncating to \(\ell=\lfloor\log q\rfloor+1\) and taking \(s=\ell/m_0\) gives modular exponent below \(0.357385\). For integer PESS use threshold \(a=m_0\). Below it the modular cost is at most \(2^{tn}\) up to polynomial factors. Above it use \(s=n\), since \(2m_0-1>y\) and \(1/2-y/2+e<t\).
+
+\newpage
+\ttl{4 \enspace A different way to draw witnesses}
+The QRACM proposal uses
+\[
+ t=0.2149,\qquad a=0.785105,\qquad k=0.39255,\qquad p=0.094882 .
+\]
+The interval \(a\le m\le0.811\) is the new part. Write \(T=\lceil 2^{tn}\rceil\) and \(K=2^{\lfloor kn\rfloor}\). The idea is to generate up to \(T\) first witnesses by sampling from a much larger list in classical time \(\Ost(T)\). Only then do we search coherently for a partner.
+
+\sub{Other ranges} For near instances use the manuscript's prepared-factor algorithm with radius fraction \(p\) in each half. The modular time exponent relative to \(\log q\) is bounded by the maximum of
+\[
+ (1-H(p))/2,\qquad (1+p)/4,\qquad (\log3)/6 .
+\]
+These terms pay respectively for the half tables, the sampler and recovery, and the half-injectivity tests. In the sampler the \(2^{\ell/4}\) rounds each use a search costing \(\Ost(2^{p\ell/4})\). The maximum times \(a\) is less than \(t\). This substitution uses the generic table proof, including its entropy restriction.
+
+For far lists with \(m\ge0.811\), take a block of \(gn\) bits, \(g=0.4297\), radius fraction \(p_2=0.11\) and \(2^{(1-g)n/3}\) quantum draws up to polynomial factors. In the proof of Lemma 5.3 replace the radius \(1/10\) by \(p_2\). The address bound is now \(\Ost(2^{gp_2n}M/2^{gn})\), the average hit bound is unchanged and the draw cap becomes \(\lceil 2^{gp_2n/2}\rceil\). The draw count dominates \(\poly(n)M/\Delta\) and is smaller than \(M/2^{gn}\). Both rates \(g(1-H(p_2))\) and \(gp_2/2+(1-g)/3\) are below \(t\).
+
+\hd{The intermediate range}
+Split a far list into two equal halves up to rounding. If either has equal subset sums, find a collision using the manuscript's ternary search with a stored third and Grover search on the other two thirds. This costs \(\Ost(3^{mn/6})\) and fits at \(m=0.811\). Otherwise the half sums are injective. For \(x\) write \(L,R\) for its half sums and \(s_x=L+R\). Each sum has at most \(B=2^{\lceil mn/2\rceil}\) preimages, as one half fixes the other.
+
+\sub{Choosing the class size} Some tier of \(V\) sums of multiplicities in \([H_0,2H_0)\), with \(H_0\ge2\) a power of two, has \(V H_0\ge\Delta/\poly(n)\). Let \(D\) count all inputs in this tier. For the proof set
+\[
+ P=2^{\lfloor(m/2-t)n\rfloor},\qquad Q=\min(K,2^{\lfloor\log V\rfloor}),\qquad S=Q/P.
+\]
+We have \(V\ge D/B\ge 2^{(3m/2-1)n}/\poly(n)\), so \(P\le Q\) for large \(n\), since \(m+t-1\ge0.000005\) and \(P\le K\). Also \(QH_0\ge K/\poly(n)\), since \(2a-1>k\). Try all powers of two \(Q\) from \(P\) to \(K\). The algorithm does not have to identify the tier. When \(V<K\), the smaller \(Q\) gives a longer implicit list, but each retained sum now has more potential partners.
+
+\newpage
+\ttl{5 \enspace Why the classical list contains witnesses}
+Write \(h_J^\alpha(x)=\lfloor J\{\alpha x\}\rfloor\), where braces denote fractional part. Choose independent uniform rotations \(\alpha,\beta\) on the unit circle, and independent uniform labels \(i,j\bmod P\), \(l\bmod S\). Retain exactly those inputs satisfying
+\[
+ h_P^\alpha(L)=i,\qquad h_P^\alpha(R)=j,\qquad h_S^\beta(L+R)=l. \tag{1}
+\]
+A retained total has \(h_P^\alpha(L+R)=i+j\) or \(i+j+1\bmod P\). The two half tests deliberately share a rotation.
+
+\sub{Correlation estimate} For integers \(u,v\) not both zero set \(J(u,v)=\max(|u|,|v|)/\gcd(|u|,|v|)\). With \(\|\cdot\|\) distance from the nearest integer,
+\[
+ \Pr\{\|\alpha u\|\le1/P,\ \|\alpha v\|\le1/P\}
+ \le O\big(P^{-2}+(P J(u,v))^{-1}\big). \tag{2}
+\]
+Divide out the common divisor, which preserves uniformity. Condition on the fractional part of the larger reduced multiple, whose magnitude is \(J\). The other fractional part lies uniformly on a translate of a \(J\)-point grid by coprimality. At most \(2J/P+2\) points qualify. The conditioned event for the first multiple has probability at most \(2/P\). This covers a zero difference as well.
+
+\sub{Summing the exceptional term} Fix a tier input \(x\). Write \(u=L'-L,\ v=R'-R\) as the other tier input varies. For \(u=0\) there are at most \(B\) choices. For each of at most \(B\) nonzero \(u\), the \(v\)'s are distinct by half-injectivity. Their magnitudes are bounded by \(2^{O(n)}\) for the integer lists from Lemma 4.2. If \(d=\gcd(|u|,|v|)\) and \(v=dw\), then \(1/J(u,v)\le1/\max(1,|w|)\). The sum for each divisor \(d\mid |u|\) is \(O(n)\). There are \(2^{o(n)}\) divisors uniformly. Indeed, primes above \(2^c\) contribute at most \(2^{O(n/c)}\) divisor choices and the finitely many smaller primes contribute \(n^{O_c(1)}\), for any fixed \(c\). Thus the sum of \(1/J\) over \(x'\ne x\) is at most \(B2^{o(n)}\).
+
+\sub{Second moment} Let \(W_*\) count retained tier inputs. Its mean is \(\mu=D/(P Q)\). A pair must have equal bucket labels before the random labels are selected, at which point the cost is \(1/(P Q)\). For distinct totals, apply (2) to the half tests and multiply by the independent agreement probability at most \(2/S\). For equal totals use (2) with \(v=-u\ne0\), costing \(O(1/P)\). There are at most \(2DH_0\) ordered pairs of distinct tier inputs with equal totals. With the diagonal included, the unnormalised bound is
+\[
+ \E W_*^2 \le \mu+\frac{O(1)}{P Q}\left(\frac{D^2}{P^2S}
+          +\frac{DB\,2^{o(n)}}{P S}+\frac{D H_0}{P}\right).
+\]
+Since \(Q=P S\), this gives
+\[
+ \frac{\E W_*^2}{\mu^2}
+ \le O\left(\frac1\mu+1+\frac{P B\,2^{o(n)}}D+\frac{Q H_0}{D}\right)=O(1).
+\]
+Indeed \(PB/D\le\poly(n)2^{-(m+t-1)n}\), \(Q\le\min(B,V)\) and \(D\ge VH_0\). Thus \(W_*\ge\mu/2\) with constant probability by the second moment inequality.
+
+\newpage
+\ttl{6 \enspace The implicit list and partner queries}
+\sub{Finite randomness} Use uniform dyadic rotations with \(20(n+w+1)\) bits when all sums and differences have at most \(w=O(n)\) bits. Coupling to continuous rotations by rounding changes a nonzero integer's bucket only within \(2^{w-20(n+w+1)}\) of a boundary in fractional-part space. A union bound over the exponentially many sums and boundaries makes the error negligible. A zero sum is unchanged. The same estimate applies to the near-integer tests used below.
+
+\sub{Indexing the list in (1)} For each half, dynamic programming modulo \(P\) on coefficients \(\lfloor P\alpha a_i\rfloor\) finds all words whose rounded sum lies within \(O(n)\) buckets of its assigned label. Test the exact bucket on output. The expected number enumerated is \(\Ost(B/P)=\Ost(T)\) by the uniform labels. The counting tables cost \(\Ost(P)\), with \(P\le 2^{0.1906n}\).
+
+Sort the right list by \(\{\beta R\}\). For each left entry, binary search one circular interval of length \(1/S\) starting at \(\{l/S-\beta L\}\). Store the interval endpoints in the sorted list, splitting at wraparound, and the cumulative counts. Given a rank, binary search the counts and index the right list. This accesses any retained input in polynomial time, even if the total list size \(U\) is much larger than \(T\). Since \(\E U=M/(P Q)\), we can require \(U\le C M/(P Q)\). Markov caps on \(U\) and enumeration lose arbitrarily little constant probability for a sufficiently large constant \(C\).
+
+Choose \(\min(T,U)\) distinct uniform ranks without replacement by a partial random shuffle. At step \(s\) swap rank \(s\) with a uniform rank from \(s\) through \(U-1\) and emit the new rank at \(s\), starting with \(s=0\). A balanced tree stores only changed entries. Store these sampled inputs in QRACM sorted by total. Equal totals already solve the instance.
+
+\sub{Partner queries} Search both possible total-bucket pairs from (1), including inputs with different half labels. Set \(h=\log Q\), \(d=\lfloor ph\rfloor\). Test for short signed relations on this block first as in Lemma 3.1, at cost \(\Ost(2^{h(H(2p)/2+p)})\). Otherwise the \(R_0=\binom hd\) pivots for each input have distinct sums. Let \(P_0=2^{\lfloor\log R_0\rfloor}\le P\), since \(kH(p)<a/2-t\).
+
+Use the additive label \(c(v)=\sum_i v_i\lfloor P_0\alpha a_i\rfloor\bmod P_0\). For random \(j_0\bmod P_0\), enumerate the pivots of label \(j_0\) and store them by the two exact buckets of their sums at scales \(P,S\) with rotations \(\alpha,\beta\), respectively. Duplicate integer sums solve the instance. For a required total bucket \(A_1\bmod P\), unrank the signed corrections of labels within \(O(n)\) of \(\lfloor P_0 A_1/P\rfloor-j_0\bmod P_0\). The other bucket is \(l\bmod S\). Subtract the correction's two exact buckets and try both possible carries in each. Check binary compatibility, the total buckets and the existence of a distinct stored first witness with this exact integer sum.
+
+\sub{Why the labels suffice} Since \(P_0\mid P\), the target implies the bucket \(\lfloor P_0 A_1/P\rfloor\) at scale \(P_0\). The error from summing rounded coefficients for a binary input is less than \(n+1\) bucket widths. Additivity then gives the stated range of correction labels. As in Lemma 3.1 an address specifies the target choice, trial, correction label and rank, the two carries and a matching-pivot rank. It returns at most one candidate. The same partner tables are built independently of \(i,j,l\) for all these queries.
+
+\newpage
+\ttl{7 \enspace Coverage and the resulting bound}
+\sub{One fixed partner} Fix an input \(y\) before choosing rotations and set the target to its own two total buckets. Two distinct integer pivot sums with equal additive label differ by a number whose \(\alpha\)-rotation is within \(O(n/P_0)\) of zero. Thus among the \(R_0\) representations of \(y\) the expected number of ordered pairs sharing a label is \(O(nR_0)\), including the diagonal.
+
+For each representation pivot \(v\), count all block pivots of \emph{different integer sum} in its two exact buckets, ignoring the additive label. The expected count is \(O(2^h/(P S))=O(1)\) by independence of the rotations. Its sum over all representations has expectation \(O(R_0)\).
+
+Fix a small constant \(\eta>0\). Outside a set of rotations of probability at most \(\eta/2\), Markov bounds both sums by constant multiples of their expectations. Cauchy--Schwarz then gives \(\Omega(R_0/n)\) distinct labels among the representations. A uniform \(j_0\) covers some representation with probability \(\Omega(1/n)\). The expected fine-bucket count summed over representations of this label is \(O(R_0/P_0)=O(1)\). The pivot and correction lists have means bounded by \(2^h/P_0\) and \(\Ost(2^d M/2^h)\), respectively, by averaging over \(j_0\). Cap all three counts at polynomial multiples of these bounds so the combined loss is \(o(1/n)\). Repeat with polynomially many independent labels at the same rotations. This gives failure probability at most \(\eta\) for each fixed input. Preprocessing costs \(\Ost(P_0+2^h/P_0)\), below exponent \(t\), and the number of addresses is \(\Ost(2^dM/Q)\).
+
+\sub{Conditioning on the first list} For each tier input designate \(\lceil H_0/2\rceil\) distinct partners of that sum other than itself. Call it good if at least half are covered. Its failure probability is at most \(2\eta\) by Markov. Test each partner at its own buckets, treating an early collision as coverage. Conditional on the rotations and partner tables, the input is retained by the independent labels \(i,j,l\) with probability \(1/(P Q)\). Hence the expected number of retained bad tier inputs is at most \(2\eta\mu\). By Section 5 and Markov, for small \(\eta\) we have at least \(\mu/4\) good retained inputs with constant probability, including the list caps.
+
+\sub{Sampling and search} Since \(P Q\le O(M/T)\), the uniform sample then contains \(\Omega(TD/M)\) good inputs in expectation. This follows by taking the fraction \(\min(1,T/U)\) of the good inputs. The mean grows exponentially since \(m+t>1\). Sampling without replacement has variance at most the mean, so with constant probability the same order survives. Unless a collision is found, the sampled sums differ and give \(\Omega(TD H_0/M)\) distinct covered partners, hence distinct marked addresses. Capped Grover search therefore costs
+\[
+ \Ost\!\left(\sqrt{\frac{2^dM^2}{QTD H_0}}\right)
+ \le \Ost\!\left(2^{(1-k+pk-t)n/2}\right)
+ \le \Ost(2^{0.2149n}).
+\]
+Here \(M^2/D\le\poly(n)2^n\), \(QH_0\ge K/\poly(n)\) and \(d\le pkn\). These a priori bounds set the cap without observing \(D\) or \(H_0\). The search and its inverse use only polynomial quantum scratch. In both constructions, one can cap rejection sampling of finite random integers at a polynomial number of attempts with negligible aggregate failure.
+
+\newpage
+\ttl{8 \enspace What blocks a larger improvement}
+\sub{A first barrier} The two charged setup sizes in Section 3 are \(R\) and \(Y/R\), so their maximum is at least \(\sqrt Y\). In the far range the draw budget is at least \(\sqrt{N/Y}\) before its compatibility loss. Indeed \(e\ge0\), since each representation is a distinct pivot--correction pair and the balanced slice loses only a polynomial factor. Thus even with zero compatibility loss the budget obeys
+\[
+ \max\{\sqrt Y,\sqrt{N/Y}\}\ge N^{1/4}.
+\]
+
+\hd{A sharper bound for arbitrary mixtures of bit flips}
+Keep the same charges and permit any fixed number of balanced blocks, each with arbitrary flip fractions \((\pi,\theta)\in[0,1]^2\) as in Section 1. Use the same mixture for the modular recovery and the far draws, at the same near threshold \(m_0\) as the total block fraction. Even ignoring the relation test and some feasibility constraints, this rate formula has
+\[
+ t\ \ge\ \max\big\{r,\ y-r,\ z_0-r,\ 1/2+y/2+z_0-r-m_0\big\}
+ \ \ge\ \mathbf{0.278069}.
+\]
+This places the proposed \(0.278070\) within \(0.000001\) of the best possible cost in this model. It gives no lower bound for PESS or for a different use of representations.
+
+\sub{Proof} Weight the four expressions by \(a,b',c',d\) respectively, with
+\[
+ a=0.1342425,\qquad b'=0.2990425,\qquad d=0.556138,\qquad c'=1-a-b'-d.
+\]
+These weights are positive and sum to one. The weighted average equals \(d/2\) plus the sum over blocks of their fractions times
+\[
+ G(\pi,\theta)=(b'+d/2)Y_*+(c'+d) Z_*-(1-2a)R_*-d.
+\]
+It suffices that \(G\ge0\) throughout the unit square. The accompanying \ct{barrier.py} verifies this with rational intervals and the following interpolation bound.
+
+On a rectangle \([l,u]\times[v,w]\) the first two entropy functions \(Y_*,Z_*\) are concave because their arguments are affine probabilities. Each is at least its bilinear interpolation from the corners. The function \(H\) exceeds its secant on \([l,u]\) by at most
+\[
+ \delta(l,u)=
+ \begin{cases}
+ \min(1,2(u-l)) & l=0\text{ or }u=1,\\
+ \min(1,(u-l)^2/(4l(1-u))) & \text{otherwise}.
+ \end{cases}
+\]
+In the interior this follows from \(-H''(x)=1/(x(1-x)\ln2)\) and the standard second derivative error bound with factor \(1/8\). At \(l=0,u\le1/2\) the gap for \(\chi(x)\) is at most \(u/(\mathrm e\ln2)<u\), and that for \(\chi(1-x)\) is at most \(u^2/(4(1-u))\). Use symmetry at \(u=1\) and \(H\le1\) elsewhere on the boundary.
+
+Thus a lower bound is the smallest corner value minus \((1-2a)(\delta(l,u)+\delta(v,w))/2\). Bisect the interval of larger error until every rectangle passes. This takes 1,222 terminal rectangles and covers the continuous square, including the edges. All lower bounds are positive.
+
+\newpage
+\ttl{9 \enspace QRACM limit and reproducibility}
+\sub{The QRACM interval} The near algorithm charges \(t\ge a\beta\), with \(\beta=\max((1-H(p))/2,(1+p)/4,(\log3)/6)\). The sampling proof needs \(t>1-a\) to guarantee enough first witnesses at the lower end of the far range. Thus this analysis cannot go below \(\beta/(1+\beta)\), about \(0.214898\) for our parameters. A larger gain needs a cheaper near algorithm or a way to handle rarer witnesses. The exceptional-term estimate in Section 5 is essential when the halves use the same rotation.
+
+\hd{Checks and reproducibility}
+The companion files use only the Python standard library. Run the following in the extracted directory with Python 3.9 or newer and assertions enabled.
+\begin{verbatim}
+python3 certify.py
+python3 barrier.py
+python3 stress.py
+python3 moments.py
+\end{verbatim}
+\sub{Exponent calculations} \ct{certify.py} uses rational bounds on logarithms via the positive series for \(\operatorname{atanh}\) after binary range reduction. It checks the rate inequalities, including the small slack in the divisor estimate. It also bounds the ordinary reference rate \(1/(4(1-p_*))\) for \(H(p_*)=1/2\), and the QRACM reference rate \((1+p')/5\) for \(2H(p')+p'=1\), on the increasing branch of \(H\). The latter keeps the manuscript's \(4/5\) threshold. \ct{barrier.py} reuses these logarithm bounds to verify the continuous estimate in Section 8.
+
+\sub{Finite checks} \ct{stress.py} uses finite fixtures and a fixed random seed. It compares a sorted join with direct enumeration, checks the projection bounds on disjoint pairs, computes exact arc intersections on small frequencies and tests the decoder carry rules. It also checks the uniformity of the partial shuffle through list size seven.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Finite check & Cases \\
+\midrule
+Pivot families, including low-diversity cases & 492 \\
+Two-frequency arc intersections & 222,336 \\
+Bucket queries checked by exhaustive comparison & 5,136 \\
+Partial shuffle draw sequences & 16,064 \\
+Decoder representations checked & 80,640 \\
+Rectangles in the exact rotation integrals & 410,400 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Shared randomness} \ct{moments.py} integrates over both rotations for four pairs of three-bit halves and three choices of \(P,S\). It partitions the unit square at every relevant bucket boundary and works with integer areas. It checks the witness count's second moment against the pair bound, and verifies the conditioning identity when a deliberately tight lookup cap makes coverage depend on the very same rotations. These are small tests of identities, using the union of the repeated-sum tiers.
+
+The finite checks do not certify the asymptotic arguments. The main review priorities are the change from concentrated representation sums to a detectable ternary relation, and the use of the same rotations for list selection and partner lookup. Both proposals are separate from the manuscript and its Lean development. No priority claim is made.
+\end{document}

@@ -1,0 +1,5 @@
+Exact intervals 296 upper bounds 0.1669200000 0.2474512247 0.2476412465 0.2493635155
+Full sign scan n 9 k 4 h 1 pairs 1312 sums 36 directions 41 maximum surviving pairs 170
+Full sign scan n 9 k 3 h 2 pairs 1024 sums 40 directions 16 maximum surviving pairs 240
+Full sign scan n 8 k 3 h 1 pairs 32 sums 32 directions 1 maximum surviving pairs 5
+Additional list checks, successes in 300 random trials 34
