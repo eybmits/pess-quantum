@@ -1,8 +1,10 @@
 \section{What is machine-checked}\label{app:checked}
 
-\begin{table}[t]
+\subparagraph{Scope.} For \cref{thm:modular,thm:integer,thm:qracm,cor:general}, Lean proves that each algorithm returns a valid collision on the original input with probability at least $2/3$. The probability of an invalid pair is zero. The time and space bounds hold on every execution path, including failures. For \cref{thm:sampler}, the bounds hold for every $1\le\Gamma\le2M$ and the success probability is at least $1/10$ when $F\le\Gamma<2F$. The group algorithms use explicit lists in products of cyclic groups.
+
+\begin{table}[!ht]
 \centering
-\caption{Mathematical proofs, Lean proofs and finite tests. For algorithms, \emph{end to end} covers success probability, worst-case time and space from the original input. For auxiliary statements, \emph{own version} denotes the form used in the proof of \cref{thm:integer}. We write \emph{parts} for individual steps and a dash for statements without a separate Lean proof.}\label{tab:checked}
+\caption{Mathematical proofs, Lean verification and finite tests. For auxiliary results, \emph{own version} refers to the form used in the proof of \cref{thm:integer} and \emph{parts} to individual steps. A dash indicates no separate Lean proof or test.}\label{tab:checked}
 \footnotesize
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}llll@{}}
@@ -36,12 +38,10 @@ Statement & Proved in & Lean & Test program\\
 \end{tabular}
 \end{table}
 
-\subparagraph{Main results.} We verify \cref{thm:modular,thm:integer,thm:qracm}, \cref{lem:cancel}, \cref{thm:sampler} and \cref{cor:general} in Lean~4. Each collision algorithm returns a valid pair for the original instance with probability at least $2/3$. The probability of an invalid answer is zero. The time and space bounds hold on every execution path, including failures. For \cref{thm:sampler}, Lean verifies the bounds for every guess $1\le\Gamma\le2M$ and the success probability of at least $1/10$ when $F\le\Gamma<2F$. The group algorithms take explicit lists in products of cyclic groups.
+\subparagraph{Computational model.} We count classical word operations, quantum gates and coherent table reads. The model allows public single-qubit rotations and charges one operation to reduce a signed word modulo $q$. The space bounds include peak ordinary storage in \cref{thm:modular,thm:integer} and QRACM cells in \cref{thm:qracm}. Lean also bounds the active qubits and checks the QRACM sampler from initialisation through measurement.
 
-\subparagraph{Computational model.} We count classical word operations, quantum gates and coherent table reads, using exact counts or upper bounds for each subroutine. The model admits public single-qubit rotations and counts reduction of a signed input word modulo $q$ as one operation. For \cref{thm:modular,thm:integer}, the space bounds include peak ordinary storage. For both parts of \cref{thm:qracm}, Lean verifies the sampler from initialisation through measurement and bounds the QRACM cells and active qubits. The mathematical proofs stand independently of the machine checks.
+\subparagraph{Reproduction.} The attached \texttt{pess-lean.zip} contains the Lean proofs, developed with AI assistance. Unpack it and follow \texttt{README.md} to set up Lean~4.35.0 and the specified mathlib revision. With \texttt{PATH} replaced by the built mathlib directory, run
+\par\noindent{\footnotesize\verb|python3 verify.py --mathlib PATH --main-results --jobs 2 --replay-closure|}\par
+\noindent The audited results use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The mathematical proofs stand independently of these checks.
 
-\subparagraph{Reproduction.} Extract the attachment \texttt{pess-lean.zip} from this PDF and unpack it. Its \texttt{README.md} specifies Lean~4.35.0 and the mathlib revision. Set \texttt{MATHLIB} to the built mathlib directory and run the following command in the unpacked directory.
-\par\noindent{\footnotesize\verb|python3 verify.py --mathlib "$MATHLIB" --main-results --jobs 2 --replay-closure|}\par
-\noindent The Lean kernel replay checked $38{,}491$ declarations in $1{,}083$ project modules. The audited theorems use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-
-\subparagraph{Test program.} Separate tests cover the constants, exponents and small instances, including the running examples (\cref{tab:checked}).
+\subparagraph{Test program.} The separate tests in \cref{tab:checked} check constants and exponents and cover small instances, including the running examples.

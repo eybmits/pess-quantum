@@ -1,6 +1,6 @@
 # Lean verification of the main results · 12 December 2026
 
-[Analysis/Submission.lean](Analysis/Submission.lean) puts the original-input collision guarantees in one Lean environment. [AuditSubmission.lean](AuditSubmission.lean) checks those results together with the Fourier cancellation lemma and the measured finite abelian excess sampler. The numbering follows [Section 1](../../manuscript/intro.tex) and [Section 2](../../manuscript/excess.tex) of the paper.
+[Analysis/Submission.lean](Analysis/Submission.lean) puts the original-input collision guarantees in one Lean environment. [AuditSubmission.lean](AuditSubmission.lean) checks those results together with the Fourier cancellation lemma and the measured finite abelian excess sampler. The numbered statements below correspond to the manuscript at `c7336d5`.
 
 ## Reproduce the main check
 
@@ -22,7 +22,7 @@ All five collision endpoints use `PESS.Submission.Correct`. It counts **only val
 | Theorem 1.2 | Integer PESS under `1 + Σ aᵢ < 2ⁿ`. Work and ordinary words `O*(2^(281n/1000))`, polynomial qubits and zero coherent reads. | [theorem_1_2](Analysis/Submission.lean) |
 | Theorem 1.3(a) | Signed modular subset sums with `1 ≤ q < 2ⁿ`. Work and QRACM cells `O*(q^(11/40))` and polynomial qubits. | [theorem_1_3a](Analysis/Submission.lean) |
 | Theorem 1.3(b) | Integer PESS under the same promise. Work and QRACM cells `O*(2^(11n/50))` and polynomial qubits, including finite, near and far branches. | [theorem_1_3b](Analysis/Submission.lean) |
-| Lemma 2.1 | Product formula, coefficient bound and Parseval's identity for finite abelian groups. Lean also verifies Fourier inversion and the probability of a multiply attained sum. | [cancellation, transform_bound, parseval, inverse_sum, collision_probability](Analysis/FiniteAbelianExcess.lean) |
+| Lemma 2.1 | Cancellation, the Fourier coefficient bound and inverse-Fourier probability on multiply attained sums for finite abelian groups. | [cancellation, transform_bound, collision_probability](Analysis/FiniteAbelianExcess.lean) |
 | Theorem 2.2 | Explicit lists over cyclic-product coordinates with `M ≥ card G`. For every `1 ≤ Γ ≤ 2M`, work `O*(√Γ)` and polynomial qubits. When `F ≤ Γ < 2F`, probability at least `1/10` of a multiply attained value. | [excess_sampler](Analysis/FiniteAbelianComplexity.lean) |
 | Corollary 2.3 | Explicit lists with `M > card G`. Two distinct original tuples with equal sum, work `O*(√(card G))`, polynomial qubits, zero retained external records and zero coherent table reads. | [corollary_2_3](Analysis/Submission.lean) |
 
@@ -85,4 +85,4 @@ python3 verify.py --mathlib "$MATHLIB" --rational-rates --replay
 | [General finite abelian collisions](FINITE_COLLISION_VERIFICATION.json) | 523 | 20,260 |
 | Ordinary-RAM endpoints, shared recorded replay · [modular](MODULAR_9_25_VERIFICATION.json) · [integer](INTEGER_HEADLINE_VERIFICATION.json) | 745 | 28,242 |
 
-The counts overlap. The [rational-rate report](RATIONAL_PESS_RATES_VERIFICATION.json) records a focused replay. Each report lists source hashes and the audited declarations. From the repository root, `make supplement` checks the hashes across all eight reports and builds the [standalone ZIP](../../build/pess-lean.zip). The paper build checks both PDF attachments against that ZIP byte for byte.
+The counts overlap. The [rational-rate report](RATIONAL_PESS_RATES_VERIFICATION.json) records a focused replay. Each report lists source hashes and the audited declarations. From the repository root, `make supplement` checks the hashes across all eight reports and builds the standalone `build/pess-lean.zip`. The committed paper PDFs retain the attachments from their own build.

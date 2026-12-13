@@ -1,24 +1,12 @@
 # Lean proofs for Pigeonhole Equal Subset Sum
 
-The main results are verified end to end in Lean 4 under the [formalised computational model](CHECKPOINT.md#scope-of-the-certificate). For Theorems 1.1, 1.2, 1.3(a,b) and Corollary 2.3, the [submission module](Analysis/Submission.lean) proves correctness on the original inputs, worst-case work and space for the same executions. The [combined audit](AuditSubmission.lean) also checks the Fourier identities in Lemma 2.1 and the finite abelian sampler in Theorem 2.2.
+The [submission module](Analysis/Submission.lean) checks the main collision results on the original inputs. It combines correctness, worst-case work and space for the same executions. The [combined audit](AuditSubmission.lean) also checks the Fourier cancellation lemma and the measured finite abelian excess sampler. [Check the exact statements and scope](CHECKPOINT.md)
 
-[Statement map](CHECKPOINT.md#statement-map) · [Verification report](MAIN_RESULTS_VERIFICATION.json) · [Standalone archive](../../build/pess-lean.zip)
-
-## Check the main results
-
-Run the following from this directory or the unpacked ZIP with Python 3, Git and Lean 4.35.0. If you have already built mathlib at the revision below, set `MATHLIB` to that directory and run just the last command.
+With Lean 4.35.0 and mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`, run the following from this directory.
 
 ```sh
-MATHLIB="$HOME/mathlib4"
-git clone https://github.com/leanprover-community/mathlib4.git "$MATHLIB"
-git -C "$MATHLIB" checkout 56a005855ea17e0b0958f73ec801ae140b0a1679
-(cd "$MATHLIB" && lake exe cache get)
-python3 verify.py --mathlib "$MATHLIB" --main-results --jobs 2 --replay-closure
+python3 verify.py --mathlib /path/to/mathlib4 --main-results --jobs 2 --replay-closure
 ```
-
-The command builds in an empty temporary directory and ends with `PASS` on success. Add `--report new-report.json` to keep a fresh record. The saved report includes the source hashes, toolchain, axiom checks and full kernel replay. Its compilation step reused dependencies with matching transitive source hashes.
-
-## Scope
 
 - **General finite abelian lists.** The solver returns distinct original tuples with equal sum with probability at least `2/3`. It uses `O*(√|G|)` work, polynomial qubits and no external records or coherent table reads. [Proof guide](FINITE_ABELIAN_COLLISION.md)
 - **QRACM.** The measured program starts on a blank register. It supplies both the signed modular bound `O*(q^(11/40))` and the integer bound `O*(2^(11n/50))` with polynomial qubits. [Program](Analysis/QRACMPhysicalProgramExecution.lean) · [Original inputs](Analysis/QRACMPhysicalCertified.lean)

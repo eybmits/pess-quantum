@@ -13,8 +13,6 @@ run_cmd do
     `PESS.Submission.theorem_1_3b,
     `PESS.FiniteAbelianExcess.cancellation,
     `PESS.FiniteAbelianExcess.transform_bound,
-    `PESS.FiniteAbelianExcess.inverse_sum,
-    `PESS.FiniteAbelianExcess.parseval,
     `PESS.FiniteAbelianExcess.collision_probability,
     `PESS.FiniteAbelianSubmission.excess_sampler,
     `PESS.Submission.corollary_2_3,

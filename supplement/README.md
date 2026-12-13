@@ -1,35 +1,28 @@
-# Development files
+# Submission supplement
 
-This material accompanies “Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum”. The PDF attachments record the Lean sources and verification reports bundled with each paper build. The repository records subsequent proof work in the [Lean checkpoint](lean_without_qracm/CHECKPOINT.md).
+[Paper](../build/PESS_arXiv.pdf) · [Lean archive](../build/pess-lean.zip) · [Statement map and replay instructions](lean_without_qracm/CHECKPOINT.md) · [Verification report](lean_without_qracm/MAIN_RESULTS_VERIFICATION.json)
 
-| Folder | Contents |
-|---|---|
-| `worst_case/` | `finite_checks.py` checks the finite and numerical claims of the paper: exponents, constants, the inequalities used in the proofs and the examples. |
-| `lean_without_qracm/` | Ordinary-memory certificates, the finite abelian sampler, and QRACM correctness proofs. [Lean README](lean_without_qracm/README.md) |
-| `lean_lemmas_3_4_3_5/` | A Lean 4 file for the lifting arguments of Lemmas 4.1 and 4.2. It was written for an earlier version of the paper, in which these were Lemmas 3.4 and 3.5; the folder keeps that name. |
+The December 12 checkpoint covers all seven main results in the computational model of Appendix E. The directory [lean_without_qracm](lean_without_qracm/) retains its original name and now includes both memory models.
 
-## Finite checks
+## Where to read the proofs
 
-They need Python 3 with the packages in `requirements.txt` and take about one minute. The last line of the output is `PASS`.
+Start with the [joint statements](lean_without_qracm/Analysis/Submission.lean) and the [axiom audit](lean_without_qracm/AuditSubmission.lean). Each collision theorem concerns the original input. It guarantees success probability at least $2/3$, rules out invalid outputs and bounds resources on every run.
 
-```sh
-pip install -r requirements.txt
-python3 worst_case/finite_checks.py
-```
+| Paper | Proof guide |
+| --- | --- |
+| Theorems 1.1 and 1.2 | [Ordinary-memory executions](lean_without_qracm/Analysis/ConcreteAllocatorSubmission.lean) include preprocessing storage, persistent updates and failed decode visits. See the [allocator accounting](lean_without_qracm/AllocatorMemory.md). |
+| Theorem 1.3(a) and (b) | The [QRACM sampler](lean_without_qracm/Analysis/QRACMPhysicalProgramExecution.lean) starts from a blank register. Its measured law and costs feed directly into the [two solvers](lean_without_qracm/Analysis/QRACMPhysicalCertified.lean). |
+| Lemma 2.1 | [Fourier cancellation](lean_without_qracm/Analysis/FiniteAbelianExcess.lean) gives the coefficient bound and the probability mass on multiply attained sums. |
+| Theorem 2.2 | The [excess sampler](lean_without_qracm/Analysis/FiniteAbelianComplexity.lean) has the claimed resource bound for every allowed guess. At the correct scale it returns a multiply attained value with probability at least $1/10$. |
+| Corollary 2.3 | [Collision search](lean_without_qracm/FINITE_ABELIAN_COLLISION.md) recovers two distinct original tuples on explicit lists in products of cyclic groups. |
 
-## What the Lean developments check
+Appendix E lists the separate checks for auxiliary statements. The proof of Theorem 1.2 uses its own versions of Lemmas 4.1 and 4.2. The earlier [standalone lifting arguments](lean_lemmas_3_4_3_5/PessStructure.lean) use Lean 4.24.0 and retain the original numbering in their directory name.
 
-| Statement of the paper | Lean |
-|---|---|
-| Theorem 1.1 | Lean checks valid original indices, success at least `2/3`, running time at exponent `9/25 = 0.36`, polynomial active qubits and zero coherent reads. The peak bound covers the modelled ordinary-memory buffers. Accounting for all allocation lifetimes remains open. [MODULAR_9_25.md](lean_without_qracm/MODULAR_9_25.md) |
-| Theorem 1.2 | The same guarantees hold on original integer inputs with running-time exponent `281/1000 = 0.281`. The peak-memory proof also covers only the modelled buffers. [Integer execution](lean_without_qracm/INTEGER_281.md) |
-| Lemma 2.1 | Cancellation, the coefficient bound and Parseval are proved for additive list sums in any finite abelian group. [Lean proof](lean_without_qracm/Analysis/FiniteAbelianExcess.lean) |
-| Theorem 2.2 and Corollary 2.3 | On explicit products of cyclic groups, the measured sampler returns a multiply represented value with probability at least `1/10` at the correct scale. Every random branch uses at most `√Γ` times a polynomial in the input length in gates and polynomially many qubits, for every allowed guess. [Finite abelian theorem](lean_without_qracm/Analysis/FiniteAbelianComplexity.lean) The counted collision-finding corollary covers subset sums modulo `q` and PESS. For arbitrary additive lists, the coordinate evaluator and native equality test are verified. The general two-witness algorithm remains open. |
-| Lemmas 4.1 and 4.2 | The proof of Theorem 1.2 in `lean_without_qracm` proves its own versions of both reductions. [PessStructure.lean](lean_lemmas_3_4_3_5/PessStructure.lean) checks the rank strip, the carry weights with their lift and the arithmetic of the kernel lemma (Lemma 4.1), with its own choice of the carry index `j`, in Lean 4.24.0 without libraries: `lean PessStructure.lean`. |
-| Theorem 1.3 and Lemmas 5.1 to 5.3 | Lean verifies success probability at least `2/3` on every eligible modular or integer input and validates the returned original indices. The far integer branch for `n ≥ 5120` meets the time, qubit and QRACM-cell bounds in the stated model. The all-input resource proofs require the concrete modular sampler to satisfy its output-law and resource assumptions on every reached scale. [QRACM checkpoint](lean_without_qracm/CHECKPOINT.md) |
-| Corollary A.4 | Open. |
+## Reproduction
 
-Classical costs count word operations in the reference implementations. Comments in the Lean sources that name sections or appendices refer to earlier versions of the manuscript.
+The [repository guide](../README.md#reproduce-the-main-check) explains the pinned Lean and mathlib setup. The [Lean guide](lean_without_qracm/README.md) includes historical targets. Use `--main-results --replay-closure` for this submission.
+
+The [finite checks](worst_case/finite_checks.py) test constants, exponents, inequalities and small instances separately. Run them from the repository root with `make check` after installing [the Python requirements](../requirements.txt).
 
 ## Use of AI tools
 

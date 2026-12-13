@@ -115,7 +115,7 @@ Abstract:
 {abstract}
 
 Comments:
-{pages} pages, {figures} figure{'s' if figures != 1 else ''}, {tables} table{'s' if tables != 1 else ''}. All main results are verified end to end in Lean 4 in the stated computational model. The PDF includes the proof sources and replay instructions. https://github.com/eybmits/pess-quantum
+{pages} pages, {figures} figure{'s' if figures != 1 else ''}, {tables} table{'s' if tables != 1 else ''}. The PDF includes the mathematical proofs, Lean 4 proof sources and verification records. Code: https://github.com/eybmits/pess-quantum
 
 Primary category: quant-ph
 Cross-lists: cs.DS, cs.CC
